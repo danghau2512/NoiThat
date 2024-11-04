@@ -1,0 +1,36 @@
+:root {
+   
+    --text-color: #333;
+   
+
+}
+
+
+* {
+    box-sizing: inherit;
+}
+
+
+.app {
+    overflow: hidden;
+}
+html {
+    font-size: 62.5%;
+    line-height: 1.6rem;
+    box-sizing: border-box;
+}
+
+
+
+.modal {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    right: 0;
+    left: 0;
+    visibility: hidden;
+    z-index: 1;
+
+
+}
+
