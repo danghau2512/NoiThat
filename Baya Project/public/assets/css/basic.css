@@ -15,11 +15,14 @@
     overflow: hidden;
 }
 html {
-    font-size: 62.5%;
+    font-size: 100%;
     line-height: 1.6rem;
     box-sizing: border-box;
 }
 
+.bold{
+    font-weight: bold;
+}
 
 
 .modal {

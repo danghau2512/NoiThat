@@ -15,13 +15,13 @@ body {
     font-size: 1.5rem;
     color: #d9534f;
     margin-top: 1rem;
-    padding-bottom: 15px;
+    padding-bottom: 1rem;
     border-bottom: 1px solid rgb(247, 163, 163);
   }
   .description-quality{
-    margin-top: 15px;
+    margin-top: 1rem;
   }
-  .list_item{
+  .cart-content{
     padding: 20px;
     box-shadow: 0px 1px 2px 0px cadetblue;
     border-radius: 10px;
@@ -84,7 +84,6 @@ body {
   }
   .order-summary {
     background-color: #f8f9fa;
-    padding: 1rem;
     border-radius: 8px;
     margin-top: 1rem;
   }
@@ -92,15 +91,37 @@ body {
     color: #d9534f;
   }
 
+  .des-total-price{
+    margin-top: 1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+  }
+  .total-price-checkout{
+    font-size: 1.6rem;
+    color: #d9534f;
+    font-weight: 600;
+  }
+
+  .des-tip{
+    margin-top: 1rem;
+    margin-left: 1rem;
+  }
+  .list-tip li {
+    margin-bottom: 0.7rem;
+  }
+  
   .heading_infor{
     font-size: 1.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid rgb(247, 163, 163);
 
   }
   .checkout-btn {
-    background-color: #d9534f;
+    background-color: #ff0000;
     color: #fff;
     border: none;
-    padding: 0.5rem 1rem;
+    padding: 0.8rem 1rem;
     width: 100%;
     margin-top: 1rem;
     font-size: 1rem;
@@ -108,16 +129,29 @@ body {
     border-radius: 4px;
   }
   .voucher-card {
-    background-color: #f8d7da;
+    background-color: #fdf0d1;
     border: 1px solid #f5c6cb;
-    padding: 1rem;
-    text-align: center;
+    display: flex;
+    padding: 0.5rem;
     border-radius: 8px;
     margin-top: 1rem;
   }
+
+  .voucher-card img{
+   
+    object-fit: fill;
+    height: 75px;
+  }
+
+  .content-voucher{
+    margin-left: 1rem;
+  }
+
+  
   .voucher-card p {
     margin: 0;
-    font-size: 0.9rem;
+    font-size: 0.8rem;
+    margin-bottom: .7rem;
   }
   .voucher-btn {
     background-color: #d9534f;
@@ -127,4 +161,27 @@ body {
     font-size: 0.9rem;
     cursor: pointer;
     border-radius: 4px;
+  }
+
+  .note{
+    padding: 1rem;
+    border-radius: 5px;
+    background-color: #f3f4f4;
+
+  }
+
+  .note label {
+    margin-bottom: 0.6rem;
+  }
+
+  .form-control{
+    padding: 0;
+  }
+
+  .export-bill{
+    display: flex;
+  }
+
+  .export-bill input{
+    margin-right: 0.6rem;
   }

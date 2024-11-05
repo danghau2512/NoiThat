@@ -8,6 +8,7 @@
   <link rel="stylesheet" href="./assets/css/reset/reset.css">
   <link rel="stylesheet" href="./assets/fonts/stylesheet.css">
   <link rel="stylesheet" href="./assets/css/styles.css">
+    <link rel="stylesheet" href="./assets/css/basic.css">
   <link rel="stylesheet" href="./assets/css/pages/cart.css">
 
 </head>
@@ -23,7 +24,7 @@
   </nav>
 
   <!-- Cart Section -->
-  <div class="list_item">
+  <div class="cart-content">
     <div class="row">
         <!-- Cart Items -->
         <div class="col-md-8">
@@ -67,9 +68,15 @@
           </div>
     
           <!-- Order Notes -->
-          <div class="mt-4">
-            <label for="order-notes">Ghi chú đơn hàng</label>
-            <textarea class="form-control" id="order-notes" rows="3" placeholder="Ghi chú đơn hàng..."></textarea>
+          <div class=" note">
+            <label for="content-notes" class="bold">Ghi chú đơn hàng</label>
+            <textarea class="form-control" id="content-notes" rows="5" placeholder="Ghi chú đơn hàng..."></textarea>
+          </div>
+
+          <div class="export-bill">
+            <input type="checkbox"  id="check-export" ></input>
+
+            <label for="check-export bold">Xuất hoá đơn cho đơn hàng</label>
           </div>
         </div>
     
@@ -77,22 +84,39 @@
         <div class="col-md-4">
           <div class="order-summary">
             <h4 class="heading_infor">Thông tin đơn hàng</h4>
-            <p>Tổng tiền: <span class="text-danger font-weight-bold">102,000đ</span></p>
-            <p>Phí vận chuyển sẽ được tính ở trang Thanh toán.</p>
+            <div class="des-total-price">
+              <p>Tổng tiền:</p> <span class="total-price-checkout">102,000đ</span></div>
+            <div class="des-tip">
+              <ul class="list-tip">
+                <li>Phí vận chuyển sẽ được tính ở trang Thanh toán</li>
+                <li>Mã giảm giá được nhập ở trang Thanh toán</li>
+              </ul>
+
+            </div>
             <button class="checkout-btn">THANH TOÁN</button>
           </div>
     
           <!-- Vouchers -->
           <div class="voucher-card">
-            <p>Giảm 200.000đ</p>
-            <p>Đơn hàng từ 3 triệu</p>
-            <button class="voucher-btn">SAO CHÉP MÃ</button>
+            <img src="./assets/images/favicons/discount.webp" alt="">
+            <div class="content-voucher">
+              <p class="bold">Giảm 10%</p>
+              <p>Đơn hàng từ 2 triệu</p>
+              <p> Mã : <span class="bold">Vourcher 10%-T11</span></p>
+               <p>HSD :20/11/2024</p>
+            </div>
           </div>
+
           <div class="voucher-card">
-            <p>Giảm 100.000đ</p>
-            <p>Đơn hàng từ 2 triệu</p>
-            <button class="voucher-btn">SAO CHÉP MÃ</button>
+            <img src="./assets/images/favicons/discount.webp" alt="">
+            <div class="content-voucher">
+              <p class="bold">Giảm 10%</p>
+              <p>Đơn hàng từ 2 triệu</p>
+              <p> Mã : <span class="bold">Vourcher 10%-T11</span></p>
+               <p>HSD :20/11/2024</p>
+            </div>
           </div>
+         
         </div>
       </div>
   </div>
