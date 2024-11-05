@@ -11,27 +11,25 @@
     <link rel="stylesheet" href="./assets/css/basic.css">
   <link rel="stylesheet" href="./assets/css/pages/cart.css">
 
+  <script src="assets/js/cart.js"></script>
 </head>
 <body>
 
 <div class="container mt-5 bg">
-  <!-- Breadcrumb -->
-  <nav aria-label="breadcrumb">
+  <nav >
     <ol class="breadcrumb">
       <li class="breadcrumb-item"><a href="#">Trang chủ</a></li>
+
       <li class="breadcrumb-item active" aria-current="page">Giỏ hàng</li>
     </ol>
   </nav>
 
-  <!-- Cart Section -->
   <div class="cart-content">
     <div class="row">
-        <!-- Cart Items -->
         <div class="col-md-8">
           <h2 class="cart-title">Giỏ hàng của bạn</h2>
           <p class="description-quality">Bạn đang có <strong>3 sản phẩm</strong> trong giỏ hàng</p>
     
-          <!-- Item 1 -->
           <div class="product-item">
             <button class="btn btn-link bg-btn">Xóa</button>
             <img src="assets/images/product/bawl.jpg" alt="Product 1">
@@ -49,7 +47,6 @@
             </div>
           </div>
     
-          <!-- Item 2 -->
           <div class="product-item">
             <button class="btn btn-link bg-btn">Xóa</button>
             <img src="assets/images/product/sofa.jpg" alt="Product 2">
@@ -67,20 +64,37 @@
            </div>
           </div>
     
-          <!-- Order Notes -->
           <div class=" note">
             <label for="content-notes" class="bold">Ghi chú đơn hàng</label>
             <textarea class="form-control" id="content-notes" rows="5" placeholder="Ghi chú đơn hàng..."></textarea>
           </div>
 
           <div class="export-bill">
-            <input type="checkbox"  id="check-export" ></input>
+           <div class="check-export">
+            <input type="checkbox" id="check-form-export" onchange="showFormExport(this)" ></input>
 
-            <label for="check-export bold">Xuất hoá đơn cho đơn hàng</label>
+            <label for="check-form-export" class="label1" >Xuất hoá đơn cho đơn hàng</label>
+           </div>
+
+            <div id="form-bill-export">
+                <div class="input-group">
+                    <label for="username">Tên người dùng</label>
+                    <input type="text" id="username" name="username">
+                </div>
+                <div class="input-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email">
+                </div>
+                <div class="input-group">
+                    <label for="address">Địa chỉ:</label>
+                    <input type="text" id="address" name="address">
+                </div>
+               
+                <button class="button">LƯU THÔNG TIN</button>
+            </div>
           </div>
         </div>
     
-        <!-- Order Summary -->
         <div class="col-md-4">
           <div class="order-summary">
             <h4 class="heading_infor">Thông tin đơn hàng</h4>
@@ -96,7 +110,6 @@
             <button class="checkout-btn">THANH TOÁN</button>
           </div>
     
-          <!-- Vouchers -->
           <div class="voucher-card">
             <img src="./assets/images/favicons/discount.webp" alt="">
             <div class="content-voucher">
@@ -120,6 +133,8 @@
         </div>
       </div>
   </div>
+
+  <div class="footer"></div>
 </div>
 
 </body>

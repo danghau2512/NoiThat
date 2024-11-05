@@ -37,3 +37,15 @@ html {
 
 }
 
+
+@keyframes showForm {
+    from {
+        transform: translateY(50%);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0%);
+        opacity: 1;
+        }
+}
+
