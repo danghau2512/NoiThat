@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shopping Cart</title>
+  <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="./assets/css/reset/reset.css">
+  <link rel="stylesheet" href="./assets/fonts/stylesheet.css">
+  <link rel="stylesheet" href="./assets/css/styles.css">
+  <link rel="stylesheet" href="./assets/css/pages/cart.css">
+
+</head>
+<body>
+
+<div class="container mt-5 bg">
+  <!-- Breadcrumb -->
+  <nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+      <li class="breadcrumb-item"><a href="#">Trang chủ</a></li>
+      <li class="breadcrumb-item active" aria-current="page">Giỏ hàng</li>
+    </ol>
+  </nav>
+
+  <!-- Cart Section -->
+  <div class="list_item">
+    <div class="row">
+        <!-- Cart Items -->
+        <div class="col-md-8">
+          <h2 class="cart-title">Giỏ hàng của bạn</h2>
+          <p class="description-quality">Bạn đang có <strong>3 sản phẩm</strong> trong giỏ hàng</p>
+    
+          <!-- Item 1 -->
+          <div class="product-item">
+            <button class="btn btn-link bg-btn">Xóa</button>
+            <img src="assets/images/product/bawl.jpg" alt="Product 1">
+            <div class="product-details">
+              <h5>Bát ăn cơm gốm sứ ANNE màu ngẫu nhiên H5.7xD11.3</h5>
+              <div class="product-price">39,000đ</div>
+            </div>
+            <div class="caculator_total">
+              <div class="quantity-controls">
+                <button>−</button>
+                <span>2</span>
+                <button>+</button>
+              </div>
+              <div class="total-price">78,000đ</div>
+            </div>
+          </div>
+    
+          <!-- Item 2 -->
+          <div class="product-item">
+            <button class="btn btn-link bg-btn">Xóa</button>
+            <img src="assets/images/product/sofa.jpg" alt="Product 2">
+            <div class="product-details">
+              <h5>Sofa ANNE màu ngẫu nhiên H2.5xD9.5</h5>
+              <div class="product-price">500,000đ</div>
+            </div>
+           <div class="caculator_total">
+            <div class="quantity-controls">
+              <button>−</button>
+              <span>1</span>
+              <button>+</button>
+            </div>
+            <div class="total-price">1,000,000đ</div>
+           </div>
+          </div>
+    
+          <!-- Order Notes -->
+          <div class="mt-4">
+            <label for="order-notes">Ghi chú đơn hàng</label>
+            <textarea class="form-control" id="order-notes" rows="3" placeholder="Ghi chú đơn hàng..."></textarea>
+          </div>
+        </div>
+    
+        <!-- Order Summary -->
+        <div class="col-md-4">
+          <div class="order-summary">
+            <h4 class="heading_infor">Thông tin đơn hàng</h4>
+            <p>Tổng tiền: <span class="text-danger font-weight-bold">102,000đ</span></p>
+            <p>Phí vận chuyển sẽ được tính ở trang Thanh toán.</p>
+            <button class="checkout-btn">THANH TOÁN</button>
+          </div>
+    
+          <!-- Vouchers -->
+          <div class="voucher-card">
+            <p>Giảm 200.000đ</p>
+            <p>Đơn hàng từ 3 triệu</p>
+            <button class="voucher-btn">SAO CHÉP MÃ</button>
+          </div>
+          <div class="voucher-card">
+            <p>Giảm 100.000đ</p>
+            <p>Đơn hàng từ 2 triệu</p>
+            <button class="voucher-btn">SAO CHÉP MÃ</button>
+          </div>
+        </div>
+      </div>
+  </div>
+</div>
+
+</body>
+</html>

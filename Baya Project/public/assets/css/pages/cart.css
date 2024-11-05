@@ -1,0 +1,130 @@
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f7f7f7;
+
+  }
+
+
+
+
+  .breadcrumb {
+    background: none;
+    padding: 0;
+  }
+  .cart-title {
+    font-size: 1.5rem;
+    color: #d9534f;
+    margin-top: 1rem;
+    padding-bottom: 15px;
+    border-bottom: 1px solid rgb(247, 163, 163);
+  }
+  .description-quality{
+    margin-top: 15px;
+  }
+  .list_item{
+    padding: 20px;
+    box-shadow: 0px 1px 2px 0px cadetblue;
+    border-radius: 10px;
+  }
+  .product-item {
+    display: flex;
+    align-items: center;
+    border-bottom: 1px solid #ddd;
+    padding: 1rem 0;
+  }
+
+  .bg-btn{
+    background-color: #d9534f;
+    color: #f7f7f7;
+    padding: 2px 8px;
+    border-radius: 10px;
+    margin-right: 10px;
+  }
+  .product-item img {
+    width: 80px;
+    height: 80px;
+    margin-right: 1rem;
+    border-radius: 8px;
+  }
+  .product-details {
+    flex-grow: 1;
+  }
+
+  .caculator_total{
+    display: flex;
+    flex-direction: column;
+    align-items: end;
+  }
+
+  .product-details h5{
+    margin-bottom: 10px;
+  }
+  .product-price {
+    font-size: 1rem;
+    color: #7c4747;
+    font-weight: 600;
+  }
+  .quantity-controls {
+    display: flex;
+    align-items: center;
+    margin-bottom: 10px;
+  }
+  .quantity-controls button {
+    padding: 0.3rem 0.6rem;
+    margin: 0 0.3rem;
+    border: 1px solid #ccc;
+    background-color: #f8f9fa;
+    font-size: 1rem;
+    border-radius: 5px;
+    cursor: pointer;
+    outline: none;
+  }
+  .total-price {
+    font-weight: bold;
+  }
+  .order-summary {
+    background-color: #f8f9fa;
+    padding: 1rem;
+    border-radius: 8px;
+    margin-top: 1rem;
+  }
+  .order-summary h4 {
+    color: #d9534f;
+  }
+
+  .heading_infor{
+    font-size: 1.5rem;
+
+  }
+  .checkout-btn {
+    background-color: #d9534f;
+    color: #fff;
+    border: none;
+    padding: 0.5rem 1rem;
+    width: 100%;
+    margin-top: 1rem;
+    font-size: 1rem;
+    cursor: pointer;
+    border-radius: 4px;
+  }
+  .voucher-card {
+    background-color: #f8d7da;
+    border: 1px solid #f5c6cb;
+    padding: 1rem;
+    text-align: center;
+    border-radius: 8px;
+    margin-top: 1rem;
+  }
+  .voucher-card p {
+    margin: 0;
+    font-size: 0.9rem;
+  }
+  .voucher-btn {
+    background-color: #d9534f;
+    color: #fff;
+    border: none;
+    padding: 0.3rem 1rem;
+    font-size: 0.9rem;
+    cursor: pointer;
+    border-radius: 4px;
+  }
