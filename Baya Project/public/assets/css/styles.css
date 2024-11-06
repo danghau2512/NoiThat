@@ -1,6 +1,9 @@
 :root {
-    --main_bg: rgb(215, 0, 24);
+    /* --main_bg: rgb(215, 0, 24); */
 
+    --main_bg: rgb(42, 131, 233);
+
+    --bg-orange: rgb(254, 243, 242);
     --bg-while: #fff;
     --bg-header-item: rgba(255, 255, 255, 0.2);
     --bg-body-home: rgb(249, 249, 249);
@@ -12,7 +15,7 @@
 body {
     font-family: "Arial", Helvetica, sans-serif;
     font-weight: normal;
-    font-size: 16px;
+    font-size: 15px;
 }
 
 * {
