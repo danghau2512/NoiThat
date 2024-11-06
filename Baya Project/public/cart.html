@@ -8,7 +8,7 @@
   <link rel="stylesheet" href="./assets/css/reset/reset.css">
   <link rel="stylesheet" href="./assets/fonts/stylesheet.css">
   <link rel="stylesheet" href="./assets/css/styles.css">
-    <link rel="stylesheet" href="./assets/css/basic.css">
+  <link rel="stylesheet" href="./assets/css/basic.css">
   <link rel="stylesheet" href="./assets/css/pages/cart.css">
 
   <script src="assets/js/cart.js"></script>
@@ -39,9 +39,9 @@
             </div>
             <div class="caculator_total">
               <div class="quantity-controls">
-                <button>−</button>
-                <span>2</span>
-                <button>+</button>
+                <button id="btnDes" onclick="decreaseQuantity()">−</button>
+                <span id="quality-product">2</span>
+                <button onclick="increaseQuantity()">+</button>
               </div>
               <div class="total-price">78,000đ</div>
             </div>
@@ -56,9 +56,9 @@
             </div>
            <div class="caculator_total">
             <div class="quantity-controls">
-              <button>−</button>
+              <button onclick="decreaseQuantity()">−</button>
               <span>1</span>
-              <button>+</button>
+              <button onclick="increaseQuantity()">+</button>
             </div>
             <div class="total-price">1,000,000đ</div>
            </div>
