@@ -6,6 +6,7 @@
 }
 
 
+
 * {
     box-sizing: inherit;
 }
@@ -19,6 +20,7 @@ html {
     line-height: 1.6rem;
     box-sizing: border-box;
 }
+
 
 .bold{
     font-weight: bold;
