@@ -98,18 +98,30 @@ ul{
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 10px;
+    margin-top: 1rem;
+    position: relative;
 }
 .product-item img {
     min-width: 2rem;
     max-width: 4rem;
     height: auto;
+    border: 1px solid #b2d2f4;
+    border-radius: 5px;
 }
 .product-item .des-name {
     margin-left: 0.2rem;
     flex: 1;
     color: #676262;
     text-align: start;
+}
+.quality{
+    background: rgb(221, 122, 91);
+    padding: 4px 8px;
+    color: white;
+    border-radius: 5px;
+    top: -10px;
+    left: -10px;
+    position: absolute;
 }
 .product-item .price {
     color: #676262;
@@ -121,7 +133,7 @@ ul{
 .order-summary h4{
     font-size: 1.3rem;
     color: chocolate;
-    margin-bottom: 10px;
+    margin-bottom: 1rem;
 
 }
 .discount{
