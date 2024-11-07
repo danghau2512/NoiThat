@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Baya Checkout</title>
+    <link href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="./assets/css/basic.css">
+    <link rel="stylesheet" href="./assets/css/reset/reset.css">
+    <link rel="stylesheet" href="./assets/fonts/stylesheet.css">
+    <link rel="stylesheet" href="./assets/css/styles.css">
+    <link rel="stylesheet" href="./assets/css/pages/form_checkout.css">
+
+
+    
+</head>
+<body>
+
+<div class="container my-5">
+    <nav >
+        <ul class="breadcrumb">
+            <li class="breadcrumb-item"><a href="#">Giỏ hàng</a></li>
+            <li class="breadcrumb-item"><a href="#">Thông tin giao hàng</a></li>
+            <li class="breadcrumb-item active">Phương thức thanh toán</li>
+        </ul>
+    </nav>
+
+    <div class="row">
+        <div class="col-md-7 form-infor-checkout">
+            <h4 class="bold">Thông tin giao hàng</h4>
+            <p>Bạn đã có tài khoản? <a href="#">Đăng nhập</a></p>
+            
+            <form>
+                <div class="input-group">
+                    <label for="fullname">Họ và tên</label>
+                    <input type="text" class="form-input-item" id="fullname" placeholder="Họ và tên">
+                </div>
+                <div class="row">
+                    <div class="input-group col-md-6">
+                        <label for="email">Email</label>
+                        <input type="email" class="form-input-item" id="email" placeholder="Email">
+                    </div>
+                    <div class="input-group col-md-6">
+                        <label for="phone">Số điện thoại</label>
+                        <input type="text" class="form-input-item" id="phone" placeholder="Số điện thoại">
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label for="address">Địa chỉ</label>
+                    <input type="text" class="form-input-item" id="address" placeholder="Địa chỉ">
+                </div>
+                <div class="row">
+                    <div class="input-group col-md-4">
+                        <label for="city">Tỉnh / thành</label>
+                        <select id="city" class="form-input-item">
+                            <option selected>Chọn tỉnh / thành</option>
+                        </select>
+                    </div>
+                    <div class="input-group col-md-4">
+                        <label for="district">Quận / huyện</label>
+                        <select id="district" class="form-input-item">
+                            <option selected>Chọn quận / huyện</option>
+                        </select>
+                    </div>
+                    <div class="input-group col-md-4">
+                        <label for="ward">Phường / xã</label>
+                        <select id="ward" class="form-input-item">
+                            <option selected>Chọn phường / xã</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <button type="submit" class="btn-next">Tiếp tục đến phương thức thanh toán</button>
+            </form>
+        </div>
+
+      
+    </div>
+</div>
+
+
+</body>
+</html>
