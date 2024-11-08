@@ -200,6 +200,7 @@
 }
 
 .card_add {
+
     justify-content: space-between;
     border-radius: 10px;
 
@@ -210,7 +211,7 @@
 
 .card_add:hover {
     cursor: pointer;
-    border: 1px solid;
+
 
 }
 
@@ -225,4 +226,37 @@
     font-size: 20px;
 
     color: rgb(215, 0, 24);
+}
+
+.card_vote {
+    align-items: center;
+    font-size: 14px;
+    display: flex;
+}
+
+
+.card_vote i {
+    margin-right: 5px;
+    color: #fff220;
+}
+
+.card_bottom {
+    justify-content: space-between;
+    display: flex;
+    margin-top: 15px;
+}
+
+.card_add-cart i {
+    color: var(--color-black);
+    font-size: 18px;
+    margin-right: 10px;
+}
+
+.card_add-cart i:hover {
+    transition: 0.3s ease, transform 0.3s ease;
+    color: var(--main_bg);
+}
+
+.card_vote p:first-child {
+    margin-right: 5px;
 }

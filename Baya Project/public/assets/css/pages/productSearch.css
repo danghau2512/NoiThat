@@ -20,7 +20,7 @@
 .filter-bar {
     display: flex;
     flex-direction: column;
-    background-color: var(--bg-while);
+
     padding: 20px 15px;
 
     border-radius: 8px;
@@ -95,4 +95,18 @@
 
 .sort-button i {
     font-size: 10px;
+}
+
+.button_load-product {
+
+    width: 25%;
+    border-radius: 10px;
+    text-align: center;
+    padding: 10px 10px;
+}
+
+.see_more-product {
+    justify-content: center;
+    width: 100%;
+    display: flex;
 }
