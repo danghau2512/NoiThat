@@ -26,6 +26,17 @@ html {
     font-weight: bold;
 }
 
+.color-default{
+    color:var(--color-default);
+}
+
+.btn-default{
+    border: none;
+    padding: 0.3rem 0.6rem ;
+}
+.btn-default:focus{
+    outline: none;
+}
 
 .modal {
     position: fixed;
