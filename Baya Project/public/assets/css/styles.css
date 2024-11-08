@@ -16,11 +16,13 @@ body {
     font-family: "Arial", Helvetica, sans-serif;
     font-weight: normal;
     font-size: 16px;
+
+
 }
 
 * {
 
-
+    scroll-behavior: smooth;
     box-sizing: border-box;
 }
 
@@ -30,4 +32,13 @@ body {
     width: 100%;
 
 
+}
+
+.bg-while {
+    border-radius: 10px;
+    background-color: var(--bg-while);
+}
+
+a {
+    text-decoration: none;
 }

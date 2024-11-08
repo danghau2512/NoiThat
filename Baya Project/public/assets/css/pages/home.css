@@ -33,7 +33,7 @@
 
 .block_top {
     display: flex;
-    height: 375px;
+    height: 400px;
 }
 
 .menu_category i {
@@ -41,6 +41,7 @@
 }
 
 .top_menu {
+    display: none;
     border-radius: 10px;
 
     background-color: var(--bg-while);
@@ -50,9 +51,9 @@
 
 
 .top_slide {
-    margin: 0 10px;
 
-    width: 675px;
+
+    width: 100%;
     height: 100%;
 
 }
@@ -61,7 +62,7 @@
     border-radius: 10px;
     width: 100%;
     height: 100%;
-    object-fit: contain;
+    object-fit: cover;
 
 }
 
@@ -72,7 +73,7 @@
 }
 
 .product_list_title {
-
+    padding: 0 15px;
     display: flex;
     justify-content: space-between;
 }
@@ -138,12 +139,12 @@
 
 .block_sale {
 
-    height: 500px;
+    height: fit-content;
     width: 100%;
-
+    padding-bottom: 10px;
     border-radius: 10px;
     margin-top: 20px;
-    background-color: #f83e5e;
+    background-color: #43a9e3;
 }
 
 .card_image {
@@ -185,7 +186,7 @@
     text-decoration: line-through;
 }
 
-.sale_list {
+.product_list {
     margin-top: 20px;
     display: flex;
     justify-content: space-around;
@@ -248,15 +249,129 @@
 
 .card_add-cart i {
     color: var(--color-black);
-    font-size: 18px;
-    margin-right: 10px;
+    font-size: 16px;
+    padding: 5px;
+    border-radius: 50%;
 }
 
 .card_add-cart i:hover {
-    transition: 0.3s ease, transform 0.3s ease;
+    transition: 0.2s ease, transform 0.2s ease;
     color: var(--main_bg);
+    transform: scale(1.05);
+    /* to hon 10% khi hover vao */
+}
+
+.product_card:hover .card_image img {
+    transform: translateY(-5px);
+
+    transition: transform 0.2s ease;
+}
+
+.product_card:hover {
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.2);
+    transition: transform 0.2s ease;
 }
 
 .card_vote p:first-child {
     margin-right: 5px;
+}
+
+.magin-right {
+    margin-right: 5px;
+}
+
+.block_product {
+    padding: 20px 0;
+
+}
+
+.block_product h1 {
+    margin-left: 5px;
+}
+
+/* new blog  */
+.news-section {
+    line-height: 15px;
+    margin: 20px auto;
+    background-color: #fff;
+    padding: 15px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.news-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.news-header h2 {
+    margin: 0;
+    font-size: 24px;
+    color: #333;
+}
+
+.tabs {
+    display: flex;
+    gap: 10px;
+}
+
+.tab {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 4px;
+    background-color: #e0e0e0;
+    color: #333;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.tab.active {
+    background-color: #0066cc;
+    color: #fff;
+}
+
+.news-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+}
+
+.news-card {
+    cursor: pointer;
+    background-color: #f2f2f2;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.news-card img {
+    width: 100%;
+    object-fit: cover;
+    height: 160px;
+
+}
+
+.news-card p {
+    padding: 10px;
+    font-size: 14px;
+    color: #333;
+    margin: 0;
+    line-height: 20px;
+}
+
+.view-more {
+
+    text-align: center;
+    margin-top: 20px;
+    margin-bottom: 10px;
+}
+
+.view-more a {
+
+    text-decoration: none;
+    color: #0066cc;
+    font-weight: bold;
+    font-size: 16px;
 }
