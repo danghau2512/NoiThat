@@ -10,6 +10,9 @@
     <link rel="stylesheet" href="./assets/fonts/stylesheet.css">
     <link rel="stylesheet" href="./assets/css/styles.css">
     <link rel="stylesheet" href="./assets/css/pages/form_checkout.css">
+    <script src="./assets/js/check-valid.js"></script>
+    <script src="./assets/js/check-valid-form-checkout.js"></script>
+
 
 
     
@@ -33,39 +36,41 @@
             <form>
                 <div class="input-group">
                     <label for="fullname">Họ và tên</label>
-                    <input type="text" class="form-input-item" id="fullname" placeholder="Họ và tên">
+                    <input type="text" class="form-input-item" id="fullname" placeholder="Họ và tên" required>
                 </div>
                 <div class="row">
                     <div class="input-group col-md-6">
                         <label for="email">Email</label>
-                        <input type="email" class="form-input-item" id="email" placeholder="Email">
+                        <input type="email" class="form-input-item" id="email" placeholder="Email" required onkeyup="checkErrorEmail()">
+                        <span id="error_email"></span>
                     </div>
                     <div class="input-group col-md-6">
                         <label for="phone">Số điện thoại</label>
-                        <input type="text" class="form-input-item" id="phone" placeholder="Số điện thoại">
+                        <input type="number" class="form-input-item" id="phone" placeholder="Số điện thoại" onkeyup="" required>
+                        <span id="error_phone"></span>
                     </div>
                 </div>
                 <div class="input-group">
                     <label for="address">Địa chỉ</label>
-                    <input type="text" class="form-input-item" id="address" placeholder="Địa chỉ">
+                    <input type="text" class="form-input-item" id="address" placeholder="Địa chỉ" required>
                 </div>
                 <div class="row">
                     <div class="input-group col-md-4">
                         <label for="city">Tỉnh / thành</label>
-                        <select id="city" class="form-select-item">
-                            <option selected>Chọn tỉnh / thành</option>
+                        <select id="city" class="form-select-item" >
+                            <option required >Chọn tỉnh / thành</option>
                         </select>
                     </div>
                     <div class="input-group col-md-4">
                         <label for="district">Quận / huyện</label>
                         <select id="district" class="form-select-item">
-                            <option selected>Chọn quận / huyện</option>
+                            <option required>Chọn quận / huyện</option>
                         </select>
                     </div>
                     <div class="input-group col-md-4">
                         <label for="ward">Phường / xã</label>
                         <select id="ward" class="form-select-item">
-                            <option selected>Chọn phường / xã</option>
+                            <option required >Chọn phường / xã</option>
                         </select>
                     </div>
                 </div>
