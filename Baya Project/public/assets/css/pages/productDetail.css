@@ -2,6 +2,19 @@
     box-sizing: border-box;
 }
 
+@keyframes slideLeft {
+    0% {
+        transform: translateX(100%);
+    }
+
+    100% {
+        transform: translateY(0);
+    }
+
+}
+
+.img-feature {}
+
 .product_name {
     display: flex;
     margin-top: 15px;
@@ -170,6 +183,10 @@
 .img_slider {
     position: relative;
     height: fit-content;
+}
+
+.img_slider img {
+    object-fit: cover;
 }
 
 .list_img {
