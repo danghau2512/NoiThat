@@ -47,3 +47,19 @@ btnNext.addEventListener('click', e => {
 
 )
 updateImgByIndex(0)
+
+// xu li js cho thong so ki thuat va noi dung 
+function showContent(number) {
+
+    var contentBlog = document.getElementById('content_blog');
+    var contentBlogRating = document.getElementById('content_blog-rating');
+    if (number === 1) {
+        contentBlog.style.display = 'block'
+        contentBlogRating.style.display = 'none'
+
+    } else {
+        contentBlogRating.style.display = 'block';
+        contentBlog.style.display = 'none';
+
+    }
+}
