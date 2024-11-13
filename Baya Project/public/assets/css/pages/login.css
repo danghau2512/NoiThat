@@ -64,14 +64,26 @@
     width: 100%;
     font-size: 15px;
 
+
+
+    outline: none;
+
+
+}
+
+.block_main button {
+    border-radius: 10px;
+    border: none;
+    padding: 15px 0;
+}
+
+.block_main input {
+    border: 0cap;
+
     padding-top: 10px;
     padding-bottom: 5px;
     margin-top: 10px;
     margin-bottom: 15px;
-
-    outline: none;
-    border: 0cap;
-
     border-bottom: 1px solid rgb(82, 82, 82, 0.2);
 }
 
