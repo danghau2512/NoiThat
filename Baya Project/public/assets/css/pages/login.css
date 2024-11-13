@@ -1,7 +1,8 @@
 .form {
     margin: 0 auto;
     width: 700px;
-    height: 700px;
+    height: fit-content;
+    padding-bottom: 50px;
     padding-top: 50px;
 }
 
@@ -59,14 +60,24 @@
 
 .block_main input,
 .block_main button {
+
     width: 100%;
     font-size: 15px;
-    padding: 15px 0;
-    border-radius: 10px;
-    margin: 10px 0;
+
+    padding-top: 10px;
+    padding-bottom: 5px;
+    margin-top: 10px;
+    margin-bottom: 15px;
 
     outline: none;
-    border: none;
+    border: 0cap;
+
+    border-bottom: 1px solid rgb(82, 82, 82, 0.2);
+}
+
+.block_main p {
+    color: rgb(46, 46, 46);
+    margin-top: 5px;
 }
 
 .btn_submit-form {
