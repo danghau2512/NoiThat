@@ -139,6 +139,10 @@ a.sidebar-link:hover {
     width: 100%;
     opacity: 1;
 }
+#sidebar:not(.expand) .sidebar-link div {
+    opacity: 0; /* Ẩn chữ khi thu nhỏ */
+    /* điều chỉnh độ trong suốt opacity: 0;: Phần tử sẽ hoàn toàn trong suốt (vô hình, không hiển thị). */
+  }
 
 #sidebar.expand .sidebar-link[data-bs-toggle="collapse"]::after {
     border: solid;
@@ -157,7 +161,7 @@ a.sidebar-link:hover {
     transform: rotate(45deg);
     transition: all .2s ease-out;
 }
-
+/* Xử lý phần main admin tổng quan */
 .navbar {
     background-color: #f5f5f5;
     box-shadow: 0 0 2rem 0 rgba(33, 37, 41, .1);
@@ -166,12 +170,61 @@ a.sidebar-link:hover {
 .navbar-expand .navbar-collapse {
     min-width: 200px;
 }
-
+@media (min-width: 768px) {}
+ /* Xử lý phần container main */
+ .notifications{
+    margin-left: 80%;
+    padding-left: 80%;
+ }
 .avatar {
+    padding-left: 80%;
     height: 40px;
     width: 40px;
 }
+.avatar:hover {
+    filter: brightness(1.2);
+  }
+.img-avatar{
+    cursor: pointer; 
+    border-radius: 20%;
+    border: 1px solid #d9534f;
+  }
+.img-avatar:hover {
+    filter: brightness(1.2);
+    cursor: pointer; 
+    border-radius: 3px solid black;
+  }
+.row-table-orderrecent{
+    background-color: #676262;
+}
+.alldisplay {
+    
+    display: flex;
+    justify-content: space-between; /* Phân bố khoảng cách giữa các phần tử */
+    align-items: flex-end; /* Căn chỉnh theo cuối chiều dọc */
+  }
+/* bảng hóa đơn */
+.listorder{
+    color:white ;
+    font-weight: bold;
+}
+.recent {
+    color:white ;
+    padding-right:50px ;
+    font-size: 1.2rem;
+
+  }
+
+.all {
+    padding-left:40% ;
+    font-size: 1.2rem;
+    color: #f39191;
+    cursor: pointer;
+    
+  }
+.all:hover{
+    filter: brightness(1.2);
+}
+  
 
 
-
-@media (min-width: 768px) {}

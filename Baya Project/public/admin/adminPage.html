@@ -84,6 +84,179 @@
                 </li>
             </ul>
         </aside>
+              <!-- Phần Tổng Quan -->
+  <div class="container mt-4 main-content">
+    <div class="row row-search">
+        <div class="col-md-6">
+        <form action="searching" class="d-flex">
+            <!-- me-2: Lớp me-2 (margin end) tạo một khoảng cách nhỏ bên phải ô tìm kiếm, giúp không bị dính sát vào nút tìm kiếm.
+py-3: Tăng khoảng cách padding trên và dưới của ô nhập liệu. -->
+            <input class="form-control me-2 " type="search" placeholder="Tìm kiếm" aria-label="Search">
+            <button class="btn btn-primary btn-light " style="background-color: #e62727;" type="submit">
+              <i class="fa-solid fa-magnifying-glass  " style="color: aliceblue;"></i>
+            </button>
+          </form>
+        </div>
+        <div class="col-md-3">
+            <div class="notifications">
+                <button class="btn btn-link position-relative">
+                   <i class="fa-solid fa-bell fa-2x " style="color: #e62727;"></i>
+                    <!-- <span class="position-absolute top-0 start-100 translate-middle p-1 bg-danger border border-light rounded-circle"></span> -->
+                </button>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="avatar align-items-end pl-6 justify-content-end">
+               <a href="#########"><img src="../assets/images/admin/avatarchair.jpg" alt="Avatar" class="rounded-circle img-avatar" width="40" height="40" ></a> 
+            </div>
+        </div>
+    </div>
+    <div class="row mt-3">
+      <!-- Card Tổng Doanh Thu Theo tháng -->
+      <div class="col-md-3">
+        <div class="card text-white bg-danger mb-4">
+          <div class="card-header d-flex">
+            <i class="fa-solid fa-chart-pie fa-2x "></i>
+            <h5 class="">Doanh Thu Theo Tháng</h5>
+          </div>
+          <div class="card-body">
+            <h3>500000Đ</h3>
+            <p>Doanh thu trong tháng này</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- sản phẩm còn trong kho -->
+      <div class="col-md-3">
+        <div class="card text-white bg-primary mb-4">
+          <div class="card-header d-flex pr-1">
+            <i class="fa-brands fa-product-hunt fa-2x"></i>
+            <h5 class="">Tổng Sản Phẩm</h5>
+          </div>
+          <div class="card-body">
+            <h3>450 </h3>
+            <p>Sản Phẩm Trong Kho</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card Số doanh thu trong ngày -->
+      <div class="col-md-3">
+        <div class="card text-white bg-success mb-4">
+          <div class="card-header d-flex">
+            <i class="fa-solid fa-chart-line fa-2x mr-1"></i>
+            <h5>Doanh Thu Hôm Nay</h5>
+          </div>
+          <div class="card-body">
+            <h3>30000Đ</h3>
+            <p>Danh Thu Trong Ngày Hôm Nay</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card Số Đơn Hàng -->
+      <div class="col-md-3">
+        <div class="card text-white bg-warning mb-4">
+          <div class="card-header d-flex">
+            <i class="fa-solid fa-file-invoice fa-2x"></i>
+            <h5>Tổng Số Đơn Hàng</h5>
+          </div>
+          <div class="card-body">
+            <h3>350</h3>
+            <p>Đơn Hàng Đã Bán Được </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+    <!-- bảng đơn hàng gần đây -->
+    <div class="row row-table-orderrecent">
+        <h2 class="mb-4 listorder">Danh Sách Đơn Hàng</h2>
+        <div class="d-flex alldisplay">
+            <div class="col-md-6 recent">Đơn Hàng Gần Đây</div>
+            <div class="col-md-6 align-items-end all"> Xem Tất Cả</div>
+        </div>
+        <table class="table table-striped table-responsive table-bordered">
+          <thead>
+            <tr>
+              <th>STT</th>
+              <th>Tên Khách Hàng</th>
+              <th>Ngày Đặt Hàng</th>
+              <th>Địa Chỉ</th>
+              <th>Thành Tiền</th>
+              <th>Trạng Thái Đơn Hàng</th>
+              <th>Tùy Chọn</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1</td>
+              <td>Nguyễn Văn A</td>
+              <td>2023-01-08 00:00:00</td>
+              <td>Hà Nội, Việt Nam</td>
+              <td>500,000Đ</td>
+              <td><span class="badge bg-success">Đã giao</span></td>
+              <td>
+                <button class="btn btn-warning btn-sm">Sửa</button>
+                <button class="btn btn-danger btn-sm">Xóa</button>
+              </td>
+            </tr>
+            <tr>
+              <td>2</td>
+              <td>Trần Thị B</td>
+              <td>2023-01-08 00:00:00</td>
+              <td>TP. Hồ Chí Minh, Việt Nam</td>
+              <td>1,200,000Đ</td>
+              <td><span class="badge bg-primary">Đang xử lý</span></td>
+              <td>
+                <button class="btn btn-warning btn-sm">Sửa</button>
+                <button class="btn btn-danger btn-sm">Xóa</button>
+              </td>
+            </tr>
+            <tr>
+              <td>3</td>
+              <td>Lê Minh C</td>
+              <td>2023-01-08 00:00:00</td>
+              <td>Cần Thơ, Việt Nam</td>
+              <td>800,000Đ</td>
+              <td><span class="badge bg-secondary">Chưa xác nhận</span></td>
+              <td>
+                <button class="btn btn-warning btn-sm">Sửa</button>
+                <button class="btn btn-danger btn-sm">Xóa</button>
+              </td>
+            </tr>
+            <tr>
+                <td>4</td>
+                <td>Lê Minh C</td>
+                <td>2023-01-08 00:00:00</td>
+                <td>Cần Thơ, Việt Nam</td>
+                <td>800,000Đ</td>
+                <td><span class="badge bg-secondary">Chưa xác nhận</span></td>
+                <td>
+                  <button class="btn btn-warning btn-sm">Sửa</button>
+                  <button class="btn btn-danger btn-sm">Xóa</button>
+                </td>
+              </tr>
+              <tr>
+                <td>5</td>
+                <td>Lê Minh C</td>
+                <td>2023-01-08 00:00:00</td>
+                <td>Cần Thơ, Việt Nam</td>
+                <td>800,000Đ</td>
+                <td><span class="badge bg-secondary">Chưa xác nhận</span></td>
+                <td>
+                  <button class="btn btn-warning btn-sm">Sửa</button>
+                  <button class="btn btn-danger btn-sm">Xóa</button>
+                </td>
+              </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="row row-table-bestselling">
+        <h2>Sản Phẩm Bán Chạy Trong Tháng</h2>
+      </div>
+
     </div>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"
         integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL"
