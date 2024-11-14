@@ -1,0 +1,109 @@
+.avatar{
+    display: flex;
+}
+.avatar img{
+    max-width: 60px;
+    max-height: 60px;
+}
+.menu-left {
+    background-color: #f8f9fa;
+    padding: 20px;
+    
+}
+.menu-left nav{
+    display: flex;
+    flex-direction: column;
+}
+
+.menu-left nav .active{
+   color: #e64a19;
+}
+.menu-left a {
+    color: #333;
+    font-size: 14px;
+    margin-bottom: 0.8rem;
+}
+.menu-left a:hover {
+    color: #007bff;
+}
+.order-content {
+    background-color: #fff;
+    padding: 20px;
+    border: 1px solid #ddd;
+}
+
+.order-content ul {
+    display: flex;
+}
+.order-content ul li .active{
+    border-radius: 2px;
+
+    border-bottom: #e64a19 2px solid;
+}
+
+
+.des-state{
+    display: flex;
+    justify-content: space-between;
+    align-items: start;
+}
+
+.des-state .state {
+    color: #e64a19;
+}
+.product{
+    padding: 0.8rem 1.2rem;
+    border-radius: 5px;
+    margin-bottom: 1.2rem;
+    box-shadow: rgba(0, 0, 0, 0.16) 0px 10px 36px 0px, rgba(0, 0, 0, 0.06) 0px 0px 0px 1px;
+}
+.product-item{
+    display: flex;
+    justify-content: space-between;
+}
+.product-image {
+    width: 80px;
+    height: 80px;
+    object-fit: cover;
+}
+.infor_price p{
+    margin-top: 0.7rem;
+}
+.btn-orange {
+    background-color: #ff5722;
+    color: #fff;
+}
+.btn-orange:hover {
+    background-color: #e64a19;
+}
+
+.btn-another{
+    text-align: end;
+}
+
+.btn-review{
+    padding: 0.3rem 0.6rem ;
+    border: #fd7455 solid 1px;
+    background-color: #fff;
+    border-radius: 5px;
+}
+
+.btn-review:hover{
+    background-color:#e64a19;
+    color: white;
+
+}
+
+
+.btn-cancel{
+    padding: 0.3rem 0.6rem ;
+    border: #fd7455 solid 1px;
+    background-color: #fff;
+    border-radius: 5px;
+}
+
+.btn-cancel:hover{
+    background-color:#6a6463;
+    color: white;
+
+}

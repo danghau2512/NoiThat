@@ -1,0 +1,64 @@
+:root {
+   
+    --text-color: #333;
+   
+
+}
+
+
+
+* {
+    box-sizing: inherit;
+}
+
+
+.app {
+    overflow: hidden;
+}
+html {
+    font-size: 100%;
+    line-height: 1.6rem;
+    box-sizing: border-box;
+}
+
+
+.bold{
+    font-weight: bold;
+}
+
+.color-default{
+    color:var(--color-default);
+}
+
+.btn-default{
+    border: none;
+    padding: 0.3rem 0.6rem ;
+}
+.btn-default:focus{
+    outline: none;
+}
+
+.modal {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    right: 0;
+    left: 0;
+    visibility: hidden;
+    z-index: 1;
+
+
+}
+
+
+@keyframes showForm {
+    from {
+        transform: translateY(50%);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0%);
+        opacity: 1;
+        }
+}
+
