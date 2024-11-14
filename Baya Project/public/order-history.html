@@ -5,6 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Giao diện Đơn hàng</title>
     <link rel="stylesheet" href="./assets/css/basic.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
     <link rel="stylesheet" href="./assets/css/reset/reset.css">
     <link rel="stylesheet" href="./assets/fonts/stylesheet.css">
     <link rel="stylesheet" href="./assets/css/styles.css">
@@ -14,97 +16,142 @@
     
 </head>
 <body>
-<div class="container my-4">
-    <div class="row">
-        <div class="col-md-3 menu-left">
-            <div class="avatar">
-                <img src="./assets/images/user/avatar.png" alt="User" class="rounded-circle">
-                <p class="font-weight-bold mt-2">phuclam717</p>
-              
-            </div>
-            <hr>
-           <nav>
-            <a href="#" class="">11.11 Sale Khủng Nhất Năm</a>
-            <a href="#" class="">Tài Khoản Của Tôi</a>
-            <a href="#" class="bold active">Đơn Mua</a>
-            <a href="#" class="">Thông Báo</a>
-           </nav>
-           
-        </div>
-
-        <div class="col-md-9">
-            <div class="order-content">
-                <ul class="mb-3">
-                    <li class="nav-item">
-                        <a class="nav-link active" href="#">Tất cả</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="#">Chờ xác nhận</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="#">Hoàn thành</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="#">Đã hủy</a>
-                    </li>
+<div class="containerPage">
+    <div class="grid">
+        <div class=" my-4">
+            <div class="row">
+                <div class="col-md-3 menu-left">
+                    <div class="avatar">
+                        <img src="./assets/images/user/avatar.png" alt="User" class="rounded-circle">
+                        <p class="font-weight-bold mt-2">phuclam717</p>
+                      
+                    </div>
+                    <hr>
+                   <nav>
+                    <a href="#" class=""><i class="fa-solid fa-fire icon" style="color: #e64a19"></i>
+                        11.11 Sale Khủng</a>
+                    <a href="#" class=""><i class="fa-solid fa-user-astronaut icon" style="color: #e64a19;"></i>
+                        Tài Khoản Của Tôi</a>
+                    <a href="#" class="active"><i class="fa-solid fa-list icon" style="color: #e64a19;"></i>
+                        Đơn Mua</a>
+                    <a href="#" class=""><i class="fa-solid fa-bell icon" style="color: #e64a19;"></i>
+                        Thông Báo</a>
+                   </nav>
                    
-                </ul>
+                </div>
+        
+                <div class="col-md-9">
+                    <div class="order-content">
+                        <ul class="mb-3">
+                            <li class="nav-item">
+                                <a class="nav-link active" href="#">
+                                    
+                                    Tất cả</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="#">Chờ xác nhận</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="#">Hoàn thành</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="#">Đã hủy</a>
+                            </li>
+                           
+                        </ul>
+        
+                        <div class="product">
+                            <div class="des-state">
+                                <span class=>Sản phẩm:</span>
+                                
+                                <label class="state">Chờ xác nhận
+                            </div>
+            
+                            <div class="product-item">
+                                <img src="./assets/images/product/bawl.jpg" alt="Product" class="product-image mr-3">
+                                <div class="infor_pro">
+                                    <p class="name">Sofa ANNE màu ngẫu nhiên H2.5xD9.5</p>
+                                    <span class="quality">Số lượng x5</span>
+                                </div>
+                                <div class="ml-auto text-right infor_price">
+                                    <span class="color-default">3,300₫</span>
+                                    <p class="">19,500₫</p>
+                                </div>
+                            </div>
+                            <hr>
+                            
+                            <div class="btn-another">
+                                <button class=" btn-review">Đánh Giá</button>
+                                <button class=" btn-cancel">Hủy Đơn</button>
+            
+                            </div>
+                        </div>
+        
+                        <div class="product">
+                            <div class="des-state">
+                                <span class=>Sản phẩm:</span>
+                                
+                                <label class="state">Hoàn thành</label>
+                            </div>
+            
+                            <div class="product-item">
+                                <img src="./assets/images/product/sofa.jpg" alt="Product" class="product-image mr-3">
+                                <div class="infor_pro">
+                                    <p class="name">Sofa ANNE màu ngẫu nhiên H2.5xD9.5</p>
+                                    <span class="quality">Số lượng x2</span>
+                                </div>
+                                <div class="ml-auto text-right infor_price">
+                                    <span class="color-default">4,500,00₫</span>
+                                    <p class="">9,000,000₫</p>
+                                </div>
+                            </div>
+                            <hr>
 
-                <div class="product">
-                    <div class="des-state">
-                        <span class=>Sản phẩm:</span>
+                            
+                            
+                            
+                            <div class="btn-another">
+                                <button class=" btn-review">Đánh Giá</button>
+                                <button class=" btn-cancel">Xác nhận</button>
+            
+                            </div>
+                        </div>
+
+                        <div class="product">
+                            <div class="des-state">
+                                <span class=>Sản phẩm:</span>
+                                
+                                <label class="state">Hoàn thành</label>
+                            </div>
+            
+                            <div class="product-item">
+                                <img src="./assets/images/product/sofa.jpg" alt="Product" class="product-image mr-3">
+                                <div class="infor_pro">
+                                    <p class="name">Sofa ANNE màu ngẫu nhiên H2.5xD9.5</p>
+                                    <span class="quality">Số lượng x2</span>
+                                </div>
+                                <div class="ml-auto text-right infor_price">
+                                    <span class="color-default">4,500,00₫</span>
+                                    <p class="">9,000,000₫</p>
+                                </div>
+                            </div>
+                            <hr>
+
+                            
+                            
+                            
+                            <div class="btn-another">
+                                <button class=" btn-review">Đánh Giá</button>
+                                <button class=" btn-cancel">Xác nhận</button>
+            
+                            </div>
+                        </div>
+
                         
-                        <label class="state">Chờ xác nhận
-                    </div>
-    
-                    <div class="product-item">
-                        <img src="./assets/images/product/bawl.jpg" alt="Product" class="product-image mr-3">
-                        <div>
-                            <p class="name">Sofa ANNE màu ngẫu nhiên H2.5xD9.5</p>
-                            <span class="quality">Số lượng x5</span>
-                        </div>
-                        <div class="ml-auto text-right infor_price">
-                            <span class="color-default">3,300₫</span>
-                            <p class="bold color-default">19,500₫</p>
-                        </div>
-                    </div>
-                    <hr>
-                    
-                    <div class="btn-another">
-                        <button class=" btn-review">Đánh Giá</button>
-                        <button class=" btn-cancel">Hủy Đơn</button>
-    
+        
+                        
                     </div>
                 </div>
-
-                <div class="product">
-                    <div class="des-state">
-                        <span class=>Sản phẩm:</span>
-                        
-                        <label class="state">Hoàn thành</label>
-                    </div>
-    
-                    <div class="product-item">
-                        <img src="./assets/images/product/bawl.jpg" alt="Product" class="product-image mr-3">
-                        <div>
-                            <p class="name">Sofa ANNE màu ngẫu nhiên H2.5xD9.5</p>
-                            <span class="quality">Số lượng x5</span>
-                        </div>
-                        <div class="ml-auto text-right infor_price">
-                            <span class="color-default">3,300₫</span>
-                            <p class="bold color-default">19,500₫</p>
-                        </div>
-                    </div>
-                    <hr>
-                    
-                    <div class="btn-another">
-                        <button class=" btn-review">Đánh Giá</button>
-                        <button class=" btn-cancel">Xác nhận</button>
-    
-                    </div>
-                </div>
-
-                
             </div>
         </div>
     </div>

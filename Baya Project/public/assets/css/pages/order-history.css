@@ -7,7 +7,10 @@
 }
 .menu-left {
     background-color: #f8f9fa;
-    padding: 20px;
+    padding: 1.5rem;
+    height: fit-content;
+    border-radius: 5px;
+    border: 1px #c1c1c1 solid;
     
 }
 .menu-left nav{
@@ -16,15 +19,18 @@
 }
 
 .menu-left nav .active{
-   color: #e64a19;
+    color: #007bff;
 }
 .menu-left a {
     color: #333;
-    font-size: 14px;
+    font-size: 1.2rem;
     margin-bottom: 0.8rem;
 }
 .menu-left a:hover {
     color: #007bff;
+}
+nav a .icon {
+    margin-right: 5px;
 }
 .order-content {
     background-color: #fff;
@@ -38,7 +44,7 @@
 .order-content ul li .active{
     border-radius: 2px;
 
-    border-bottom: #e64a19 2px solid;
+    border-bottom: var(--main_bg) 2px solid;
 }
 
 
@@ -47,9 +53,22 @@
     justify-content: space-between;
     align-items: start;
 }
+.des-state span {
+    font-size: 1.1rem;
+}
 
 .des-state .state {
     color: #e64a19;
+}
+label{
+    font-size: 1.2rem;
+}
+a{
+
+    text-decoration: none !important;
+}
+.nav-item .nav-link {
+    font-size: 1.2rem;
 }
 .product{
     padding: 0.8rem 1.2rem;
@@ -61,13 +80,26 @@
     display: flex;
     justify-content: space-between;
 }
-.product-image {
-    width: 80px;
-    height: 80px;
-    object-fit: cover;
+.infor_pro  p,.infor_pro span {
+    font-size: 1rem;
 }
-.infor_price p{
+.product-image {
+    width: 100px;
+    height: 100px;
+    border-radius: 5px;
+    object-fit: cover;
+    padding: 8px;
+    box-shadow: rgba(0, 0, 0, 0.05) 0px 0px 0px 1px, rgb(209, 213, 219) 0px 0px 0px 1px inset;
+}
+.infor_price {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+.infor_price p  {
     margin-top: 0.7rem;
+    color: #e64a19;
+    font-size: 1.2rem;
 }
 .btn-orange {
     background-color: #ff5722;
