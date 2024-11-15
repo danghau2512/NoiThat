@@ -2,7 +2,6 @@
    
     --text-color: #333;
    
-
 }
 
 
@@ -11,6 +10,16 @@
     box-sizing: inherit;
 }
 
+.grid{
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 1.5rem;
+    
+}
+.containerPage{
+    height: 100%;
+    background-color: var(--bg-body-home);
+}
 
 .app {
     overflow: hidden;
@@ -36,6 +45,9 @@ html {
 }
 .btn-default:focus{
     outline: none;
+}
+a:hover{
+    text-decoration: none !important;
 }
 
 .modal {

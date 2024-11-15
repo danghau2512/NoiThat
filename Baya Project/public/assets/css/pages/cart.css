@@ -11,6 +11,10 @@ body {
     background: none;
     padding: 0;
   }
+  
+  .breadcrumb .active a {
+    color: #676262;
+  }
   .cart-title {
     font-size: 1.5rem;
     color: #d9534f;
@@ -20,6 +24,7 @@ body {
   }
   .description-quality{
     margin-top: 1rem;
+    font-size: 1.2rem;
   }
   .cart-content{
     padding: 20px;
@@ -118,7 +123,7 @@ body {
 
   }
   .checkout-btn {
-    background-color: #ff0000;
+    background-color: #d32f2f;
     color: #fff;
     border: none;
     padding: 0.8rem 1rem;
@@ -225,7 +230,3 @@ body {
 }
 
 
-.footer{
-  height: 300px;
-  background-color: rgb(186, 244, 129);
-}
