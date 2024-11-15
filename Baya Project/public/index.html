@@ -9,85 +9,20 @@
     <link rel="stylesheet" href="./assets/css/reset/reset.css">
     <link rel="stylesheet" href="./assets/fonts/stylesheet.css">
     <link rel="stylesheet" href="./assets/css/styles.css">
+    <link rel="stylesheet" href="./assets/css/layout/backToTop.css">
     <link rel="stylesheet" href="./assets/css/pages/home.css">
     <link rel="stylesheet" href="./assets/css/layout/header.css">
     <link rel="stylesheet" href="./assets/css/layout/footer.css">
     <link rel="shortcut icon" href="./assets/images/favicons/favicon_logo.png" type="image/x-icon">
-
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 
 </head>
 
 <body>
     <div class="container">
         <!-- HEADER  -->
-        <div class="header">
-            <div class="header_main">
 
 
-                <div class="header_logo">
-                    <a href=""><img src="./assets/images/logo/logo-final (3) (1).png" alt="logo"> </a>
-                </div>
-                <div href="" class="header_item item_category ">
-
-                    <div class="item_box ">
-                        <i class="fa-solid fa-bars"></i>
-                    </div>
-                    <div class="item_content">
-                        <p>Danh mục</p>
-                    </div>
-
-                </div>
-
-                <div class="header_search">
-                    <button type="submit" class="search_box search_box_color">
-                        <i class="fa-solid fa-magnifying-glass"></i>
-
-                    </button>
-
-                    <input type="text" class="search_input " placeholder="Bạn tìm gì...">
-
-
-                </div>
-
-                <!-- item header -->
-
-                <a href="" class="header_item">
-                    <div class="item_box ">
-                        <i class="fa-solid fa-cart-shopping"></i>
-                    </div>
-                    <div class="item_content">
-                        <p>Giỏ hàng</p>
-                    </div>
-                </a>
-
-                <a href="" class="header_item">
-
-                    <div class="item_box ">
-                        <i class="fa-regular fa-user color-while"></i>
-                    </div>
-                    <div class="item_content">
-                        <p>Đăng nhập</p>
-                    </div>
-
-                </a>
-                <a href="" class="header_address ">
-                    <div class="address_alpha">
-                        <div class="item_box ">
-                            <i class="fa-solid fa-location-dot"></i>
-                        </div>
-                        <div class="item_content">
-                            <p>Tp. Hồ Chí Minh</p>
-                        </div>
-                    </div>
-
-                    <div class="item_box address_beta ">
-                        <i class="fa-solid fa-angle-right"></i>
-                    </div>
-                </a>
-
-
-            </div>
-        </div>
         <div class="body_home">
 
             <div class="main_container">
@@ -161,16 +96,16 @@
                         </ul>
                     </div>
                     <div class="top_slide">
-                        <img src="./assets/images/slide/slide_1_img.jpeg" alt="banner">
-                    </div>
-                    <div class="top_banner">
+                        <img src="./assets/images/slide/slide_3_img.jpeg" alt="banner">
+
 
                     </div>
+
                 </div>
                 <div class="block_sale">
                     <div class="sale_title">
                         <div class="title-alpha">
-                            <img src="./assets/images/banner/hot-sale-cuoi-tuan-20-03-2024.gif" alt="banner">
+                            <img src="https://cdn.tgdd.vn/2023/07/banner/Tagline-Desk-1200x80-1200x80.png" alt="banner">
                         </div>
                         <div class="title_beta">
                             <button class="btn btn_sale">Sofa</button>
@@ -179,7 +114,7 @@
                         </div>
 
                     </div>
-                    <div class="sale_list">
+                    <div class="product_list">
                         <div class="product_card">
                             <div class="card_image">
                                 <img src="https://product.hstatic.net/200000539781/product/0_4e0171c266404a1f9933eddd82852985_large.jpeg"
@@ -191,14 +126,129 @@
                             <div class="card_price">
                                 <p class="card_price-show">1.900.000đ</p>
                                 <p class="card-price_through">2.400.000đ</p>
+
                             </div>
                             <div class="card_decription">
                                 <p>Sang trọng và thoải mái, dễ phối hợp với mọi không gian sống.</p>
                             </div>
-                            <div class="card_add">
-                                <p>Thêm vào giỏ</p>
-                                <div class="icon_add-cart">
-                                    <i class="fa-solid fa-circle-plus"></i>
+                            <div class="card_bottom">
+                                <div class="card_vote">
+                                    <i class="fa-solid fa-star"></i>
+                                    <p class="magin-right">4.2</p>
+                                    <p>(
+                                    <p>187</p>)</p>
+
+                                </div>
+                                <div class="card_add-cart">
+                                    <i class="fa-solid fa-cart-arrow-down">
+
+                                    </i>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <div class="product_card">
+                            <div class="card_image">
+                                <img src="https://product.hstatic.net/200000539781/product/0_4e0171c266404a1f9933eddd82852985_large.jpeg"
+                                    alt="product">
+                            </div>
+                            <div class="card_tilte">
+                                <h4>Bàn làm việc gỗ Moho Vline</h4>
+                            </div>
+                            <div class="card_price">
+                                <p class="card_price-show">1.900.000đ</p>
+                                <p class="card-price_through">2.400.000đ</p>
+
+                            </div>
+                            <div class="card_decription">
+                                <p>Sang trọng và thoải mái, dễ phối hợp với mọi không gian sống.</p>
+                            </div>
+                            <div class="card_bottom">
+                                <div class="card_vote">
+                                    <i class="fa-solid fa-star"></i>
+                                    <p class="magin-right">4.2</p>
+                                    <p>(
+                                    <p>187</p>)</p>
+
+                                </div>
+                                <div class="card_add-cart">
+                                    <i class="fa-solid fa-cart-arrow-down">
+
+                                    </i>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <div class="product_card">
+                            <div class="card_image">
+                                <img src="https://product.hstatic.net/200000539781/product/0_4e0171c266404a1f9933eddd82852985_large.jpeg"
+                                    alt="product">
+                            </div>
+                            <div class="card_tilte">
+                                <h4>Bàn làm việc gỗ Moho Vline</h4>
+                            </div>
+                            <div class="card_price">
+                                <p class="card_price-show">1.900.000đ</p>
+                                <p class="card-price_through">2.400.000đ</p>
+
+                            </div>
+                            <div class="card_decription">
+                                <p>Sang trọng và thoải mái, dễ phối hợp với mọi không gian sống.</p>
+                            </div>
+                            <div class="card_bottom">
+                                <div class="card_vote">
+                                    <i class="fa-solid fa-star"></i>
+                                    <p class="magin-right">4.2</p>
+                                    <p>(
+                                    <p>187</p>)</p>
+
+                                </div>
+                                <div class="card_add-cart">
+                                    <i class="fa-solid fa-cart-arrow-down">
+
+                                    </i>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <div class="product_card">
+                            <div class="card_image">
+                                <img src="https://product.hstatic.net/200000539781/product/0_4e0171c266404a1f9933eddd82852985_large.jpeg"
+                                    alt="product">
+                            </div>
+                            <div class="card_tilte">
+                                <h4>Bàn làm việc gỗ Moho Vline</h4>
+                            </div>
+                            <div class="card_price">
+                                <p class="card_price-show">1.900.000đ</p>
+                                <p class="card-price_through">2.400.000đ</p>
+
+                            </div>
+                            <div class="card_decription">
+                                <p>Sang trọng và thoải mái, dễ phối hợp với mọi không gian sống.</p>
+                            </div>
+                            <div class="card_bottom">
+                                <div class="card_vote">
+                                    <i class="fa-solid fa-star"></i>
+                                    <p class="magin-right">4.2</p>
+                                    <p>(
+                                    <p>187</p>)</p>
+
+                                </div>
+                                <div class="card_add-cart">
+                                    <i class="fa-solid fa-cart-arrow-down">
+
+                                    </i>
+
                                 </div>
 
                             </div>
@@ -215,104 +265,256 @@
                             <div class="card_price">
                                 <p class="card_price-show">1.900.000đ</p>
                                 <p class="card-price_through">2.400.000đ</p>
+
                             </div>
                             <div class="card_decription">
                                 <p>Sang trọng và thoải mái, dễ phối hợp với mọi không gian sống.</p>
                             </div>
-                            <div class="card_add">
-                                <p>Thêm vào giỏ</p>
-                                <div class="icon_add-cart">
-                                    <i class="fa-solid fa-circle-plus"></i>
+                            <div class="card_bottom">
+                                <div class="card_vote">
+                                    <i class="fa-solid fa-star"></i>
+                                    <p class="magin-right">4.2</p>
+                                    <p>(
+                                    <p>187</p>)</p>
+
+                                </div>
+                                <div class="card_add-cart">
+                                    <i class="fa-solid fa-cart-arrow-down">
+
+                                    </i>
+
                                 </div>
 
                             </div>
 
                         </div>
-                        <div class="product_card">
-                            <div class="card_image">
-                                <img src="https://product.hstatic.net/200000539781/product/0_4e0171c266404a1f9933eddd82852985_large.jpeg"
-                                    alt="product">
-                            </div>
-                            <div class="card_tilte">
-                                <h4>Bàn làm việc gỗ Moho Vline</h4>
-                            </div>
-                            <div class="card_price">
-                                <p class="card_price-show">1.900.000đ</p>
-                                <p class="card-price_through">2.400.000đ</p>
-                            </div>
-                            <div class="card_decription">
-                                <p>Sang trọng và thoải mái, dễ phối hợp với mọi không gian sống.</p>
-                            </div>
-                            <div class="card_add">
-                                <p>Thêm vào giỏ</p>
-                                <div class="icon_add-cart">
-                                    <i class="fa-solid fa-circle-plus"></i>
-                                </div>
 
-                            </div>
 
-                        </div>
-                        <div class="product_card">
-                            <div class="card_image">
-                                <img src="https://product.hstatic.net/200000539781/product/0_4e0171c266404a1f9933eddd82852985_large.jpeg"
-                                    alt="product">
-                            </div>
-                            <div class="card_tilte">
-                                <h4>Bàn làm việc gỗ Moho Vline</h4>
-                            </div>
-                            <div class="card_price">
-                                <p class="card_price-show">1.900.000đ</p>
-                                <p class="card-price_through">2.400.000đ</p>
-                            </div>
-                            <div class="card_decription">
-                                <p>Sang trọng và thoải mái, dễ phối hợp với mọi không gian sống.</p>
-                            </div>
-                            <div class="card_add">
-                                <p>Thêm vào giỏ</p>
-                                <div class="icon_add-cart">
-                                    <i class="fa-solid fa-circle-plus"></i>
-                                </div>
 
-                            </div>
 
-                        </div>
-                        <div class="product_card">
-                            <div class="card_image">
-                                <img src="https://product.hstatic.net/200000539781/product/0_4e0171c266404a1f9933eddd82852985_large.jpeg"
-                                    alt="product">
-                            </div>
-                            <div class="card_tilte">
-                                <h4>Bàn làm việc gỗ Moho Vline</h4>
-                            </div>
-                            <div class="card_price">
-                                <p class="card_price-show">1.900.000đ</p>
-                                <p class="card-price_through">2.400.000đ</p>
-                            </div>
-                            <div class="card_decription">
-                                <p>Sang trọng và thoải mái, dễ phối hợp với mọi không gian sống.</p>
-                            </div>
-                            <div class="card_add">
-                                <p>Thêm vào giỏ</p>
-                                <div class="icon_add-cart">
-                                    <i class="fa-solid fa-circle-plus"></i>
-                                </div>
-
-                            </div>
-
-                        </div>
                     </div>
                 </div>
-                <div class="block_product">
+                <div class="block_product bg-while">
                     <div class="product_list_title">
                         <h3>Sản phẩm nổi bật nhất</h3>
 
                         <button class="btn btn_small">Xem tất cả</button>
                     </div>
-                    <div class="product_list">
+                    <div class="product_list sale_list">
+                        <div class="product_card">
+                            <div class="card_image">
+                                <img src="https://product.hstatic.net/200000539781/product/0_4e0171c266404a1f9933eddd82852985_large.jpeg"
+                                    alt="product">
+                            </div>
+                            <div class="card_tilte">
+                                <h4>Bàn làm việc gỗ Moho Vline</h4>
+                            </div>
+                            <div class="card_price">
+                                <p class="card_price-show">1.900.000đ</p>
+                                <p class="card-price_through">2.400.000đ</p>
+
+                            </div>
+                            <div class="card_decription">
+                                <p>Sang trọng và thoải mái, dễ phối hợp với mọi không gian sống.</p>
+                            </div>
+                            <div class="card_bottom">
+                                <div class="card_vote">
+                                    <i class="fa-solid fa-star"></i>
+                                    <p class="magin-right">4.2</p>
+                                    <p>(
+                                    <p>187</p>)</p>
+
+                                </div>
+                                <div class="card_add-cart">
+                                    <i class="fa-solid fa-cart-arrow-down">
+
+                                    </i>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <div class="product_card">
+                            <div class="card_image">
+                                <img src="https://product.hstatic.net/200000539781/product/0_4e0171c266404a1f9933eddd82852985_large.jpeg"
+                                    alt="product">
+                            </div>
+                            <div class="card_tilte">
+                                <h4>Bàn làm việc gỗ Moho Vline</h4>
+                            </div>
+                            <div class="card_price">
+                                <p class="card_price-show">1.900.000đ</p>
+                                <p class="card-price_through">2.400.000đ</p>
+
+                            </div>
+                            <div class="card_decription">
+                                <p>Sang trọng và thoải mái, dễ phối hợp với mọi không gian sống.</p>
+                            </div>
+                            <div class="card_bottom">
+                                <div class="card_vote">
+                                    <i class="fa-solid fa-star"></i>
+                                    <p class="magin-right">4.2</p>
+                                    <p>(
+                                    <p>187</p>)</p>
+
+                                </div>
+                                <div class="card_add-cart">
+                                    <i class="fa-solid fa-cart-arrow-down">
+
+                                    </i>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <div class="product_card">
+                            <div class="card_image">
+                                <img src="https://product.hstatic.net/200000539781/product/0_4e0171c266404a1f9933eddd82852985_large.jpeg"
+                                    alt="product">
+                            </div>
+                            <div class="card_tilte">
+                                <h4>Bàn làm việc gỗ Moho Vline</h4>
+                            </div>
+                            <div class="card_price">
+                                <p class="card_price-show">1.900.000đ</p>
+                                <p class="card-price_through">2.400.000đ</p>
+
+                            </div>
+                            <div class="card_decription">
+                                <p>Sang trọng và thoải mái, dễ phối hợp với mọi không gian sống.</p>
+                            </div>
+                            <div class="card_bottom">
+                                <div class="card_vote">
+                                    <i class="fa-solid fa-star"></i>
+                                    <p class="magin-right">4.2</p>
+                                    <p>(
+                                    <p>187</p>)</p>
+
+                                </div>
+                                <div class="card_add-cart">
+                                    <i class="fa-solid fa-cart-arrow-down">
+
+                                    </i>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <div class="product_card">
+                            <div class="card_image">
+                                <img src="https://product.hstatic.net/200000539781/product/0_4e0171c266404a1f9933eddd82852985_large.jpeg"
+                                    alt="product">
+                            </div>
+                            <div class="card_tilte">
+                                <h4>Bàn làm việc gỗ Moho Vline</h4>
+                            </div>
+                            <div class="card_price">
+                                <p class="card_price-show">1.900.000đ</p>
+                                <p class="card-price_through">2.400.000đ</p>
+
+                            </div>
+                            <div class="card_decription">
+                                <p>Sang trọng và thoải mái, dễ phối hợp với mọi không gian sống.</p>
+                            </div>
+                            <div class="card_bottom">
+                                <div class="card_vote">
+                                    <i class="fa-solid fa-star"></i>
+                                    <p class="magin-right">4.2</p>
+                                    <p>(
+                                    <p>187</p>)</p>
+
+                                </div>
+                                <div class="card_add-cart">
+                                    <i class="fa-solid fa-cart-arrow-down">
+
+                                    </i>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+                        <div class="product_card">
+                            <div class="card_image">
+                                <img src="https://product.hstatic.net/200000539781/product/0_4e0171c266404a1f9933eddd82852985_large.jpeg"
+                                    alt="product">
+                            </div>
+                            <div class="card_tilte">
+                                <h4>Bàn làm việc gỗ Moho Vline</h4>
+                            </div>
+                            <div class="card_price">
+                                <p class="card_price-show">1.900.000đ</p>
+                                <p class="card-price_through">2.400.000đ</p>
+
+                            </div>
+                            <div class="card_decription">
+                                <p>Sang trọng và thoải mái, dễ phối hợp với mọi không gian sống.</p>
+                            </div>
+                            <div class="card_bottom">
+                                <div class="card_vote">
+                                    <i class="fa-solid fa-star"></i>
+                                    <p class="magin-right">4.2</p>
+                                    <p>(
+                                    <p>187</p>)</p>
+
+                                </div>
+                                <div class="card_add-cart">
+                                    <i class="fa-solid fa-cart-arrow-down">
+
+                                    </i>
+
+                                </div>
+
+                            </div>
+
+                        </div>
 
                     </div>
                 </div>
+                <!-- blog new  -->
+                <div class="news-section">
+                    <div class="news-header">
+                        <h2>Bài tin</h2>
 
+                    </div>
+
+                    <div class="news-cards">
+                        <a class="news-card">
+                            <img src="https://cdnv2.tgdd.vn/mwg-static/dmx/News/Thumb/1570076/uu-dai-thanh-toan-vnpay638665649965475575.jpg"
+                                alt="Promo 1">
+                            <p>11.11 Chưa người yêu XANH sẽ chiều - Gia dụng ONLINE giảm đến 50% - Săn mã giảm đến 1.5
+                                triệu đồng</p>
+                        </a>
+                        <a class="news-card">
+                            <img src="https://theme.hstatic.net/200000796751/1001266995/14/homebanner_1_img.jpg?v=52"
+                                alt="Promo 2">
+                            <p>Ưu đãi ngập tràn khi thanh toán bằng VNPAY tại Điện máy XANH tháng 11/2024</p>
+                        </a>
+                        <a class="news-card">
+                            <img src="https://cdnv2.tgdd.vn/mwg-static/dmx/News/Thumb/1570076/uu-dai-thanh-toan-vnpay638665649965475575.jpg"
+                                alt="Promo 1">
+                            <p>11.11 Chưa người yêu XANH sẽ chiều - Gia dụng ONLINE giảm đến 50% - Săn mã giảm đến 1.5
+                                triệu đồng</p>
+                        </a>
+                        <a class="news-card"
+                            href="https://cdnv2.tgdd.vn/mwg-static/dmx/News/Thumb/1570076/uu-dai-thanh-toan-vnpay638665649965475575.jpg">
+                            <img src="https://theme.hstatic.net/200000796751/1001266995/14/homebanner_1_img.jpg?v=52"
+                                alt="Promo 2">
+                            <p>Ưu đãi ngập tràn khi thanh toán bằng VNPAY tại Điện máy XANH tháng 11/2024</p>
+                        </a>
+
+                    </div>
+
+                    <div class="view-more">
+                        <a href="#">Xem thêm bài tin <i class="fa-solid fa-chevron-right"></i></a>
+                    </div>
+                </div>
 
 
             </div>
@@ -338,15 +540,17 @@
             </div>
             <div class="footer-content">
                 <div class="footer-column">
+                    <h3>CÔNG TY NỘI THẤT BAYA</h3>
                     <ul>
-                        <h3>CÔNG TY NỘI THẤT BAYA</h3>
+
                         <li>Thương hiệu nội thất và trang trí hàng đầu Việt Nam, góp phần xây dựng thêm nhiều tổ ấm mỗi
                             ngày.
                         </li>
-                        <li><i class="fa-solid fa-location-dot"></i> Tầng 08, Tòa nhà Pearl Plaza, Số 561A Điện Biên
+                        <li><i class="fa-solid fa-location-dot"></i> Tầng 08, Tòa nhà Pearl Plaza, Số 561A
+                            Điện Biên
                             Phủ,
                             Phường 25, Quận Bình Thạnh, Thành phố Hồ
-                            Chí Minh</li>
+                            Chí Minh </li>
                         <li><i class="fa-solid fa-phone"></i> 1900 63 64 76</li>
                         <li><i class="fa-solid fa-envelope"></i> webshop@baya.vn</li>
                     </ul>
@@ -388,9 +592,20 @@
                 <p>Copyright © 2024 Baya. Powered by Nhóm 1</p>
             </div>
         </div>
+        <div class="back_to-top " onclick="back_to_top()">
+            <i class="fa-solid fa-angle-right"></i>
+        </div>
         <!-- end footer  -->
 
     </div>
+    <script>
+        function back_to_top() {
+            window.scroll(0, 0);
+        }
+    </script>
+    <script src="./main.js"></script>
+
 </body>
+
 
 </html>
