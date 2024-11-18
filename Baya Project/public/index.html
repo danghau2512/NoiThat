@@ -14,6 +14,7 @@
     <link rel="stylesheet" href="./assets/css/layout/header.css">
     <link rel="stylesheet" href="./assets/css/layout/footer.css">
     <link rel="shortcut icon" href="./assets/images/favicons/favicon_logo.png" type="image/x-icon">
+    <link rel="stylesheet" href="./assets/css/layout/modal.css">
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 
 </head>
@@ -21,7 +22,75 @@
 <body>
     <div class="container">
         <!-- HEADER  -->
+        <div class="header">
+            <div class="header_main">
 
+
+                <div class="header_logo">
+                    <a href=""><img src="./assets/images/logo/logo-final (3) (1).png" alt="logo"> </a>
+                </div>
+                <div href="" class="header_item item_category ">
+
+                    <div class="item_box ">
+                        <i class="fa-solid fa-bars"></i>
+                    </div>
+                    <div class="item_content">
+                        <p>Danh mục</p>
+                    </div>
+
+                </div>
+
+                <div class="header_search">
+                    <button type="submit" class="search_box search_box_color">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+
+                    </button>
+
+                    <input type="text" class="search_input " placeholder="Bạn tìm gì...">
+
+
+                </div>
+
+                <!-- item header -->
+
+                <a href="" class="header_item">
+                    <div class="item_box ">
+                        <i class="fa-solid fa-cart-shopping"></i>
+                    </div>
+                    <div class="item_content">
+                        <p>Giỏ hàng</p>
+                    </div>
+                </a>
+
+                <a href="" class="header_item">
+
+                    <div class="item_box ">
+                        <i class="fa-regular fa-user color-while"></i>
+                    </div>
+                    <div class="item_content">
+                        <p>Đăng nhập</p>
+                    </div>
+
+                </a>
+                <a href="" class="header_address ">
+                    <div class="address_alpha">
+                        <div class="item_box ">
+                            <i class="fa-solid fa-location-dot"></i>
+                        </div>
+                        <div class="item_content">
+                            <p>Tp. Hồ Chí Minh</p>
+                        </div>
+                    </div>
+
+                    <div class="item_box address_beta ">
+                        <i class="fa-solid fa-angle-right"></i>
+                    </div>
+                </a>
+
+
+            </div>
+        </div>
+        <!-- end header  -->
 
         <div class="body_home">
 
@@ -595,6 +664,81 @@
         <div class="back_to-top " onclick="back_to_top()">
             <i class="fa-solid fa-angle-right"></i>
         </div>
+        <div class="modal">
+            <div class="modal_overlay">
+
+            </div>
+            <div class="modal_body-category">
+                <div class="top_menu">
+                    <ul>
+                        <li>
+                            <div class="menu_category" data-category="hot">
+                                <p>Chương trình hot</p>
+                                <i class="fa-solid fa-chevron-right"></i>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="menu_category" data-category="phong-ngu">
+                                <p>Phòng ngủ</p>
+                                <i class="fa-solid fa-chevron-right"></i>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="menu_category" data-category="phong-khach">
+                                <p>Phòng khách</p>
+                                <i class="fa-solid fa-chevron-right"></i>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="menu_category" data-category="tu-bep">
+                                <p>Tủ bếp</p>
+                                <i class="fa-solid fa-chevron-right"></i>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="menu_category" data-category="phong-an">
+                                <p>Phòng ăn</p>
+                                <i class="fa-solid fa-chevron-right"></i>
+                            </div>
+                        </li>
+
+                    </ul>
+                </div>
+
+                <div class="sub_category_wrapper">
+                    <div class="category_list" id="hot">
+                        <a class="category-item" href="#">
+
+                            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQG-buIdH3shs3NaAiqPwff0BSvhRDRVGKfaA&s"
+                                alt="img">
+                            <p>Khuyến mãi 1</p>
+
+                        </a>
+                        <a class="category-item" href="#">
+
+                            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQG-buIdH3shs3NaAiqPwff0BSvhRDRVGKfaA&s"
+                                alt="img">
+                            <p>Khuyến mãi 2</p>
+
+                        </a>
+
+                    </div>
+                    <div class="category_list" id="phong-ngu">
+
+                    </div>
+                    <div class="category_list" id="phong-khach">
+
+                    </div>
+                    <div class="category_list" id="tu-bep">
+
+                    </div>
+                    <div class="category_list" id="phong-an">
+
+                    </div>
+                </div>
+            </div>
+        </div>
+
         <!-- end footer  -->
 
     </div>

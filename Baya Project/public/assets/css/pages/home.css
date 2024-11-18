@@ -12,6 +12,7 @@
 }
 
 .menu_category {
+
     font-weight: 400;
     border-radius: 5px;
     width: 100%;
@@ -21,6 +22,21 @@
     height: 35px;
     justify-content: space-between;
     align-items: center;
+}
+
+.sub_category {
+    width: 75px;
+    height: 75px;
+    z-index: 1;
+
+
+    background-color: #43a9e3;
+
+}
+
+.sub_category img {
+    width: 48px;
+    height: 48px;
 }
 
 .menu_category:hover {
@@ -41,7 +57,7 @@
 }
 
 .top_menu {
-    display: none;
+
     border-radius: 10px;
 
     background-color: var(--bg-while);
