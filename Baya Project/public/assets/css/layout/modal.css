@@ -1,5 +1,5 @@
 .modal {
-
+    display: none;
     position: fixed;
     top: 0;
     right: 0;
@@ -63,41 +63,9 @@
 }
 
 .category_list {
+    display: none;
     width: 100%;
     height: 100%;
     display: flex;
     background-color: var(--bg-while);
-}
-
-.sub_category {
-    display: none;
-    /* Hidden by default */
-}
-
-.menu_category:hover+.sub_category_wrapper {
-    display: block;
-}
-
-.menu_category:hover~.sub_category_wrapper .sub_category {
-    display: none;
-}
-
-.menu_category[data-category="hot"]:hover~.sub_category_wrapper #hot {
-    display: block;
-}
-
-.menu_category[data-category="phong-ngu"]:hover~.sub_category_wrapper #phong-ngu {
-    display: block;
-}
-
-.menu_category[data-category="phong-khach"]:hover~.sub_category_wrapper #phong-khach {
-    display: block;
-}
-
-.menu_category[data-category="tu-bep"]:hover~.sub_category_wrapper #tu-bep {
-    display: block;
-}
-
-.menu_category[data-category="phong-an"]:hover~.sub_category_wrapper #phong-an {
-    display: block;
 }
