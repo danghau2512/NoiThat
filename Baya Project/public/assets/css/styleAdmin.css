@@ -49,8 +49,8 @@ body {
 #sidebar.expand {
     width: 260px;
     min-width: 260px;
-    height: 1000px;
-    max-height: 1000px;
+    height: auto;
+    max-height: 2000px;
 }
 
 .toggle-btn {
@@ -144,6 +144,30 @@ a.sidebar-link:hover {
     opacity: 0; /* Ẩn chữ khi thu nhỏ */
     /* điều chỉnh độ trong suốt opacity: 0;: Phần tử sẽ hoàn toàn trong suốt (vô hình, không hiển thị). */
   }
+#sidebar:not(.expand) .sidebar-link span {
+    display: none; /* Ẩn văn bản khi sidebar thu gọn */
+}
+
+#sidebar.expand .sidebar-link span {
+    display: inline-block; /* Hiển thị văn bản chỉ khi sidebar mở rộng */
+}
+
+#sidebar:not(.expand) .sidebar-link i {
+    display: inline-block; /* Đảm bảo biểu tượng luôn hiển thị khi sidebar thu gọn */
+}
+
+#sidebar.expand .sidebar-link i {
+    display: inline-block; /* Biểu tượng luôn hiển thị khi sidebar mở rộng */
+}
+
+#sidebar:not(.expand) .sidebar-item {
+    pointer-events: none;  /* Vô hiệu hóa tương tác với các phần tử không hiển thị */
+}
+
+#sidebar.expand .sidebar-item {
+    pointer-events: auto;  /* Bật lại tương tác khi sidebar mở rộng */
+}
+
 
 #sidebar.expand .sidebar-link[data-bs-toggle="collapse"]::after {
     border: solid;
@@ -309,6 +333,120 @@ a.sidebar-link:hover {
     margin-top: 20px;
     background-color: #676262;
 }
-  
+
+/* ----------------products page-------------*/
+.products-container{
+ color: #fff;
+ padding: 0;
+ margin-left: auto;
+ margin-right: auto;
+}
+/* header */
+.header-list{
+    margin: 10px;
+    margin-right: 0;
+    background-color: #15919B;
+    border-radius: 5px;
+}
+.name-table{
+    padding-right: 20px;
+    font-size: 1.5rem;
+    width: 400px;
+    font-weight: bold;
+    color: #fff;
+}
+.quantity-container{
+    width: 400px;
+    height: auto;
+    padding-top: 7px;
+    font-size: 1.2rem;
+}
+.quantity-item{
+    margin-left: 10px;
+    margin-right: 10px;
+    margin-bottom: 7px;
+    margin-top: 1px;
+    
+}
+.sort-container{
+    padding-top: 10px;
+    width: 200px;
+    height: auto;
+}
+.btn-sortlist{
+ color: #fff;
+ width: auto;
+ height: 35px;
+}
+.btn-sortlist:hover{
+    color: #d9534f;
+}
+#dropdownMenuButton{
+    color: #fff;
+    }
+    #dropdownMenuButton:hover{
+    color: #d9534f;
+    }
+.custom-search{
+    height: 35px;
+    width: 200px;
+ 
+}
+.btn-search{
+    height: 35px;
+    width: 50px;
+    color: #fff;
+    background-color: #349b6c;
+}
+.btn-search:hover{
+    background-color: #80EE98;
+}
+.search-container{
+    padding-top: 10px;
+}
+.right-header{
+}
+/* hai nút ở giữa  */
+.button-center-container{
+    margin: 10px;
+    margin-left: -3px;
+    margin-right: -10px;
+}
+.button-center-container .button-left, .button-right{
+    color: #FFF;
+}
+#btn-view-deleted, #btn-add{
+    background-color: #213A58;
+    border-radius: 50px;
+    width: 250px;
+    height: 50px;
+}
+#btn-add:hover{
+    background-color: #80EE98;
+}
+#btn-view-deleted:hover{
+    background-color: #80EE98;
+}
+/* bảng danh sách sản phẩm*/
+.table-container{
+    margin-left: 1px;
+}
+/* phân trang*/
+.pagination-container{
+margin-bottom: 10px;
+margin-left:12px; 
+margin-right:2px; 
+background-color: #15919B;
+border-radius: 5px;
+
+}
+.pagination-right .pagination-menu .page-item .page-link {
+    color: #fff;
+    background-color: #0e2238;
+}
+.pagination-container .pagination-right{
+    padding-top: 10px;
+}
+
 
 
