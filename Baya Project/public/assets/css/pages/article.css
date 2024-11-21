@@ -1,0 +1,68 @@
+.title h1 {
+    font-size: 24px;
+    font-weight: bold;
+    margin-top: 20px;
+}
+
+.meta {
+    font-size: 14px;
+    color: #666;
+    margin: 10px 0 20px;
+}
+
+
+.main-content {
+    display: flex;
+    gap: 20px;
+}
+
+
+.article {
+    flex: 3;
+}
+
+.article img {
+    width: 100%;
+    height: auto;
+    margin-bottom: 20px;
+}
+
+.article p {
+    text-align: justify;
+    font-size: 16px;
+    color: #333;
+}
+
+
+.sidebar {
+    flex: 1;
+}
+
+.sidebar h2 {
+    font-size: 20px;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.most-read {
+    list-style: none;
+    padding: 0;
+}
+
+.most-read li {
+    border-bottom: 1px solid #ddd;
+    margin-bottom: 10px;
+    padding-bottom: 10px;
+}
+
+.most-read a {
+    text-decoration: none;
+    font-size: 14px;
+    color: #000;
+}
+
+.most-read time {
+    font-size: 12px;
+    color: #888;
+    display: block;
+}
