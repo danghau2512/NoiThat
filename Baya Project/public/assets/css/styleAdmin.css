@@ -22,6 +22,8 @@ body {
 .wrapper {
     display: flex;
     background-color: rgb(192, 190, 190);
+   
+    
 }
 
 .main {
@@ -378,17 +380,20 @@ a.sidebar-link:hover {
     height: auto;
 }
 .btn-sortlist{
+margin-left: 2px;
  color: #fff;
  width: auto;
  height: 35px;
+ background-color: #0e2238;
 }
 .btn-sortlist:hover{
+    background-color: #0e2238;
     color: #d9534f;
 }
 #dropdownMenuButton{
     color: #fff;
     }
-    #dropdownMenuButton:hover{
+#dropdownMenuButton:hover{
     color: #d9534f;
     }
 .custom-search{
@@ -557,7 +562,27 @@ border-radius: 5px;
   #btn-addproduct:hover{
     background-color: #80EE98;
   }
-  
+/* ----------------------------UsersPage-------------------------------- */
+.users-container{
+    color: #fff;
+    padding: 0;
+    margin-left: auto;
+    margin-right: auto;
+   }
+.userspage-breadcrumb{
+       margin-left: 6px;
+       margin-bottom: -10px;
+   }
+
+
+
+
+  .hiddenn{
+    display: none;
+  }
+  .showw{
+    display: block;
+  }
 
 
 
