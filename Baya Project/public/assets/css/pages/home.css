@@ -1,6 +1,10 @@
 .body_home {
     width: 100%;
+    padding-bottom: 25px;
+    background-color: var(--bg-body-home);
+}
 
+.bg_body {
     background-color: var(--bg-body-home);
 }
 
