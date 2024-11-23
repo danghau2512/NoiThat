@@ -92,3 +92,30 @@ button:hover {
     background-color: #0056b3;
 }
 
+.sidebar {
+    background: #f9f9f9;
+    padding: 1.4rem;
+}
+
+.sidebar h3 {
+    font-size: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+
+
+.sidebar ul li {
+    margin-bottom: 1rem;
+}
+
+.sidebar ul li a {
+    text-decoration: none;
+    color: #007bff;
+    font-size: 1rem;
+    font-weight: bold;
+
+}
+
+.sidebar ul li a:hover {
+    text-decoration: underline;
+}
