@@ -21,6 +21,7 @@ body {
 
 .wrapper {
     display: flex;
+    background-color: rgb(192, 190, 190);
 }
 
 .main {
@@ -42,14 +43,14 @@ body {
     background-color: #0e2238;
     display: flex;
     flex-direction: column;
-    height: 1000px;
+    height: auto;
 }
 
 #sidebar.expand {
     width: 260px;
     min-width: 260px;
-    height: 1000px;
-    max-height: 1000px;
+    height: auto;
+    max-height: 2000px;
 }
 
 .toggle-btn {
@@ -139,6 +140,34 @@ a.sidebar-link:hover {
     width: 100%;
     opacity: 1;
 }
+#sidebar:not(.expand) .sidebar-link div {
+    opacity: 0; /* Ẩn chữ khi thu nhỏ */
+    /* điều chỉnh độ trong suốt opacity: 0;: Phần tử sẽ hoàn toàn trong suốt (vô hình, không hiển thị). */
+  }
+#sidebar:not(.expand) .sidebar-link span {
+    display: none; /* Ẩn văn bản khi sidebar thu gọn */
+}
+
+#sidebar.expand .sidebar-link span {
+    display: inline-block; /* Hiển thị văn bản chỉ khi sidebar mở rộng */
+}
+
+#sidebar:not(.expand) .sidebar-link i {
+    display: inline-block; /* Đảm bảo biểu tượng luôn hiển thị khi sidebar thu gọn */
+}
+
+#sidebar.expand .sidebar-link i {
+    display: inline-block; /* Biểu tượng luôn hiển thị khi sidebar mở rộng */
+}
+
+#sidebar:not(.expand) .sidebar-item {
+    pointer-events: none;  /* Vô hiệu hóa tương tác với các phần tử không hiển thị */
+}
+
+#sidebar.expand .sidebar-item {
+    pointer-events: auto;  /* Bật lại tương tác khi sidebar mở rộng */
+}
+
 
 #sidebar.expand .sidebar-link[data-bs-toggle="collapse"]::after {
     border: solid;
@@ -157,7 +186,7 @@ a.sidebar-link:hover {
     transform: rotate(45deg);
     transition: all .2s ease-out;
 }
-
+/* Xử lý phần main admin tổng quan */
 .navbar {
     background-color: #f5f5f5;
     box-shadow: 0 0 2rem 0 rgba(33, 37, 41, .1);
@@ -166,12 +195,258 @@ a.sidebar-link:hover {
 .navbar-expand .navbar-collapse {
     min-width: 200px;
 }
+@media (min-width: 768px) {}
+ /* Xử lý phần container main */
+ .notifications{
+    margin-left: 80%;
+    padding-left: 80%;
+ }
+/* Phần avartar */
 
+.dropdown {
+    position: relative;
+    display: inline-block;
+    margin-left: 50%;
+
+}
+
+/* Định dạng nút bấm */
+.dropdown-btn {
+    background-color: transparent;
+    color: rgb(0, 0, 0);
+    padding: 10px 20px;
+    font-size: 16px;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    width: 200px;
+
+}
+
+
+/* Mặc định ẩn menu */
+.dropdown-content {
+    display: none;
+    position: absolute;
+    width: 200px;
+    background-color: #f9f9f9;
+    min-width: 160px;
+    box-shadow: 0px 8px 16px rgba(0, 0, 0, 0.2);
+    z-index: 1;
+    margin-top: 5px;
+ 
+}
+
+/* Định dạng các liên kết trong menu */
+.dropdown-content a {
+    color: black;
+    padding: 12px 16px;
+    text-decoration: none;
+    display: block;
+}
+.arrow{
+    padding-left: 10px;
+    padding-bottom: 10px;
+    color: #FFF;
+}
+.arrow:hover{
+    color: #d9534f;
+}
+.name-avatar{
+    width: auto;
+    height: auto;
+    font-style: italic;
+    color: #FFF;
+}
+.name-avatar:hover{
+    color: #d9534f;
+
+}
+.dropdown-content a:hover {
+    background-color: #ddd;
+}
+
+/* Hiển thị menu khi bấm vào nút */
+.dropdown.show .dropdown-content {
+    display: block;
+}
 .avatar {
+    padding-left: 10%;
     height: 40px;
     width: 40px;
+}
+.avatar:hover {
+    filter: brightness(1.2);
+  }
+.avatar-text{
+    color: #d9534f;
+    padding-left:60%;
+}
+.img-avatar{
+    cursor: pointer; 
+    border-radius: 20%;
+    border: 1px solid #d9534f;
+    margin: 0;
+  }
+.img-avatar:hover {
+    filter: brightness(1.2);
+    cursor: pointer; 
+    border-radius: 3px solid black;
+  }
+.profile{
+    color: #d9534f;
+}
+.row-table-orderrecent{
+    background-color: #676262;
+}
+.alldisplay {
+    
+    display: flex;
+    justify-content: space-between; /* Phân bố khoảng cách giữa các phần tử */
+    align-items: flex-end; /* Căn chỉnh theo cuối chiều dọc */
+  }
+/* bảng hóa đơn */
+.listorder{
+    color:white ;
+    font-weight: bold;
+}
+.recent {
+    color:white ;
+    padding-right:50px ;
+    font-size: 1.2rem;
+
+  }
+
+.all {
+    padding-left:40% ;
+    font-size: 1.2rem;
+    color: #f39191;
+    cursor: pointer;
+    
+  }
+.all:hover{
+    filter: brightness(1.2);
+}
+/* sản phẩm bán chạy */
+.row-table-bestselling{
+    margin-top: 20px;
+    background-color: #676262;
+}
+
+/* ----------------products page-------------*/
+.products-container{
+ color: #fff;
+ padding: 0;
+ margin-left: auto;
+ margin-right: auto;
+}
+/* header */
+.header-list{
+    margin: 10px;
+    margin-right: 0;
+    background-color: #15919B;
+    border-radius: 5px;
+}
+.name-table{
+    padding-right: 20px;
+    font-size: 1.5rem;
+    width: 400px;
+    font-weight: bold;
+    color: #fff;
+}
+.quantity-container{
+    width: 400px;
+    height: auto;
+    padding-top: 7px;
+    font-size: 1.2rem;
+}
+.quantity-item{
+    margin-left: 10px;
+    margin-right: 10px;
+    margin-bottom: 7px;
+    margin-top: 1px;
+    
+}
+.sort-container{
+    padding-top: 10px;
+    width: 200px;
+    height: auto;
+}
+.btn-sortlist{
+ color: #fff;
+ width: auto;
+ height: 35px;
+}
+.btn-sortlist:hover{
+    color: #d9534f;
+}
+#dropdownMenuButton{
+    color: #fff;
+    }
+    #dropdownMenuButton:hover{
+    color: #d9534f;
+    }
+.custom-search{
+    height: 35px;
+    width: 200px;
+ 
+}
+.btn-search{
+    height: 35px;
+    width: 50px;
+    color: #fff;
+    background-color: #349b6c;
+}
+.btn-search:hover{
+    background-color: #80EE98;
+}
+.search-container{
+    padding-top: 10px;
+}
+.right-header{
+}
+/* hai nút ở giữa  */
+.button-center-container{
+    margin: 10px;
+    margin-left: -3px;
+    margin-right: -10px;
+}
+.button-center-container .button-left, .button-right{
+    color: #FFF;
+}
+#btn-view-deleted, #btn-add{
+    background-color: #213A58;
+    border-radius: 50px;
+    width: 250px;
+    height: 50px;
+}
+#btn-add:hover{
+    background-color: #80EE98;
+}
+#btn-view-deleted:hover{
+    background-color: #80EE98;
+}
+/* bảng danh sách sản phẩm*/
+.table-container{
+    margin-left: 1px;
+}
+/* phân trang*/
+.pagination-container{
+margin-bottom: 10px;
+margin-left:12px; 
+margin-right:2px; 
+background-color: #15919B;
+border-radius: 5px;
+
+}
+.pagination-right .pagination-menu .page-item .page-link {
+    color: #fff;
+    background-color: #0e2238;
+}
+.pagination-container .pagination-right{
+    padding-top: 10px;
 }
 
 
 
-@media (min-width: 768px) {}
