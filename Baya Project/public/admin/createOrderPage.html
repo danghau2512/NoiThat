@@ -98,8 +98,7 @@
                     <ul class="breadcrumb">
                         <li class="breadcrumb-item"><a href="adminPage.html"><i class="fa-solid fa-house "
                                     style="margin:2px ;"></i>Tổng Quan</a></li>
-                        <li class="breadcrumb-item"><a href="orderPage.html"> <i class="fa-solid fa-chair"
-                                    style="margin:2px ;"></i>Danh Sách Đơn Hàng</a></li>
+                        <li class="breadcrumb-item"><a href="orderPage.html"> <i class="fa-solid fa-file-invoice-dollar" style="margin:2px ;" ></i> Danh Sách Đơn Hàng</a></li>
                         <li class="breadcrumb-item active" aria-current="page">Tạo Đơn Hàng</li>
                     </ul>
                 </nav>
@@ -129,7 +128,9 @@
                         </div>
                         <div class="mb-4">
                             <label for="note" class="form-label">Ghi Chú Đơn Hàng</label>
-                            <input type="text" class="form-control input-size-createorder" id="note" name="note" placeholder="Lời nhắn, yêu cầu đặc biệt">
+                            <input type="text" class="form-control input-size-createorder" style=" width: 50%; height: 100px; /* Đặt độ rộng là 100% */
+                            padding: 10px; /* Thêm padding nếu cần */
+                            font-size: 16px; " id="note" name="note" placeholder="Lời nhắn, yêu cầu đặc biệt">
                         </div>
                         <div class="col-12 mb-3 mt-3">
                             <button type="button" class="btn btn-primary btn-light " id="addproduct-in-createorder" style=" color: white; " data-bs-toggle="modal" data-bs-target="#addProductModal">Thêm Sản Phẩm</button>
