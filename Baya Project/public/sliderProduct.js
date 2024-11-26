@@ -12,10 +12,6 @@ function updateImgByIndex(index) {
     //remove active class
     document.querySelectorAll('.list_img div').forEach(item => {
         item.classList.remove('active')
-
-
-
-
     }
 
 
