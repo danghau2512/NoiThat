@@ -388,7 +388,7 @@ font-style: italic;
     height: auto;
 }
 .btn-sortlist{
-margin-left: 2px;
+ margin-left: 2px;
  color: #fff;
  width: auto;
  height: 35px;
@@ -622,5 +622,92 @@ border-radius: 5px;
     display: block;
   }
 
+/*-------------------------------OrdersPage-------------------------------------------*/
+.orders-container{
+    color: #fff;
+    padding: 0;
+    margin-left: auto;
+    margin-right: auto;
+}
+.orderspage-breadcrumb{
+    margin-left: 6px;
+    margin-bottom: -10px;
+}
+/**------------------tạo đơn hàng--------------------------------*/
+.addproduct-container {
+    height:100%;
+}
 
 
+/*header*/
+
+/*tên trang thêm sản phẩm*/
+
+.header-createorder{
+    background-color: #15919B;
+   
+    height: 10%;
+    border-radius: 5px;
+}
+.header-createorder .title-createorder{
+    margin-top: -10px;
+    margin-bottom: 15px;
+}
+.header-createorder .title-createorder{
+    margin-top: 2%;
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #fff;
+}
+/*main addproduct*/
+.form-createorder {
+    color: #fff;
+  /* background-color: #15919B; */
+  height: auto;
+  max-height: 1200px; 
+  background-color: #15919B;
+  border-radius: 5px;
+}
+.main-createorder{
+    color: white;
+    margin-top: 20px;
+    padding-top: 20px;
+    background-color: #15919B;
+}
+.input-size-createorder{
+    width: 50%;
+}
+.createorder-left{
+width: 50%;
+}
+.addproduct-in-createorder{
+    background-color: transparent;
+    color: #0e2238;
+}
+.createorder-right{
+width: 50%;
+}
+.button-createorder-container{
+    border: 5px ;
+    background-color: #15919B;
+}
+#addproduct-in-createorder{
+    margin-top: 5%;
+    margin-bottom: 5%;
+    background-color: #0e2238;
+    border-radius: 50px;
+    height: 50px;
+    width: 180px;
+  }
+#addproduct-in-createorder:hover{
+    background-color: #80EE98;
+  }
+#btn-createorder{
+    background-color: green;
+    border-radius: 50px;
+    height: 50px;
+    width: 180px;
+}
+#btn-createorder:hover{
+    background-color: #80EE98;
+  }
