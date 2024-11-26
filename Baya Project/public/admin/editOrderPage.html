@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ADMIN - Chỉnh Sửa Đơn Hàng</title>
+    <link href="https://cdn.lineicons.com/4.0/lineicons.css" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"
+      integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/js/fontawesome.min.js">
+    <script src="https://kit.fontawesome.com/68512d5542.js" crossorigin="anonymous"></script>
+
+    <link rel="stylesheet" href="../assets/css/styleAdmin.css">
+  </head>
+
+  <body>
+    <div class="wrapper">
+      <aside id="sidebar">
+        <div class="d-flex">
+          <button class="toggle-btn" type="button">
+            <i class="fa-solid fa-border-all fa-lg"></i>
+          </button>
+          <div class="sidebar-logo">
+            <a href="adminPage.html">Admin</a>
+          </div>
+        </div>
+        <ul class="sidebar-nav">
+          <li class="sidebar-item ">
+            <a href="adminPage.html" class="sidebar-link d-flex gap-3">
+              <i class="fa-solid fa-house"></i>
+              <div>Tổng Quan</div>
+            </a>
+          </li>
+          <li class="sidebar-item ">
+            <a href="userPage.html" class="sidebar-link d-flex gap-3">
+              <i class="fa-solid fa-person"></i>
+              <div>Danh Sách Người Dùng</div>
+            </a>
+          </li>
+          <li class="sidebar-item">
+            <a href="productsPage.html" class="sidebar-link d-flex gap-3 ">
+              <i class="fa-solid fa-chair"></i>
+              <div>Danh Sách Sản Phẩm </div>
+            </a>
+          </li>
+          <li class="sidebar-item">
+            <a href="orderPage.html" class="sidebar-link d-flex gap-3">
+              <i class="fa-solid fa-file-invoice-dollar"></i>
+              <div>Danh Sách Đơn Hàng</div>
+            </a>
+          </li>
+          <li class="sidebar-item">
+            <a href="categoryPage.html" class="sidebar-link d-flex gap-3">
+              <i class="fa-solid fa-table-list"></i>
+              <div>Danh Sách Danh Mục</div>
+            </a>
+          </li>
+          <li class="sidebar-item">
+            <a href="#####" class="sidebar-link d-flex gap-3" id="btn-logout">
+              <i class="fa-solid fa-right-from-bracket"></i>
+              <div>Đăng Xuất</div>
+            </a>
+          </li>
+        </ul>
+      </aside>
+
+      <!-- phần main -->
+      <div class="container addproduct-container createorder-container">
+        <div class="row">
+          <nav aria-label="breadcrumb">
+            <ul class="breadcrumb">
+              <li class="breadcrumb-item"><a href="adminPage.html"><i class="fa-solid fa-house " style="margin:2px ;"></i>Tổng Quan</a></li>
+              <li class="breadcrumb-item"><a href="orderPage.html"> <i class="fa-solid fa-chair" style="margin:2px ;"></i>Danh Sách Đơn Hàng</a></li>
+              <li class="breadcrumb-item active" aria-current="page">Chỉnh Sửa Đơn Hàng</li>
+            </ul>
+          </nav>
+        </div>
+        <div class="row header-createorder">
+          <div class="col-12">
+            <div class="title-createorder">
+              Chỉnh Sửa Đơn Hàng
+            </div>
+          </div>
+        </div>
+        <div class="row main-createorder ">
+          <form action="updateOrder" method="POST" class="d-flex">
+            <div class="createorder-left col-12">
+              <div class="mb-4">
+                <h4 class="form-title">Thông Tin Khách Hàng</h4>
+                <label for="usernameRE" class="form-label">Người Nhận</label>
+                <input type="text" class="form-control input-size-createorder" id="usernameRE" name="usernameRE" required placeholder="Tên người nhận" value="Mai Văn Tèo">
+              </div>
+              <div class="mb-4">
+                <label for="phoneRE" class="form-label">SĐT Người Nhận</label>
+                <input type="text" class="form-control input-size-createorder" id="phoneRE" name="phoneRE" required maxlength="10" placeholder="Số điện thoại người nhận" value="0123456789">
+              </div>
+              <div class="mb-4">
+                <label for="mailRE" class="form-label">Email Người Nhận</label>
+                <input type="email" class="form-control input-size-createorder" id="mailRE" name="mailRE" placeholder="Email người nhận" value="johndoe@example.com">
+              </div>
+              <div class="mb-4">
+                <label for="note" class="form-label">Ghi Chú Đơn Hàng</label>
+                <input type="text" class="form-control input-size-createorder" id="note" name="note" placeholder="Lời nhắn, yêu cầu đặc biệt" value="Giao nhanh vào buổi sáng">
+              </div>
+              <div class="col-12 mb-3 mt-3">
+                <button type="button" class="btn btn-primary btn-light " id="addproduct-in-createorder" style=" color: white; " data-bs-toggle="modal" data-bs-target="#addProductModal">Sửa Sản Phẩm</button>
+              </div>
+            </div>
+            <div class="createorder-right col-12">
+              <div class="mb-4">
+                <h4 class="form-title">Thông Tin Giao Hàng</h4>
+                <label for="dayE" class="form-label">Ngày Lập Đơn</label>
+                <input type="datetime-local" class="form-control input-size-createorder" id="dayE" name="dayE" required value="2024-11-25T09:00">
+              </div>
+              <div class="mb-4">
+                <label for="dayD" class="form-label">Ngày Giao</label>
+                <input type="datetime-local" class="form-control input-size-createorder" id="dayD" name="dayD" required value="2024-11-26T10:00">
+              </div>
+              <div class="mb-4">
+                <label for="address" class="form-label">Địa Chỉ Giao</label>
+                <input type="text" class="form-control input-size-createorder" id="address" name="address" required placeholder="Địa chỉ giao hàng" value="123 Main St, Hanoi">
+              </div>
+              <div class="mb-4">
+                <label for="status" class="form-label">Trạng Thái Đơn Hàng</label>
+                <select class="form-control input-size-createorder" id="status" name="status" required>
+                  <option value="0" selected>Chờ Xử Lý</option>
+                  <option value="1">Đang Giao</option>
+                  <option value="2">Đã Giao</option>
+                  <option value="3">Đã Hủy</option>
+                </select>
+              </div>
+            </div>
+          </form>
+        </div>
+        <div class="row button-createorder-container mt-4 mb-4">
+          <div class="col-12 mt-3 mb-3">
+            <button type="submit" class="btn btn-success btn-light " style="color: white;" id="btn-createorder">Lưu Thay Đổi</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal Chỉnh sửa sản phẩm-->
+    <div class="modal fade" id="addProductModal" tabindex="-1" aria-labelledby="addProductModalLabel" aria-hidden="true">
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="addProductModalLabel">Chỉnh Sửa Sản Phẩm</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+            <div class="mb-3">
+              <label for="msp" class="form-label">Mã Sản Phẩm</label>
+              <input type="text" class="form-control" id="msp" name="msp" required placeholder="Mã sản phẩm" value="P12345">
+            </div>
+            <div class="mb-3">
+              <label for="productName" class="form-label">Tên Sản Phẩm</label>
+              <input type="text" class="form-control" id="productName" name="productName" required placeholder="Tên sản phẩm" value="Ghế xoay văn phòng">
+            </div>
+            <div class="mb-3">
+              <label for="slg" class="form-label">Số Lượng</label>
+              <input type="number" class="form-control" id="slg" name="slg" value="2" min="1" required>
+            </div>
+            <div class="mb-3">
+              <label for="productNote" class="form-label">Ghi Chú</label>
+              <input type="text" class="form-control" id="productNote" name="productNote" placeholder="Lưu ý thêm" value="Màu đen">
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Đóng</button>
+            <button type="button" class="btn btn-primary" id="addProductBtn">Cập Nhật Sản Phẩm</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.6/dist/umd/popper.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../assets/js/scriptAdmin.js"></script>
+  </body>
+</html>
