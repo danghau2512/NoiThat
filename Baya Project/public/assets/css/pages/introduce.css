@@ -1,0 +1,67 @@
+.heading h3 {
+    text-align: center;
+    font-size: 1.5rem;
+}
+.heading h3 span {
+    font-weight: bold;
+}
+.statitis {
+    text-align: center;
+    margin-top: 1.2rem;
+}
+.statitis h1 {
+    color: #007bff;
+    font-size: 2.5rem;
+}
+.statitis p {
+    font-size: 1.2rem;
+}
+.info-section {
+    margin-top: 30px;
+}
+
+.content {
+    padding-right: 1rem;
+    border-right: 1px #ddd5d5 solid;
+
+}
+.info-section img {
+    max-width: 100%;
+    height: 300px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-bottom: 1rem;
+    margin-right: 1rem;
+}
+.sidebar {
+    background: #f9f9f9;
+    padding: 1.4rem;
+}
+
+.sidebar h3 {
+    font-size: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+
+
+.sidebar ul li {
+    margin-bottom: 1rem;
+}
+
+.sidebar ul li a {
+    text-decoration: none;
+    color: #007bff;
+    font-size: 1rem;
+    font-weight: bold;
+
+}
+
+.sidebar ul li a:hover {
+    text-decoration: underline;
+}
+
+.side-menu a:hover {
+    text-decoration: underline;
+}
+
