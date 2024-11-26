@@ -71,6 +71,10 @@
 
 }
 
+.block_main {
+    margin-top: 50px;
+}
+
 .block_main button {
     border-radius: 10px;
     border: none;

@@ -7,7 +7,10 @@
 }
 .menu-left {
     background-color: #f8f9fa;
-    padding: 20px;
+    padding: 1.5rem;
+    height: fit-content;
+    border-radius: 5px;
+    border: 1px #c1c1c1 solid;
     
 }
 .menu-left nav{
@@ -16,7 +19,7 @@
 }
 
 .menu-left nav .active{
-   color: #e64a19;
+    color: #007bff;
 }
 .menu-left a {
     color: #333;
@@ -62,6 +65,16 @@
 .des-state .state {
     color: #e64a19;
 }
+label{
+    font-size: 1.2rem;
+}
+a{
+
+    text-decoration: none !important;
+}
+.nav-item .nav-link {
+    font-size: 1.2rem;
+}
 .product{
     padding:  1.2rem;
     border-radius: 5px;
@@ -72,6 +85,7 @@
     display: flex;
     justify-content: space-between;
 }
+
 .product-image {
     width: 95px;
     height: 95px;

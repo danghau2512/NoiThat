@@ -7,6 +7,9 @@
 }
 
 
+.containerPage{
+    background-color: var(--bg-body-home);
+}
 ul{
     background-color: #fff !important;
 }
@@ -152,7 +155,7 @@ ul{
     border: 1px solid  rgb(42,131,233);
     padding: 0.5rem 0.7rem;
     border-radius: 5px;
-    font-size: 0.8rem;
+    font-size: 1rem;
 }
 
 .discount-label label:hover {
