@@ -4,18 +4,6 @@
 
 }
 
-.slider_item {
-    width: 50%;
-    display: flex;
-}
-
-.slider_item img {
-    width: 100%;
-    height: 100%;
-    border-radius: 20px;
-    padding: 0 5px;
-    object-fit: cover;
-}
 
 .filter-bar {
     display: flex;
@@ -97,6 +85,35 @@
 .sort-button i {
     font-size: 10px;
 }
+
+
+
+.top_slide_search {
+
+    overflow: hidden;
+    display: flex;
+    width: 100%;
+    height: 100%;
+
+}
+
+
+  .slides_search {
+    display: flex;
+    transition: transform 0.5s ease-in-out;
+    width: calc(100% * 4); 
+  }
+  
+  /* Individual Image */
+  .slides_search img {
+    border-radius: 1.5rem;
+    width: 50%;
+    padding-left: 0.6rem;
+    object-fit: cover;
+    height: 100%;
+  }
+
+  
 
 .button_load-product {
 
