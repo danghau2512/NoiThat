@@ -65,3 +65,45 @@
     text-decoration: underline;
 }
 
+
+
+.infor-more-item {
+    margin-top: 2.5rem;
+
+    text-align: center;
+}
+
+.infor-more-item p {
+    font-size: 1.1rem;
+
+    padding-bottom: 1.2rem;
+    border-bottom: 1px #d8d4d4 solid;
+}
+
+.infor-more-item img {
+    margin-top: 1.2rem;
+    padding-right: 1rem;
+}
+
+.infor-more-item h3 {
+    font-size: 1.3rem;
+    font-weight: bold;
+}
+
+.contact {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.infor_contact p {
+    border-bottom: none;
+}
+
+.infor_contact span{
+    font-weight: bold;
+}
+
+.infor_contact{
+    text-align: start;
+}
