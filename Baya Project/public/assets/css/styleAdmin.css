@@ -758,6 +758,47 @@ border-radius: 5px;
 .edituser-container{
     height: 100%;
 }
+.name-edituser-container{
+    padding-top: 10px;
+    padding-bottom: 10px;
+    color: #fff;
+    background-color: #15919B;
+    border-radius: 5px;
+    font-size: 1.2rem;
+}
+.padding-left{
+    padding-left: 10px;
+    color: #FFA500;
+    font-weight: bold ;
+    font-weight: italic;
+}
+/**-------------------------phần tab-------------------------*/
+.nav-pills .nav-link {
+    background-color: #09D1C7; 
+    color: white; 
+    border-radius: 5px; 
+  }
+.nav-pills .nav-link.active {
+    background-color: #0B6B73;
+    color: #FFFACD; 
+    font-weight: bold; 
+  }
+  
+  /* Hiệu ứng hover */
+.nav-pills .nav-link:hover {
+    background-color: #1AA0A8; /* Màu nền khi hover */
+    color: white;
+    transition: background-color 0.3s ease; /* Hiệu ứng mượt */
+  }
+#order-tab{
+    height: 500px;
+}
+#comment-tab{
+    height: 500px;
+}
+.thead-background{
+    background-color: #09D1C7; 
+}
 .edituser-container .main-edituser{
 color: #fff;
 background-color: #15919B;
@@ -779,7 +820,7 @@ border-radius: 5px;
 }
 
 .form-edituser {
-   padding-left: 10%;
+    padding-left: 5%;
    margin-bottom: 20px;
 }
 #btn-edituser{
@@ -790,4 +831,12 @@ border-radius: 5px;
 }
 #btn-edituser:hover{
   background-color: #80EE98;
+}
+/*----------------------------------Phần table chung----------------------*/
+.table-container{
+
+    background-color:#15919B;
+    padding-top: 10px;
+    margin-bottom: 10px;
+    border-radius: 5px;
 }
