@@ -25,6 +25,26 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   });
 });
+// Nút xóa đơn
+document.addEventListener('DOMContentLoaded', function () {
+  const deleteButtons = document.querySelectorAll('.btn-delete-order');
+  deleteButtons.forEach(button => {
+    button.addEventListener('click', function () {
+      console.log("đã ấn vào nút nàyyyyyyyy");  // Kiểm tra xem nút xóa có được nhấn không
+
+      const deleteModal = new bootstrap.Modal(document.getElementById('deleteOrderModal'));
+      deleteModal.show();
+
+      const rowToDelete = this.closest('tr');
+
+      document.getElementById('confirmDeleteBtn').addEventListener('click', function () {
+        console.log("Confirm delete button clicked!");  // Kiểm tra khi nhấn đồng ý
+        rowToDelete.remove();
+        deleteModal.hide();
+      });
+    });
+  });
+});
 // Nút chặn người dùng 
 document.addEventListener('DOMContentLoaded', function () {
   const openButtons = document.querySelectorAll('.btn-open-user');  // Chọn tất cả nút mở khóa
