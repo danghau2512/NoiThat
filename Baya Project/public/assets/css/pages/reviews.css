@@ -1,0 +1,66 @@
+.review-container {
+
+
+
+    border-radius: 8px;
+    margin-top: 20px;
+
+}
+
+.filter-section {
+    margin-bottom: 20px;
+}
+
+.filter-section h2 {
+    font-size: 1.2rem;
+    margin-bottom: 10px;
+}
+
+.filter-options {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.filter-btn {
+    padding: 5px 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    background-color: #fff;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.filter-btn.active,
+.filter-btn:hover {
+    background-color: #007bff;
+    color: #fff;
+}
+
+.reviews-section {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.review {
+    border-bottom: 1px solid #eee;
+    padding-bottom: 15px;
+    margin-bottom: 15px;
+}
+
+.review h3 {
+    margin: 0;
+    font-size: 1rem;
+    color: #007bff;
+}
+
+.rating {
+    color: #ff9800;
+    margin: 5px 0;
+}
+
+.timestamp {
+    font-size: 0.8rem;
+    color: #666;
+}
