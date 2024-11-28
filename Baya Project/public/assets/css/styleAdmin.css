@@ -1,4 +1,7 @@
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+/* @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap'); */
+*{
+    font-family: Arial, Helvetica, sans-serif;
+}
 
 ::after,
 ::before {
@@ -770,7 +773,7 @@ border-radius: 5px;
     padding-left: 10px;
     color: #FFA500;
     font-weight: bold ;
-    font-weight: italic;
+    font-style: italic;
 }
 /**-------------------------phần tab-------------------------*/
 .nav-pills .nav-link {
@@ -832,6 +835,38 @@ border-radius: 5px;
 #btn-edituser:hover{
   background-color: #80EE98;
 }
+/*-----------------------------------Phần orderdetail---------------------------*/
+.id-detailorder{
+    font-weight: bold;
+    color: #F8C76B;
+}
+.list-detailorder{
+    background-color: #15919B;
+    color: white;
+    padding-left: 20px;
+    padding: 5px 20px;
+    /* padding: 5px; */
+    border-radius: 5px;
+    margin-bottom: 10px;
+}
+.infor-customer{
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #15919B;
+    color: white;
+    padding-left: 20px;
+    padding: 5px 20px;
+    /* padding: 5px; */
+    border-radius: 5px;
+}
+.totalprice-customer{
+    padding-left: 20px;
+    padding-top: 10px;
+    /* padding: 5px; */
+    padding-bottom: 5px;
+    border-radius: 5px;
+    background-color: #15919B;
+    color: white;
+}
 /*----------------------------------Phần table chung----------------------*/
 .table-container{
 
@@ -839,4 +874,10 @@ border-radius: 5px;
     padding-top: 10px;
     margin-bottom: 10px;
     border-radius: 5px;
+}
+.btn-print-ordercustomer{
+    background-color:#15919B;
+    padding-left: 20px;
+    border-radius: 5px;
+
 }
