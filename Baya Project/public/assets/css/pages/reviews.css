@@ -1,8 +1,8 @@
 .review-container {
 
+    padding: 15px;
 
-
-    border-radius: 8px;
+    border-radius: 10px;
     margin-top: 20px;
 
 }
@@ -12,7 +12,8 @@
 }
 
 .filter-section h2 {
-    font-size: 1.2rem;
+    font-weight: bold;
+    font-size: 16px;
     margin-bottom: 10px;
 }
 
@@ -33,7 +34,7 @@
 
 .filter-btn.active,
 .filter-btn:hover {
-    background-color: #007bff;
+    background-color: var(--main_bg);
     color: #fff;
 }
 
@@ -47,20 +48,27 @@
     border-bottom: 1px solid #eee;
     padding-bottom: 15px;
     margin-bottom: 15px;
+    height: fit-content;
+}
+
+.review p {
+    margin-top: 5px;
 }
 
 .review h3 {
-    margin: 0;
-    font-size: 1rem;
-    color: #007bff;
+    margin-bottom: 5px;
+
+    font-size: 16px;
+    font-weight: 600;
 }
 
 .rating {
     color: #ff9800;
-    margin: 5px 0;
+    font-size: 20px;
 }
 
 .timestamp {
-    font-size: 0.8rem;
+    padding-top: 10px;
+    font-size: 13px;
     color: #666;
 }

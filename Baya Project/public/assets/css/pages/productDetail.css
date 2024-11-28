@@ -121,9 +121,13 @@
 .list_img {
 
     width: fit-content;
-    justify-content: center;
+
     padding: 1px;
     display: flex;
+}
+
+.list_img-center {
+    justify-content: center;
 }
 
 
