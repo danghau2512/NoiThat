@@ -76,6 +76,7 @@ a {
 
 
 .top_slide {
+    border-radius: 10px;
     overflow: hidden;
     display: flex;
     width: 100%;
@@ -85,14 +86,16 @@ a {
 
 
 .slides {
+
     display: flex;
     transition: transform 0.5s ease-in-out;
     width: calc(100% * 3);
 }
 
-/* Individual Image */
+
 .slides img {
     width: 100%;
+
     height: fit-content;
 }
 
@@ -114,42 +117,59 @@ a {
     cursor: pointer;
     border-radius: 5px;
     outline: none;
+    border: none;
 
-    color: #333;
     background-color: var(--bg-while);
-
+    color: #333;
 
 }
 
 .btn_sale {
-    padding: 5px 10px;
-    border: none;
+    color: #333;
+    padding: 7px 15px;
+
     font-weight: bold;
     color: var(--color-black);
+
+}
+
+.btn_small {
+    font-size: 14px;
+
+    padding: 6px 15px;
+    border: 1px solid #333;
+    font-weight: 500;
+}
+
+.search_box i {
+    color: var(--color-default);
 }
 
 .sale_title {
-    height: 60px;
+    padding-top: 10px;
+    height: fit-content;
     display: flex;
     justify-content: space-between;
 }
 
+.title-alpha {
+    display: flex;
+    margin-left: 15px;
+    align-content: center;
+}
+
 .title-alpha img {
-    height: 80px;
+
+    margin: auto 0;
+    height: 70px;
 }
 
 .title_beta {
     align-content: center;
-    margin-right: 20px;
+    margin-right: 5px;
 }
 
-.btn_small {
 
-    font-size: 1px;
-    border: 1px solid;
-    padding: 0 15px;
-
-}
 
 .product_card {
     cursor: pointer;
@@ -174,6 +194,7 @@ a {
     height: fit-content;
     width: 100%;
     padding-bottom: 10px;
+
     border-radius: 10px;
     margin-top: 20px;
     background-image: linear-gradient(to right, #3bacf0, #7caee1);
@@ -222,7 +243,7 @@ a {
 
 .product_list {
     margin-top: 20px;
-    display: flex;
+    display: inline-flex;
     justify-content: space-around;
 }
 
@@ -315,6 +336,7 @@ a {
 }
 
 .block_product {
+    height: fit-content;
     padding: 20px 0;
 
 }

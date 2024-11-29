@@ -63,6 +63,10 @@
     gap: 10px;
 }
 
+.slides_search {
+    display: flex;
+}
+
 .sort-button {
 
     background-color: #ffffff;
