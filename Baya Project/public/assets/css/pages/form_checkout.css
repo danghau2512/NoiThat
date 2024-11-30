@@ -10,13 +10,8 @@
     padding: 15px 20px;
 }
 
-.containerPage {
-    background-color: var(--bg-body-home);
-}
+.containerPage {}
 
-ul {
-    background-color: #fff !important;
-}
 
 .form-infor-checkout p {
     color: #444141;
@@ -166,14 +161,14 @@ select {
 }
 
 .discount-label label {
-    border: 1px solid rgb(42, 131, 233);
+    border: 1px solid var(--main_bg);
     padding: 0.5rem 0.7rem;
     border-radius: 5px;
     font-size: 1rem;
 }
 
 .discount-label label:hover {
-    background-color: rgb(99, 165, 241);
+    background-color: var(--main_bg);
     color: #fff;
     cursor: pointer;
 
