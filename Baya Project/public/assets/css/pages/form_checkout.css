@@ -1,81 +1,86 @@
-
-.form-infor-checkout h4{
+.form-infor-checkout h4 {
     font-size: 1.5rem;
     color: chocolate;
     margin-bottom: 1rem;
 
 }
 
+.form-infor-checkout,
+.order-summary {
+    padding: 15px 20px;
+}
 
-.containerPage{
+.containerPage {
     background-color: var(--bg-body-home);
 }
-ul{
+
+ul {
     background-color: #fff !important;
 }
+
 .form-infor-checkout p {
-    color:#444141;
+    color: #444141;
 
 }
 
-.form-infor-checkout form{
+
+
+.form-infor-checkout form {
     margin-top: 1rem;
 }
+
 .des-heading a {
     color: red;
 }
-.breadcrumb {
-    padding: 0.8rem 0.2rem;
 
-}
-.breadcrumb a{
-    color: #676262;
 
-}
 
 .breadcrumb-item.active {
     color: #252222;
 }
+
 .order-summary {
     border-left: 1px solid #ddd;
     padding-left: 20px;
 }
 
 
-.input-group{
+.input-group {
     display: flex;
     flex-direction: column;
     margin-top: 1rem;
 }
-.form-input-item{
-    padding: 0.5rem ;
-    outline: rgb(42,131,233);
+
+.form-input-item {
+    padding: 0.5rem;
+    outline: rgb(42, 131, 233);
 }
 
 
 .form-input-item:focus {
-    outline: 1px solid #b2d2f4; 
+    outline: 1px solid #b2d2f4;
     border: 2px solid #b2d2f4;
     border-radius: 5px;
 }
 
 .form-select-item:focus {
-    outline: 2px solid #b2d2f4; 
+    outline: 2px solid #b2d2f4;
     border: 1px solid #b2d2f4;
     border-radius: 2px;
-    
+
 }
 
-.input-group input,select{
+.input-group input,
+select {
     margin-top: 0.8rem;
     padding: 0.8rem;
     font-size: 1rem;
     border-radius: 5px;
     border: #b2d2f4 1px solid;
-    
+
 }
 
-.btn-default{
+.btn-default {
     margin-top: 1.2rem;
     padding: 0.8rem 1rem;
     border: none;
@@ -85,8 +90,8 @@ ul{
     border-radius: 5px;
 }
 
-.btn-default:focus{
-    outline: 2px solid #ddd ;
+.btn-default:focus {
+    outline: 2px solid #ddd;
 }
 
 
@@ -94,6 +99,7 @@ ul{
     border-left: 1px solid #ddd;
     padding-left: 20px;
 }
+
 .product-item {
     display: flex;
     justify-content: space-between;
@@ -101,6 +107,7 @@ ul{
     margin-top: 1rem;
     position: relative;
 }
+
 .product-item img {
     min-width: 2rem;
     max-width: 4rem;
@@ -108,13 +115,15 @@ ul{
     border: 1px solid #b2d2f4;
     border-radius: 5px;
 }
+
 .product-item .des-name {
     margin-left: 0.2rem;
     flex: 1;
     color: #676262;
     text-align: start;
 }
-.quality{
+
+.quality {
     background: rgb(221, 122, 91);
     padding: 4px 8px;
     color: white;
@@ -123,51 +132,57 @@ ul{
     left: -10px;
     position: absolute;
 }
+
 .product-item .price {
     color: #676262;
 }
+
 .discount-buttons button {
     margin-right: 5px;
 }
 
-.order-summary h4{
+.order-summary h4 {
     font-size: 1.3rem;
     color: chocolate;
     margin-bottom: 1.2rem;
 
 }
 
-.discount{
+.discount {
     margin-top: 0.8rem;
 }
-.discount-code{
+
+.discount-code {
     padding-top: 0.5rem;
 }
+
 .discount .discount-type {
     margin: 1rem 0;
-    
+
 }
 
-.discount .discount-label{
+.discount .discount-label {
     margin-top: 1rem;
 }
+
 .discount-label label {
-    border: 1px solid  rgb(42,131,233);
+    border: 1px solid rgb(42, 131, 233);
     padding: 0.5rem 0.7rem;
     border-radius: 5px;
     font-size: 1rem;
 }
 
 .discount-label label:hover {
-   background-color:  rgb(99, 165, 241);
-   color: #fff;
-   cursor: pointer;
-   
+    background-color: rgb(99, 165, 241);
+    color: #fff;
+    cursor: pointer;
+
 }
 
 .summary {
     margin-top: 1rem;
 }
+
 .summary div {
     display: flex;
     justify-content: space-between;
@@ -179,7 +194,7 @@ ul{
     margin-top: auto;
 }
 
-.summary .summary-total .price-detail{
+.summary .summary-total .price-detail {
     color: chocolate;
     font-size: 1.5rem;
 }
