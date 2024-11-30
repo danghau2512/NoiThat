@@ -63,6 +63,10 @@
     gap: 10px;
 }
 
+.slides_search {
+    display: flex;
+}
+
 .sort-button {
 
     background-color: #ffffff;
@@ -75,8 +79,7 @@
     transition: background-color 0.3s, color 0.3s;
 }
 
-.sort-button.active,
-.sort-button:hover {
+.sort-button.active {
     color: #007bff;
 
 }
@@ -110,13 +113,17 @@
 .btn_hover-price ul {
     display: none;
     box-shadow: rgba(100, 100, 111, 0.2) 0px 7px 10px 0px;
-    top: 0;
+    top: 100%;
+    background-color: #ddd;
     border-radius: 10px;
     width: 150px;
-    margin-left: 30px;
+    left: 0;
     position: absolute;
+    z-index: 1;
+
 
 }
+
 
 .btn_hover-price:hover ul {
     display: block;

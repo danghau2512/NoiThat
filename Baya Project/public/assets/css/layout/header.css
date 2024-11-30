@@ -88,6 +88,10 @@
 
 }
 
+.item_content p {
+    font-size: 15px;
+}
+
 .search_box_color {
     background-color: var(--bg-while);
 }
@@ -96,7 +100,7 @@
     border-radius: 20px;
     color: var(--bg-while);
     padding-right: 5px;
-    width: 130px;
+    width: fit-content;
     margin-right: 10px;
     text-decoration: none;
 
@@ -117,19 +121,20 @@
     color: var(--bg-while);
     display: flex;
     justify-content: space-around;
-    width: 300px;
+    width: 210px;
 
     text-decoration: none;
     align-items: center;
 }
 
 .address_alpha {
-    width: 70%;
+    width: fit-content;
+    align-items: center;
     display: flex;
 }
 
 .address_beta {
-    width: 30%;
+    width: 20px;
 }
 
 .item_category {
