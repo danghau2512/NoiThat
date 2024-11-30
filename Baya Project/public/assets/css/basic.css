@@ -1,3 +1,11 @@
+:root {
+
+    --text-color: #333;
+
+}
+
+
+
 * {
     box-sizing: inherit;
 }

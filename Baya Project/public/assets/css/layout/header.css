@@ -129,6 +129,7 @@
 
 .address_alpha {
     width: fit-content;
+    align-items: center;
     display: flex;
 }
 

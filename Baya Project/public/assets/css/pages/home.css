@@ -4,6 +4,10 @@
     background-color: var(--bg-body-home);
 }
 
+* {
+    scroll-behavior: smooth;
+}
+
 a {
     text-decoration: none;
     color: var(--color-black);
@@ -172,10 +176,12 @@ a {
 
 
 .product_card {
+
     cursor: pointer;
+
     padding: 10px;
     background-color: var(--bg-while);
-    width: 19%;
+    width: 225px;
 
     border-radius: 10px;
 
@@ -243,8 +249,21 @@ a {
 
 .product_list {
     margin-top: 20px;
-    display: inline-flex;
+
     justify-content: space-around;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+
+    gap: 0px;
+
+}
+
+.product_list>div {
+    margin: 5px;
+}
+
+.product_list::-webkit-scrollbar {
+    display: none;
 }
 
 .card_decription {
@@ -336,8 +355,13 @@ a {
 }
 
 .block_product {
+
+
+    justify-content: center;
+    align-items: center;
     height: fit-content;
-    padding: 20px 0;
+
+    padding: 20px 10px;
 
 }
 
