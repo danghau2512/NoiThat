@@ -46,6 +46,22 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   });
 });
+//dropdown sản phẩm trong tạo đơn hàng
+ // Toggle dropdown visibility
+ document.getElementById('dropdownMenuButton').addEventListener('click', function() {
+  var menu = document.getElementById('dropdownMenu');
+  menu.style.display = menu.style.display === 'block' ? 'none' : 'block';
+});
+
+// Close dropdown when clicking outside
+document.addEventListener('click', function(e) {
+  var menu = document.getElementById('dropdownMenu');
+  var button = document.getElementById('dropdownMenuButton');
+  if (!button.contains(e.target) && !menu.contains(e.target)) {
+      menu.style.display = 'none';
+  }
+});
+
 // Nút chặn người dùng 
 document.addEventListener('DOMContentLoaded', function () {
   const openButtons = document.querySelectorAll('.btn-open-user');  // Chọn tất cả nút mở khóa
