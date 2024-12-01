@@ -173,46 +173,65 @@
                     <div class="col-12 col-md-6 addproduct-form-right">
                         <!-- Tên sản phẩm -->
                         <div class="mb-1">
-                            <label for="product-name" class="form-label">Tên Sản Phẩm</label>
-                            <input type="text" class="form-control input-size-addproduct" id="product-name"
-                                value="Sản phẩm mẫu" required>
+                            <label for="product-name" class="form-label ">Tên Sản Phẩm</label>
+                            <input type="text" class="form-control input-size-addproduct color-input" id="product-name"
+                                placeholder="Nhập tên sản phẩm" value="Ghế nệm cao su" required>
+                        </div>
+                         <!-- Mã sản phẩm-->
+                         <div class="mb-1">
+                            <label for="description-product" class="form-label ">Mã Sản Phẩm</label>
+                            <input type="text" class="form-control input-size-addproduct color-input" id="sizeproduct" 
+                                placeholder="Nhập Mã Sản Phẩm" value="SP001" required>
+                        </div>
+
+                        
+                        <!-- Mô tả -->
+                        <div class="mb-1">
+                            <label for="material" class="form-label ">Mô Tả Sản Phẩm</label>
+                            <textarea type="text" class="form-control input-size-addproduct color-input" id="sizeproduct" style="height: 200px;"
+                                placeholder="Nhập Mô Tả Sản Phẩm" required>Ghế cao su là lựa chọn hoàn hảo cho những ai tìm kiếm sự kết hợp giữa sự thoải mái, độ bền và tính thẩm mỹ. Được làm từ chất liệu cao su thiên nhiên hoặc cao su tổng hợp, ghế mang đến sự mềm mại, dẻo dai nhưng vẫn giữ được sự chắc chắn, chịu lực tốt, phù hợp cho mọi không gian sống hoặc làm việc.</textarea>
                         </div>
 
                         <!-- Chất liệu -->
                         <div class="mb-1">
-                            <label for="material" class="form-label">Chất Liệu</label>
-                            <input type="text" class="form-control input-size-addproduct" id="material"
-                                value="Gỗ tự nhiên" required>
+                            <label for="material-product" class="form-label ">Chất Liệu</label>
+                            <input type="text" class="form-control input-size-addproduct color-input" id="material"
+                                placeholder="Nhập chất liệu sản phẩm" required>
                         </div>
-
-                        <!-- Kích thước -->
+                        <!-- Chất liệu -->
                         <div class="mb-1">
-                            <label for="sizeproduct" class="form-label">Kích Thước</label>
-                            <input type="text" class="form-control input-size-addproduct" id="sizeproduct"
-                                value="100 x 50 x 75 cm" required>
+                            <label for="size-product" class="form-label ">Kích Thước</label>
+                            <input type="text" class="form-control input-size-addproduct color-input" id="sizeproduct" value="100x50"
+                                placeholder="Nhập kích thước sản phẩm" required>
                         </div>
 
                         <!-- Xuất xứ -->
                         <div class="mb-1">
                             <label for="origin" class="form-label">Xuất Xứ</label>
-                            <input type="text" class="form-control input-size-addproduct" id="origin"
-                                value="Việt Nam" required>
+                            <input type="text" class="form-control input-size-addproduct color-input" id="origin" value="China"
+                                placeholder="Nhập xuất xứ sản phẩm" required>
                         </div>
 
                         <!-- Số lượng -->
                         <div class="mb-1">
                             <label for="quantity" class="form-label">Số Lượng Trong Kho</label>
-                            <input type="text" class="form-control input-size-addproduct" id="quantity"
-                                value="50" required>
+                            <input type="text" class="form-control input-size-addproduct color-input" id="quantity" value="20"
+                                placeholder="Nhập số lượng sản phẩm" required>
                         </div>
 
                         <!-- Giá -->
                         <div class="mb-1">
                             <label for="product-price" class="form-label">Giá</label>
-                            <input type="text" class="form-control input-size-addproduct" id="product-price"
-                                value="1,500,000 VNĐ" required>
+                            <input type="text" class="form-control input-size-addproduct color-input" id="product-price" value="200.000"
+                                placeholder="Nhập giá sản phẩm" required>
                         </div>
-                        <button type="submit" class="btn btn-primary btn-light" style="color: white;" id="btn-addproduct">Cập Nhật Sản Phẩm</button>
+                          <!-- ngày tạo -->
+                          <div class="mb-1 new-date-input">
+                            <label for="createDate" class="form-label">Ngày Tạo</label>
+                            <input type="date" class="form-control input-size-addproduct"  id="createDate" placeholder="Chọn ngày tạo"  value="2024-12-01">
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary btn-light " style="color: white;" id="btn-addproduct">Thêm Sản Phẩm</button>
                     </div>
                 </form>
             </div>
