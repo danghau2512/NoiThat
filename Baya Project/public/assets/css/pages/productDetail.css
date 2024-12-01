@@ -29,24 +29,6 @@
 
 }
 
-.breadcrumb ul {
-
-    font-size: 14px;
-    display: flex;
-}
-
-.breadcrumb ul li a {
-    color: rgb(152, 162, 179);
-    text-decoration: none;
-}
-
-.breadcrumb ul li {
-    padding-right: 10px;
-}
-
-.breadcrumb ul li a:last-child {
-    color: rgb(52, 64, 84);
-}
 
 .product_name h1 {
     font-size: 20px;
@@ -139,9 +121,13 @@
 .list_img {
 
     width: fit-content;
-    justify-content: center;
+
     padding: 1px;
     display: flex;
+}
+
+.list_img-center {
+    justify-content: center;
 }
 
 
@@ -281,6 +267,7 @@
 .item-main {
     transition: all 0.5 ease-in-out;
     font-size: 16px;
+    height: fit-content;
     padding: 0 10px;
 
 }
@@ -290,10 +277,12 @@
 }
 
 .item-main ul li {
+
     display: flex;
     align-items: center;
     padding: 10px 0;
-    justify-content: initial;
+    width: 100%;
+    height: fit-content;
     border-bottom: 1px solid rgb(234, 236, 240);
 }
 
@@ -303,6 +292,10 @@
 
 }
 
+.item-main ul li p {
+    height: fit-content;
+}
+
 .content_blog {
     font-size: 15px;
 }
@@ -310,7 +303,7 @@
 .content_blog-rating {
     display: none;
     padding: 0 10px;
-    font-size: 15px;
+    font-size: 16px;
 }
 
 .banner_sale img {

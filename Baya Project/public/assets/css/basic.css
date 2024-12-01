@@ -1,7 +1,7 @@
 :root {
-   
+
     --text-color: #333;
-   
+
 }
 
 
@@ -10,13 +10,16 @@
     box-sizing: inherit;
 }
 
-.grid{
+.grid {
     max-width: 1200px;
-    margin: 0 auto;
-    padding: 1.5rem;
-    
+
+
+
+
 }
-.containerPage{
+
+.containerPage {
+    display: block;
     height: 100%;
     background-color: var(--bg-body-home);
 }
@@ -32,35 +35,38 @@ html {
     box-sizing: border-box;
 }
 
-.containerPage{
+.containerPage {
     height: 100%;
     background-color: var(--bg-body-home);
 }
-.grid{
+
+.grid {
     max-width: 1200px;
-    margin: 0  auto;
+    margin: 0 auto;
     padding: 2.5rem;
-   
+
 }
 
 
 
-.bold{
+.bold {
     font-weight: bold;
 }
 
-.color-default{
-    color:var(--color-default);
+.color-default {
+    color: var(--color-default);
 }
 
-.btn-default{
+.btn-default {
     border: none;
-    padding: 0.3rem 0.6rem ;
+    padding: 0.3rem 0.6rem;
 }
-.btn-default:focus{
+
+.btn-default:focus {
     outline: none;
 }
-a:hover{
+
+a:hover {
     text-decoration: none !important;
 }
 
@@ -82,9 +88,9 @@ a:hover{
         transform: translateY(50%);
         opacity: 0;
     }
+
     to {
         transform: translateY(0%);
         opacity: 1;
-        }
+    }
 }
-
