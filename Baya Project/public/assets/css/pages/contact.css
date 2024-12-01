@@ -1,37 +1,26 @@
-
-.breadcrumb {
-    font-size: 1rem;
-    color: #888;
-    margin-top: 1rem;
-}
-
-.breadcrumb a {
-    text-decoration: none;
-    color: #007bff;
-}
-
 .content {
     border-right: 1px #ece5e5 solid;
 
 }
+
 .content h4 {
     margin: 1rem 0;
     font-size: 1.8rem;
 }
 
 .form {
-    background: #f9f9f9;
+
     padding: 20px;
     border-radius: 8px;
 }
 
 textarea:focus-visible {
-    outline: 2px solid #b2d2f4; 
+    outline: 2px solid #b2d2f4;
     border: 1px solid #b2d2f4;
 }
 
 input:focus-visible {
-    outline: 2px solid #b2d2f4; 
+    outline: 2px solid #b2d2f4;
     border: 1px solid #b2d2f4;
 }
 
@@ -58,9 +47,10 @@ input:focus-visible {
 .gender {
     display: flex;
     gap: 1rem;
-    
+
 }
-.form-group > * {
+
+.form-group>* {
     flex-basis: 50%;
 }
 
@@ -93,7 +83,7 @@ button:hover {
 }
 
 .sidebar {
-    background: #f9f9f9;
+
     padding: 1.4rem;
 }
 
