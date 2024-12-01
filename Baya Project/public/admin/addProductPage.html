@@ -116,6 +116,7 @@
                         <div class="mb-1">
                             <label for="category" class="form-label">Danh Mục Chính</label>
                             <select class="form-select" id="category">
+                                <option value=""></option>
                                 <option value="1">Ghế</option>
                                 <option value="2">Bàn</option>
                                 <option value="3">Tủ</option>
@@ -125,7 +126,7 @@
 
                         <!-- Nhập Danh Mục Mới (Hiển thị khi chọn 'Khác') -->
                         <div class="mb-1 new-category-input">
-                            <label for="newCategory" class="form-label">Nhập Danh Mục Mới</label>
+                            <label for="newCategory" class="form-label color-input">Nhập Danh Mục Mới</label>
                             <input type="text" class="form-control" id="newCategory" placeholder="Nhập danh mục mới">
                         </div>
 
@@ -133,6 +134,7 @@
                         <div class="mt-3 mb-1">
                             <label for="subCategory" class="form-label">Danh Mục Con</label>
                             <select class="form-select" id="subCategory">
+                                <option value=""></option>
                                 <option value="A">Ghế A</option>
                                 <option value="B">Ghế B</option>
                                 <option value="C">Ghế C</option>
@@ -141,8 +143,8 @@
 
                         <!-- Nhập Danh Mục Con Mới (Hiển thị khi chọn 'Khác') -->
                         <div class="mb-1 new-subcategory-input">
-                            <label for="newSubCategory" class="form-label">Nhập Danh Mục Con Mới</label>
-                            <input type="text" class="form-control" id="newSubCategory" placeholder="Nhập danh mục con mới">
+                            <label for="newSubCategory" class="form-label c">Nhập Danh Mục Con Mới</label>
+                            <input type="text" class="form-control color-input" id="newSubCategory" placeholder="Nhập danh mục con mới">
                         </div>
 
                             <!-- Ảnh liên quan -->
@@ -155,47 +157,66 @@
                         </div>
                     </div>
                     <div class="col-12 col-md-6 addproduct-form-right">
-                        <!-- Tên sản phẩm -->
-                        <div class="mb-1">
-                            <label for="product-name" class="form-label">Tên Sản Phẩm</label>
-                            <input type="text" class="form-control input-size-addproduct" id="product-name"
-                                placeholder="Nhập tên sản phẩm" required>
-                        </div>
-
-
-                        <!-- Chất liệu -->
-                        <div class="mb-1">
-                            <label for="material" class="form-label ">Chất Liệu</label>
-                            <input type="text" class="form-control input-size-addproduct" id="material"
-                                placeholder="Nhập chất liệu sản phẩm" required>
-                        </div>
-                        <!-- Chất liệu -->
-                        <div class="mb-1">
-                            <label for="material" class="form-label ">Kích Thước</label>
-                            <input type="text" class="form-control input-size-addproduct" id="sizeproduct"
-                                placeholder="Nhập kích thước sản phẩm" required>
-                        </div>
-
-                        <!-- Xuất xứ -->
-                        <div class="mb-1">
-                            <label for="origin" class="form-label">Xuất Xứ</label>
-                            <input type="text" class="form-control input-size-addproduct" id="origin"
-                                placeholder="Nhập xuất xứ sản phẩm" required>
-                        </div>
-
-                        <!-- Số lượng -->
-                        <div class="mb-1">
-                            <label for="quantity" class="form-label">Số Lượng Trong Kho</label>
-                            <input type="text" class="form-control input-size-addproduct" id="quantity"
-                                placeholder="Nhập số lượng sản phẩm" required>
-                        </div>
-
-                        <!-- Giá -->
-                        <div class="mb-1">
-                            <label for="product-price" class="form-label">Giá</label>
-                            <input type="text" class="form-control input-size-addproduct" id="product-price"
-                                placeholder="Nhập giá sản phẩm" required>
-                        </div>
+                              <!-- Tên sản phẩm -->
+                              <div class="mb-1">
+                                <label for="product-name" class="form-label ">Tên Sản Phẩm</label>
+                                <input type="text" class="form-control input-size-addproduct color-input" id="product-name"
+                                    placeholder="Nhập tên sản phẩm" value="" required>
+                            </div>
+                             <!-- Mã sản phẩm-->
+                             <div class="mb-1">
+                                <label for="description-product" class="form-label ">Mã Sản Phẩm</label>
+                                <input type="text" class="form-control input-size-addproduct color-input" id="sizeproduct" 
+                                    placeholder="Nhập Mã Sản Phẩm" value="" required>
+                            </div>
+    
+                            
+                            <!-- Mô tả -->
+                            <div class="mb-1">
+                                <label for="material" class="form-label ">Mô Tả Sản Phẩm</label>
+                                <textarea type="text" class="form-control input-size-addproduct color-input" id="sizeproduct" style="height: 200px;"
+                                    placeholder="Nhập Mô Tả Sản Phẩm" required></textarea>
+                            </div>
+    
+                            <!-- Chất liệu -->
+                            <div class="mb-1">
+                                <label for="material-product" class="form-label ">Chất Liệu</label>
+                                <input type="text" class="form-control input-size-addproduct color-input" id="material"
+                                    placeholder="Nhập chất liệu sản phẩm" required>
+                            </div>
+                            <!-- Chất liệu -->
+                            <div class="mb-1">
+                                <label for="size-product" class="form-label ">Kích Thước</label>
+                                <input type="text" class="form-control input-size-addproduct color-input" id="sizeproduct"
+                                    placeholder="Nhập kích thước sản phẩm" required>
+                            </div>
+    
+                            <!-- Xuất xứ -->
+                            <div class="mb-1">
+                                <label for="origin" class="form-label">Xuất Xứ</label>
+                                <input type="text" class="form-control input-size-addproduct color-input" id="origin"
+                                    placeholder="Nhập xuất xứ sản phẩm" required>
+                            </div>
+    
+                            <!-- Số lượng -->
+                            <div class="mb-1">
+                                <label for="quantity" class="form-label">Số Lượng Trong Kho</label>
+                                <input type="text" class="form-control input-size-addproduct color-input" id="quantity"
+                                    placeholder="Nhập số lượng sản phẩm" required>
+                            </div>
+    
+                            <!-- Giá -->
+                            <div class="mb-1">
+                                <label for="product-price" class="form-label">Giá</label>
+                                <input type="text" class="form-control input-size-addproduct color-input" id="product-price"
+                                    placeholder="Nhập giá sản phẩm" required>
+                            </div>
+                              <!-- ngày tạo -->
+                              <div class="mb-1 new-date-input">
+                                <label for="createDate" class="form-label">Ngày Tạo</label>
+                                <input type="date" class="form-control input-size-addproduct" id="createDate" placeholder="Chọn ngày tạo">
+                            </div>
+                        
                         <button type="submit" class="btn btn-primary btn-light " style="color: white;" id="btn-addproduct">Thêm Sản Phẩm</button>
                     </div>
                 </form>

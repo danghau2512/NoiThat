@@ -118,7 +118,7 @@ py-3: Tăng khoảng cách padding trên và dưới của ô nhập liệu. -->
                 <div class="d-flex ">
                   <div class="">Welcome,</div>
                   <div class="name-user">Tấn Kiệt</div>
-                  <i class="fa-solid fa-angle-down mt-1  " style="color: black;"></i>
+                  <i class="fa-solid fa-angle-down mt-1  " ></i>
                 </div>
               </button>
               <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton">
@@ -135,10 +135,10 @@ py-3: Tăng khoảng cách padding trên và dưới của ô nhập liệu. -->
         </div>
         </div>
       </div>
-      <div class="row mt-3">
+      <div class="row mt-3 container-statisticalcard">
         <!-- Card Tổng Doanh Thu Theo tháng -->
         <div class="col-md-3">
-          <div class="card text-white mb-4 " style="background-color: #46DFB1">
+          <div class="card text-white mb-4  " style="background-color: #003366" >
             <div class="card-header d-flex">
               <i class="fa-solid fa-chart-pie fa-2x "></i>
               <h5 class="">Tổng Người Dùng</h5>
@@ -152,7 +152,7 @@ py-3: Tăng khoảng cách padding trên và dưới của ô nhập liệu. -->
   
         <!-- sản phẩm còn trong kho -->
         <div class="col-md-3">
-          <div class="card text-white mb-4" style="background-color: #09D1C7">
+          <div class="card text-white mb-4" style="background-color: #003366">
             <div class="card-header d-flex pr-1">
               <i class="fa-brands fa-product-hunt fa-2x"></i>
               <h5 class="">Tổng Sản Phẩm</h5>
@@ -166,7 +166,7 @@ py-3: Tăng khoảng cách padding trên và dưới của ô nhập liệu. -->
   
         <!-- Card Số doanh thu trong ngày -->
         <div class="col-md-3">
-          <div class="card text-white mb-4" style="background-color: #15919B">
+          <div class="card text-white mb-4" style="background-color: #003366">
             <div class="card-header d-flex">
               <i class="fa-solid fa-chart-line fa-2x mr-1"></i>
               <h5>Doanh Thu Hôm Nay</h5>
@@ -180,7 +180,7 @@ py-3: Tăng khoảng cách padding trên và dưới của ô nhập liệu. -->
   
         <!-- Card Số Đơn Hàng -->
         <div class="col-md-3">
-          <div class="card text-white mb-4 " style="background-color: #0C6478">
+          <div class="card text-white mb-4 " style="background-color: #003366">
             <div class="card-header d-flex">
               <i class="fa-solid fa-file-invoice fa-2x"></i>
               <h5>Tổng Số Đơn Hàng</h5>
@@ -192,190 +192,217 @@ py-3: Tăng khoảng cách padding trên và dưới của ô nhập liệu. -->
           </div>
         </div>
       </div>
-      <div class="row mb-4">
+      <div class="row mb-4 detail-report-container ">
         <div class="col-md-6">
-          <a class="detail-report" href="detailReport.html" style="font-size:1.5rem; border: 2px solid black;" ><strong>Báo Cáo Doanh Thu Chi Tiết</strong></a>
+          <h2 style="font-weight: bold;">Báo Cáo Doanh Thu Chi Tiết</h2>
+          <a class="detail-report" href="detailReport.html" style="border: 2px solid black; padding-top: 12px;" ><i class="fa-solid fa-chart-line fa-2x mr-1"></i></a>
         </div>
       </div>
   
       <!-- bảng đơn hàng gần đây -->
       <div class="row row-table-orderrecent">
-        <h2 class="mb-4 listorder">Danh Sách Đơn Hàng</h2>
+        <h2 class="mb-4 listorder " style="color: black;">Danh Sách Đơn Hàng</h2>
         <div class="d-flex alldisplay">
-          <div class="col-md-6 recent">Đơn Hàng Gần Đây</div>
-          <div class="col-md-6 align-items-end all"> Xem Tất Cả</div>
+          <div class="col-md-6 recent" style="color: black;">Đơn Hàng Gần Đây</div>
+          <div class="col-md-6 align-items-end all" style=""><a href="orderPage.html"> Xem Tất Cả</a> </div>
         </div>
-        <table class="table table-striped table-responsive table-bordered">
-          <thead>
-            <tr>
-              <th>STT</th>
-              <th>Tên Khách Hàng</th>
-              <th>Ngày Đặt Hàng</th>
-              <th>Địa Chỉ</th>
-              <th>Thành Tiền</th>
-              <th>Trạng Thái Đơn Hàng</th>
-              <th>Tùy Chọn</th>
-            </tr>
+        <table class="table table-bordered table-striped">
+          <thead class="table-dark">
+              <tr>
+                  <th>STT</th>
+                  <th>Khách Hàng</th>
+                  <th>Ngày Đặt</th>
+                  <th>Địa Chỉ Giao</th>
+                  <th>Ghi Chú</th>
+                  <th>Thành Tiền</th>
+                  <th>Trạng Thái ĐH</th>
+                  <th>Tùy Chọn</th>
+              </tr>
           </thead>
           <tbody>
-            <tr>
-              <td>1</td>
-              <td>Nguyễn Văn A</td>
-              <td>2023-01-08 00:00:00</td>
-              <td>Hà Nội, Việt Nam</td>
-              <td>500,000Đ</td>
-              <td><span class="badge bg-success">Đã giao</span></td>
-              <td>
-                <button class="btn btn-warning btn-sm"><i class="fa-solid fa-pen-to-square"></i></button>
-                <button class="btn btn-danger btn-sm"><i class="fa-solid fa-trash"></i></button>
-              </td>
-            </tr>
-            <tr>
-              <td>2</td>
-              <td>Trần Thị B</td>
-              <td>2023-01-08 00:00:00</td>
-              <td>TP. Hồ Chí Minh, Việt Nam</td>
-              <td>1,200,000Đ</td>
-              <td><span class="badge bg-primary">Đang xử lý</span></td>
-              <td>
-                <button class="btn btn-warning btn-sm"><i class="fa-solid fa-pen-to-square"></i></button>
-                <button class="btn btn-danger btn-sm"><i class="fa-solid fa-trash"></i></button>
-              </td>
-            </tr>
-            <tr>
-              <td>3</td>
-              <td>Lê Minh C</td>
-              <td>2023-01-08 00:00:00</td>
-              <td>Cần Thơ, Việt Nam</td>
-              <td>800,000Đ</td>
-              <td><span class="badge bg-secondary">Chờ xác nhận</span></td>
-              <td>
-                <button class="btn btn-warning btn-sm"><i class="fa-solid fa-pen-to-square"></i></button>
-                <button class="btn btn-danger btn-sm"><i class="fa-solid fa-trash"></i></button>
-              </td>
-            </tr>
-            <tr>
-              <td>4</td>
-              <td>Lê Minh C</td>
-              <td>2023-01-08 00:00:00</td>
-              <td>Cần Thơ, Việt Nam</td>
-              <td>800,000Đ</td>
-              <td><span class="badge bg-secondary">Chờ xác nhận</span></td>
-              <td>
-                <button class="btn btn-warning btn-sm"><i class="fa-solid fa-pen-to-square"></i></button>
-                <button class="btn btn-danger btn-sm"><i class="fa-solid fa-trash"></i></button>
-              </td>
-            </tr>
-            <tr>
-              <td>5</td>
-              <td>Lê Minh C</td>
-              <td>2023-01-08 00:00:00</td>
-              <td>Cần Thơ, Việt Nam</td>
-              <td>800,000Đ</td>
-              <td><span class="badge bg-secondary">Chờ xác nhận</span></td>
-              <td>
-                <button class="btn btn-warning btn-sm"><i class="fa-solid fa-pen-to-square"></i></button>
-                <button class="btn btn-danger btn-sm"><i class="fa-solid fa-trash"></i></button>
-              </td>
-            </tr>
+              <tr>
+                  <td>1</td>
+                  <td>Nguyễn Văn A</td>
+                  <td>2024-11-25</td>
+                  <td>Hà Nội, Việt Nam</td>
+                  <td>Ghế sofa phòng khách</td>
+                  <td>5,000,000 VND</td>
+                  <td ><span class="badge bg-secondary">Chờ xác nhận</span></td>
+                  <td>
+                     <button class="btn btn-success btn-sm" data-bs-toggle="modal" data-bs-target="#confirmOrderModal"><i class="fa-solid fa-check"></i></button>
+                      <a href="detailOrderPage.html"><button class="btn btn-info btn-sm"><i class="fa-solid fa-circle-info"></i></button></a>
+                      <a href="editOrderPage.html"><button class="btn btn-warning btn-sm"><i class="fa-solid fa-pen-to-square"></i></button></a>
+                      <button class="btn btn-danger btn-sm btn-delete"><i class="fa-solid fa-trash"></i></button>
+                  </td>
+              </tr>
+              <tr>
+                  <td>2</td>
+                  <td>Trần Thị B</td>
+                  <td>2024-11-24</td>
+                  <td>TP.HCM, Việt Nam</td>
+                  <td>Bàn ăn 6 ghế</td>
+                  <td>4,200,000 VND</td>
+                  <td ><span class="badge bg-secondary">Chờ xác nhận</span></td>
+                  <td>
+                      <button class="btn btn-success btn-sm" data-bs-toggle="modal" data-bs-target="#confirmOrderModal"><i class="fa-solid fa-check"></i></button>
+                      <a href="detailOrderPage.html"><button class="btn btn-info btn-sm"><i class="fa-solid fa-circle-info"></i></button></a>
+                      <a href="editOrderPage.html"><button class="btn btn-warning btn-sm"><i class="fa-solid fa-pen-to-square"></i></button></a>
+                      <button class="btn btn-danger btn-sm btn-delete"><i class="fa-solid fa-trash"></i></button>
+                  </td>
+              </tr>
+              <tr>
+                  <td>3</td>
+                  <td>Phạm Minh C</td>
+                  <td>2024-11-23</td>
+                  <td>Đà Nẵng, Việt Nam</td>
+                  <td>Giường ngủ gỗ tự nhiên</td>
+                  <td>7,800,000 VND</td>
+                  <td ><span class="badge" style="background-color: rgb(18, 245, 147);">Đã giao</span></td>
+                  <td>
+                      <a href="detailOrderPage.html"><button class="btn btn-info btn-sm"><i class="fa-solid fa-circle-info"></i></button></a>
+                  </td>
+              </tr>
+              <tr>
+                  <td>4</td>
+                  <td>Lê Thị D</td>
+                  <td>2024-11-22</td>
+                  <td>Cần Thơ, Việt Nam</td>
+                  <td>Tủ quần áo 4 cánh</td>
+                  <td>3,500,000 VND</td>
+                  <td ><span class="badge" style="background-color: rgb(18, 245, 147);">Đã giao</span></td>
+                  <td>
+                      <a href="detailOrderPage.html"><button class="btn btn-info btn-sm"><i class="fa-solid fa-circle-info"></i></button></a>
+                  </td>
+              </tr>
+              <tr>
+                  <td>5</td>
+                  <td>Nguyễn Thị E</td>
+                  <td>2024-11-21</td>
+                  <td>Hà Nội, Việt Nam</td>
+                  <td>Kệ tivi phòng khách</td>
+                  <td>2,200,000 VND</td>
+                  <td ><span class="badge bg-secondary">Chờ xác nhận</span></td>
+                  <td>
+                      <button class="btn btn-success btn-sm" data-bs-toggle="modal" data-bs-target="#confirmOrderModal"><i class="fa-solid fa-check"></i></button>
+                      <a href="detailOrderPage.html"><button class="btn btn-info btn-sm"><i class="fa-solid fa-circle-info"></i></button></a>
+                      <a href="editOrderPage.html"><button class="btn btn-warning btn-sm"><i class="fa-solid fa-pen-to-square"></i></button></a>
+                      <button class="btn btn-danger btn-sm btn-delete"><i class="fa-solid fa-trash"></i></button>
+                  </td>
+              </tr>
           </tbody>
         </table>
       </div>
       <div class="row row-table-bestselling ">
-        <h2 class="listorder">Sản Phẩm Bán Chạy Trong Tháng</h2>
+        <h2 class="listorder " style="color: black;">Sản Phẩm Bán Chạy Trong Tháng</h2>
         <div class="d-flex alldisplay">
-          <div class="col-md-6 recent">Sản Phẩm Gần Đây</div>
-          <div class="col-md-6 align-items-end all"> Xem Tất Cả</div>
+          <div class="col-md-6 recent" style="color: black;">Sản Phẩm Gần Đây</div>
+          <div class="col-md-6 align-items-end all" style=""> <a href="productsPage.html">Xem Tất Cả</a></div>
         </div>
-        <table class="table table-striped table-responsive table-bordered">
-          <thead>
+        <table class="table table-bordered table-striped">
+          <thead class="table-dark">
             <tr>
               <th>STT</th>
               <th>Mã SP</th>
+              <th>Ảnh </th>
               <th>Tên sản phẩm</th>
-              <th>Loại</th>
-              <th>Giá (VND)</th>
+              <th>Danh Mục</th>
+              <th>Danh Con</th>
+              <th>Giá</th>
               <th>Bình luận</th>
-              <th>Ngày tạo</th>
-              <th>Ngày hết hạn</th>
+              <th>Ngày Tạo</th>
               <th>Tồn kho</th>
-              <th>Tùy Chọn</th>
+              <th>Tùy chọn</th>
             </tr>
           </thead>
           <tbody>
             <tr>
               <td>1</td>
               <td>SP001</td>
-              <td>Sofa gỗ</td>
-              <td>Ghế</td>
-              <td>15,000,000 VND</td>
-              <td><span>10</span></td>
-              <td>2023-01-01</td>
-              <td>2025-01-01</td>
-              <td>50</td>
+              <td><img src="../assets/images/admin/avatarchair.jpg" alt="Image" style="width: 50px; height: 50px;"></td> <!-- Thay # bằng ảnh -->
+              <td>Bàn làm việc</td>
+              <td>Bàn</td>
+              <td>Bàn Nội thất văn phòng</td>
+              <td>1,200,000</td>
+              <td>20</td>
+              <td>2023-01-10</td>
+
+              <td>25</td>
               <td>
-                <button class="btn btn-warning btn-sm"><i class="fa-solid fa-pen-to-square"></i></button>
-                <button class="btn btn-danger btn-sm"><i class="fa-solid fa-trash"></i></button>
+                <!-- <button class="btn btn-info btn-sm"><i class="fa-solid fa-circle-info"></i></button> -->
+                <a href="editProductPage.html"><button class="btn btn-warning btn-sm"><i class="fa-solid fa-pen-to-square"></i></button></a>
+                <button class="btn btn-danger btn-sm btn-delete"><i class="fa-solid fa-trash"></i></button>
               </td>
             </tr>
             <tr>
               <td>2</td>
               <td>SP002</td>
-              <td>Ghế tre</td>
+              <td><img src="../assets/images/admin/avatarchair.jpg" alt="Image" style="width: 50px; height: 50px;"></td> <!-- Thay # bằng ảnh -->
+              <td>Ghế xoay văn phòng</td>
               <td>Ghế</td>
-              <td>10,000,000 VND</td>
-              <td><span>54</span></td>
-              <td>2023-02-15</td>
+              <td>Ghế văn phòng</td>
+              <td>1,000,000</td>
+              <td>10</td>
+       
               <td>2025-02-15</td>
-              <td>100</td>
+              <td>40</td>
               <td>
-                <button class="btn btn-warning btn-sm"><i class="fa-solid fa-pen-to-square"></i></button>
-                <button class="btn btn-danger btn-sm"><i class="fa-solid fa-trash"></i></button>
+                <!-- <button class="btn btn-info btn-sm"><i class="fa-solid fa-circle-info"></i></button> -->
+                <a href="editProductPage.html"><button class="btn btn-warning btn-sm"><i class="fa-solid fa-pen-to-square"></i></button></a>
+                <button class="btn btn-danger btn-sm btn-delete"><i class="fa-solid fa-trash"></i></button>
               </td>
             </tr>
             <tr>
               <td>3</td>
               <td>SP003</td>
-              <td>Đèn ngủ thủy tinh bầu trời tình yêu</td>
-              <td>Đèn</td>
-              <td>1,500,000 VND</td>
-              <td><span>60</span></td>
-              <td>2023-03-01</td>
-              <td>2024-03-01</td>
-              <td>200</td>
+              <td><img src="../assets/images/admin/avatarchair.jpg" alt="Image" style="width: 50px; height: 50px;"></td> <!-- Thay # bằng ảnh -->
+              <td>Giường ngủ gỗ</td>
+              <td>Giường </td>
+              <td>Giường ngủ</td>
+              <td>3,500,000</td>
+              <td>7</td>
+            
+              <td>2026-03-05</td>
+              <td>15</td>
               <td>
-                <button class="btn btn-warning btn-sm"><i class="fa-solid fa-pen-to-square"></i></button>
-                <button class="btn btn-danger btn-sm"><i class="fa-solid fa-trash"></i></button>
+                <!-- <button class="btn btn-info btn-sm"><i class="fa-solid fa-circle-info"></i></button> -->
+                <a href="editProductPage.html"><button class="btn btn-warning btn-sm"><i class="fa-solid fa-pen-to-square"></i></button></a>
+                <button class="btn btn-danger btn-sm btn-delete"><i class="fa-solid fa-trash"></i></button>
               </td>
             </tr>
             <tr>
               <td>4</td>
               <td>SP004</td>
-              <td>Rèm ngủ</td>
-              <td>Rèm</td>
-              <td>800,000 VND</td>
-              <td><span>0</span></td>
-              <td>2023-04-10</td>
-              <td>2025-04-10</td>
-              <td>0</td>
+              <td><img src="../assets/images/admin/avatarchair.jpg" alt="Image" style="width: 50px; height: 50px;"></td> <!-- Thay # bằng ảnh -->
+              <td>Tủ quần áo</td>
+              <td>Tủ đồ</td>
+              <td>Tủ đồ mini</td>
+              <td>2,800,000</td>
+              <td>53</td>
+            
+              <td>2025-01-20</td>
+              <td>20</td>
               <td>
-                <button class="btn btn-warning btn-sm"><i class="fa-solid fa-pen-to-square"></i></button>
-                <button class="btn btn-danger btn-sm"><i class="fa-solid fa-trash"></i></button>
+                <!-- <button class="btn btn-info btn-sm"><i class="fa-solid fa-circle-info"></i></button> -->
+                <a href="editProductPage.html"><button class="btn btn-warning btn-sm"><i class="fa-solid fa-pen-to-square"></i></button></a>
+                <button class="btn btn-danger btn-sm btn-delete "><i class="fa-solid fa-trash"></i></button>
               </td>
             </tr>
             <tr>
               <td>5</td>
               <td>SP005</td>
-              <td>Bàn đá hoa cương</td>
+              <td><img src="../assets/images/admin/avatarchair.jpg" alt="Image" style="width: 50px; height: 50px;"></td> <!-- Thay # bằng ảnh -->
+              <td>Bàn ăn</td>
               <td>Bàn</td>
-              <td>7,500,000 VND</td>
-              <td><span>13</span></td>
-              <td>2023-05-05</td>
-              <td>2025-05-05</td>
+              <td>Bàn phòng bếp</td>
+              <td>1,500,000</td>
+              <td>24</td>
+           
+              <td>2026-04-01</td>
               <td>30</td>
               <td>
-                <button class="btn btn-warning btn-sm"><i class="fa-solid fa-pen-to-square"></i></button>
-                <button class="btn btn-danger btn-sm"><i class="fa-solid fa-trash"></i></button>
+                <!-- <button class="btn btn-info btn-sm"><i class="fa-solid fa-circle-info"></i></button> -->
+                <a href="editProductPage.html"><button class="btn btn-warning btn-sm"><i class="fa-solid fa-pen-to-square"></i></button></a>
+                <button class="btn btn-danger btn-sm btn-delete"><i class="fa-solid fa-trash"></i></button>
               </td>
             </tr>
           </tbody>
