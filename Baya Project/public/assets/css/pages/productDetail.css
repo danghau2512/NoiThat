@@ -210,6 +210,12 @@
 
 }
 
+.policy_detail img {
+    margin-right: 10px;
+    width: 32px;
+    height: 32px;
+}
+
 .policy_detail {
 
     padding-left: 5px;
