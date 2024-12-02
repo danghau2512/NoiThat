@@ -22,6 +22,8 @@
     <script src="./assets/js/check-valid.js"></script>
     <script src="./assets/js/check-valid-form-checkout.js"></script>
 
+    
+
 
 
 
@@ -101,9 +103,9 @@
         <div class="main_container">
             <div class="breadcrumb">
                 <ul>
-                    <li> <a href="">Ghế</a> </li>
+                    <li> <a href="">Giỏ hàng</a> </li>
                     <li>/</li>
-                    <li><a href="">Ghế Sofa</a></li>
+                    <li><a href="">Thông tin giao hàng </a></li>
                 </ul>
             </div>
             <div class=" ">
@@ -112,7 +114,6 @@
                 <div class="row bg-while">
                     <div class="col-md-7 form-infor-checkout">
                         <h4 class="infor-delivery-label">Thông tin giao hàng</h4>
-                        <p>Bạn đã có tài khoản? <a href="#">Đăng nhập</a></p>
 
                         <form>
                             <div class="input-group">
@@ -130,7 +131,7 @@
                                 <div class="input-group col-md-6">
                                     <label for="phone">Số điện thoại</label>
                                     <input type="number" class="form-input-item" id="phone" placeholder="Số điện thoại"
-                                        onkeyup="" required>
+                                    onkeyup="checkErrorPhone()" required>
                                     <span id="error_phone"></span>
                                 </div>
                             </div>
@@ -138,26 +139,36 @@
                                 <label for="address">Địa chỉ</label>
                                 <input type="text" class="form-input-item" id="address" placeholder="Địa chỉ" required>
                             </div>
-                            <div class="row">
-                                <div class="input-group col-md-4">
-                                    <label for="city">Tỉnh / thành</label>
-                                    <select id="city" class="form-select-item">
-                                        <option required>Chọn tỉnh / thành</option>
-                                    </select>
+                           
+                            <div class=" note">
+                                <label for="content-notes" class="bold">Ghi chú đơn hàng</label>
+                                <textarea class="form-control" id="content-notes" rows="5" placeholder="Ghi chú đơn hàng..."></textarea>
+                              </div>
+                  
+                              <div class="export-bill">
+                                <div class="check-export">
+                                  <input type="checkbox" id="check-form-export" onchange="showFormExport(this)"></input>
+                  
+                                  <label for="check-form-export" class="label1">Xuất hoá đơn cho đơn hàng</label>
                                 </div>
-                                <div class="input-group col-md-4">
-                                    <label for="district">Quận / huyện</label>
-                                    <select id="district" class="form-select-item">
-                                        <option required>Chọn quận / huyện</option>
-                                    </select>
+                  
+                                <div id="form-bill-export">
+                                  <div class="input-group">
+                                    <label for="username">Tên người dùng</label>
+                                    <input type="text" id="username" name="username">
+                                  </div>
+                                  <div class="input-group">
+                                    <label for="email">Email</label>
+                                    <input type="email" id="email" name="email">
+                                  </div>
+                                  <div class="input-group">
+                                    <label for="address">Địa chỉ:</label>
+                                    <input type="text" id="address" name="address">
+                                  </div>
+                  
+                                  <button class="button">LƯU THÔNG TIN</button>
                                 </div>
-                                <div class="input-group col-md-4">
-                                    <label for="ward">Phường / xã</label>
-                                    <select id="ward" class="form-select-item">
-                                        <option required>Chọn phường / xã</option>
-                                    </select>
-                                </div>
-                            </div>
+                              </div>
 
                             <button type="submit" class="btn-default">Tiếp tục đến phương thức thanh toán</button>
                         </form>
@@ -189,15 +200,31 @@
                                 <input type="text" class="form-input-item" id="discount-code" placeholder="Mã giảm giá">
                                 <button class="btn-default" type="button">Sử dụng</button>
                             </div>
-                            <div class="discount-type">
-                                <a href="#" class="">Xem thêm mã giảm giá</a>
-                                <div class="discount-label">
-                                    <label>Giảm 50,000₫</label>
-                                    <label>Giảm 100,000₫</label>
-                                    <label>Giảm 300,000₫</label>
+                            <div class="voucher-card">
+                                <img src="./assets/images/favicons/discount.webp" alt="">
+                                <div class="content-voucher">
+                                    <p> Mã : <span class="bold">SOFAFT200</span></p>
+
+                                  <p >Giảm lên đến 200,000đ </p>
+                                  <p>áp dụng cho các sản phẩm thuộc SOFA</p>
+                                  <p>HSD :20/11/2024</p>
                                 </div>
-                            </div>
+                              </div>
+                  
+                              <div class="voucher-card">
+                                <img src="./assets/images/favicons/discount.webp" alt="">
+                                <div class="content-voucher">
+                                    <p> Mã : <span class="bold">SOFAFT200</span></p>
+
+                                    <p >Giảm lên đến 200,000đ </p>
+                                    <p>áp dụng cho các sản phẩm thuộc SOFA</p>
+                                    <p>HSD :20/11/2024</p>
+                                </div>
+                              </div>
                         </div>
+
+
+                        
 
                         <div class="summary">
                             <div class="summary-price">
@@ -298,6 +325,9 @@
 
 
     </div>
+
+    <script src="assets/js/cart.js"></script>
+
 
 </body>
 
