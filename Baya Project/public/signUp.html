@@ -123,10 +123,10 @@
 
 
 
-                <button class="btn_submit-form">Đăng kí</button>
+                <button class="btn_submit-form" onclick="goToHome()">Đăng kí</button>
                 <div class="form_links">
 
-                    <p>Bạn đã có tài khoản? <a href="#">Đăng nhập ngay</a></p>
+                    <p>Bạn đã có tài khoản? <a href="login.html">Đăng nhập ngay</a></p>
 
                 </div>
             </div>
@@ -137,7 +137,13 @@
     </div>
 
 
+<script>
+    function goToHome(id){
+  var url="index.html"
+		    window.location.href =url ;
+}
 
+</script>
 
 </body>
 
