@@ -16,8 +16,8 @@
     <link rel="stylesheet" href="./assets/css/layout/header.css">
 
     <link rel="stylesheet" href="./assets/css/layout/footer.css">
-
     <link rel="stylesheet" href="./assets/css/pages/method_payment.css">
+    <link rel="stylesheet" href="./assets/css/layout/breadcrumb.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
 
 </head>
@@ -92,11 +92,15 @@
             </div>
         </div>
         <div class="grid">
-            <nav class="breadcrumb">
-                <a href="#">Giỏ hàng  \</a> 
-                <a href="#">Thông tin giao hàng  \</a>
-                <span>Phương thức thanh toán</span>
-            </nav>
+            <div class="breadcrumb">
+                <ul>
+                    <li> <a href="">Giỏ hàng</a> </li>
+                    <li>/</li>
+                    <li><a href="">Thông tin giao hàng </a></li>
+                    <li>/</li>
+                    <li><a href="">Phương thức thanh toán </a></li>
+                </ul>
+            </div>
     
            
     
@@ -137,7 +141,7 @@
                 
             </div>
     
-            <button class="btn">Hoàn tất đơn hàng</button>
+            <button class="btn" onclick="goToHome()">Hoàn tất đơn hàng</button>
 
 
              <!-- footer  -->
@@ -215,5 +219,14 @@
 </div>
         </div>
     </div>
+
+    <script>
+        function goToHome(){
+            var url="index.html";
+		    window.location.href =url ;
+}
+
+ 
+    </script>
 </body>
 </html>

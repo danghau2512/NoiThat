@@ -1,7 +1,7 @@
 .form-infor-checkout h4 {
     font-size: 1.5rem;
-    color: chocolate;
     margin-bottom: 1rem;
+    font-weight: bold;
 
 }
 
@@ -28,7 +28,10 @@
     color: red;
 }
 
-
+.breadcrumb {
+    background-color: var(--bg-body-home);
+    padding: 0px;
+}
 
 .breadcrumb-item.active {
     color: #252222;
@@ -79,7 +82,7 @@ select {
     margin-top: 1.2rem;
     padding: 0.8rem 1rem;
     border: none;
-    background-color: #d32f2f;
+    background-color: rgb(252, 118, 0);
     outline: none;
     color: white;
     border-radius: 5px;
@@ -119,9 +122,9 @@ select {
 }
 
 .quality {
-    background: rgb(221, 122, 91);
-    padding: 4px 8px;
-    color: white;
+    background-color: rgb(254, 243, 242);
+    color: rgb(217, 45, 32);
+    padding: 0.2rem 0.5rem;
     border-radius: 5px;
     top: -10px;
     left: -10px;
@@ -129,19 +132,65 @@ select {
 }
 
 .product-item .price {
-    color: #676262;
+    color: #e92020;
 }
 
 .discount-buttons button {
     margin-right: 5px;
 }
 
+
+.note{
+    padding: 1rem;
+    border-radius: 5px;
+  
+    background-color: #f3f4f4;
+
+  }
+
+  .note label {
+    margin-bottom: 0.6rem;
+  }
+
+  .form-control{
+    padding: 0;
+  }
+
+  .check-export{
+    display: flex;
+  }
+
+  .export-bill input{
+    margin-right: 0.6rem;
+  }
+
+  #form-bill-export {
+    
+    margin: 1rem auto;
+    padding: 20px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    display: none;
+    animation: showForm 0.3s ease-in-out ;
+}
+
+
+#form-bill-export .button {
+    background-color: #ff0000; /* Màu đỏ */
+    color: #fff;
+    padding: 10px 20px;
+    border: none;
+    cursor: pointer;
+    border-radius: 1.6rem;
+}
 .order-summary h4 {
     font-size: 1.3rem;
-    color: chocolate;
     margin-bottom: 1.2rem;
+    font-weight: bold;
 
 }
+
+
 
 .discount {
     margin-top: 0.8rem;
@@ -174,6 +223,40 @@ select {
 
 }
 
+.voucher-card {
+    background-color: #fdf0d1;
+    border: 1px solid #f5c6cb;
+    display: flex;
+    padding: 0.5rem;
+    border-radius: 8px;
+    margin-top: 1rem;
+  }
+
+  .voucher-card img{
+   
+    object-fit: fill;
+    height: 75px;
+  }
+
+  .content-voucher{
+    margin-left: 1rem;
+  }
+
+  
+  .voucher-card p {
+    margin: 0;
+    font-size: 0.8rem;
+    margin-bottom: .7rem;
+  }
+  .voucher-btn {
+    background-color: #d9534f;
+    color: #fff;
+    border: none;
+    padding: 0.3rem 1rem;
+    font-size: 0.9rem;
+    cursor: pointer;
+    border-radius: 4px;
+  }
 .summary {
     margin-top: 1rem;
 }
