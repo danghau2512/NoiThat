@@ -13,11 +13,13 @@
   <link rel="stylesheet" href="./assets/css/pages/cart.css">
   <link rel="stylesheet" href="./assets/css/layout/header.css">
   <link rel="stylesheet" href="./assets/css/layout/footer.css">
+  <link rel="stylesheet" href="./assets/css/layout/breadcrumb.css">
+
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
-
-
-
   <script src="assets/js/cart.js"></script>
+
+
+
 </head>
 
 <body>
@@ -70,7 +72,6 @@
           <div class="item_content">
             <p>Đăng nhập</p>
           </div>
-
         </a>
         <a href="" class="header_address ">
           <div class="address_alpha">
@@ -92,14 +93,15 @@
     </div>
     <div class="grid">
 
-
-
       <nav>
-        <ol class="breadcrumb">
-          <li class="breadcrumb-item "><a href="#" class="active">Trang chủ</a></li>
+        <div class="breadcrumb">
+          <ul>
+            <li><a href="">Trang chủ </a></li>
 
-          <li class="breadcrumb-item active"><a href="">Giỏ hàng</a></li>
-        </ol>
+            <li>/</li>
+              <li> <a href="">Giỏ hàng</a> </li>
+          </ul>
+      </div>
       </nav>
 
       <div class="cart-content">
@@ -109,7 +111,7 @@
             <p class="description-quality">Bạn đang có <strong>3 sản phẩm</strong> trong giỏ hàng</p>
 
             <div class="product-item">
-              <button class="btn btn-link bg-btn">Xóa</button>
+              <button class=" btn btn-remove">Xóa</button>
               <img src="assets/images/product/bawl.jpg" alt="Product 1">
               <div class="product-details">
                 <h5>Bát ăn cơm gốm sứ ANNE màu ngẫu nhiên H5.7xD11.3</h5>
@@ -126,7 +128,7 @@
             </div>
 
             <div class="product-item">
-              <button class="btn btn-link bg-btn">Xóa</button>
+              <button class="btn btn-remove">Xóa</button>
               <img src="assets/images/product/sofa.jpg" alt="Product 2">
               <div class="product-details">
                 <h5>Sofa ANNE màu ngẫu nhiên H2.5xD9.5</h5>
@@ -142,35 +144,7 @@
               </div>
             </div>
 
-            <div class=" note">
-              <label for="content-notes" class="bold">Ghi chú đơn hàng</label>
-              <textarea class="form-control" id="content-notes" rows="5" placeholder="Ghi chú đơn hàng..."></textarea>
-            </div>
-
-            <div class="export-bill">
-              <div class="check-export">
-                <input type="checkbox" id="check-form-export" onchange="showFormExport(this)"></input>
-
-                <label for="check-form-export" class="label1">Xuất hoá đơn cho đơn hàng</label>
-              </div>
-
-              <div id="form-bill-export">
-                <div class="input-group">
-                  <label for="username">Tên người dùng</label>
-                  <input type="text" id="username" name="username">
-                </div>
-                <div class="input-group">
-                  <label for="email">Email</label>
-                  <input type="email" id="email" name="email">
-                </div>
-                <div class="input-group">
-                  <label for="address">Địa chỉ:</label>
-                  <input type="text" id="address" name="address">
-                </div>
-
-                <button class="button">LƯU THÔNG TIN</button>
-              </div>
-            </div>
+           
           </div>
 
           <div class="col-md-4">
@@ -186,28 +160,9 @@
                 </ul>
 
               </div>
-              <button class="checkout-btn">THANH TOÁN</button>
+              <button class="checkout-btn" onclick="goToCart()">THANH TOÁN</button>
             </div>
 
-            <div class="voucher-card">
-              <img src="./assets/images/favicons/discount.webp" alt="">
-              <div class="content-voucher">
-                <p class="bold">Giảm 10%</p>
-                <p>Đơn hàng từ 2 triệu</p>
-                <p> Mã : <span class="bold">Vourcher 10%-T11</span></p>
-                <p>HSD :20/11/2024</p>
-              </div>
-            </div>
-
-            <div class="voucher-card">
-              <img src="./assets/images/favicons/discount.webp" alt="">
-              <div class="content-voucher">
-                <p class="bold">Giảm 10%</p>
-                <p>Đơn hàng từ 2 triệu</p>
-                <p> Mã : <span class="bold">Vourcher 10%-T11</span></p>
-                <p>HSD :20/11/2024</p>
-              </div>
-            </div>
 
           </div>
         </div>
@@ -290,6 +245,12 @@
     </div>
   </div>
 
+  <script>
+    function goToCart(){
+      var url="form_checkout.html";
+		    window.location.href =url ;
+    }
+  </script>
 </body>
 
 </html>

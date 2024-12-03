@@ -3,6 +3,7 @@ const hamBurger = document.querySelector(".toggle-btn");
 hamBurger.addEventListener("click", function () {
   document.querySelector("#sidebar").classList.toggle("expand");
 });
+//Danh mục
 
 // nút xóa sản phẩm 
 
@@ -25,6 +26,42 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   });
 });
+// Nút xóa đơn
+document.addEventListener('DOMContentLoaded', function () {
+  const deleteButtons = document.querySelectorAll('.btn-delete-order');
+  deleteButtons.forEach(button => {
+    button.addEventListener('click', function () {
+      console.log("đã ấn vào nút nàyyyyyyyy");  // Kiểm tra xem nút xóa có được nhấn không
+
+      const deleteModal = new bootstrap.Modal(document.getElementById('deleteOrderModal'));
+      deleteModal.show();
+
+      const rowToDelete = this.closest('tr');
+
+      document.getElementById('confirmDeleteBtn').addEventListener('click', function () {
+        console.log("Confirm delete button clicked!");  // Kiểm tra khi nhấn đồng ý
+        rowToDelete.remove();
+        deleteModal.hide();
+      });
+    });
+  });
+});
+//dropdown sản phẩm trong tạo đơn hàng
+ // Toggle dropdown visibility
+ document.getElementById('dropdownMenuButton').addEventListener('click', function() {
+  var menu = document.getElementById('dropdownMenu');
+  menu.style.display = menu.style.display === 'block' ? 'none' : 'block';
+});
+
+// Close dropdown when clicking outside
+document.addEventListener('click', function(e) {
+  var menu = document.getElementById('dropdownMenu');
+  var button = document.getElementById('dropdownMenuButton');
+  if (!button.contains(e.target) && !menu.contains(e.target)) {
+      menu.style.display = 'none';
+  }
+});
+
 // Nút chặn người dùng 
 document.addEventListener('DOMContentLoaded', function () {
   const openButtons = document.querySelectorAll('.btn-open-user');  // Chọn tất cả nút mở khóa

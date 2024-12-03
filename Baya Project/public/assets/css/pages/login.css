@@ -97,6 +97,7 @@
 }
 
 .btn_submit-form {
+    margin-top: 10px;
     cursor: pointer;
     color: var(--bg-while);
     background-color: var(--main_bg);
@@ -122,4 +123,13 @@
     color: var(--color-black);
     float: right;
 
+}
+
+.restore_text {
+    margin: 20px;
+    text-align: center;
+}
+
+.restore_text p {
+    color: var(--color-black);
 }
