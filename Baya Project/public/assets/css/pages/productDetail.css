@@ -132,12 +132,14 @@
 
 
 
+
 .list_img div {
     width: 75px;
     height: 100%;
 }
 
 .list_img img {
+
     cursor: pointer;
     width: 100%;
     object-fit: cover;

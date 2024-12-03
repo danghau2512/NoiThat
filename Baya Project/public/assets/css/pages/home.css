@@ -1,5 +1,5 @@
 .body_home {
-    width: 100%;
+
     padding-bottom: 25px;
     background-color: var(--bg-body-home);
 }
@@ -53,7 +53,7 @@ a {
 }
 
 .menu_category:hover {
-    color: var(--color-red);
+    color: var(--main_bg);
     transition: 0.3s ease, transform 0.3s ease;
 
 
@@ -61,8 +61,10 @@ a {
 }
 
 .block_top {
+
+    position: relative;
     display: flex;
-    height: 400px;
+    height: 500px;
 }
 
 .menu_category i {
@@ -72,7 +74,7 @@ a {
 .top_menu {
 
     border-radius: 10px;
-
+    height: fit-content;
     background-color: var(--bg-while);
     width: 220px;
 
@@ -88,6 +90,17 @@ a {
 
 }
 
+.close_slides {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+}
+
+.close_slides i {
+    font-size: 20px;
+    color: var(--color-default);
+    cursor: pointer;
+}
 
 .slides {
 
@@ -150,7 +163,7 @@ a {
 }
 
 .sale_title {
-    padding-top: 10px;
+
     height: fit-content;
     display: flex;
     justify-content: space-between;
@@ -174,6 +187,15 @@ a {
 }
 
 
+.card_price-discount {
+    display: flex;
+    margin-top: 5px;
+}
+
+.card_price-discount b {
+    padding-left: 10px;
+    color: rgb(215, 0, 24);
+}
 
 .product_card {
 
@@ -185,7 +207,7 @@ a {
 
     border-radius: 10px;
 
-    height: 400px;
+    height: fit-content;
 }
 
 .block_product {
@@ -200,7 +222,7 @@ a {
     height: fit-content;
     width: 100%;
     padding-bottom: 10px;
-
+    padding: 20px 10px;
     border-radius: 10px;
     margin-top: 20px;
     background-image: linear-gradient(to right, #3bacf0, #7caee1);
@@ -242,15 +264,16 @@ a {
     font-weight: 600;
 }
 
-.card-price_through {
+.card_price-through {
 
     text-decoration: line-through;
 }
 
-.product_list {
-    margin-top: 20px;
 
-    justify-content: space-around;
+.product_list {
+    margin-top: 10px;
+
+    justify-items: center;
     display: grid;
     grid-template-columns: repeat(5, 1fr);
 
@@ -507,12 +530,33 @@ a {
 }
 
 .block_category {
-
+    position: relative;
+    border: 3px dashed #109314;
     display: grid;
     grid-template-columns: repeat(8, 1fr);
     grid-template-rows: repeat(2, 1fr);
     gap: 0px;
     margin-top: 20px;
+}
+
+.category_img {
+    position: absolute;
+
+}
+
+.img_top_left {
+    top: -30px;
+    left: -30px;
+}
+
+.category_img img {
+    width: 75px;
+    height: 75px;
+}
+
+.img_right_bottom {
+    right: -50px;
+    bottom: -20px;
 }
 
 .list_category {
@@ -528,6 +572,11 @@ a {
     height: 100px;
 
 
+}
+
+.category_item:hover {
+    background-color: rgb(240, 239, 239);
+    transition: 0.3s ease, transform 0.3s ease;
 }
 
 .category_item img {
