@@ -8,13 +8,14 @@
   <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
   <link rel="stylesheet" href="./assets/css/reset/reset.css">
   <link rel="stylesheet" href="./assets/fonts/stylesheet.css">
+  <link rel="stylesheet" href="./assets/css/pages/home.css">
   <link rel="stylesheet" href="./assets/css/styles.css">
-  <link rel="stylesheet" href="./assets/css/basic.css">
+  <link rel="stylesheet" href="./assets/css/layout/basic.css">
   <link rel="stylesheet" href="./assets/css/pages/cart.css">
   <link rel="stylesheet" href="./assets/css/layout/header.css">
   <link rel="stylesheet" href="./assets/css/layout/footer.css">
   <link rel="stylesheet" href="./assets/css/layout/breadcrumb.css">
-
+  <link rel="stylesheet" href="./assets/css/layout/modal.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
   <script src="assets/js/cart.js"></script>
 
@@ -23,74 +24,76 @@
 </head>
 
 <body>
-  <div class="cotainerPage">
-    <div class="header">
-      <div class="header_main">
+  <div class="header">
+    <div class="header_main">
 
 
-        <div class="header_logo">
-          <a href=""><img src="./assets/images/logo/logo-final (3) (1).png" alt="logo"> </a>
+      <div class="header_logo">
+        <a href="index.html"><img src="./assets/images/logo/logo-final (3) (1).png" alt="logo"> </a>
+      </div>
+      <div href="" class="header_item item_category " onclick="openCategory()">
+
+        <div class="item_box ">
+          <i class="fa-solid fa-bars"></i>
         </div>
-        <div href="" class="header_item item_category ">
-
-          <div class="item_box ">
-            <i class="fa-solid fa-bars"></i>
-          </div>
-          <div class="item_content">
-            <p>Danh mục</p>
-          </div>
-
+        <div class="item_content">
+          <p>Danh mục</p>
         </div>
 
-        <div class="header_search">
-          <button type="submit" class="search_box search_box_color">
-            <i class="fa-solid fa-magnifying-glass"></i>
+      </div>
 
-          </button>
+      <div class="header_search">
+        <button type="submit" class="search_box search_box_color">
+          <i class="fa-solid fa-magnifying-glass"></i>
 
-          <input type="text" class="search_input " placeholder="Bạn tìm gì...">
+        </button>
 
-
-        </div>
-
-        <!-- item header -->
-
-        <a href="" class="header_item">
-          <div class="item_box ">
-            <i class="fa-solid fa-cart-shopping"></i>
-          </div>
-          <div class="item_content">
-            <p>Giỏ hàng</p>
-          </div>
-        </a>
-
-        <a href="" class="header_item">
-
-          <div class="item_box ">
-            <i class="fa-regular fa-user color-while"></i>
-          </div>
-          <div class="item_content">
-            <p>Đăng nhập</p>
-          </div>
-        </a>
-        <a href="" class="header_address ">
-          <div class="address_alpha">
-            <div class="item_box ">
-              <i class="fa-solid fa-location-dot"></i>
-            </div>
-            <div class="item_content">
-              <p>Tp. Hồ Chí Minh</p>
-            </div>
-          </div>
-
-          <div class="item_box address_beta ">
-            <i class="fa-solid fa-angle-right"></i>
-          </div>
-        </a>
+        <input type="text" class="search_input " placeholder="Bạn tìm gì...">
 
 
       </div>
+
+      <!-- item header -->
+
+      <a href="cart.html" target="_blank" class="header_item">
+        <div class="item_box ">
+          <i class="fa-solid fa-cart-shopping"></i>
+        </div>
+        <div class="item_content">
+          <p>Giỏ hàng</p>
+        </div>
+      </a>
+
+      <a href="login.html" target="_blank" class="header_item">
+
+        <div class="item_box ">
+          <i class="fa-regular fa-user color-while"></i>
+        </div>
+        <div class="item_content">
+          <p>Đăng nhập</p>
+        </div>
+
+      </a>
+      <a href="storeAddress.html" target="_blank" class="header_address ">
+        <div class="address_alpha">
+          <div class="item_box ">
+            <i class="fa-solid fa-location-dot"></i>
+          </div>
+          <div class="item_content">
+            <p>Tp. Hồ Chí Minh</p>
+          </div>
+        </div>
+
+        <div class="item_box address_beta ">
+          <i class="fa-solid fa-angle-right"></i>
+        </div>
+      </a>
+
+
     </div>
+  </div>
+  <div class="cotainerPage">
+
     <div class="grid">
 
       <nav>
@@ -99,9 +102,9 @@
             <li><a href="">Trang chủ </a></li>
 
             <li>/</li>
-              <li> <a href="">Giỏ hàng</a> </li>
+            <li> <a href="">Giỏ hàng</a> </li>
           </ul>
-      </div>
+        </div>
       </nav>
 
       <div class="cart-content">
@@ -144,7 +147,7 @@
               </div>
             </div>
 
-           
+
           </div>
 
           <div class="col-md-4">
@@ -244,13 +247,111 @@
       <p>Copyright © 2024 Baya. Powered by Nhóm 1</p>
     </div>
   </div>
+  <div class="modal" id="modal">
+    <div class="modal_overlay" onclick="closeCategory()">
+
+    </div>
+    <div class="modal_body-category">
+      <div class="top_menu">
+        <ul>
+          <li>
+            <div class="menu_category" data-category="phong-lam-viec">
+              <p>Phòng làm việc</p>
+              <i class="fa-solid fa-chevron-right"></i>
+            </div>
+          </li>
+          <li>
+            <div class="menu_category" data-category="phong-khach">
+              <p>Phòng khách</p>
+              <i class="fa-solid fa-chevron-right"></i>
+            </div>
+          </li>
+          <li>
+            <div class="menu_category" data-category="phong-ngu">
+              <p>Phòng ngủ</p>
+              <i class="fa-solid fa-chevron-right"></i>
+            </div>
+          </li>
+          <li>
+            <div class="menu_category" data-category="tu-bep">
+              <p>Tủ bếp</p>
+              <i class="fa-solid fa-chevron-right"></i>
+            </div>
+          </li>
+          <li>
+            <div class="menu_category" data-category="phong-an">
+              <p>Phòng ăn</p>
+              <i class="fa-solid fa-chevron-right"></i>
+            </div>
+          </li>
+
+        </ul>
+      </div>
+
+      <div class="sub_category_wrapper">
+        <div class="category_list" id="phong-lam-viec">
+          <a class="category-item" href="productSearch.html">
+
+            <img
+              src="https://product.hstatic.net/200000065946/product/pro_nau_noi_that_moho_ghe_bdc5094c1d0a4520b209c54ea88e10ba_master.jpg"
+              alt="img">
+            <p>Bàn làm việc</p>
+
+          </a>
+          <a class="category-item" href="productSearch.html">
+
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQG-buIdH3shs3NaAiqPwff0BSvhRDRVGKfaA&s"
+              alt="img">
+            <p>Ghế văn phòng</p>
+
+          </a>
+          <a class="category-item" href="productSearch.html">
+
+            <img
+              src="https://product.hstatic.net/200000065946/product/pro_nau_noi_that_moho_ghe_bdc5094c1d0a4520b209c54ea88e10ba_master.jpg"
+              alt="img">
+            <p>Tủ-kệ</p>
+
+          </a>
+
+
+        </div>
+        <div class="category_list" id="phong-khach">
+          <a class="category-item" href="productSearch.html">
+
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQG-buIdH3shs3NaAiqPwff0BSvhRDRVGKfaA&s"
+              alt="img">
+            <p>Ghế Sofa</p>
+
+          </a>
+          <a class="category-item" href="productSearch.html">
+
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQG-buIdH3shs3NaAiqPwff0BSvhRDRVGKfaA&s"
+              alt="img">
+            <p>Bàn </p>
+
+          </a>
+        </div>
+        <div class="category_list" id="phong-ngu">
+
+        </div>
+        <div class="category_list" id="tu-bep">
+
+        </div>
+        <div class="category_list" id="phong-an">
+
+        </div>
+      </div>
+    </div>
+  </div>
 
   <script>
-    function goToCart(){
-      var url="form_checkout.html";
-		    window.location.href =url ;
+    function goToCart() {
+      var url = "form_checkout.html";
+      window.location.href = url;
     }
   </script>
 </body>
+<script src="./assets/js/modal.js"></script>
 
 </html>

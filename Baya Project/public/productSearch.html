@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Tất cả sản phẩm</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
     <link rel="stylesheet" href="./assets/css/reset/reset.css">
     <link rel="stylesheet" href="./assets/fonts/stylesheet.css">
@@ -14,6 +14,7 @@
     <link rel="stylesheet" href="./assets/css/pages/productDetail.css">
     <link rel="stylesheet" href="./assets/css/layout/header.css">
     <link rel="stylesheet" href="./assets/css/pages/productSearch.css">
+    <link rel="stylesheet" href="./assets/css/layout/modal.css">
     <link rel="stylesheet" href="./assets/css/layout/footer.css">
     <link rel="stylesheet" href="./assets/css/layout/breadcrumb.css">
     <link rel="shortcut icon" href="./assets/images/favicons/favicon_logo.png" type="image/x-icon">
@@ -29,9 +30,9 @@
 
 
                 <div class="header_logo">
-                    <a href=""><img src="./assets/images/logo/logo-final (3) (1).png" alt="logo"> </a>
+                    <a href="index.html"><img src="./assets/images/logo/logo-final (3) (1).png" alt="logo"> </a>
                 </div>
-                <div href="" class="header_item item_category ">
+                <div href="" class="header_item item_category " onclick="openCategory()">
 
                     <div class="item_box ">
                         <i class="fa-solid fa-bars"></i>
@@ -55,7 +56,7 @@
 
                 <!-- item header -->
 
-                <a href="" class="header_item">
+                <a href="cart.html" target="_blank" class="header_item">
                     <div class="item_box ">
                         <i class="fa-solid fa-cart-shopping"></i>
                     </div>
@@ -64,7 +65,7 @@
                     </div>
                 </a>
 
-                <a href="" class="header_item">
+                <a href="login.html" target="_blank" class="header_item">
 
                     <div class="item_box ">
                         <i class="fa-regular fa-user color-while"></i>
@@ -74,7 +75,7 @@
                     </div>
 
                 </a>
-                <a href="" class="header_address ">
+                <a href="storeAddress.html" target="_blank" class="header_address ">
                     <div class="address_alpha">
                         <div class="item_box ">
                             <i class="fa-solid fa-location-dot"></i>
@@ -98,32 +99,18 @@
             <div class="main_container  ">
                 <div class="breadcrumb">
                     <ul>
-                        <li> <a href="">Ghế</a> </li>
+                        <li> <a href="">Trang chủ</a> </li>
                         <li>/</li>
-                        <li><a href="">Ghế Sofa</a></li>
+                        <li><a href="">Tất cả sản phẩm</a></li>
                     </ul>
                 </div>
-                <div class="top_slide_search">
-                    <div class="slides_search">
-                        <img class="slide_search" src="./assets/images/banner/banner 1.png">
-                        <img class="slide_search" src="./assets/images/banner/banner 2.png">
-                        <img class="slide_search" src="./assets/images/banner/banner 3.png">
-                        <img class="slide_search" src="./assets/images/banner/banner 1.png">
 
-
-                    </div>
-                </div>
                 <div class="block_product bg-while">
                     <div class="filter-bar">
                         <div class="filter-options">
                             <button class="filter-button"> <i class="fa-solid fa-filter"></i>
-                                Lọc</button>
-                            <button class="brand-button">Rinnai</button>
-                            <button class="brand-button">SUNHOUSE</button>
-                            <button class="brand-button">Electrolux</button>
-                            <button class="category-button">Lắp âm</button>
-                            <button class="category-button">Bếp mini</button>
-                            <button class="price-button">Từ 1 - 2 triệu</button>
+                                Tất cả sản phẩm</button>
+
                         </div>
 
                         <div class="sort-options">
@@ -145,9 +132,404 @@
                             </div>
                         </div>
                     </div>
+
+                    <div class="product_list sale_list">
+
+                        <div class="product_card">
+                            <div class="card_image">
+                                <img src="https://product.hstatic.net/200000065946/product/pro_mau_tu_nhien_noi_that_moho_ghe_sofa_go_vline_1_19dcd6f51c9a452cb3647ae432b20e0f_master.jpg"
+                                    alt="product">
+                            </div>
+                            <div class="card_tilte">
+                                <h4>Ghế Sofa góc hiện đại HOBRO</h4>
+                            </div>
+
+                            <p class="card_price-show">1.900.000đ</p>
+
+                            <div class="card_price-discount">
+                                <p class="card_price-through">2.400.000đ</p>
+                                <b>-10%</b>
+                            </div>
+
+
+                            <div class="card_bottom">
+                                <div class="card_vote">
+                                    <i class="fa-solid fa-star"></i>
+                                    <p class="magin-right">4.2</p>
+                                    <p>(
+                                    <p>187</p>)</p>
+
+                                </div>
+                                <div class="card_add-cart">
+                                    <i class="fa-solid fa-cart-arrow-down">
+
+                                    </i>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+                        <div class="product_card">
+                            <div class="card_image">
+                                <img src="https://product.hstatic.net/200000065946/product/pro_mau_tu_nhien_noi_that_moho_ghe_sofa_go_vline_1_19dcd6f51c9a452cb3647ae432b20e0f_master.jpg"
+                                    alt="product">
+                            </div>
+                            <div class="card_tilte">
+                                <h4>Ghế Sofa góc hiện đại HOBRO</h4>
+                            </div>
+
+                            <p class="card_price-show">1.900.000đ</p>
+
+                            <div class="card_price-discount">
+                                <p class="card_price-through">2.400.000đ</p>
+                                <b>-10%</b>
+                            </div>
+
+
+                            <div class="card_bottom">
+                                <div class="card_vote">
+                                    <i class="fa-solid fa-star"></i>
+                                    <p class="magin-right">4.2</p>
+                                    <p>(
+                                    <p>187</p>)</p>
+
+                                </div>
+                                <div class="card_add-cart">
+                                    <i class="fa-solid fa-cart-arrow-down">
+
+                                    </i>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+                        <div class="product_card">
+                            <div class="card_image">
+                                <img src="https://product.hstatic.net/200000065946/product/pro_mau_tu_nhien_noi_that_moho_ghe_sofa_go_vline_1_19dcd6f51c9a452cb3647ae432b20e0f_master.jpg"
+                                    alt="product">
+                            </div>
+                            <div class="card_tilte">
+                                <h4>Ghế Sofa góc hiện đại HOBRO</h4>
+                            </div>
+
+                            <p class="card_price-show">1.900.000đ</p>
+
+                            <div class="card_price-discount">
+                                <p class="card_price-through">2.400.000đ</p>
+                                <b>-10%</b>
+                            </div>
+
+
+                            <div class="card_bottom">
+                                <div class="card_vote">
+                                    <i class="fa-solid fa-star"></i>
+                                    <p class="magin-right">4.2</p>
+                                    <p>(
+                                    <p>187</p>)</p>
+
+                                </div>
+                                <div class="card_add-cart">
+                                    <i class="fa-solid fa-cart-arrow-down">
+
+                                    </i>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+                        <div class="product_card">
+                            <div class="card_image">
+                                <img src="https://product.hstatic.net/200000065946/product/pro_mau_tu_nhien_noi_that_moho_ghe_sofa_go_vline_1_19dcd6f51c9a452cb3647ae432b20e0f_master.jpg"
+                                    alt="product">
+                            </div>
+                            <div class="card_tilte">
+                                <h4>Ghế Sofa góc hiện đại HOBRO</h4>
+                            </div>
+
+                            <p class="card_price-show">1.900.000đ</p>
+
+                            <div class="card_price-discount">
+                                <p class="card_price-through">2.400.000đ</p>
+                                <b>-10%</b>
+                            </div>
+
+
+                            <div class="card_bottom">
+                                <div class="card_vote">
+                                    <i class="fa-solid fa-star"></i>
+                                    <p class="magin-right">4.2</p>
+                                    <p>(
+                                    <p>187</p>)</p>
+
+                                </div>
+                                <div class="card_add-cart">
+                                    <i class="fa-solid fa-cart-arrow-down">
+
+                                    </i>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+                        <div class="product_card">
+                            <div class="card_image">
+                                <img src="https://product.hstatic.net/200000065946/product/pro_mau_tu_nhien_noi_that_moho_ghe_sofa_go_vline_1_19dcd6f51c9a452cb3647ae432b20e0f_master.jpg"
+                                    alt="product">
+                            </div>
+                            <div class="card_tilte">
+                                <h4>Ghế Sofa góc hiện đại HOBRO</h4>
+                            </div>
+
+                            <p class="card_price-show">1.900.000đ</p>
+
+                            <div class="card_price-discount">
+                                <p class="card_price-through">2.400.000đ</p>
+                                <b>-10%</b>
+                            </div>
+
+
+                            <div class="card_bottom">
+                                <div class="card_vote">
+                                    <i class="fa-solid fa-star"></i>
+                                    <p class="magin-right">4.2</p>
+                                    <p>(
+                                    <p>187</p>)</p>
+
+                                </div>
+                                <div class="card_add-cart">
+                                    <i class="fa-solid fa-cart-arrow-down">
+
+                                    </i>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+                        <div class="product_card">
+                            <div class="card_image">
+                                <img src="https://product.hstatic.net/200000065946/product/pro_mau_tu_nhien_noi_that_moho_ghe_sofa_go_vline_1_19dcd6f51c9a452cb3647ae432b20e0f_master.jpg"
+                                    alt="product">
+                            </div>
+                            <div class="card_tilte">
+                                <h4>Ghế Sofa góc hiện đại HOBRO</h4>
+                            </div>
+
+                            <p class="card_price-show">1.900.000đ</p>
+
+                            <div class="card_price-discount">
+                                <p class="card_price-through">2.400.000đ</p>
+                                <b>-10%</b>
+                            </div>
+
+
+                            <div class="card_bottom">
+                                <div class="card_vote">
+                                    <i class="fa-solid fa-star"></i>
+                                    <p class="magin-right">4.2</p>
+                                    <p>(
+                                    <p>187</p>)</p>
+
+                                </div>
+                                <div class="card_add-cart">
+                                    <i class="fa-solid fa-cart-arrow-down">
+
+                                    </i>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+                        <div class="product_card">
+                            <div class="card_image">
+                                <img src="https://product.hstatic.net/200000065946/product/pro_mau_tu_nhien_noi_that_moho_ghe_sofa_go_vline_1_19dcd6f51c9a452cb3647ae432b20e0f_master.jpg"
+                                    alt="product">
+                            </div>
+                            <div class="card_tilte">
+                                <h4>Ghế Sofa góc hiện đại HOBRO</h4>
+                            </div>
+
+                            <p class="card_price-show">1.900.000đ</p>
+
+                            <div class="card_price-discount">
+                                <p class="card_price-through">2.400.000đ</p>
+                                <b>-10%</b>
+                            </div>
+
+
+                            <div class="card_bottom">
+                                <div class="card_vote">
+                                    <i class="fa-solid fa-star"></i>
+                                    <p class="magin-right">4.2</p>
+                                    <p>(
+                                    <p>187</p>)</p>
+
+                                </div>
+                                <div class="card_add-cart">
+                                    <i class="fa-solid fa-cart-arrow-down">
+
+                                    </i>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+                        <div class="product_card">
+                            <div class="card_image">
+                                <img src="https://product.hstatic.net/200000065946/product/pro_mau_tu_nhien_noi_that_moho_ghe_sofa_go_vline_1_19dcd6f51c9a452cb3647ae432b20e0f_master.jpg"
+                                    alt="product">
+                            </div>
+                            <div class="card_tilte">
+                                <h4>Ghế Sofa góc hiện đại HOBRO</h4>
+                            </div>
+
+                            <p class="card_price-show">1.900.000đ</p>
+
+                            <div class="card_price-discount">
+                                <p class="card_price-through">2.400.000đ</p>
+                                <b>-10%</b>
+                            </div>
+
+
+                            <div class="card_bottom">
+                                <div class="card_vote">
+                                    <i class="fa-solid fa-star"></i>
+                                    <p class="magin-right">4.2</p>
+                                    <p>(
+                                    <p>187</p>)</p>
+
+                                </div>
+                                <div class="card_add-cart">
+                                    <i class="fa-solid fa-cart-arrow-down">
+
+                                    </i>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+                        <div class="product_card">
+                            <div class="card_image">
+                                <img src="https://product.hstatic.net/200000065946/product/pro_mau_tu_nhien_noi_that_moho_ghe_sofa_go_vline_1_19dcd6f51c9a452cb3647ae432b20e0f_master.jpg"
+                                    alt="product">
+                            </div>
+                            <div class="card_tilte">
+                                <h4>Ghế Sofa góc hiện đại HOBRO</h4>
+                            </div>
+
+                            <p class="card_price-show">1.900.000đ</p>
+
+                            <div class="card_price-discount">
+                                <p class="card_price-through">2.400.000đ</p>
+                                <b>-10%</b>
+                            </div>
+
+
+                            <div class="card_bottom">
+                                <div class="card_vote">
+                                    <i class="fa-solid fa-star"></i>
+                                    <p class="magin-right">4.2</p>
+                                    <p>(
+                                    <p>187</p>)</p>
+
+                                </div>
+                                <div class="card_add-cart">
+                                    <i class="fa-solid fa-cart-arrow-down">
+
+                                    </i>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+                        <div class="product_card">
+                            <div class="card_image">
+                                <img src="https://product.hstatic.net/200000065946/product/pro_mau_tu_nhien_noi_that_moho_ghe_sofa_go_vline_1_19dcd6f51c9a452cb3647ae432b20e0f_master.jpg"
+                                    alt="product">
+                            </div>
+                            <div class="card_tilte">
+                                <h4>Ghế Sofa góc hiện đại HOBRO</h4>
+                            </div>
+
+                            <p class="card_price-show">1.900.000đ</p>
+
+                            <div class="card_price-discount">
+                                <p class="card_price-through">2.400.000đ</p>
+                                <b>-10%</b>
+                            </div>
+
+
+                            <div class="card_bottom">
+                                <div class="card_vote">
+                                    <i class="fa-solid fa-star"></i>
+                                    <p class="magin-right">4.2</p>
+                                    <p>(
+                                    <p>187</p>)</p>
+
+                                </div>
+                                <div class="card_add-cart">
+                                    <i class="fa-solid fa-cart-arrow-down">
+
+                                    </i>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
                     <div class="see_more-product">
-                        <div class="button_load-product btn_add-cart">
-                            <p>Xem thêm sản phẩm</p>
+                        <div class="fui-basic-pagination">
+                            <ul class="pagination-list">
+                                <li class="pagination-item btn-prev">
+                                    <a href="#" class="pagination-link">
+                                        <svg width="6" height="10" viewBox="0 0 6 10" fill="none"
+                                            xmlns="http://www.w3.org/2000/svg">
+                                            <path fill-rule="evenodd" clip-rule="evenodd"
+                                                d="M5.20711 0.792893C5.59763 1.18342 5.59763 1.81658 5.20711 2.20711L2.41421 5L5.20711 7.79289C5.59763 8.18342 5.59763 8.81658 5.20711 9.20711C4.81658 9.59763 4.18342 9.59763 3.79289 9.20711L0.292893 5.70711C-0.0976311 5.31658 -0.0976311 4.68342 0.292893 4.29289L3.79289 0.792893C4.18342 0.402369 4.81658 0.402369 5.20711 0.792893Z"
+                                                fill="currentColor"></path>
+                                        </svg>
+                                    </a>
+                                </li>
+                                <li class="pagination-item">
+                                    <a href="#" class="pagination-link">1</a>
+                                </li>
+                                <li class="pagination-item">
+                                    <a href="#" class="pagination-link selected">
+                                        2
+                                    </a>
+                                </li>
+                                <li class="pagination-item">
+                                    <a href="#" class="pagination-link">3</a>
+                                </li>
+                                <li class="pagination-item">
+                                    <a href="#" class="pagination-link">4</a>
+                                </li>
+                                <li class="pagination-item">
+                                    <a href="#" class="pagination-link">5</a>
+                                </li>
+                                <li class="pagination-item btn-next">
+                                    <a href="#" class="pagination-link">
+                                        <svg width="6" height="10" viewBox="0 0 6 10" fill="none"
+                                            xmlns="http://www.w3.org/2000/svg">
+                                            <path fill-rule="evenodd" clip-rule="evenodd"
+                                                d="M0.792893 0.792893C0.402369 1.18342 0.402369 1.81658 0.792893 2.20711L3.58579 5L0.792893 7.79289C0.402369 8.18342 0.402369 8.81658 0.792893 9.20711C1.18342 9.59763 1.81658 9.59763 2.20711 9.20711L5.70711 5.70711C6.09763 5.31658 6.09763 4.68342 5.70711 4.29289L2.20711 0.792893C1.81658 0.402369 1.18342 0.402369 0.792893 0.792893Z"
+                                                fill="currentColor"></path>
+                                        </svg>
+                                    </a>
+                                </li>
+                            </ul>
                         </div>
                     </div>
 
@@ -231,7 +613,109 @@
         </div>
         <!-- end footer  -->
     </div>
+    <div class="modal" id="modal">
+        <div class="modal_overlay" onclick="closeCategory()">
+
+        </div>
+        <div class="modal_body-category">
+            <div class="top_menu">
+                <ul>
+                    <li>
+                        <div class="menu_category" data-category="phong-lam-viec">
+                            <p>Phòng làm việc</p>
+                            <i class="fa-solid fa-chevron-right"></i>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="menu_category" data-category="phong-khach">
+                            <p>Phòng khách</p>
+                            <i class="fa-solid fa-chevron-right"></i>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="menu_category" data-category="phong-ngu">
+                            <p>Phòng ngủ</p>
+                            <i class="fa-solid fa-chevron-right"></i>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="menu_category" data-category="tu-bep">
+                            <p>Tủ bếp</p>
+                            <i class="fa-solid fa-chevron-right"></i>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="menu_category" data-category="phong-an">
+                            <p>Phòng ăn</p>
+                            <i class="fa-solid fa-chevron-right"></i>
+                        </div>
+                    </li>
+
+                </ul>
+            </div>
+
+            <div class="sub_category_wrapper">
+                <div class="category_list" id="phong-lam-viec">
+                    <a class="category-item" href="productSearch.html">
+
+                        <img src="https://product.hstatic.net/200000065946/product/pro_nau_noi_that_moho_ghe_bdc5094c1d0a4520b209c54ea88e10ba_master.jpg"
+                            alt="img">
+                        <p>Bàn làm việc</p>
+
+                    </a>
+                    <a class="category-item" href="productSearch.html">
+
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQG-buIdH3shs3NaAiqPwff0BSvhRDRVGKfaA&s"
+                            alt="img">
+                        <p>Ghế văn phòng</p>
+
+                    </a>
+                    <a class="category-item" href="productSearch.html">
+
+                        <img src="https://product.hstatic.net/200000065946/product/pro_nau_noi_that_moho_ghe_bdc5094c1d0a4520b209c54ea88e10ba_master.jpg"
+                            alt="img">
+                        <p>Tủ-kệ</p>
+
+                    </a>
+
+
+                </div>
+                <div class="category_list" id="phong-khach">
+                    <a class="category-item" href="productSearch.html">
+
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQG-buIdH3shs3NaAiqPwff0BSvhRDRVGKfaA&s"
+                            alt="img">
+                        <p>Ghế Sofa</p>
+
+                    </a>
+                    <a class="category-item" href="productSearch.html">
+
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQG-buIdH3shs3NaAiqPwff0BSvhRDRVGKfaA&s"
+                            alt="img">
+                        <p>Bàn </p>
+
+                    </a>
+                </div>
+                <div class="category_list" id="phong-ngu">
+
+                </div>
+                <div class="category_list" id="tu-bep">
+
+                </div>
+                <div class="category_list" id="phong-an">
+
+                </div>
+            </div>
+        </div>
+    </div>
     <script src="./assets/js/sliderSearchPro.js"></script>
+    <script src="./assets/js/modal.js"></script>
+    <script>
+        function goToProDetail() {
+            var url = "productDetail.html";
+            window.location.href = url;
+        }
+    </script>
 </body>
 
 </html>

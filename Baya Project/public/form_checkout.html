@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Baya Checkout</title>
     <link href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="./assets/css/basic.css">
+    <link rel="stylesheet" href="./assets/css/layout/basic.css">
     <link rel="stylesheet" href="./assets/css/reset/reset.css">
     <link rel="stylesheet" href="./assets/fonts/stylesheet.css">
     <link rel="stylesheet" href="./assets/css/pages/productDetail.css">
@@ -17,12 +17,12 @@
     <link rel="stylesheet" href="./assets/css/pages/home.css">
     <link rel="stylesheet" href="./assets/css/layout/footer.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
-
+    <link rel="stylesheet" href="./assets/css/layout/modal.css">
 
     <script src="./assets/js/check-valid.js"></script>
     <script src="./assets/js/check-valid-form-checkout.js"></script>
 
-    
+
 
 
 
@@ -30,14 +30,15 @@
 </head>
 
 <body>
+
     <div class="header">
         <div class="header_main">
 
 
             <div class="header_logo">
-                <a href=""><img src="./assets/images/logo/logo-final (3) (1).png" alt="logo"> </a>
+                <a href="index.html"><img src="./assets/images/logo/logo-final (3) (1).png" alt="logo"> </a>
             </div>
-            <div href="" class="header_item item_category ">
+            <div href="" class="header_item item_category " onclick="openCategory()">
 
                 <div class="item_box ">
                     <i class="fa-solid fa-bars"></i>
@@ -61,7 +62,7 @@
 
             <!-- item header -->
 
-            <a href="" class="header_item">
+            <a href="cart.html" class="header_item">
                 <div class="item_box ">
                     <i class="fa-solid fa-cart-shopping"></i>
                 </div>
@@ -70,7 +71,7 @@
                 </div>
             </a>
 
-            <a href="" class="header_item">
+            <a href="login.html" class="header_item">
 
                 <div class="item_box ">
                     <i class="fa-regular fa-user color-while"></i>
@@ -80,7 +81,7 @@
                 </div>
 
             </a>
-            <a href="" class="header_address ">
+            <a href="storeAddress.html" class="header_address ">
                 <div class="address_alpha">
                     <div class="item_box ">
                         <i class="fa-solid fa-location-dot"></i>
@@ -98,9 +99,9 @@
 
         </div>
     </div>
-
     <div class="body_home">
         <div class="main_container">
+
             <div class="breadcrumb">
                 <ul>
                     <li> <a href="">Giỏ hàng</a> </li>
@@ -131,7 +132,7 @@
                                 <div class="input-group col-md-6">
                                     <label for="phone">Số điện thoại</label>
                                     <input type="number" class="form-input-item" id="phone" placeholder="Số điện thoại"
-                                    onkeyup="checkErrorPhone()" required>
+                                        onkeyup="checkErrorPhone()" required>
                                     <span id="error_phone"></span>
                                 </div>
                             </div>
@@ -139,38 +140,42 @@
                                 <label for="address">Địa chỉ</label>
                                 <input type="text" class="form-input-item" id="address" placeholder="Địa chỉ" required>
                             </div>
-                           
+
                             <div class=" note">
                                 <label for="content-notes" class="bold">Ghi chú đơn hàng</label>
-                                <textarea class="form-control" id="content-notes" rows="5" placeholder="Ghi chú đơn hàng..."></textarea>
-                              </div>
-                  
-                              <div class="export-bill">
-                                <div class="check-export">
-                                  <input type="checkbox" id="check-form-export" onchange="showFormExport(this)"></input>
-                  
-                                  <label for="check-form-export" class="label1">Xuất hoá đơn cho đơn hàng</label>
-                                </div>
-                  
-                                <div id="form-bill-export">
-                                  <div class="input-group">
-                                    <label for="username">Tên người dùng</label>
-                                    <input type="text" id="username" name="username">
-                                  </div>
-                                  <div class="input-group">
-                                    <label for="email">Email</label>
-                                    <input type="email" id="email" name="email">
-                                  </div>
-                                  <div class="input-group">
-                                    <label for="address">Địa chỉ:</label>
-                                    <input type="text" id="address" name="address">
-                                  </div>
-                  
-                                  <button class="button">LƯU THÔNG TIN</button>
-                                </div>
-                              </div>
+                                <textarea class="form-control" id="content-notes" rows="5"
+                                    placeholder="Ghi chú đơn hàng..."></textarea>
+                            </div>
 
-                            <button type="submit" class="btn-default" onclick="goToMethodPayment()">Tiếp tục đến phương thức thanh toán</button>
+                            <div class="export-bill">
+                                <div class="check-export">
+                                    <input type="checkbox" id="check-form-export"
+                                        onchange="showFormExport(this)"></input>
+
+                                    <label for="check-form-export" class="label1">Xuất hoá đơn cho đơn hàng</label>
+                                </div>
+
+                                <div id="form-bill-export">
+                                    <div class="input-group">
+                                        <label for="username">Tên người dùng</label>
+                                        <input type="text" id="username" name="username">
+                                    </div>
+                                    <div class="input-group">
+                                        <label for="email">Email</label>
+                                        <input type="email" id="email" name="email">
+                                    </div>
+                                    <div class="input-group">
+                                        <label for="address">Địa chỉ:</label>
+                                        <input type="text" id="address" name="address">
+                                    </div>
+
+                                    <button class="button">LƯU THÔNG TIN</button>
+                                </div>
+                            </div>
+
+                            <button type="submit" class="btn-default" onclick="goToMethodPayment()">Tiếp tục đến
+                                phương
+                                thức thanh toán</button>
                         </form>
                     </div>
 
@@ -205,26 +210,26 @@
                                 <div class="content-voucher">
                                     <p> Mã : <span class="bold">SOFAFT200</span></p>
 
-                                  <p >Giảm lên đến 200,000đ </p>
-                                  <p>áp dụng cho các sản phẩm thuộc SOFA</p>
-                                  <p>HSD :20/11/2024</p>
+                                    <p>Giảm lên đến 200,000đ </p>
+                                    <p>áp dụng cho các sản phẩm thuộc SOFA</p>
+                                    <p>HSD :20/11/2024</p>
                                 </div>
-                              </div>
-                  
-                              <div class="voucher-card">
+                            </div>
+
+                            <div class="voucher-card">
                                 <img src="./assets/images/favicons/discount.webp" alt="">
                                 <div class="content-voucher">
                                     <p> Mã : <span class="bold">SOFAFT200</span></p>
 
-                                    <p >Giảm lên đến 200,000đ </p>
+                                    <p>Giảm lên đến 200,000đ </p>
                                     <p>áp dụng cho các sản phẩm thuộc SOFA</p>
                                     <p>HSD :20/11/2024</p>
                                 </div>
-                              </div>
+                            </div>
                         </div>
 
 
-                        
+
 
                         <div class="summary">
                             <div class="summary-price">
@@ -325,15 +330,112 @@
 
 
     </div>
+    <div class="modal" id="modal">
+        <div class="modal_overlay" onclick="closeCategory()">
+
+        </div>
+        <div class="modal_body-category">
+            <div class="top_menu">
+                <ul>
+                    <li>
+                        <div class="menu_category" data-category="phong-lam-viec">
+                            <p>Phòng làm việc</p>
+                            <i class="fa-solid fa-chevron-right"></i>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="menu_category" data-category="phong-khach">
+                            <p>Phòng khách</p>
+                            <i class="fa-solid fa-chevron-right"></i>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="menu_category" data-category="phong-ngu">
+                            <p>Phòng ngủ</p>
+                            <i class="fa-solid fa-chevron-right"></i>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="menu_category" data-category="tu-bep">
+                            <p>Tủ bếp</p>
+                            <i class="fa-solid fa-chevron-right"></i>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="menu_category" data-category="phong-an">
+                            <p>Phòng ăn</p>
+                            <i class="fa-solid fa-chevron-right"></i>
+                        </div>
+                    </li>
+
+                </ul>
+            </div>
+
+            <div class="sub_category_wrapper">
+                <div class="category_list" id="phong-lam-viec">
+                    <a class="category-item" href="productSearch.html">
+
+                        <img src="https://product.hstatic.net/200000065946/product/pro_nau_noi_that_moho_ghe_bdc5094c1d0a4520b209c54ea88e10ba_master.jpg"
+                            alt="img">
+                        <p>Bàn làm việc</p>
+
+                    </a>
+                    <a class="category-item" href="productSearch.html">
+
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQG-buIdH3shs3NaAiqPwff0BSvhRDRVGKfaA&s"
+                            alt="img">
+                        <p>Ghế văn phòng</p>
+
+                    </a>
+                    <a class="category-item" href="productSearch.html">
+
+                        <img src="https://product.hstatic.net/200000065946/product/pro_nau_noi_that_moho_ghe_bdc5094c1d0a4520b209c54ea88e10ba_master.jpg"
+                            alt="img">
+                        <p>Tủ-kệ</p>
+
+                    </a>
+
+
+                </div>
+                <div class="category_list" id="phong-khach">
+                    <a class="category-item" href="productSearch.html">
+
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQG-buIdH3shs3NaAiqPwff0BSvhRDRVGKfaA&s"
+                            alt="img">
+                        <p>Ghế Sofa</p>
+
+                    </a>
+                    <a class="category-item" href="productSearch.html">
+
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQG-buIdH3shs3NaAiqPwff0BSvhRDRVGKfaA&s"
+                            alt="img">
+                        <p>Bàn </p>
+
+                    </a>
+                </div>
+                <div class="category_list" id="phong-ngu">
+
+                </div>
+                <div class="category_list" id="tu-bep">
+
+                </div>
+                <div class="category_list" id="phong-an">
+
+                </div>
+            </div>
+        </div>
+    </div>
+
     <script src="assets/js/cart.js"></script>
 
     <script>
 
-    function goToMethodPayment(){
-      var url="method_payment.html";
-		    window.location.href =url ;
-    }
+        function goToMethodPayment() {
+            var url = "method_payment.html";
+            window.location.href = url;
+        }
     </script>
 </body>
+<script src="./assets/js/modal.js"></script>
 
 </html>

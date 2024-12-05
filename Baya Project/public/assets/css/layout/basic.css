@@ -18,6 +18,10 @@
 
 }
 
+a {
+    text-decoration: none;
+}
+
 .containerPage {
     display: block;
     height: 100%;
@@ -70,7 +74,7 @@ a:hover {
     text-decoration: none !important;
 }
 
-.modal {
+/* .modal {
     position: fixed;
     top: 0;
     bottom: 0;
@@ -80,7 +84,7 @@ a:hover {
     z-index: 1;
 
 
-}
+} */
 
 
 @keyframes showForm {
