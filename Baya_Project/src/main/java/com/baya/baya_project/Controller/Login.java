@@ -1,0 +1,53 @@
+package com.baya.baya_project.Controller;
+
+import com.baya.baya_project.Dao.UserDAO;
+import com.baya.baya_project.Model.User;
+import jakarta.servlet.RequestDispatcher;
+import jakarta.servlet.ServletException;
+import jakarta.servlet.annotation.WebServlet;
+import jakarta.servlet.http.HttpServlet;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.HttpSession;
+
+import java.io.IOException;
+
+@WebServlet(name = "helloServlet", value = "/login")
+public class Login extends HttpServlet {
+    private static final long serialVersionUID = 1L;
+
+    public Login() {
+        super();
+    }
+
+    public void doGet(HttpServletRequest request, HttpServletResponse response) throws IOException, ServletException {
+
+        String email = request.getParameter("email");
+        String password = request.getParameter("password");
+
+        UserDAO userDAO = new UserDAO();
+        String url = null;
+        String error = null;
+        User user = userDAO.findUser(email, password);
+        HttpSession session = request.getSession();
+        if (user != null) {
+            session.setAttribute("user", user);
+            if (user.getRoleID() == 1) {
+                url = "home";
+
+            } else {
+                url = "adminPage.jsp";
+
+            }
+        } else {
+            error = "Tên đăng nhập hoặc mật khẩu không hợp lệ";
+
+            session.setAttribute("error", error);
+        }
+
+        RequestDispatcher rd = request.getRequestDispatcher(url);
+        rd.forward(request, response);
+    }
+
+
+}
