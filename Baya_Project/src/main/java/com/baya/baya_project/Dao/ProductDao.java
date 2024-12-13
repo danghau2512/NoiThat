@@ -20,6 +20,16 @@ public class ProductDao implements DaoInterface<Product> {
                   ).mapToBean(Product.class).list();
         });
     }
+
+public List<Product> topProductSell() {
+    return jdbi.withHandle(ha ->{
+        return ha.createQuery("    SELECT  productID,  name,  price,  discountDefault,  description, subCategoryID, quanlityStock,  quanlitySell,  thumbnail,  createAt\n" +
+                "    FROM products\n" +
+                "    ORDER BY quanlitySell DESC\n" +
+                "    LIMIT 10"
+        ).mapToBean(Product.class).list();
+    });
+}
     public List<Product> selectTopLastDate() {
         return jdbi.withHandle(ha ->{
             return ha.createQuery("SELECT  productID,  name,  price,  discountDefault,  description, subCategoryID, quanlityStock,  quanlitySell,  thumbnail,  createAt\n" +
@@ -52,7 +62,7 @@ public class ProductDao implements DaoInterface<Product> {
 
     public static void main(String[] args) {
         ProductDao dao = new ProductDao();
-        List<Product> products = dao.selectTopLastDate();
+        List<Product> products = dao.topProductSell();
         for (Product product : products) {
             System.out.println(product);
         }

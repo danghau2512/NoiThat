@@ -1,5 +1,7 @@
 package com.baya.baya_project.Model;
 
+import java.text.DecimalFormat;
+import java.text.DecimalFormatSymbols;
 import java.time.LocalDateTime;
 
 public class Product {
@@ -124,7 +126,15 @@ public class Product {
     public int getPriceAfterDiscount() {
         return(int) ( price - (price * discountDefault/100.0f));
     }
+    public String formatPrice(int price) {
+        DecimalFormatSymbols    dec = new DecimalFormatSymbols();
+        dec.setDecimalSeparator('.');
 
+        DecimalFormat decimalFormat = new DecimalFormat("#,###",  dec);
+        return decimalFormat.format(price);
+
+
+    }
     @Override
     public String toString() {
         return "Product{" +

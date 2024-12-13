@@ -242,10 +242,13 @@ a {
 
 .card_tilte {
     height: 50px;
+
 }
 
 .card_tilte h4 {
-    font-weight: 600;
+
+    /*font-weight: 400;*/
+
 }
 
 .card_price {
