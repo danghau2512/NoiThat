@@ -9,13 +9,13 @@ import jakarta.servlet.annotation.*;
 import java.io.IOException;
 import java.util.List;
 
-@WebServlet(name = "Home", value = "/home")
+@WebServlet(name = "home", value = "/home")
 public class Home extends HttpServlet {
 
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
     ProductDao productDao = new ProductDao();
-        List<Product> listProductSale = productDao.selectAllSale();
+        List<Product> listProductSale = productDao.selectTopLastDate();
         HttpSession session = request.getSession();
         request.setAttribute("listProductSale", listProductSale);
 

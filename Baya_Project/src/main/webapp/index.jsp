@@ -153,31 +153,25 @@
         <div class="product_list">
   <c:forEach var="itemProduct" items="${listProductSale}">
 
-          <div class="product_card" onclick="goToProDetail()">
+          <div class="product_card" onclick="goToProDetail('${itemProduct.productID}')">
             <div class="card_image">
               <img src="${itemProduct.thumbnail}"
                    alt="product">
             </div>
             <div class="card_tilte">
-              <h4>Ghế Sofa góc hiện đại HOBRO</h4>
+              <h4>${itemProduct.name}</h4>
             </div>
 
-            <p class="card_price-show">1.900.000đ</p>
+            <p class="card_price-show">${itemProduct.getPriceAfterDiscount()}</p>
 
             <div class="card_price-discount">
-              <p class="card_price-through">2.400.000đ</p>
-              <b>-10%</b>
+              <p class="card_price-through">${itemProduct.price}</p>
+              <b>${itemProduct.discountDefault}</b>
             </div>
 
 
             <div class="card_bottom">
-              <div class="card_vote">
-                <i class="fa-solid fa-star"></i>
-                <p class="magin-right">4.2</p>
-                <p>(
-                <p>187</p>)</p>
 
-              </div>
               <div class="card_add-cart">
                 <i class="fa-solid fa-cart-arrow-down">
 
@@ -1160,8 +1154,9 @@
 
 <script src="./assets/js/modal.js"></script>
 <script>
-  function goToProDetail() {
-    var url = "productDetail.html";
+  function goToProDetail(id) {
+
+    var url = "login?id="+123;
     window.location.href = url;
   }
 </script>
