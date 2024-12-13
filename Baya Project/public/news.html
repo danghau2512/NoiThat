@@ -9,6 +9,7 @@
     <link rel="stylesheet" href="./assets/css/reset/reset.css">
     <link rel="stylesheet" href="./assets/fonts/stylesheet.css">
     <link rel="stylesheet" href="./assets/css/styles.css">
+    <link rel="stylesheet" href="./assets/css/layout/modal.css">
     <link rel="stylesheet" href="./assets/css/layout/backToTop.css">
     <link rel="stylesheet" href="./assets/css/pages/home.css">
     <link rel="stylesheet" href="./assets/css/layout/header.css">
@@ -18,7 +19,7 @@
     <link rel="stylesheet" href="./assets/css/pages/article.css">
     <link rel="stylesheet" href="./assets/css/pages/productDetail.css">
     <link rel="stylesheet" href="./assets/css/pages/productSearch.css">
-    <link rel="stylesheet" href="./assets/css/news.css">
+    <link rel="stylesheet" href="./assets/css/pages/news.css">
     <link rel="stylesheet" href="./assets/css/layout/breadcrumb.css">
 
 </head>
@@ -30,9 +31,9 @@
 
 
             <div class="header_logo">
-                <a href=""><img src="./assets/images/logo/logo-final (3) (1).png" alt="logo"> </a>
+                <a href="index.html"><img src="./assets/images/logo/logo-final (3) (1).png" alt="logo"> </a>
             </div>
-            <div href="" class="header_item item_category ">
+            <div href="" class="header_item item_category " onclick="openCategory()">
 
                 <div class="item_box ">
                     <i class="fa-solid fa-bars"></i>
@@ -56,7 +57,7 @@
 
             <!-- item header -->
 
-            <a href="" class="header_item">
+            <a href="cart.html" target="_blank" class="header_item">
                 <div class="item_box ">
                     <i class="fa-solid fa-cart-shopping"></i>
                 </div>
@@ -65,7 +66,7 @@
                 </div>
             </a>
 
-            <a href="" class="header_item">
+            <a href="login.html" target="_blank" class="header_item">
 
                 <div class="item_box ">
                     <i class="fa-regular fa-user color-while"></i>
@@ -75,7 +76,7 @@
                 </div>
 
             </a>
-            <a href="" class="header_address ">
+            <a href="storeAddress.html" target="_blank" class="header_address ">
                 <div class="address_alpha">
                     <div class="item_box ">
                         <i class="fa-solid fa-location-dot"></i>
@@ -109,39 +110,81 @@
 
                 <div class="article_alpha bg-while">
                     <ul class="news_list">
-                        <a class="news-card">
-                            <img src="https://cdnv2.tgdd.vn/mwg-static/dmx/News/Thumb/1570076/uu-dai-thanh-toan-vnpay638665649965475575.jpg"
+                        <a class="news-card" href="article.html">
+                            <img src="https://i1-vnexpress.vnecdn.net/2024/11/13/z6027309623229-89967ba825da89e0e968b735ff875218-1731487237.jpg?w=500&h=300&q=100&dpr=1&fit=crop&s=vJZRx86-UU9Sk-ll5iF-tA"
                                 alt="Promo 1">
-                            <p>11.11 Chưa người yêu XANH sẽ chiều - Gia dụng ONLINE giảm đến 50% - Săn mã giảm đến 1.5
-                                triệu đồng</p>
+                            <p>01.01 Chưa người yêu XANH sẽ chiều - Các sản phẩm giảm lên đến 1.5 triệu đồng
+                            </p>
                         </a>
-                        <a class="news-card">
-                            <img src="https://cdnv2.tgdd.vn/mwg-static/dmx/News/Thumb/1570076/uu-dai-thanh-toan-vnpay638665649965475575.jpg"
+                        <a class="news-card" href="article.html">
+                            <img src="https://i1-vnexpress.vnecdn.net/2024/11/13/z6027309623229-89967ba825da89e0e968b735ff875218-1731487237.jpg?w=500&h=300&q=100&dpr=1&fit=crop&s=vJZRx86-UU9Sk-ll5iF-tA"
                                 alt="Promo 1">
-                            <p>11.11 Chưa người yêu XANH sẽ chiều - Gia dụng ONLINE giảm đến 50% - Săn mã giảm đến 1.5
-                                triệu đồng</p>
+                            <p>01.01 Chưa người yêu XANH sẽ chiều - Các sản phẩm giảm lên đến 1.5 triệu đồng
+                            </p>
                         </a>
-                        <a class="news-card">
-                            <img src="https://cdnv2.tgdd.vn/mwg-static/dmx/News/Thumb/1570076/uu-dai-thanh-toan-vnpay638665649965475575.jpg"
+                        <a class="news-card" href="article.html">
+                            <img src="https://i1-vnexpress.vnecdn.net/2024/11/13/z6027309623229-89967ba825da89e0e968b735ff875218-1731487237.jpg?w=500&h=300&q=100&dpr=1&fit=crop&s=vJZRx86-UU9Sk-ll5iF-tA"
                                 alt="Promo 1">
-                            <p>11.11 Chưa người yêu XANH sẽ chiều - Gia dụng ONLINE giảm đến 50% - Săn mã giảm đến 1.5
-                                triệu đồng</p>
+                            <p>01.01 Chưa người yêu XANH sẽ chiều - Các sản phẩm giảm lên đến 1.5 triệu đồng
+                            </p>
                         </a>
-                        <a class="news-card">
-                            <img src="https://cdnv2.tgdd.vn/mwg-static/dmx/News/Thumb/1570076/uu-dai-thanh-toan-vnpay638665649965475575.jpg"
+                        <a class="news-card" href="article.html">
+                            <img src="https://i1-vnexpress.vnecdn.net/2024/11/13/z6027309623229-89967ba825da89e0e968b735ff875218-1731487237.jpg?w=500&h=300&q=100&dpr=1&fit=crop&s=vJZRx86-UU9Sk-ll5iF-tA"
                                 alt="Promo 1">
-                            <p>11.11 Chưa người yêu XANH sẽ chiều - Gia dụng ONLINE giảm đến 50% - Săn mã giảm đến 1.5
-                                triệu đồng</p>
+                            <p>01.01 Chưa người yêu XANH sẽ chiều - Các sản phẩm giảm lên đến 1.5 triệu đồng
+                            </p>
                         </a>
-                        <a class="news-card">
-                            <img src="https://cdnv2.tgdd.vn/mwg-static/dmx/News/Thumb/1570076/uu-dai-thanh-toan-vnpay638665649965475575.jpg"
+                        <a class="news-card" href="article.html">
+                            <img src="https://i1-vnexpress.vnecdn.net/2024/11/13/z6027309623229-89967ba825da89e0e968b735ff875218-1731487237.jpg?w=500&h=300&q=100&dpr=1&fit=crop&s=vJZRx86-UU9Sk-ll5iF-tA"
                                 alt="Promo 1">
-                            <p>11.11 Chưa người yêu XANH sẽ chiều - Gia dụng ONLINE giảm đến 50% - Săn mã giảm đến 1.5
-                                triệu đồng</p>
+                            <p>01.01 Chưa người yêu XANH sẽ chiều - Các sản phẩm giảm lên đến 1.5 triệu đồng
+                            </p>
                         </a>
 
                     </ul>
-
+                    <div class="see_more-product">
+                        <div class="fui-basic-pagination">
+                            <ul class="pagination-list">
+                                <li class="pagination-item btn-prev">
+                                    <a href="#" class="pagination-link">
+                                        <svg width="6" height="10" viewBox="0 0 6 10" fill="none"
+                                            xmlns="http://www.w3.org/2000/svg">
+                                            <path fill-rule="evenodd" clip-rule="evenodd"
+                                                d="M5.20711 0.792893C5.59763 1.18342 5.59763 1.81658 5.20711 2.20711L2.41421 5L5.20711 7.79289C5.59763 8.18342 5.59763 8.81658 5.20711 9.20711C4.81658 9.59763 4.18342 9.59763 3.79289 9.20711L0.292893 5.70711C-0.0976311 5.31658 -0.0976311 4.68342 0.292893 4.29289L3.79289 0.792893C4.18342 0.402369 4.81658 0.402369 5.20711 0.792893Z"
+                                                fill="currentColor"></path>
+                                        </svg>
+                                    </a>
+                                </li>
+                                <li class="pagination-item">
+                                    <a href="#" class="pagination-link">1</a>
+                                </li>
+                                <li class="pagination-item">
+                                    <a href="#" class="pagination-link selected">
+                                        2
+                                    </a>
+                                </li>
+                                <li class="pagination-item">
+                                    <a href="#" class="pagination-link">3</a>
+                                </li>
+                                <li class="pagination-item">
+                                    <a href="#" class="pagination-link">4</a>
+                                </li>
+                                <li class="pagination-item">
+                                    <a href="#" class="pagination-link">5</a>
+                                </li>
+                                <li class="pagination-item btn-next">
+                                    <a href="#" class="pagination-link">
+                                        <svg width="6" height="10" viewBox="0 0 6 10" fill="none"
+                                            xmlns="http://www.w3.org/2000/svg">
+                                            <path fill-rule="evenodd" clip-rule="evenodd"
+                                                d="M0.792893 0.792893C0.402369 1.18342 0.402369 1.81658 0.792893 2.20711L3.58579 5L0.792893 7.79289C0.402369 8.18342 0.402369 8.81658 0.792893 9.20711C1.18342 9.59763 1.81658 9.59763 2.20711 9.20711L5.70711 5.70711C6.09763 5.31658 6.09763 4.68342 5.70711 4.29289L2.20711 0.792893C1.81658 0.402369 1.18342 0.402369 0.792893 0.792893Z"
+                                                fill="currentColor"></path>
+                                        </svg>
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
                 </div>
 
                 <div class="article_beta bg-while">
@@ -151,7 +194,7 @@
                         <h2>Bài viết mới nhất</h2>
                         <ul class="most-read">
                             <li>
-                                <a href="#" class="item_article">
+                                <a href="article.html" class="item_article">
 
                                     <img class=""
                                         src="https://file.hstatic.net/200000796751/article/blog_baya_less_is_more_7c637f52280d4f019200a6c2344d1279.jpg"
@@ -159,14 +202,14 @@
                                     <div class="item_article-title">
 
 
-                                        <h3>Xu Hướng Tối GIản Không Gian Sống</h3>
+                                        <h3>Xu Hướng Tối Giản Không Gian Sống</h3>
 
                                         <p>2 ngày trước</p>
                                     </div>
                                 </a>
                             </li>
                             <li>
-                                <a href="#" class="item_article">
+                                <a href="article.html" class="item_article">
 
                                     <img class=""
                                         src="https://file.hstatic.net/200000796751/article/blog_baya_less_is_more_7c637f52280d4f019200a6c2344d1279.jpg"
@@ -174,14 +217,14 @@
                                     <div class="item_article-title">
 
 
-                                        <h3>Xu Hướng Tối GIản Không Gian Sống</h3>
+                                        <h3>Xu Hướng Tối Giản Không Gian Sống</h3>
 
                                         <p>2 ngày trước</p>
                                     </div>
                                 </a>
                             </li>
                             <li>
-                                <a href="#" class="item_article">
+                                <a href="article.html" class="item_article">
 
                                     <img class=""
                                         src="https://file.hstatic.net/200000796751/article/blog_baya_less_is_more_7c637f52280d4f019200a6c2344d1279.jpg"
@@ -189,14 +232,14 @@
                                     <div class="item_article-title">
 
 
-                                        <h3>Xu Hướng Tối GIản Không Gian Sống</h3>
+                                        <h3>Xu Hướng Tối Giản Không Gian Sống</h3>
 
                                         <p>2 ngày trước</p>
                                     </div>
                                 </a>
                             </li>
                             <li>
-                                <a href="#" class="item_article">
+                                <a href="article.html" class="item_article">
 
                                     <img class=""
                                         src="https://file.hstatic.net/200000796751/article/blog_baya_less_is_more_7c637f52280d4f019200a6c2344d1279.jpg"
@@ -204,12 +247,13 @@
                                     <div class="item_article-title">
 
 
-                                        <h3>Xu Hướng Tối GIản Không Gian Sống</h3>
+                                        <h3>Xu Hướng Tối Giản Không Gian Sống</h3>
 
                                         <p>2 ngày trước</p>
                                     </div>
                                 </a>
                             </li>
+
 
                         </ul>
                     </aside>
@@ -292,6 +336,102 @@
 
 
     </div>
+    <div class="modal" id="modal">
+        <div class="modal_overlay" onclick="closeCategory()">
+
+        </div>
+        <div class="modal_body-category">
+            <div class="top_menu">
+                <ul>
+                    <li>
+                        <div class="menu_category" data-category="phong-lam-viec">
+                            <p>Phòng làm việc</p>
+                            <i class="fa-solid fa-chevron-right"></i>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="menu_category" data-category="phong-khach">
+                            <p>Phòng khách</p>
+                            <i class="fa-solid fa-chevron-right"></i>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="menu_category" data-category="phong-ngu">
+                            <p>Phòng ngủ</p>
+                            <i class="fa-solid fa-chevron-right"></i>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="menu_category" data-category="tu-bep">
+                            <p>Tủ bếp</p>
+                            <i class="fa-solid fa-chevron-right"></i>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="menu_category" data-category="phong-an">
+                            <p>Phòng ăn</p>
+                            <i class="fa-solid fa-chevron-right"></i>
+                        </div>
+                    </li>
+
+                </ul>
+            </div>
+
+            <div class="sub_category_wrapper">
+                <div class="category_list" id="phong-lam-viec">
+                    <a class="category-item" href="productSearch.html">
+
+                        <img src="https://product.hstatic.net/200000065946/product/pro_nau_noi_that_moho_ghe_bdc5094c1d0a4520b209c54ea88e10ba_master.jpg"
+                            alt="img">
+                        <p>Bàn làm việc</p>
+
+                    </a>
+                    <a class="category-item" href="productSearch.html">
+
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQG-buIdH3shs3NaAiqPwff0BSvhRDRVGKfaA&s"
+                            alt="img">
+                        <p>Ghế văn phòng</p>
+
+                    </a>
+                    <a class="category-item" href="productSearch.html">
+
+                        <img src="https://product.hstatic.net/200000065946/product/pro_nau_noi_that_moho_ghe_bdc5094c1d0a4520b209c54ea88e10ba_master.jpg"
+                            alt="img">
+                        <p>Tủ-kệ</p>
+
+                    </a>
+
+
+                </div>
+                <div class="category_list" id="phong-khach">
+                    <a class="category-item" href="productSearch.html">
+
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQG-buIdH3shs3NaAiqPwff0BSvhRDRVGKfaA&s"
+                            alt="img">
+                        <p>Ghế Sofa</p>
+
+                    </a>
+                    <a class="category-item" href="productSearch.html">
+
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQG-buIdH3shs3NaAiqPwff0BSvhRDRVGKfaA&s"
+                            alt="img">
+                        <p>Bàn </p>
+
+                    </a>
+                </div>
+                <div class="category_list" id="phong-ngu">
+
+                </div>
+                <div class="category_list" id="tu-bep">
+
+                </div>
+                <div class="category_list" id="phong-an">
+
+                </div>
+            </div>
+        </div>
+    </div>
 </body>
+<script src="./assets/js/modal.js"></script>
 
 </html>

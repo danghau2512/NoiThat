@@ -149,6 +149,7 @@ body {
 }
 
 .sidebar-nav {
+    height: fit-content;
     padding: 2rem 0;
     flex: 1 1 auto;
 }
@@ -678,14 +679,14 @@ a.sidebar-link:hover {
 
 /* form thêm sản phẩm  */
 .form-img-left {
-    background-color: #b5aeae;
+    background-color: var(--bg-body-home);
     margin-left: 20%;
     margin-top: 5%;
     width: 200px;
     /* Chiều rộng của hộp ảnh */
-    height: 300px;
+    height: 200px;
     /* Chiều cao của hộp ảnh */
-    border: 2px dashed #0e2238;
+    border: 1px dashed #0e2238;
     /* Đường viền dashed để người dùng nhận biết khu vực */
     display: flex;
     flex-direction: column;

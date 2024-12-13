@@ -1,10 +1,5 @@
-<<<<<<< HEAD
-.title h1 {
-    font-size: 24px;
-    font-weight: bold;
-    margin-top: 20px;
-=======
 .article_alpha {
+
     padding: 15px;
     width: 800px;
     margin-right: 15px;
@@ -31,7 +26,6 @@
     font-size: 24px;
     font-weight: bold;
 
->>>>>>> 7a0c246888c2f072138c0528b978d2f1bef708a1
 }
 
 .meta {
@@ -41,13 +35,10 @@
 }
 
 
-<<<<<<< HEAD
 .main-content {
-    display: flex;
+
     gap: 20px;
 }
-=======
->>>>>>> 7a0c246888c2f072138c0528b978d2f1bef708a1
 
 
 .article {
@@ -57,10 +48,7 @@
 .article img {
     width: 100%;
     height: auto;
-<<<<<<< HEAD
-=======
     object-fit: cover;
->>>>>>> 7a0c246888c2f072138c0528b978d2f1bef708a1
     margin-bottom: 20px;
 }
 
@@ -82,16 +70,11 @@
 }
 
 .most-read {
-<<<<<<< HEAD
-=======
     margin-top: 20px;
->>>>>>> 7a0c246888c2f072138c0528b978d2f1bef708a1
     list-style: none;
     padding: 0;
 }
 
-<<<<<<< HEAD
-=======
 
 
 .item_article {
@@ -105,7 +88,6 @@
     width: 120px;
 }
 
->>>>>>> 7a0c246888c2f072138c0528b978d2f1bef708a1
 .most-read li {
     border-bottom: 1px solid #ddd;
     margin-bottom: 10px;
@@ -122,8 +104,6 @@
     font-size: 12px;
     color: #888;
     display: block;
-<<<<<<< HEAD
-=======
 }
 
 .item_article-title p {
@@ -141,5 +121,4 @@
 .item_article-title h3 {
     line-height: 15px;
     font-weight: 600;
->>>>>>> 7a0c246888c2f072138c0528b978d2f1bef708a1
 }
