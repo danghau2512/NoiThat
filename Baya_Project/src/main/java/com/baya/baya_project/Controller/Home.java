@@ -17,11 +17,11 @@ public class Home extends HttpServlet {
     ProductDao productDao = new ProductDao();
         List<Product> listProductSale = productDao.selectAllSale();
         HttpSession session = request.getSession();
-        session.setAttribute("listProductSale", listProductSale);
+        request.setAttribute("listProductSale", listProductSale);
 
 
         RequestDispatcher rd = request.getRequestDispatcher("index.jsp");
-    rd.forward(request, response);
+        rd.forward(request, response);
     }
 
     @Override
