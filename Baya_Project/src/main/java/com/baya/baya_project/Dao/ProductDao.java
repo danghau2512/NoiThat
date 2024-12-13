@@ -1,0 +1,61 @@
+package com.baya.baya_project.Dao;
+
+import com.baya.baya_project.Model.Product;
+import com.baya.baya_project.Model.User;
+import org.jdbi.v3.core.Jdbi;
+
+import java.util.List;
+
+public class ProductDao implements DaoInterface<Product> {
+    public Jdbi jdbi;
+    public ProductDao() {
+        jdbi = JDBIConnector.getJdbi();
+    }
+    @Override
+    public List<Product> selectAll() {
+        return jdbi.withHandle(ha ->{
+            return ha.createQuery("SELECT  productID,  name,  price,  discountDefault,  description, subCategoryID, quanlityStock,  quanlitySell,  thumbnail,  createAt\n" +
+                    "FROM products\n" +
+
+                    "LIMIT 20"
+                  ).mapToBean(Product.class).list();
+        });
+    }
+    public List<Product> selectAllSale() {
+        return jdbi.withHandle(ha ->{
+            return ha.createQuery("SELECT  productID,  name,  price,  discountDefault,  description, subCategoryID, quanlityStock,  quanlitySell,  thumbnail,  createAt\n" +
+                    "FROM products\n" +
+                    "ORDER BY discountDefault desc\n" +
+                    "LIMIT 20"
+            ).mapToBean(Product.class).list();
+        });
+    }
+
+    @Override
+    public Product selectById(int id) {
+        return null;
+    }
+
+    @Override
+    public int insert(Product product) {
+        return 0;
+    }
+
+    @Override
+    public int update(Product product) {
+        return 0;
+    }
+
+    @Override
+    public int delete(int id) {
+        return 0;
+    }
+
+    public static void main(String[] args) {
+        ProductDao dao = new ProductDao();
+        List<Product> products = dao.selectAllSale();
+        for (Product product : products) {
+            System.out.println(product);
+        }
+    }
+}

@@ -1,16 +1,26 @@
 package com.baya.baya_project.Controller;
 
+import com.baya.baya_project.Dao.ProductDao;
+import com.baya.baya_project.Model.Product;
 import jakarta.servlet.*;
 import jakarta.servlet.http.*;
 import jakarta.servlet.annotation.*;
 
 import java.io.IOException;
+import java.util.List;
 
 @WebServlet(name = "Home", value = "/home")
 public class Home extends HttpServlet {
+
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-    RequestDispatcher rd = request.getRequestDispatcher("index.jsp");
+    ProductDao productDao = new ProductDao();
+        List<Product> listProductSale = productDao.selectAllSale();
+        HttpSession session = request.getSession();
+        session.setAttribute("listProductSale", listProductSale);
+
+
+        RequestDispatcher rd = request.getRequestDispatcher("index.jsp");
     rd.forward(request, response);
     }
 
