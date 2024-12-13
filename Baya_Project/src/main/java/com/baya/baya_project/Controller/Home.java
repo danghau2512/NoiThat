@@ -18,7 +18,8 @@ public class Home extends HttpServlet {
         List<Product> listProductSale = productDao.selectTopLastDate();
         HttpSession session = request.getSession();
         request.setAttribute("listProductSale", listProductSale);
-
+        List<Product> productSell = productDao.topProductSell();
+        request.setAttribute("topProductSell", productSell);
 
         RequestDispatcher rd = request.getRequestDispatcher("index.jsp");
         rd.forward(request, response);
