@@ -121,6 +121,10 @@ public class Product {
         this.createAt = createAt;
     }
 
+    public int getPriceAfterDiscount() {
+        return(int) ( price - (price * discountDefault/100.0f));
+    }
+
     @Override
     public String toString() {
         return "Product{" +

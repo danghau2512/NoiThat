@@ -1,7 +1,6 @@
 package com.baya.baya_project.Dao;
 
 import com.baya.baya_project.Model.Product;
-import com.baya.baya_project.Model.User;
 import org.jdbi.v3.core.Jdbi;
 
 import java.util.List;
@@ -21,12 +20,12 @@ public class ProductDao implements DaoInterface<Product> {
                   ).mapToBean(Product.class).list();
         });
     }
-    public List<Product> selectAllSale() {
+    public List<Product> selectTopLastDate() {
         return jdbi.withHandle(ha ->{
             return ha.createQuery("SELECT  productID,  name,  price,  discountDefault,  description, subCategoryID, quanlityStock,  quanlitySell,  thumbnail,  createAt\n" +
                     "FROM products\n" +
-                    "ORDER BY discountDefault desc\n" +
-                    "LIMIT 20"
+                    "ORDER BY createAt desc\n" +
+                    "LIMIT 10"
             ).mapToBean(Product.class).list();
         });
     }
@@ -53,7 +52,7 @@ public class ProductDao implements DaoInterface<Product> {
 
     public static void main(String[] args) {
         ProductDao dao = new ProductDao();
-        List<Product> products = dao.selectAllSale();
+        List<Product> products = dao.selectTopLastDate();
         for (Product product : products) {
             System.out.println(product);
         }
