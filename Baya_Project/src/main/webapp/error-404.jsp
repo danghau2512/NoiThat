@@ -1,0 +1,44 @@
+<%--
+  Created by IntelliJ IDEA.
+  User: PHAMTAI
+  Date: 12/14/2024
+  Time: 10:22 AM
+  To change this template use File | Settings | File Templates.
+--%>
+<%@ page contentType="text/html;charset=UTF-8" language="java" %>
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Error 404</title>
+    <link rel="stylesheet" href="assets/css/reset/reset.css">
+    <link rel="stylesheet" href="./assets/fonts/stylesheet.css">
+    <link rel="stylesheet" href="assets/css/pages/error.css">
+    <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+
+<body>
+
+
+
+<div class="error-body">
+    <div class="error_alpha">
+        <img src="assets/images/error/error-404.png" alt="404 error image">
+    </div>
+
+    <div class="error_omega">
+        <div class="error_omega-content">
+            <h1>Xin lỗi, chúng tôi không tìm thấy trang mà bạn cần!</h1>
+        </div>
+        <div class="error_omega-contact">
+            <a href="index.html">Trở về trang chủ</a>
+            <a href="tel:0869380447">Gọi hỗ trợ</a>
+        </div>
+    </div>
+</div>
+
+</body>
+
+</html>

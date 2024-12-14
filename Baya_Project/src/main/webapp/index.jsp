@@ -156,6 +156,8 @@
           <c:forEach var="itemProduct" items="${listProductSale}">
 
 
+
+
           <div class="product_card" onclick="goToProDetail('${itemProduct.productID}')">
             <div class="card_image">
               <img src="${itemProduct.thumbnail}"
@@ -840,6 +842,10 @@
   function goToProDetail(id) {
 
 
+    var url = "detailProduct?id="+id;
+    window.location.href = url;
+
+
 
   }
 
@@ -857,6 +863,7 @@
                 alert(data.message)
             })
             .catch(error => console.error('Error:', error));
+
   }
 </script>
 </body>

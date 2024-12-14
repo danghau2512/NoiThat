@@ -21,7 +21,12 @@ public class ProductDao implements DaoInterface<Product> {
         });
     }
 
-public List<Product> topProductSell() {
+    @Override
+    public Product selectById(String id) {
+        return null;
+    }
+
+    public List<Product> topProductSell() {
     return jdbi.withHandle(ha ->{
         return ha.createQuery("    SELECT  productID,  name,  price,  discountDefault,  description, subCategoryID, quanlityStock,  quanlitySell,  thumbnail,  createAt\n" +
                 "    FROM products\n" +
@@ -39,11 +44,23 @@ public List<Product> topProductSell() {
             ).mapToBean(Product.class).list();
         });
     }
-
-    @Override
-    public Product selectById(int id) {
-        return null;
+    public boolean findByID(String id) {
+        if(selectByID(id) != null) {
+            return true;
+        }
+        return false;
     }
+    public Product selectByID(String productID) {
+        return jdbi.withHandle(ha ->{
+            return ha.createQuery("SELECT  productID,  name,  price,  discountDefault,  description, subCategoryID, quanlityStock,  quanlitySell,  thumbnail,  createAt\n" +
+                    "FROM products\n" +
+                    "WHERE productID = ?"
+            ).bind(0, productID).mapToBean(Product.class).findFirst().orElse(null);
+        });
+
+    }
+
+
 
     public Product selectById(String id) {
         return jdbi.withHandle(ha ->{
@@ -66,15 +83,24 @@ public List<Product> topProductSell() {
     }
 
     @Override
-    public int delete(int id) {
+    public int delete(String id) {
         return 0;
     }
 
+
+    public List<Product> pagingProduct(int index) {
+    return jdbi.withHandle(ha ->{
+        return ha.createQuery("SELECT  productID,  name,  price,  discountDefault,  description, subCategoryID, quanlityStock,  quanlitySell,  thumbnail,  createAt\n" +
+                "FROM products\n" +
+                "ORDER BY createAt desc\n" +
+                "LIMIT 10"
+        ).mapToBean(Product.class).list();
+    });
+}
     public static void main(String[] args) {
         ProductDao dao = new ProductDao();
         List<Product> products = dao.topProductSell();
-        for (Product product : products) {
-            System.out.println(product);
-        }
+        System.out.println(dao.findByID("MFSNCC808"));
     }
+
 }

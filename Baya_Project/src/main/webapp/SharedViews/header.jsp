@@ -12,7 +12,7 @@
 
 
         <div class="header_logo">
-            <a href="index.html"><img src="./assets/images/logo/logo-final (3) (1).png" alt="logo"> </a>
+            <a href="/home"><img src="./assets/images/logo/logo-final (3) (1).png" alt="logo"> </a>
         </div>
         <div href="" class="header_item item_category " onclick="openCategory()">
 
@@ -79,7 +79,7 @@
 
         </a>
         <%} %>
-        <a href="storeAddress.html" class="header_address ">
+        <a href="storeAddress.jsp" class="header_address ">
             <div class="address_alpha">
                 <div class="item_box ">
                     <i class="fa-solid fa-location-dot"></i>
