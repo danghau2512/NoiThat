@@ -844,11 +844,10 @@
   }
 
   function AddCart(id){
-    alert(id)
-    fetch('/Baya_Project/cart', {
+    fetch('/Baya_Project/cart-handler', {
       method: 'POST',
       headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-      body: 'action=add&quatity=1&productId='+id // Send the ID to the backend
+      body: 'action=add&quatity=1&productId='+id
     })
             .then(response => {
               return response.json();

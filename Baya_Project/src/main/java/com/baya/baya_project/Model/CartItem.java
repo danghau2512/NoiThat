@@ -2,12 +2,12 @@ package com.baya.baya_project.Model;
 
 public class CartItem {
 
-    private String productId;
-    private String name;
-    private int price;
-    private int discountDefault;
-    private String thumbnail;
-    private int quantity;
+     String productId;
+     String name;
+     int price;
+     int discountDefault;
+     String thumbnail;
+     int quantity;
 
     public CartItem(String productId, String name, int price, int discountDefault, String thumbnail, int quantity) {
         this.productId = productId;
@@ -23,7 +23,11 @@ public class CartItem {
         return discountedPrice * quantity;
     }
 
-    // Getters and Setters
+
+    public int getPriceAfterDiscount() {
+        return(int) ( price - (price * discountDefault/100.0f));
+    }
+
     public String getProductId() {
         return productId;
     }
