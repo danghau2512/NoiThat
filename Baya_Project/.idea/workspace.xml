@@ -11,10 +11,7 @@
   <component name="ChangeListManager">
     <list default="true" id="f7bb98f3-81af-4a15-b382-653b110f749f" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/pom.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/com/baya/baya_project/Controller/CartHandlerController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/baya/baya_project/Controller/CartHandlerController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/baya/baya_project/Model/Cart.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/baya/baya_project/Model/Cart.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/webapp/assets/js/cart.js" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/assets/js/cart.js" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/webapp/cart.jsp" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/cart.jsp" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -300,7 +297,7 @@
       <workItem from="1734087846004" duration="3850000" />
       <workItem from="1734099525689" duration="7695000" />
       <workItem from="1734145188151" duration="2961000" />
-      <workItem from="1734153943055" duration="6629000" />
+      <workItem from="1734153943055" duration="10065000" />
     </task>
     <servers />
   </component>

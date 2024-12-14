@@ -60,11 +60,11 @@
             <div class="row">
                 <div class="col-md-8">
                     <h2 class="cart-title">Giỏ hàng của bạn</h2>
-                    <p class="description-quality">Bạn đang có <strong>${sessionScope.cart.cartSize()} sản phẩm</strong> trong giỏ hàng</p>
+                    <p class="description-quality">Bạn đang có <strong id="cart-size">${sessionScope.cart.cartSize()} sản phẩm</strong> trong giỏ hàng</p>
                     <c:forEach var="c" items="${sessionScope.cart.getAllCartItems()}">
 
                     <div class="product-item">
-                        <button class="btn btn-remove">Xóa</button>
+                        <button class="btn btn-remove" onclick="removeCartItem(this,'${c.productId}')">Xóa</button>
                         <img src="${c.thumbnail}" alt="Product 2">
                         <div class="product-details">
                             <h5>${c.name}</h5>
@@ -289,9 +289,8 @@
     }
 
     function changeQuatityCartItem(button,id ,isIncrement) {
+
         var quantityElement = $(button).siblings('span.quality-product');
-
-
         var productItem = $(button).closest('.product-item');
         let currentQuantity = parseInt(quantityElement.text());
         let newQuantity = (isIncrement) ? ++currentQuantity : --currentQuantity;
@@ -310,13 +309,34 @@
 
                 productItem.find('.total-price').text( new Intl.NumberFormat('vi-VN').format(data.totalPriceCartItem) +" đ")
 
-                    document.getElementById('id-total-price-checkout').textContent =
-                        new Intl.NumberFormat('vi-VN' ).format(data.totalPriceCart)+" đ"; // Định dạng tổng tiền của giỏ hàng
+               document.getElementById('id-total-price-checkout').textContent = new Intl.NumberFormat('vi-VN').format(data.totalPriceCart) +" đ"
+                       // Định dạng tổng tiền của giỏ hàng
             })
             .catch(error => console.error('Error:', error));
-
-
     }
+
+
+    function removeCartItem(button,id) {
+        var productItem = $(button).closest('.product-item');
+
+        fetch('/Baya_Project/cart-handler', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+            body: 'action=delete&quatity='+ 0 +'&productId='+id
+        })
+            .then(response => {
+                return response.json();
+            })
+            .then(data => {
+
+                productItem.remove();
+                document.getElementById("cart-size").textContent = data.sizeCart + " sản phẩm";
+                document.getElementById('id-total-price-checkout').textContent = new Intl.NumberFormat('vi-VN').format(data.totalPriceCart) +" đ"
+            })
+            .catch(error => console.error('Error:', error));
+    }
+
+
 
 </script>
 </body>
