@@ -23,6 +23,8 @@
         integrity="sha512-5Hs3dF2AEPkpNAR7UiOHba+lRSJNeM2ECkwxUIxC1Q/FLycGTbNapWXB4tP889k5T5Ju8fs4b1P5z/iB4nMfSQ=="
         crossorigin="anonymous" referrerpolicy="no-referrer" />
   <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+
 
 </head>
 
@@ -153,6 +155,9 @@
         <div class="product_list">
           <c:forEach var="itemProduct" items="${listProductSale}">
 
+
+
+
           <div class="product_card" onclick="goToProDetail('${itemProduct.productID}')">
             <div class="card_image">
               <img src="${itemProduct.thumbnail}"
@@ -178,7 +183,7 @@
                 <p>187</p>)</p>
 
               </div>
-              <div class="card_add-cart">
+              <div class="card_add-cart" onclick="AddCart('${itemProduct.productID}')">
                 <i class="fa-solid fa-cart-arrow-down">
 
                 </i>
@@ -210,7 +215,7 @@
         </div>
         <div class="product_list sale_list">
           <c:forEach var="productSell" items="${topProductSell}">
-          <div class="product_card" onclick="goToProDetail()">
+          <div class="product_card" onclick="goToProDetail('${productSell.productID}')">
             <div class="card_image">
               <img src="${productSell.thumbnail}"
                    alt="product">
@@ -836,8 +841,29 @@
 <script>
   function goToProDetail(id) {
 
+
     var url = "detailProduct?id="+id;
     window.location.href = url;
+
+
+
+  }
+
+  function AddCart(id){
+    fetch('/Baya_Project/cart-handler', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: 'action=add&quatity=1&productId='+id
+    })
+            .then(response => {
+              return response.json();
+            })
+            .then(data => {
+
+                alert(data.message)
+            })
+            .catch(error => console.error('Error:', error));
+
   }
 </script>
 </body>

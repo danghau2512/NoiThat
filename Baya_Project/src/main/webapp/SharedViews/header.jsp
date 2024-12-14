@@ -38,7 +38,7 @@
 
         <!-- item header -->
 
-        <a href="cart.html" class="header_item">
+        <a href="cart" class="header_item">
             <div class="item_box ">
                 <i class="fa-solid fa-cart-shopping"></i>
             </div>
