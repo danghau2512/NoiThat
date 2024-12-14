@@ -39,6 +39,15 @@ public List<Product> topProductSell() {
             ).mapToBean(Product.class).list();
         });
     }
+    public Product selectByID(String productID) {
+        return jdbi.withHandle(ha ->{
+            return ha.createQuery("SELECT  productID,  name,  price,  discountDefault,  description, subCategoryID, quanlityStock,  quanlitySell,  thumbnail,  createAt\n" +
+                    "FROM products\n" +
+                    "WHERE productID = ?"
+            ).bind(0, productID).mapToBean(Product.class).one();
+        });
+
+    }
 
     @Override
     public Product selectById(int id) {
@@ -59,7 +68,15 @@ public List<Product> topProductSell() {
     public int delete(int id) {
         return 0;
     }
-
+public List<Product> pagingProduct(int index) {
+    return jdbi.withHandle(ha ->{
+        return ha.createQuery("SELECT  productID,  name,  price,  discountDefault,  description, subCategoryID, quanlityStock,  quanlitySell,  thumbnail,  createAt\n" +
+                "FROM products\n" +
+                "ORDER BY createAt desc\n" +
+                "LIMIT 10"
+        ).mapToBean(Product.class).list();
+    });
+}
     public static void main(String[] args) {
         ProductDao dao = new ProductDao();
         List<Product> products = dao.topProductSell();
@@ -67,4 +84,5 @@ public List<Product> topProductSell() {
             System.out.println(product);
         }
     }
+
 }

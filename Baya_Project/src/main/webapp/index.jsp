@@ -153,8 +153,7 @@
         <div class="product_list">
           <c:forEach var="itemProduct" items="${listProductSale}">
 
-
-          <div class="product_card" onclick="">
+          <div class="product_card" onclick="goToProDetail('${itemProduct.productID}')">
             <div class="card_image">
               <img src="${itemProduct.thumbnail}"
                    alt="product">
@@ -837,7 +836,7 @@
 <script>
   function goToProDetail(id) {
 
-    var url = "login?id="+id;
+    var url = "detailProduct?id="+id;
     window.location.href = url;
   }
 </script>
