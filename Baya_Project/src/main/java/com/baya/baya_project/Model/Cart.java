@@ -55,4 +55,9 @@ public class Cart {
     public void clearCart() {
         carts.clear();
     }
+
+    public Map<String, CartItem> getCarts() {
+        return carts;
+    }
 }
+

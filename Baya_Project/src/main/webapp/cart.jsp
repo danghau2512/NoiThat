@@ -9,6 +9,9 @@
 <%@ taglib prefix = "c" uri = "http://java.sun.com/jsp/jstl/core" %>
 <%@ taglib prefix = "f" uri = "http://java.sun.com/jsp/jstl/fmt" %>
 
+<script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
+
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -28,7 +31,6 @@
     <link rel="stylesheet" href="./assets/css/layout/breadcrumb.css">
     <link rel="stylesheet" href="./assets/css/layout/modal.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
-    <script src="assets/js/cart.js"></script>
 
 
 
@@ -66,15 +68,17 @@
                         <img src="${c.thumbnail}" alt="Product 2">
                         <div class="product-details">
                             <h5>${c.name}</h5>
-                            <div class="product-price">${c.getPriceAfterDiscount() } đ</div>
+                            <div class="product-price"><f:formatNumber value="${c.getPriceAfterDiscount() }" type="number" groupingUsed="true" maxFractionDigits="0" /> đ</div>
                         </div>
                         <div class="caculator_total">
                             <div class="quantity-controls">
-                                <button onclick="decreaseQuantity()">−</button>
-                                <span>${c.quantity}</span>
-                                <button onclick="increaseQuantity()">+</button>
+                                <button onclick="changeQuatityCartItem(this,'${c.productId}',false)">−</button>
+                                <span class="quality-product">${c.quantity}</span>
+                                <button onclick="changeQuatityCartItem(this,'${c.productId}',true)">+</button>
                             </div>
-                            <div class="total-price">${c.totalPriceCartItem()} đ</div>
+                            <div class="total-price">
+                                <f:formatNumber value="${c.totalPriceCartItem() ==null ?  0 : c.totalPriceCartItem()}" type="number" groupingUsed="true" maxFractionDigits="0" />
+                                    đ</div>
                         </div>
                     </div>
 
@@ -86,7 +90,8 @@
                     <div class="order-summary">
                         <h4 class="heading_infor">Thông tin đơn hàng</h4>
                         <div class="des-total-price">
-                            <p>Tổng tiền:</p> <span class="total-price-checkout">${sessionScope.cart.totalPriceCart()}</span>
+                            <p>Tổng tiền:</p> <span class="total-price-checkout" id="id-total-price-checkout">
+                            <f:formatNumber value="${sessionScope.cart.totalPriceCart() ==null ? 0 :sessionScope.cart.totalPriceCart()}" type="number" groupingUsed="true" maxFractionDigits="0" /> đ</span>
                         </div>
                         <div class="des-tip">
                             <ul class="list-tip">
@@ -248,7 +253,7 @@
 
 
             </div>
-            <div class="category_list" id="phong-khach">
+            <div class="category_list" id="phong-khach" >
                 <a class="category-item" href="productSearch.html">
 
                     <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQG-buIdH3shs3NaAiqPwff0BSvhRDRVGKfaA&s"
@@ -282,8 +287,40 @@
         var url = "form_checkout.html";
         window.location.href = url;
     }
+
+    function changeQuatityCartItem(button,id ,isIncrement) {
+        var quantityElement = $(button).siblings('span.quality-product');
+
+
+        var productItem = $(button).closest('.product-item');
+        let currentQuantity = parseInt(quantityElement.text());
+        let newQuantity = (isIncrement) ? ++currentQuantity : --currentQuantity;
+        if (newQuantity <= 0) return;
+
+        fetch('/Baya_Project/cart-handler', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+            body: 'action=change&quatity='+ newQuantity +'&productId='+id
+        })
+            .then(response => {
+                return response.json();
+            })
+            .then(data => {
+                quantityElement.text(newQuantity);
+
+                productItem.find('.total-price').text( new Intl.NumberFormat('vi-VN').format(data.totalPriceCartItem) +" đ")
+
+                    document.getElementById('id-total-price-checkout').textContent =
+                        new Intl.NumberFormat('vi-VN' ).format(data.totalPriceCart)+" đ"; // Định dạng tổng tiền của giỏ hàng
+            })
+            .catch(error => console.error('Error:', error));
+
+
+    }
+
 </script>
 </body>
+
 <script src="./assets/js/modal.js"></script>
 
 </html>
