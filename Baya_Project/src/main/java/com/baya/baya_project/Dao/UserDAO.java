@@ -21,7 +21,12 @@ public class UserDAO implements DaoInterface<User> {
     }
 
     @Override
-    public User selectById(int id) {
+    public User selectById(String id) {
+        return null;
+    }
+
+
+    public User selectByID(int id) {
         User user = JDBIConnector.jdbi.withHandle(ha -> {
             return ha.createQuery("SELECT userID, fullName, email, password, phoneNumber, roleID, createAt " +
                     "FROM users where fullName=?").mapToBean(User.class).one();
@@ -55,9 +60,10 @@ public class UserDAO implements DaoInterface<User> {
     }
 
     @Override
-    public int delete(int id) {
+    public int delete(String id) {
         return 0;
     }
+
 
     public static void main(String[] args) {
         UserDAO dao = new UserDAO();

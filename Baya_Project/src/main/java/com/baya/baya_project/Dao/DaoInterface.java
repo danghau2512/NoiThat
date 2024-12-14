@@ -5,11 +5,11 @@ import java.util.List;
 public interface DaoInterface<T> {
     public List<T> selectAll();
 
-    public T selectById(int id);
+    public T selectById(String id);
 
     public int insert(T t);
 
     public int update(T t);
 
-    public int delete(int id);
+    public int delete(String id);
 }
