@@ -18,9 +18,11 @@ public class SubImageDao  implements DaoInterface<SubImageDao>{
     }
 
     @Override
-    public SubImageDao selectById(int id) {
+    public SubImageDao selectById(String id) {
         return null;
     }
+
+
     public List<SubImage> selectByProductID(String idProduct) {
         return jdbi.withHandle(ha ->{
             return ha.createQuery("SELECT subImagesID,  image,  createDate,  productID\n" +
@@ -40,13 +42,17 @@ public class SubImageDao  implements DaoInterface<SubImageDao>{
     }
 
     @Override
-    public int delete(int id) {
+    public int delete(String id) {
         return 0;
     }
+
 
     public static void main(String[] args) {
         SubImageDao subImageDao = new SubImageDao();
         System.out.println(subImageDao.selectByProductID("MFBSCBD01.B06"));
         subImageDao.selectByProductID("MFBSCBD01.B06");
+        List<SubImage> listImg = subImageDao.selectByProductID("MFBSCBD01.B06");
+
+
     }
 }

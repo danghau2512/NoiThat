@@ -1,8 +1,10 @@
 package com.baya.baya_project.Controller;
 
 import com.baya.baya_project.Dao.ProductDao;
+import com.baya.baya_project.Dao.SpecificationDao;
 import com.baya.baya_project.Dao.SubImageDao;
 import com.baya.baya_project.Model.Product;
+import com.baya.baya_project.Model.Specification;
 import com.baya.baya_project.Model.SubImage;
 import jakarta.servlet.*;
 import jakarta.servlet.http.*;
@@ -21,9 +23,11 @@ public class Detail extends HttpServlet {
 
         ProductDao productDao = new ProductDao();
         Product product = productDao.selectByID(idProduct);
-
+//        SpecificationDao specificationDao = new SpecificationDao();
+//        Specification specification = specificationDao.selectById(idProduct);
         request.setAttribute("listImg", listImg);
         request.setAttribute("product", product);
+//        request.setAttribute("specification", specification);
         String url;
         if(product== null){
             url = "error-404.jsp";

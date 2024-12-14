@@ -15,17 +15,17 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
-    <link rel="stylesheet" href="./assets/css/reset/reset.css">
-    <link rel="stylesheet" href="./assets/fonts/stylesheet.css">
-    <link rel="stylesheet" href="./assets/css/styles.css">
-    <link rel="stylesheet" href="./assets/css/pages/home.css">
-    <link rel="stylesheet" href="./assets/js/sliderProduct.js">
-    <link rel="stylesheet" href="./assets/css/layout/modal.css">
-    <link rel="stylesheet" href="./assets/css/pages/productDetail.css">
-    <link rel="stylesheet" href="./assets/css/layout/header.css">
-    <link rel="stylesheet" href="./assets/css/layout/footer.css">
-    <link rel="stylesheet" href="./assets/css/layout/breadcrumb.css">
-    <link rel="shortcut icon" href="./assets/images/favicons/favicon_logo.png" type="image/x-icon">
+    <link rel="stylesheet" href="assets/css/reset/reset.css">
+    <link rel="stylesheet" href="assets/fonts/stylesheet.css">
+    <link rel="stylesheet" href="assets/css/styles.css">
+    <link rel="stylesheet" href="assets/css/pages/home.css">
+
+    <link rel="stylesheet" href="assets/css/layout/modal.css">
+    <link rel="stylesheet" href="assets/css/pages/productDetail.css">
+    <link rel="stylesheet" href="assets/css/layout/header.css">
+    <link rel="stylesheet" href="assets/css/layout/footer.css">
+    <link rel="stylesheet" href="assets/css/layout/breadcrumb.css">
+    <link rel="shortcut icon" href="assets/images/favicons/favicon_logo.png" type="image/x-icon">
     <title>Chi tiết sản phẩm</title>
 </head>
 
@@ -160,7 +160,7 @@
                         </div>
                         <div class="list_img list_img-center">
 
-                            <c:forEach var="item" items="${requestScope.listImg}">
+                            <c:forEach var="item" begin="1" end="${listImg.size()}" items="${requestScope.listImg}">
                                 <div ><img
                                         src="${item.image}"
                                         alt="img">
@@ -217,20 +217,19 @@
                                         </li>
                                         <li>
                                             <h3>Kích thước: </h3>
-                                            <p>Dài 180cm x Rộng 85cm x Cao 82cm</p>
+                                            <p></p>
                                         </li>
                                         <li>
                                             <h3>Chất liệu: </h3>
-                                            <p>- Gỗ cao su tự nhiên<br>- Vải sợi tổng hợp có khả năng chống thấm
-                                                nước và dầu</p>
+                                            <p></p>
                                         </li>
                                         <li>
                                             <h3>Xuất xứ: </h3>
-                                            <p>Việt Nam</p>
+                                            <p></p>
                                         </li>
                                         <li>
                                             <h3>Tiêu chuẩn: </h3>
-                                            <p>California Air Resources Board xuất khẩu Mỹ.</p>
+                                            <p></p>
                                         </li>
                                     </ul>
                                 </div>
@@ -514,7 +513,7 @@
 
 
 </body>
-<script src="sliderProduct.js"></script>
+<script src="assets/js/sliderProduct.js"></script>
 <script src="./assets/js/modal.js"></script>
 
 </html>

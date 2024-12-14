@@ -10,17 +10,15 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="f7bb98f3-81af-4a15-b382-653b110f749f" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/src/main/java/com/baya/baya_project/Controller/Detail.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/com/baya/baya_project/Controller/Paging.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/com/baya/baya_project/Dao/SubImageDao.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/com/baya/baya_project/Model/SubImage.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/webapp/assets/js/sliderProduct.js" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/webapp/error-404.jsp" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/webapp/productDetail.jsp" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/com/baya/baya_project/Dao/SpecificationDao.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/baya/baya_project/Controller/Detail.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/baya/baya_project/Controller/Detail.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/baya/baya_project/Dao/DaoInterface.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/baya/baya_project/Dao/DaoInterface.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/com/baya/baya_project/Dao/ProductDao.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/baya/baya_project/Dao/ProductDao.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/webapp/assets/css/pages/home.css" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/assets/css/pages/home.css" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/webapp/index.jsp" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/index.jsp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/baya/baya_project/Dao/SubImageDao.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/baya/baya_project/Dao/SubImageDao.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/baya/baya_project/Dao/UserDAO.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/baya/baya_project/Dao/UserDAO.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/baya/baya_project/Model/Specification.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/baya/baya_project/Model/Specification.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/webapp/productDetail.jsp" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/productDetail.jsp" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -31,9 +29,9 @@
     <option name="RECENT_TEMPLATES">
       <list>
         <option value="new servlet" />
-        <option value="Class" />
         <option value="Jsp File" />
         <option value="JavaScript File" />
+        <option value="Class" />
       </list>
     </option>
   </component>
@@ -67,6 +65,7 @@
   &quot;keyToString&quot;: {
     &quot;Application.JDBIConnector.executor&quot;: &quot;Run&quot;,
     &quot;Application.ProductDao.executor&quot;: &quot;Run&quot;,
+    &quot;Application.SpecificationDao.executor&quot;: &quot;Run&quot;,
     &quot;Application.SubImageDao.executor&quot;: &quot;Run&quot;,
     &quot;Application.UserDAO.executor&quot;: &quot;Run&quot;,
     &quot;JavaScript Debug.index.jsp.executor&quot;: &quot;Run&quot;,
@@ -92,8 +91,8 @@
     </key>
   </component>
   <component name="RunManager" selected="Tomcat Server.Tomcat 9.0.65">
-    <configuration name="JDBIConnector" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
-      <option name="MAIN_CLASS_NAME" value="com.baya.baya_project.Dao.JDBIConnector" />
+    <configuration name="ProductDao" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
+      <option name="MAIN_CLASS_NAME" value="com.baya.baya_project.Dao.ProductDao" />
       <module name="Baya_Project" />
       <extension name="coverage">
         <pattern>
@@ -105,8 +104,8 @@
         <option name="Make" enabled="true" />
       </method>
     </configuration>
-    <configuration name="ProductDao" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
-      <option name="MAIN_CLASS_NAME" value="com.baya.baya_project.Dao.ProductDao" />
+    <configuration name="SpecificationDao" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
+      <option name="MAIN_CLASS_NAME" value="com.baya.baya_project.Dao.SpecificationDao" />
       <module name="Baya_Project" />
       <extension name="coverage">
         <pattern>
@@ -258,8 +257,8 @@
       </method>
     </configuration>
     <list>
+      <item itemvalue="Application.SpecificationDao" />
       <item itemvalue="Application.SubImageDao" />
-      <item itemvalue="Application.JDBIConnector" />
       <item itemvalue="Application.ProductDao" />
       <item itemvalue="Application.UserDAO" />
       <item itemvalue="JavaScript Debug.index.jsp" />
@@ -268,11 +267,11 @@
     </list>
     <recent_temporary>
       <list>
-        <item itemvalue="Application.SubImageDao" />
+        <item itemvalue="Application.SpecificationDao" />
         <item itemvalue="Application.ProductDao" />
+        <item itemvalue="Application.SubImageDao" />
         <item itemvalue="JavaScript Debug.index.jsp" />
         <item itemvalue="Application.UserDAO" />
-        <item itemvalue="Application.JDBIConnector" />
       </list>
     </recent_temporary>
   </component>
@@ -298,7 +297,8 @@
       <workItem from="1734065227858" duration="2930000" />
       <workItem from="1734087846004" duration="11134000" />
       <workItem from="1734144735372" duration="4891000" />
-      <workItem from="1734153314492" duration="1176000" />
+      <workItem from="1734153314492" duration="3699000" />
+      <workItem from="1734157026413" duration="932000" />
     </task>
     <servers />
   </component>
@@ -315,5 +315,16 @@
         </entry>
       </map>
     </option>
+  </component>
+  <component name="XDebuggerManager">
+    <breakpoint-manager>
+      <breakpoints>
+        <line-breakpoint enabled="true" type="java-line">
+          <url>file://$PROJECT_DIR$/src/main/java/com/baya/baya_project/Controller/Detail.java</url>
+          <line>30</line>
+          <option name="timeStamp" value="5" />
+        </line-breakpoint>
+      </breakpoints>
+    </breakpoint-manager>
   </component>
 </project>
