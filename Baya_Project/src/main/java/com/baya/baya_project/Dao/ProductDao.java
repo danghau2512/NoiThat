@@ -44,12 +44,18 @@ public class ProductDao implements DaoInterface<Product> {
             ).mapToBean(Product.class).list();
         });
     }
+    public boolean findByID(String id) {
+        if(selectByID(id) != null) {
+            return true;
+        }
+        return false;
+    }
     public Product selectByID(String productID) {
         return jdbi.withHandle(ha ->{
             return ha.createQuery("SELECT  productID,  name,  price,  discountDefault,  description, subCategoryID, quanlityStock,  quanlitySell,  thumbnail,  createAt\n" +
                     "FROM products\n" +
                     "WHERE productID = ?"
-            ).bind(0, productID).mapToBean(Product.class).one();
+            ).bind(0, productID).mapToBean(Product.class).findFirst().orElse(null);
         });
 
     }
@@ -84,9 +90,7 @@ public class ProductDao implements DaoInterface<Product> {
     public static void main(String[] args) {
         ProductDao dao = new ProductDao();
         List<Product> products = dao.topProductSell();
-        for (Product product : products) {
-            System.out.println(product);
-        }
+        System.out.println(dao.findByID("MFSNCC808"));
     }
 
 }

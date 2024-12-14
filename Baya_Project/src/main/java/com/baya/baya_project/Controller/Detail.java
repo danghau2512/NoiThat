@@ -18,23 +18,27 @@ public class Detail extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
         String idProduct = request.getParameter("id");
-        SubImageDao subImageDao = new SubImageDao();
-        List<SubImage> listImg = subImageDao.selectByProductID(idProduct);
 
         ProductDao productDao = new ProductDao();
-        Product product = productDao.selectByID(idProduct);
+
 //        SpecificationDao specificationDao = new SpecificationDao();
 //        Specification specification = specificationDao.selectById(idProduct);
-        request.setAttribute("listImg", listImg);
-        request.setAttribute("product", product);
+
 //        request.setAttribute("specification", specification);
         String url;
-        if(product== null){
-            url = "error-404.jsp";
-        }
-        else{
+        if(productDao.findByID(idProduct)){
+            SubImageDao subImageDao = new SubImageDao();
+
+            Product product = productDao.selectByID(idProduct);
+            List<SubImage> listImg = subImageDao.selectByProductID(idProduct);
+            request.setAttribute("listImg", listImg);
+            request.setAttribute("product", product);
             url = "productDetail.jsp";
             request.setAttribute("product", product);
+
+        }
+        else{
+            url = "error-404.jsp";
         }
         RequestDispatcher dispatcher = request.getRequestDispatcher(url);
         dispatcher.forward(request, response);

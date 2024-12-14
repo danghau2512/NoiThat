@@ -14,7 +14,6 @@ function updateImgByIndex(index) {
             item.classList.remove('active')
         }
 
-
     )
     currentIndex = index
     imgFeature.src = listImg[index].getAttribute('src');
