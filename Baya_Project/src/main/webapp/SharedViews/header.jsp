@@ -49,7 +49,7 @@
         <%if(user != null){
 
         %>
-        <a href="login.jsp" class="header_item">
+        <a href="login" class="header_item">
 
             <div class="item_box ">
                 <i class="fa-regular fa-user color-while"></i>
@@ -65,7 +65,7 @@
         <% } else{
 
        %>
-        <a href="login.jsp" class="header_item">
+        <a href="login" class="header_item">
 
             <div class="item_box ">
                 <i class="fa-regular fa-user color-while"></i>
