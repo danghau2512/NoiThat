@@ -116,30 +116,34 @@
       <!-- <p>hoặc</p> -->
       <hr>
     </div>
-    <div class="block_main">
+    <div class="block_error" id="block_error">
+      <p id="error_text"></p>
+    </div>
+    <form class="block_main">
+
       <p>Họ và tên: *</p>
-      <input type="text" class="bg_form-input" placeholder="Nhập họ và tên" name="fullName">
+      <input type="text" class="bg_form-input" placeholder="Nhập họ và tên" id="fullName">
 
       <p>Số điện thoại:</p>
-      <input type="number" class="bg_form-input" placeholder="Nhập số điện thoại" name="phoneNumber">
+      <input type="number" class="bg_form-input" placeholder="Nhập số điện thoại" id="phoneNumber">
       <p>Email: </p>
-      <input type="email" class="bg_form-input" placeholder="Nhập email" name="email">
+      <input type="email" class="bg_form-input" placeholder="Nhập email" id="email">
       <p>Mật khẩu:</p>
-      <input type="password" class="bg_form-input" placeholder="Nhập mật khẩu" name="password">
+      <input type="password" class="bg_form-input" placeholder="Nhập mật khẩu" id="password">
       <p>Nhập lại mật khẩu:</p>
-      <input type="password" class="bg_form-input" placeholder="Nhập lại mật khẩu">
+      <input type="password" class="bg_form-input" placeholder="Nhập lại mật khẩu" id="passwordC">
 
 
 
 
 
-      <button class="btn_submit-form" onclick="goToHome()">Đăng kí</button>
+      <div class="btn_submit-form" onclick="checkFormSignUp()">Đăng kí</div>
       <div class="form_links">
 
         <p>Bạn đã có tài khoản? <a href="login.html">Đăng nhập ngay</a></p>
 
       </div>
-    </div>
+    </form>
   </div>
 
 

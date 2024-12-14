@@ -10,7 +10,17 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="f7bb98f3-81af-4a15-b382-653b110f749f" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/src/main/java/com/baya/baya_project/Dao/CategoryDao.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/com/baya/baya_project/Model/Category.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/baya/baya_project/Controller/SignUp.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/baya/baya_project/Controller/SignUp.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/baya/baya_project/Dao/ProductDao.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/baya/baya_project/Dao/ProductDao.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/baya/baya_project/Model/SubCategory.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/baya/baya_project/Model/SubCategory.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/webapp/SharedViews/header.jsp" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/SharedViews/header.jsp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/webapp/assets/css/pages/login.css" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/assets/css/pages/login.css" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/webapp/assets/css/pages/productDetail.css" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/assets/css/pages/productDetail.css" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/webapp/assets/js/formCheckSignUp.js" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/assets/js/formCheckSignUp.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/webapp/signUp.jsp" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/signUp.jsp" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -21,21 +31,27 @@
     <option name="RECENT_TEMPLATES">
       <list>
         <option value="JavaScript File" />
-        <option value="Class" />
         <option value="Jsp File" />
         <option value="new servlet" />
+        <option value="Class" />
       </list>
     </option>
   </component>
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$/.." />
   </component>
-  <component name="GithubPullRequestsUISettings"><![CDATA[{
-  "selectedUrlAndAccountId": {
-    "url": "https://github.com/phucdh22dtb/doAn_BanNoiThat",
-    "accountId": "026d09d3-24d1-4d62-89e0-2c906d712c01"
+  <component name="GitHubPullRequestSearchHistory">{
+  &quot;lastFilter&quot;: {
+    &quot;state&quot;: &quot;OPEN&quot;,
+    &quot;assignee&quot;: &quot;PhamThanhTai-22130242&quot;
   }
-}]]></component>
+}</component>
+  <component name="GithubPullRequestsUISettings">{
+  &quot;selectedUrlAndAccountId&quot;: {
+    &quot;url&quot;: &quot;https://github.com/phucdh22dtb/doAn_BanNoiThat&quot;,
+    &quot;accountId&quot;: &quot;026d09d3-24d1-4d62-89e0-2c906d712c01&quot;
+  }
+}</component>
   <component name="LogFilters">
     <option name="FILTER_ERRORS" value="false" />
     <option name="FILTER_WARNINGS" value="false" />
@@ -59,37 +75,50 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent">{
-  &quot;keyToString&quot;: {
-    &quot;Application.JDBIConnector.executor&quot;: &quot;Run&quot;,
-    &quot;Application.Product.executor&quot;: &quot;Run&quot;,
-    &quot;Application.ProductDao.executor&quot;: &quot;Run&quot;,
-    &quot;Application.SpecificationDao.executor&quot;: &quot;Run&quot;,
-    &quot;Application.SubImageDao.executor&quot;: &quot;Run&quot;,
-    &quot;Application.UserDAO.executor&quot;: &quot;Run&quot;,
-    &quot;JavaScript Debug.index.jsp.executor&quot;: &quot;Run&quot;,
-    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
-    &quot;Smart Tomcat.Unnamed.executor&quot;: &quot;Debug&quot;,
-    &quot;Tomcat Server.Tomcat 9.0.65.executor&quot;: &quot;Run&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;PhamThanhTai&quot;,
-    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
-    &quot;last_opened_file_path&quot;: &quot;D:/doAn_BanNoiThat/doAn_BanNoiThat/Baya_Project&quot;,
-    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
-    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
-    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
-    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
-    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
-    &quot;settings.editor.selected.configurable&quot;: &quot;preferences.pluginManager&quot;,
-    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "Application.JDBIConnector.executor": "Run",
+    "Application.Product.executor": "Run",
+    "Application.ProductDao.executor": "Run",
+    "Application.SpecificationDao.executor": "Run",
+    "Application.SubImageDao.executor": "Run",
+    "Application.UserDAO.executor": "Run",
+    "JavaScript Debug.index.jsp.executor": "Run",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "Smart Tomcat.Unnamed.executor": "Debug",
+    "Tomcat Server.Tomcat 9.0.65.executor": "Run",
+    "git-widget-placeholder": "PhamThanhTai",
+    "kotlin-language-version-configured": "true",
+    "last_opened_file_path": "D:/doAn_BanNoiThat/doAn_BanNoiThat/Baya_Project",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "settings.editor.selected.configurable": "advanced.settings",
+    "vue.rearranger.settings.migration": "true"
   }
-}</component>
+}]]></component>
   <component name="RecentsManager">
     <key name="MoveFile.RECENT_KEYS">
       <recent name="D:\doAn_BanNoiThat\doAn_BanNoiThat\Baya_Project\src\main\webapp" />
     </key>
   </component>
-  <component name="RunManager" selected="Tomcat Server.Tomcat 9.0.65">
+  <component name="RunManager" selected="Application.CategoryDao">
+    <configuration name="CategoryDao" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
+      <option name="MAIN_CLASS_NAME" value="com.baya.baya_project.Dao.CategoryDao" />
+      <module name="Baya_Project" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="com.baya.baya_project.Dao.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
     <configuration name="Product" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
       <option name="MAIN_CLASS_NAME" value="com.baya.baya_project.Model.Product" />
       <module name="Baya_Project" />
@@ -141,9 +170,6 @@
       <method v="2">
         <option name="Make" enabled="true" />
       </method>
-    </configuration>
-    <configuration name="index.jsp" type="JavascriptDebugType" temporary="true" nameIsGenerated="true" uri="http://localhost:8080/index.jsp">
-      <method v="2" />
     </configuration>
     <configuration name="Tomcat 9.0.65" type="#com.intellij.j2ee.web.tomcat.TomcatRunConfigurationFactory" factoryName="Local" APPLICATION_SERVER_NAME="Tomcat 9.0.65" ALTERNATIVE_JRE_ENABLED="false" nameIsGenerated="true">
       <option name="UPDATING_POLICY" value="restart-server" />
@@ -256,21 +282,21 @@
       </method>
     </configuration>
     <list>
+      <item itemvalue="Application.CategoryDao" />
       <item itemvalue="Application.Product" />
       <item itemvalue="Application.SpecificationDao" />
       <item itemvalue="Application.SubImageDao" />
       <item itemvalue="Application.ProductDao" />
-      <item itemvalue="JavaScript Debug.index.jsp" />
       <item itemvalue="Smart Tomcat.Unnamed" />
       <item itemvalue="Tomcat Server.Tomcat 9.0.65" />
     </list>
     <recent_temporary>
       <list>
+        <item itemvalue="Application.CategoryDao" />
         <item itemvalue="Application.ProductDao" />
         <item itemvalue="Application.Product" />
         <item itemvalue="Application.SpecificationDao" />
         <item itemvalue="Application.SubImageDao" />
-        <item itemvalue="JavaScript Debug.index.jsp" />
       </list>
     </recent_temporary>
   </component>
@@ -299,6 +325,9 @@
       <workItem from="1734153314492" duration="3699000" />
       <workItem from="1734157026413" duration="9127000" />
       <workItem from="1734184343238" duration="2211000" />
+      <workItem from="1734187848545" duration="218000" />
+      <workItem from="1734190256470" duration="828000" />
+      <workItem from="1734191099537" duration="2710000" />
     </task>
     <servers />
   </component>
@@ -323,6 +352,11 @@
           <url>file://$PROJECT_DIR$/src/main/java/com/baya/baya_project/Controller/Detail.java</url>
           <line>27</line>
           <option name="timeStamp" value="5" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="java-line">
+          <url>file://$PROJECT_DIR$/src/main/java/com/baya/baya_project/Controller/SignUp.java</url>
+          <line>12</line>
+          <option name="timeStamp" value="6" />
         </line-breakpoint>
       </breakpoints>
     </breakpoint-manager>
