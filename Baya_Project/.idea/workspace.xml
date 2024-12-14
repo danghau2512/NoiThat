@@ -12,6 +12,9 @@
     <list default="true" id="f7bb98f3-81af-4a15-b382-653b110f749f" name="Changes" comment="">
       <change afterPath="$PROJECT_DIR$/src/main/webapp/storeAddress.jsp" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/baya/baya_project/Controller/CartHandlerController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/baya/baya_project/Controller/CartHandlerController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/webapp/cart.jsp" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/cart.jsp" afterDir="false" />
+
 
       <change beforePath="$PROJECT_DIR$/src/main/java/com/baya/baya_project/Controller/Detail.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/baya/baya_project/Controller/Detail.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/com/baya/baya_project/Dao/ProductDao.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/baya/baya_project/Dao/ProductDao.java" afterDir="false" />
@@ -66,6 +69,7 @@
     <option name="showLibraryContents" value="true" />
   </component>
 
+
   <component name="PropertiesComponent"><![CDATA[{
   "keyToString": {
     "Application.JDBIConnector.executor": "Run",
@@ -77,6 +81,12 @@
     "JavaScript Debug.index.jsp.executor": "Run",
     "RunOnceActivity.ShowReadmeOnStart": "true",
     "RunOnceActivity.git.unshallow": "true",
+    "Smart Tomcat.Unnamed.executor": "Run",
+    "Smart Tomcat.tomcatphuc.executor": "Run",
+    "Tomcat Server.Tomcat 9.0.65.executor": "Run",
+    "git-widget-placeholder": "22130217CK",
+    "kotlin-language-version-configured": "true",
+    "last_opened_file_path": "C:/doAn_BanNoiThat/Baya_Project/src/main/webapp",
     "Smart Tomcat.Unnamed.executor": "Debug",
     "Tomcat Server.Tomcat 9.0.65.executor": "Run",
     "git-widget-placeholder": "PhamThanhTai",
@@ -87,18 +97,6 @@
     "node.js.selected.package.eslint": "(autodetect)",
     "node.js.selected.package.tslint": "(autodetect)",
     "nodejs_package_manager_path": "npm",
-    "settings.editor.selected.configurable": "preferences.pluginManager",
-    "vue.rearranger.settings.migration": "true"
-  }
-}]]></component>
-  <component name="RecentsManager">
-    <key name="MoveFile.RECENT_KEYS">
-      <recent name="D:\doAn_BanNoiThat\doAn_BanNoiThat\Baya_Project\src\main\webapp" />
-    </key>
-  </component>
-  <component name="RunManager" selected="Tomcat Server.Tomcat 9.0.65">
-    <configuration name="Product" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
-      <option name="MAIN_CLASS_NAME" value="com.baya.baya_project.Model.Product" />
 
       <module name="Baya_Project" />
       <extension name="coverage">
@@ -327,6 +325,7 @@
       <workItem from="1734061631318" duration="2338000" />
       <workItem from="1734065227858" duration="2930000" />
 
+
       <workItem from="1734087846004" duration="11134000" />
       <workItem from="1734144735372" duration="4891000" />
       <workItem from="1734153314492" duration="3699000" />
@@ -354,9 +353,11 @@
       <breakpoints>
 
         <line-breakpoint enabled="true" type="java-line">
+
           <url>file://$PROJECT_DIR$/src/main/java/com/baya/baya_project/Controller/Detail.java</url>
           <line>27</line>
           <option name="timeStamp" value="5" />
+
 
         </line-breakpoint>
       </breakpoints>
