@@ -28,20 +28,8 @@ public class SignUp extends HttpServlet {
         userDAO.insert(user);
         HttpSession session = request.getSession();
         session.setAttribute("user", user);
-
-
-            RequestDispatcher rd = request.getRequestDispatcher("/");
-            rd.forward(request, response);
-
-
-
-
-
-
-
-
-
-
+        RequestDispatcher rd = request.getRequestDispatcher("/");
+        rd.forward(request, response);
 
 
 

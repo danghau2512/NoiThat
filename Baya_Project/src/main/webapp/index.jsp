@@ -68,72 +68,19 @@
                alt="">
         </div>
 
+    <c:forEach var="subList" items="${subCategoryList}">
+
 
         <a class="category_item" href="productSearch.html">
-          <img src="./assets/images/category/banlamviec.png" alt="">
-          <p>Bàn làm việc</p>
+          <img src="${subList.thumbnail}" alt="">
+          <p>${subList.name}</p>
         </a>
-        <a class="category_item" href="productSearch.html">
-          <img src="./assets/images/category/banlamviec.png" alt="">
-          <p>Bàn làm việc</p>
-        </a>
-        <a class="category_item" href="productSearch.html">
-          <img src="./assets/images/category/banlamviec.png" alt="">
-          <p>Bàn làm việc</p>
-        </a>
-        <a class="category_item" href="productSearch.html">
-          <img src="./assets/images/category/banlamviec.png" alt="">
-          <p>Bàn làm việc</p>
-        </a>
-        <a class="category_item" href="productSearch.html">
-          <img src="./assets/images/category/banlamviec.png" alt="">
-          <p>Bàn làm việc</p>
-        </a>
-        <a class="category_item" href="productSearch.html">
-          <img src="./assets/images/category/banlamviec.png" alt="">
-          <p>Bàn làm việc</p>
-        </a>
-        <a class="category_item" href="productSearch.html">
-          <img src="./assets/images/category/banlamviec.png" alt="">
-          <p>Bàn làm việc</p>
-        </a>
-        <a class="category_item" href="productSearch.html">
-          <img src="./assets/images/category/banlamviec.png" alt="">
-          <p>Bàn làm việc</p>
-        </a>
-        <a class="category_item" href="productSearch.html">
-          <img src="./assets/images/category/banlamviec.png" alt="">
-          <p>Bàn làm việc</p>
-        </a>
-        <a class="category_item" href="productSearch.html">
-          <img src="./assets/images/category/banlamviec.png" alt="">
-          <p>Bàn làm việc</p>
-        </a>
-        <a class="category_item" href="productSearch.html">
-          <img src="./assets/images/category/banlamviec.png" alt="">
-          <p>Bàn làm việc</p>
-        </a>
-        <a class="category_item" href="productSearch.html">
-          <img src="./assets/images/category/banlamviec.png" alt="">
-          <p>Bàn làm việc</p>
-        </a>
-        <a class="category_item" href="productSearch.html">
-          <img src="./assets/images/category/banlamviec.png" alt="">
-          <p>Bàn làm việc</p>
-        </a>
-        <a class="category_item" href="productSearch.html">
-          <img src="./assets/images/category/banlamviec.png" alt="">
-          <p>Bàn làm việc</p>
-        </a>
-        <a class="category_item" href="productSearch.html">
-          <img src="./assets/images/category/banlamviec.png" alt="">
-          <p>Bàn làm việc</p>
-        </a>
+
+        </c:forEach>
         <a class="category_item" href="productSearch.html">
           <img src="./assets/images/category/banlamviec.png" alt="">
           <p>Tất cả sản phẩm</p>
         </a>
-
 
         <div class="category_img img_right_bottom">
           <img src="https://cdnv2.tgdd.vn/webmwg/2024/ContentMwg/images/noel/2024/dmx/icon-promo-r.png"
