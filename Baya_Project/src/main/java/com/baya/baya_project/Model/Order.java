@@ -1,0 +1,147 @@
+package com.baya.baya_project.Model;
+
+import java.util.Date;
+import java.util.List;
+
+public class Order {
+
+    private int orderId;
+    private int userId;
+    private String fullname;
+    private String email;
+    private int phoneNumber;
+    private String address;
+
+    private String paymentName;
+    private String orderStatusName;
+    private int totalPrice;
+    private Date createAt;
+    private Date deliveredDate;
+    private List<OrderDetail> items;
+    String note;
+
+    public Order(int orderId, int userId, String fullname, String email, int phoneNumber, String address, String paymentName, String orderStatusName, int
+            totalPrice, Date createAt, Date deliveredDate, List<OrderDetail> items, String note) {
+        this.orderId = orderId;
+        this.userId = userId;
+        this.fullname = fullname;
+        this.email = email;
+        this.phoneNumber = phoneNumber;
+        this.address = address;
+        this.paymentName = paymentName;
+        this.orderStatusName = orderStatusName;
+        this.totalPrice = totalPrice;
+        this.createAt = createAt;
+        this.deliveredDate = deliveredDate;
+        this.items = items;
+        this.note = note;
+    }
+
+    public Order() {
+
+    }
+
+    public int getOrderId() {
+        return orderId;
+    }
+
+    public int getUserId() {
+        return userId;
+    }
+
+    public String getFullname() {
+        return fullname;
+    }
+
+    public String getEmail() {
+        return email;
+    }
+
+    public int getPhoneNumber() {
+        return phoneNumber;
+    }
+
+    public String getAddress() {
+        return address;
+    }
+
+    public String getPaymentName() {
+        return paymentName;
+    }
+
+    public String getOrderStatusName() {
+        return orderStatusName;
+    }
+
+    public int getTotalPrice() {
+        return totalPrice;
+    }
+
+    public Date getCreateAt() {
+        return createAt;
+    }
+
+    public Date getDeliveredDate() {
+        return deliveredDate;
+    }
+
+    public List<OrderDetail> getItems() {
+        return items;
+    }
+
+    public String getNote() {
+        return note;
+    }
+
+    public void setOrderId(int orderId) {
+        this.orderId = orderId;
+    }
+
+    public void setUserId(int userId) {
+        this.userId = userId;
+    }
+
+    public void setFullname(String fullname) {
+        this.fullname = fullname;
+    }
+
+    public void setEmail(String email) {
+        this.email = email;
+    }
+
+    public void setPhoneNumber(int phoneNumber) {
+        this.phoneNumber = phoneNumber;
+    }
+
+    public void setAddress(String address) {
+        this.address = address;
+    }
+
+    public void setPaymentName(String paymentName) {
+        this.paymentName = paymentName;
+    }
+
+    public void setOrderStatusName(String orderStatusName) {
+        this.orderStatusName = orderStatusName;
+    }
+
+    public void setTotalPrice(int totalPrice) {
+        this.totalPrice = totalPrice;
+    }
+
+    public void setCreateAt(Date createAt) {
+        this.createAt = createAt;
+    }
+
+    public void setDeliveredDate(Date deliveredDate) {
+        this.deliveredDate = deliveredDate;
+    }
+
+    public void setItems(List<OrderDetail> items) {
+        this.items = items;
+    }
+
+    public void setNote(String note) {
+        this.note = note;
+    }
+}

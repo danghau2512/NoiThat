@@ -6,14 +6,6 @@
   <component name="ChangeListManager">
     <list default="true" id="d674e8cb-1e9d-4280-a14e-57d872419143" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/baya/baya_project/Controller/InforPaymentController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/baya/baya_project/Controller/InforPaymentController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/baya/baya_project/Controller/Login.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/baya/baya_project/Controller/Login.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/baya/baya_project/Dao/SpecificationDao.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/baya/baya_project/Dao/SpecificationDao.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/baya/baya_project/Dao/VoucherDao.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/baya/baya_project/Dao/VoucherDao.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/baya/baya_project/Model/Voucher.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/baya/baya_project/Model/Voucher.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/baya/baya_project/service/VoucherService.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/baya/baya_project/service/VoucherService.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/webapp/assets/js/check-valid-form-checkout.js" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/assets/js/check-valid-form-checkout.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/webapp/inforPayment.jsp" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/inforPayment.jsp" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -41,9 +33,9 @@
   <component name="ProblemsViewState">
     <option name="selectedTabId" value="CurrentFile" />
   </component>
-  <component name="ProjectColorInfo"><![CDATA[{
-  "associatedIndex": 5
-}]]></component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 5
+}</component>
   <component name="ProjectId" id="2qIYKDylh6hUwhI8DBER9QuoQ4C" />
   <component name="ProjectLevelVcsManager">
     <ConfirmationsSetting value="1" id="Add" />
@@ -52,24 +44,29 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "Application.VoucherDao.executor": "Run",
-    "Application.VoucherService.executor": "Run",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "RunOnceActivity.git.unshallow": "true",
-    "Smart Tomcat.tomcatphuc.executor": "Run",
-    "git-widget-placeholder": "22130217CK",
-    "kotlin-language-version-configured": "true",
-    "node.js.detected.package.eslint": "true",
-    "node.js.detected.package.tslint": "true",
-    "node.js.selected.package.eslint": "(autodetect)",
-    "node.js.selected.package.tslint": "(autodetect)",
-    "nodejs_package_manager_path": "npm",
-    "settings.editor.selected.configurable": "preferences.pluginManager",
-    "vue.rearranger.settings.migration": "true"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;Application.VoucherDao.executor&quot;: &quot;Run&quot;,
+    &quot;Application.VoucherService.executor&quot;: &quot;Run&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;Smart Tomcat.tomcatphuc.executor&quot;: &quot;Run&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;22130217CK&quot;,
+    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;preferences.pluginManager&quot;,
+    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
   }
-}]]></component>
+}</component>
+  <component name="RecentsManager">
+    <key name="CreateClassDialog.RecentsKey">
+      <recent name="com.baya.baya_project.Model" />
+    </key>
+  </component>
   <component name="RunManager" selected="Smart Tomcat.tomcatphuc">
     <configuration name="VoucherDao" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
       <option name="MAIN_CLASS_NAME" value="com.baya.baya_project.Dao.VoucherDao" />
@@ -144,6 +141,7 @@
       <option name="presentableId" value="Default" />
       <updated>1734351508415</updated>
       <workItem from="1734351510984" duration="8364000" />
+      <workItem from="1734364973433" duration="1917000" />
     </task>
     <servers />
   </component>
