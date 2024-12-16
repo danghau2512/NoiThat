@@ -11,11 +11,8 @@
   <component name="ChangeListManager">
     <list default="true" id="f7bb98f3-81af-4a15-b382-653b110f749f" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/baya/baya_project/Controller/Home.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/baya/baya_project/Controller/Home.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/com/baya/baya_project/Controller/SignUp.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/baya/baya_project/Controller/SignUp.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/baya/baya_project/Dao/UserDAO.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/baya/baya_project/Dao/UserDAO.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/baya/baya_project/Model/User.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/baya/baya_project/Model/User.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/webapp/assets/js/formCheckSignUp.js" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/assets/js/formCheckSignUp.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/webapp/login.jsp" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/login.jsp" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/webapp/signUp.jsp" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/signUp.jsp" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -329,7 +326,7 @@
       <workItem from="1734324686284" duration="5077000" />
       <workItem from="1734334239593" duration="3204000" />
       <workItem from="1734337488309" duration="481000" />
-      <workItem from="1734338123714" duration="127000" />
+      <workItem from="1734338123714" duration="1274000" />
     </task>
     <servers />
   </component>
@@ -357,8 +354,13 @@
         </line-breakpoint>
         <line-breakpoint enabled="true" type="java-line">
           <url>file://$PROJECT_DIR$/src/main/java/com/baya/baya_project/Controller/SignUp.java</url>
-          <line>15</line>
+          <line>16</line>
           <option name="timeStamp" value="6" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="java-line">
+          <url>file://$PROJECT_DIR$/src/main/java/com/baya/baya_project/Controller/SignUp.java</url>
+          <line>29</line>
+          <option name="timeStamp" value="9" />
         </line-breakpoint>
         <line-breakpoint enabled="true" type="javascript">
           <url>file://$PROJECT_DIR$/src/main/webapp/assets/js/formCheckSignUp.js</url>

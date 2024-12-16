@@ -119,7 +119,7 @@
     <div class="block_error" id="block_error">
       <p id="error_text"></p>
     </div>
-    <form class="block_main">
+    <form class="block_main" action="/signUp" method="get" onsubmit="return checkForm()">
 
       <p>Họ và tên: *</p>
       <input type="text" class="bg_form-input" placeholder="Nhập họ và tên" id="fullName" name="fullName">
@@ -137,7 +137,7 @@
 
 
 
-      <div class="btn_submit-form" onclick="checkFormSignUp()">Đăng kí</div>
+      <button class="btn_submit-form" type="submit">Đăng kí</button>
       <div class="form_links">
 
         <p>Bạn đã có tài khoản? <a href="login.html">Đăng nhập ngay</a></p>
@@ -149,6 +149,50 @@
 
 
 </div>
+
+<script>
+
+  function checkForm() {
+
+    var password = document.getElementById('password').value;
+    var passwordContinue = document.getElementById('passwordC').value;
+    var fullName = document.getElementById('fullName').value;
+    var phoneNumber = document.getElementById('phoneNumber').value;
+    var email = document.getElementById('email').value;
+
+    if (!fullName.trim() || !phoneNumber.trim() || !email.trim() || !password.trim() || !passwordContinue.trim()) {
+      document.getElementById('block_error').style.display = 'flex'
+      document.getElementById('error_text').innerHTML = 'Các trường dữ liệu không được bỏ trống'
+      return false;
+    }
+    if (password.length < 10) {
+      document.getElementById('block_error').style.display = 'flex'
+      document.getElementById('error_text').innerHTML = 'Mật khẩu phải ít nhất 10 kí tự'
+      return false
+    }
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(email)) {
+      document.getElementById('block_error').style.display = 'flex';
+      document.getElementById('error_text').innerHTML = 'Email không hợp lệ';
+      return false
+    }
+    if (password != passwordContinue) {
+      document.getElementById('block_error').style.display = 'flex'
+      document.getElementById('error_text').innerHTML = 'Mật khẩu không khớp. Vui lòng nhập lại'
+      return false
+    }
+    else {
+
+      return true;
+    }
+
+
+
+
+
+
+  }
+</script>
 
 <div class="modal" id="modal">
   <div class="modal_overlay" onclick="closeCategory()">

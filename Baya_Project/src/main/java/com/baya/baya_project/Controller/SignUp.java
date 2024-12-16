@@ -13,6 +13,7 @@ import java.time.LocalDateTime;
 public class SignUp extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+
         String fullName = request.getParameter("fullName");
         String email = request.getParameter("email");
         String password = request.getParameter("password");
@@ -27,8 +28,12 @@ public class SignUp extends HttpServlet {
         userDAO.insert(user);
         HttpSession session = request.getSession();
         session.setAttribute("user", user);
-        RequestDispatcher rd = request.getRequestDispatcher("/");
-        rd.forward(request, response);
+
+
+            RequestDispatcher rd = request.getRequestDispatcher("/");
+            rd.forward(request, response);
+
+
 
 
 
