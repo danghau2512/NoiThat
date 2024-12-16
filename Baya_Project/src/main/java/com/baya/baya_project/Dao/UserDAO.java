@@ -3,6 +3,7 @@ package com.baya.baya_project.Dao;
 import com.baya.baya_project.Model.User;
 import org.jdbi.v3.core.Jdbi;
 
+import java.time.LocalDateTime;
 import java.util.List;
 
 public class UserDAO implements DaoInterface<User> {
@@ -36,10 +37,17 @@ public class UserDAO implements DaoInterface<User> {
 
     @Override
     public int insert(User user) {
-        return JDBIConnector.getJdbi().withHandle(h -> {
-            return h.createUpdate("insert into User values(?,?,?,?,?,?)").bind(0, user.getFullName())
-                    .execute();
-        });
+        return idbi.withHandle(handle ->
+                        handle.createUpdate("INSERT INTO users (fullName, email, password, phoneNumber, createAt) VALUE(\n" +
+                                        " ?, ?,?, ?, ?)")
+                                .bind(0,  user.getFullName())
+                                .bind(1, user.getEmail() )
+                                .bind(2, user.getPassword())
+                                .bind(3, user.getPhoneNumber())
+                                .bind(4, user.getCreateDate())
+                                .execute()
+                // Thực thi câu lệnh update
+        );
     }
 
     public User findUser(String email, String password) {
@@ -56,7 +64,7 @@ public class UserDAO implements DaoInterface<User> {
 
     @Override
     public int update(User user) {
-        return 0;
+      return 1;
     }
 
     @Override
@@ -66,11 +74,8 @@ public class UserDAO implements DaoInterface<User> {
 
 
     public static void main(String[] args) {
-        UserDAO dao = new UserDAO();
-        List<User> list = dao.selectAll();
-        for (User user : list) {
-            System.out.println(user);
-        }
+
+
     }
 
 }
