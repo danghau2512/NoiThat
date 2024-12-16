@@ -26,6 +26,11 @@ public class ProductDao implements DaoInterface<Product> {
         return null;
     }
 
+    @Override
+    public Product selectById(int id) {
+        return null;
+    }
+
     public List<Product> topProductSell() {
     return jdbi.withHandle(ha ->{
         return ha.createQuery("    SELECT  productID,  name,  price,  discountDefault,  description, subCategoryID, quanlityStock,  quanlitySell,  thumbnail,  createAt\n" +

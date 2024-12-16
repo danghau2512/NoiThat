@@ -25,6 +25,11 @@ public class UserDAO implements DaoInterface<User> {
         return null;
     }
 
+    @Override
+    public User selectById(int id) {
+        return null;
+    }
+
 
     public User selectByID(int id) {
         User user = JDBIConnector.jdbi.withHandle(ha -> {

@@ -22,6 +22,11 @@ public class SubImageDao  implements DaoInterface<SubImageDao>{
         return null;
     }
 
+    @Override
+    public SubImageDao selectById(int id) {
+        return null;
+    }
+
 
     public List<SubImage> selectByProductID(String idProduct) {
         return jdbi.withHandle(ha ->{
