@@ -6,6 +6,7 @@ import com.baya.baya_project.Model.Product;
 import jakarta.servlet.*;
 import jakarta.servlet.http.*;
 import jakarta.servlet.annotation.*;
+import org.json.JSONObject;
 
 import java.io.IOException;
 
@@ -23,7 +24,7 @@ public class CartHandlerController extends HttpServlet {
     protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
         String action = request.getParameter("action");
         String  id= request.getParameter("productId");
-        int quatity = Integer.parseInt(request.getParameter("quatity"));
+        int quatity = Integer.parseInt(request.getParameter("quatity")==null ? "0" : request.getParameter("quatity"));
         System.out.println("action: " + action);
         System.out.println("id: " + id);
 
@@ -42,26 +43,47 @@ public class CartHandlerController extends HttpServlet {
         }
 
 
+        JSONObject jsonResponse = new JSONObject();
+
+
         if(p!=null) {
+            String mess="";
             switch (action){
                 case "add":
                     cart.addCartItem(p,quatity);
+                    mess="Thêm sản phẩm vào giỏ hàng thành công ";
+
                     break;
-                case "remove":
+                case "delete":
                     cart.removeCartItem(id);
+                    mess="Xóa sản phẩm  giỏ hàng thành công ";
+                    jsonResponse.put("sizeCart", cart.cartSize());
                     break;
-                case "update":
+                case "change":
                     cart.updateQuantity(id, quatity);
+                    mess="Cập nhật số lượng sản phẩm trong giỏ hàng thành công ";
+                    jsonResponse.put("totalPriceCartItem", cart.getCarts().get(id).totalPriceCartItem());
+
                     break;
             }
+
+
+
+            jsonResponse.put("message", mess);
+            jsonResponse.put("totalPriceCart", cart.totalPriceCart());
+
+
+
+            System.out.println(jsonResponse.toString());
+
             session.setAttribute("cart", cart);
 
-            System.out.println("cart: " + cart.cartSize());
+
 
 
             response.setContentType("application/json");
             response.setCharacterEncoding("UTF-8");
-            response.getWriter().write("{\"message\": \"Giỏ hàng đã được cập nhật\" }");
+            response.getWriter().write(jsonResponse.toString());
 
         }else {
             response.sendError(HttpServletResponse.SC_BAD_REQUEST, "IdProduct không hợp lệ");
