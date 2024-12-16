@@ -152,9 +152,4 @@ public class Product {
                 ", createAt=" + createAt +
                 '}';
     }
-
-    public static void main(String[] args) {
-        ProductDao dao = new ProductDao();
-        System.out.println(dao.selectByID("MFSNCC802.N18"));
-    }
 }

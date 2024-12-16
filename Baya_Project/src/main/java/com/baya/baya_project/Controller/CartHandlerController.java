@@ -15,9 +15,6 @@ public class CartHandlerController extends HttpServlet {
 
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-
-
-
     }
 
     @Override
@@ -31,7 +28,7 @@ public class CartHandlerController extends HttpServlet {
 
 
         ProductDao productDao = new ProductDao();
-        Product p = productDao.selectById(id);
+        Product p = productDao.selectByID(id);
 
         HttpSession session = request.getSession();
 
@@ -48,8 +45,12 @@ public class CartHandlerController extends HttpServlet {
 
         if(p!=null) {
             String mess="";
+            System.out.println(0);
+
             switch (action){
                 case "add":
+                    System.out.println(1);
+
                     cart.addCartItem(p,quatity);
                     mess="Thêm sản phẩm vào giỏ hàng thành công ";
 
@@ -70,9 +71,9 @@ public class CartHandlerController extends HttpServlet {
 
 
             jsonResponse.put("message", mess);
+            System.out.println(mess);
+
             jsonResponse.put("totalPriceCart", cart.totalPriceCart());
-
-
 
             System.out.println(jsonResponse.toString());
 

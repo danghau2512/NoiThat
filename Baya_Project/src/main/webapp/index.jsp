@@ -183,7 +183,7 @@
                 <p>187</p>)</p>
 
               </div>
-              <div class="card_add-cart" onclick="AddCart('${itemProduct.productID}')">
+              <div class="card_add-cart" onclick="event.stopPropagation();AddCart('${itemProduct.productID}')">
                 <i class="fa-solid fa-cart-arrow-down">
 
                 </i>
@@ -840,16 +840,12 @@
 <script src="./assets/js/modal.js"></script>
 <script>
   function goToProDetail(id) {
-
-
     var url = "detailProduct?id="+id;
     window.location.href = url;
-
-
-
   }
 
   function AddCart(id){
+
     fetch('/Baya_Project/cart-handler', {
       method: 'POST',
       headers: { 'Content-Type': 'application/x-www-form-urlencoded' },

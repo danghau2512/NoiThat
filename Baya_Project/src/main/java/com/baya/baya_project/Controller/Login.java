@@ -22,14 +22,26 @@ public class Login extends HttpServlet {
 
     public void doGet(HttpServletRequest request, HttpServletResponse response) throws IOException, ServletException {
 
+        HttpSession session = request.getSession();
+        if(session.getAttribute("user") != null) {
+            RequestDispatcher rd = request.getRequestDispatcher("profile.jsp");
+            rd.forward(request, response);
+            return;
+        }
+        System.out.println("ashvfasgd");
         String email = request.getParameter("email");
         String password = request.getParameter("password");
+        if(email == null && password == null) {
+            RequestDispatcher rd = request.getRequestDispatcher("login.jsp");
+            rd.forward(request, response);
+            return;
+        }
 
         UserDAO userDAO = new UserDAO();
         String url = null;
         String error = null;
         User user = userDAO.findUser(email, password);
-        HttpSession session = request.getSession();
+
         if (user != null) {
             session.setAttribute("user", user);
             if (user.getRoleID() == 1) {
@@ -48,6 +60,5 @@ public class Login extends HttpServlet {
         RequestDispatcher rd = request.getRequestDispatcher(url);
         rd.forward(request, response);
     }
-
 
 }

@@ -284,7 +284,7 @@
 
 <script>
     function goToCart() {
-        var url = "form_checkout.html";
+        var url = "infor-payment";
         window.location.href = url;
     }
 
