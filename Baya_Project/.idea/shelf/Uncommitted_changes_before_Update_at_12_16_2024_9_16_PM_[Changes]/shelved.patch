@@ -1,0 +1,300 @@
+Index: src/main/webapp/cart.jsp
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.BaseRevisionTextPatchEP
+<+><%--\r\n  Created by IntelliJ IDEA.\r\n  User: ASUS\r\n  Date: 12/14/24\r\n  Time: 10:18 AM\r\n  To change this template use File | Settings | File Templates.\r\n--%>\r\n<%@ page contentType=\"text/html;charset=UTF-8\" language=\"java\" %>\r\n<%@ taglib prefix = \"c\" uri = \"http://java.sun.com/jsp/jstl/core\" %>\r\n<%@ taglib prefix = \"f\" uri = \"http://java.sun.com/jsp/jstl/fmt\" %>\r\n\r\n<!DOCTYPE html>\r\n<html lang=\"en\">\r\n\r\n<head>\r\n    <meta charset=\"UTF-8\">\r\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\r\n    <title>Shopping Cart</title>\r\n    <link href=\"https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css\" rel=\"stylesheet\">\r\n    <link rel=\"stylesheet\" href=\"./assets/css/reset/reset.css\">\r\n    <link rel=\"stylesheet\" href=\"./assets/fonts/stylesheet.css\">\r\n    <link rel=\"stylesheet\" href=\"./assets/css/pages/home.css\">\r\n    <link rel=\"stylesheet\" href=\"./assets/css/styles.css\">\r\n    <link rel=\"stylesheet\" href=\"./assets/css/layout/basic.css\">\r\n    <link rel=\"stylesheet\" href=\"./assets/css/pages/cart.css\">\r\n    <link rel=\"stylesheet\" href=\"./assets/css/layout/header.css\">\r\n    <link rel=\"stylesheet\" href=\"./assets/css/layout/footer.css\">\r\n    <link rel=\"stylesheet\" href=\"./assets/css/layout/breadcrumb.css\">\r\n    <link rel=\"stylesheet\" href=\"./assets/css/layout/modal.css\">\r\n    <link rel=\"stylesheet\" href=\"https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css\">\r\n    <script src=\"assets/js/cart.js\"></script>\r\n\r\n\r\n\r\n</head>\r\n\r\n<body>\r\n\r\n<jsp:include page=\"SharedViews/header.jsp\" />\r\n\r\n\r\n<div class=\"cotainerPage\">\r\n\r\n    <div class=\"grid\">\r\n\r\n        <nav>\r\n            <div class=\"breadcrumb\">\r\n                <ul>\r\n                    <li><a href=\"\">Trang chủ </a></li>\r\n\r\n                    <li>/</li>\r\n                    <li> <a href=\"\">Giỏ hàng</a> </li>\r\n                </ul>\r\n            </div>\r\n        </nav>\r\n\r\n        <div class=\"cart-content\">\r\n            <div class=\"row\">\r\n                <div class=\"col-md-8\">\r\n                    <h2 class=\"cart-title\">Giỏ hàng của bạn</h2>\r\n                    <p class=\"description-quality\">Bạn đang có <strong>${sessionScope.cart.cartSize()} sản phẩm</strong> trong giỏ hàng</p>\r\n                    <c:forEach var=\"c\" items=\"${sessionScope.cart.getAllCartItems()}\">\r\n\r\n                    <div class=\"product-item\">\r\n                        <button class=\"btn btn-remove\">Xóa</button>\r\n                        <img src=\"${c.thumbnail}\" alt=\"Product 2\">\r\n                        <div class=\"product-details\">\r\n                            <h5>${c.name}</h5>\r\n                            <div class=\"product-price\">${c.getPriceAfterDiscount() } đ</div>\r\n                        </div>\r\n                        <div class=\"caculator_total\">\r\n                            <div class=\"quantity-controls\">\r\n                                <button onclick=\"decreaseQuantity()\">−</button>\r\n                                <span>${c.quantity}</span>\r\n                                <button onclick=\"increaseQuantity()\">+</button>\r\n                            </div>\r\n                            <div class=\"total-price\">${c.totalPriceCartItem()} đ</div>\r\n                        </div>\r\n                    </div>\r\n\r\n                </c:forEach>\r\n\r\n                </div>\r\n\r\n                <div class=\"col-md-4\">\r\n                    <div class=\"order-summary\">\r\n                        <h4 class=\"heading_infor\">Thông tin đơn hàng</h4>\r\n                        <div class=\"des-total-price\">\r\n                            <p>Tổng tiền:</p> <span class=\"total-price-checkout\">${sessionScope.cart.totalPriceCart()}</span>\r\n                        </div>\r\n                        <div class=\"des-tip\">\r\n                            <ul class=\"list-tip\">\r\n                                <li>Phí vận chuyển sẽ được tính ở trang Thanh toán</li>\r\n                                <li>Mã giảm giá được nhập ở trang Thanh toán</li>\r\n                            </ul>\r\n\r\n                        </div>\r\n                        <button class=\"checkout-btn\" onclick=\"goToCart()\">THANH TOÁN</button>\r\n                    </div>\r\n\r\n\r\n                </div>\r\n            </div>\r\n        </div>\r\n\r\n        <!-- footer  -->\r\n\r\n    </div>\r\n</div>\r\n<div class=\"footer\">\r\n    <div class=\"footer-top\">\r\n        <div class=\"newsletter\">\r\n            <p>Đăng ký nhận tin</p>\r\n            <div class=\"newsletter-input\">\r\n                <input type=\"email\" placeholder=\"Nhập email của bạn\">\r\n                <button>ĐĂNG KÝ</button>\r\n            </div>\r\n        </div>\r\n        <div class=\"social\">\r\n            <p>Kết nối với chúng tôi</p>\r\n            <div class=\"social-icons\">\r\n                <a href=\"#\"><i class=\"fab fa-facebook-f\"></i></a>\r\n                <a href=\"#\"><i class=\"fab fa-youtube\"></i></a>\r\n            </div>\r\n            <hr>\r\n        </div>\r\n    </div>\r\n    <div class=\"footer-content\">\r\n        <div class=\"footer-column\">\r\n            <h3>CÔNG TY NỘI THẤT BAYA</h3>\r\n            <ul>\r\n\r\n                <li>Thương hiệu nội thất và trang trí hàng đầu Việt Nam, góp phần xây dựng thêm nhiều tổ ấm mỗi\r\n                    ngày.\r\n                </li>\r\n                <li><i class=\"fa-solid fa-location-dot\"></i> Tầng 08, Tòa nhà Pearl Plaza, Số 561A\r\n                    Điện Biên\r\n                    Phủ,\r\n                    Phường 25, Quận Bình Thạnh, Thành phố Hồ\r\n                    Chí Minh </li>\r\n                <li><i class=\"fa-solid fa-phone\"></i> 1900 63 64 76</li>\r\n                <li><i class=\"fa-solid fa-envelope\"></i> webshop@baya.vn</li>\r\n            </ul>\r\n        </div>\r\n        <div class=\"footer-column\">\r\n            <h3>VỀ BAYA</h3>\r\n            <ul>\r\n                <li><a href=\"introduce.html\"><i class=\"fa-solid fa-circle icon-small\"></i>Giới thiệu</a></li>\r\n                <li><a href=\"contact.html\"><i class=\"fa-solid fa-circle icon-small\"></i>Liên hệ</a></li>\r\n                <li><a href=\"#\"><i class=\"fa-solid fa-circle icon-small\"></i>Blog</a></li>\r\n                <li><a href=\"#\"><i class=\"fa-solid fa-circle icon-small\"></i>Hệ thống cửa hàng</a></li>\r\n            </ul>\r\n        </div>\r\n        <div class=\"footer-column\">\r\n            <h3>HỖ TRỢ KHÁCH HÀNG</h3>\r\n            <ul>\r\n                <li><a href=\"#\"><i class=\"fa-solid fa-circle icon-small\"></i>Câu hỏi thường gặp</a></li>\r\n                <li><a href=\"#\"><i class=\"fa-solid fa-circle icon-small\"></i>Hướng dẫn đặt hàng</a></li>\r\n                <li><a href=\"#\"><i class=\"fa-solid fa-circle icon-small\"></i>Mua hàng trả góp</a></li>\r\n                <li><a href=\"#\"><i class=\"fa-solid fa-circle icon-small\"></i>Hướng dẫn thanh toán VNPAY-QR</a>\r\n                </li>\r\n            </ul>\r\n        </div>\r\n        <div class=\"footer-column\">\r\n            <h3>CHÍNH SÁCH</h3>\r\n            <ul>\r\n                <li><a href=\"#\"><i class=\"fa-solid fa-circle icon-small \"></i>Chính sách bảo hành</a></li>\r\n                <li><a href=\"#\"><i class=\"fa-solid fa-circle icon-small\"></i>Chi phí vận chuyển</a></li>\r\n                <li><a href=\"#\"><i class=\"fa-solid fa-circle icon-small\"></i>Chính sách đổi trả và hoàn tiền</a>\r\n                </li>\r\n                <li><a href=\"#\"><i class=\"fa-solid fa-circle icon-small\"></i>Chính sách vận chuyển</a></li>\r\n                <li><a href=\"#\"><i class=\"fa-solid fa-circle icon-small\"></i>Các hình thức thanh toán</a></li>\r\n                <li><a href=\"#\"><i class=\"fa-solid fa-circle icon-small\"></i>Chính sách bảo mật thông tin</a>\r\n                </li>\r\n            </ul>\r\n        </div>\r\n    </div>\r\n    <div class=\"footer-bottom\">\r\n        <p>Copyright © 2024 Baya. Powered by Nhóm 1</p>\r\n    </div>\r\n</div>\r\n<div class=\"modal\" id=\"modal\">\r\n    <div class=\"modal_overlay\" onclick=\"closeCategory()\">\r\n\r\n    </div>\r\n    <div class=\"modal_body-category\">\r\n        <div class=\"top_menu\">\r\n            <ul>\r\n                <li>\r\n                    <div class=\"menu_category\" data-category=\"phong-lam-viec\">\r\n                        <p>Phòng làm việc</p>\r\n                        <i class=\"fa-solid fa-chevron-right\"></i>\r\n                    </div>\r\n                </li>\r\n                <li>\r\n                    <div class=\"menu_category\" data-category=\"phong-khach\">\r\n                        <p>Phòng khách</p>\r\n                        <i class=\"fa-solid fa-chevron-right\"></i>\r\n                    </div>\r\n                </li>\r\n                <li>\r\n                    <div class=\"menu_category\" data-category=\"phong-ngu\">\r\n                        <p>Phòng ngủ</p>\r\n                        <i class=\"fa-solid fa-chevron-right\"></i>\r\n                    </div>\r\n                </li>\r\n                <li>\r\n                    <div class=\"menu_category\" data-category=\"tu-bep\">\r\n                        <p>Tủ bếp</p>\r\n                        <i class=\"fa-solid fa-chevron-right\"></i>\r\n                    </div>\r\n                </li>\r\n                <li>\r\n                    <div class=\"menu_category\" data-category=\"phong-an\">\r\n                        <p>Phòng ăn</p>\r\n                        <i class=\"fa-solid fa-chevron-right\"></i>\r\n                    </div>\r\n                </li>\r\n\r\n            </ul>\r\n        </div>\r\n\r\n        <div class=\"sub_category_wrapper\">\r\n            <div class=\"category_list\" id=\"phong-lam-viec\">\r\n                <a class=\"category-item\" href=\"productSearch.html\">\r\n\r\n                    <img\r\n                            src=\"https://product.hstatic.net/200000065946/product/pro_nau_noi_that_moho_ghe_bdc5094c1d0a4520b209c54ea88e10ba_master.jpg\"\r\n                            alt=\"img\">\r\n                    <p>Bàn làm việc</p>\r\n\r\n                </a>\r\n                <a class=\"category-item\" href=\"productSearch.html\">\r\n\r\n                    <img src=\"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQG-buIdH3shs3NaAiqPwff0BSvhRDRVGKfaA&s\"\r\n                         alt=\"img\">\r\n                    <p>Ghế văn phòng</p>\r\n\r\n                </a>\r\n                <a class=\"category-item\" href=\"productSearch.html\">\r\n\r\n                    <img\r\n                            src=\"https://product.hstatic.net/200000065946/product/pro_nau_noi_that_moho_ghe_bdc5094c1d0a4520b209c54ea88e10ba_master.jpg\"\r\n                            alt=\"img\">\r\n                    <p>Tủ-kệ</p>\r\n\r\n                </a>\r\n\r\n\r\n            </div>\r\n            <div class=\"category_list\" id=\"phong-khach\">\r\n                <a class=\"category-item\" href=\"productSearch.html\">\r\n\r\n                    <img src=\"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQG-buIdH3shs3NaAiqPwff0BSvhRDRVGKfaA&s\"\r\n                         alt=\"img\">\r\n                    <p>Ghế Sofa</p>\r\n\r\n                </a>\r\n                <a class=\"category-item\" href=\"productSearch.html\">\r\n\r\n                    <img src=\"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQG-buIdH3shs3NaAiqPwff0BSvhRDRVGKfaA&s\"\r\n                         alt=\"img\">\r\n                    <p>Bàn </p>\r\n\r\n                </a>\r\n            </div>\r\n            <div class=\"category_list\" id=\"phong-ngu\">\r\n\r\n            </div>\r\n            <div class=\"category_list\" id=\"tu-bep\">\r\n\r\n            </div>\r\n            <div class=\"category_list\" id=\"phong-an\">\r\n\r\n            </div>\r\n        </div>\r\n    </div>\r\n</div>\r\n\r\n<script>\r\n    function goToCart() {\r\n        var url = \"form_checkout.html\";\r\n        window.location.href = url;\r\n    }\r\n</script>\r\n</body>\r\n<script src=\"./assets/js/modal.js\"></script>\r\n\r\n</html>
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/src/main/webapp/cart.jsp b/src/main/webapp/cart.jsp
+--- a/src/main/webapp/cart.jsp	(revision 2ba256934a83e3a213dd682047cc270cdcaeba74)
++++ b/src/main/webapp/cart.jsp	(date 1734358524888)
+@@ -9,6 +9,9 @@
+ <%@ taglib prefix = "c" uri = "http://java.sun.com/jsp/jstl/core" %>
+ <%@ taglib prefix = "f" uri = "http://java.sun.com/jsp/jstl/fmt" %>
+ 
++<script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
++
++
+ <!DOCTYPE html>
+ <html lang="en">
+ 
+@@ -28,7 +31,6 @@
+     <link rel="stylesheet" href="./assets/css/layout/breadcrumb.css">
+     <link rel="stylesheet" href="./assets/css/layout/modal.css">
+     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+-    <script src="assets/js/cart.js"></script>
+ 
+ 
+ 
+@@ -58,23 +60,25 @@
+             <div class="row">
+                 <div class="col-md-8">
+                     <h2 class="cart-title">Giỏ hàng của bạn</h2>
+-                    <p class="description-quality">Bạn đang có <strong>${sessionScope.cart.cartSize()} sản phẩm</strong> trong giỏ hàng</p>
++                    <p class="description-quality">Bạn đang có <strong id="cart-size">${sessionScope.cart.cartSize()} sản phẩm</strong> trong giỏ hàng</p>
+                     <c:forEach var="c" items="${sessionScope.cart.getAllCartItems()}">
+ 
+                     <div class="product-item">
+-                        <button class="btn btn-remove">Xóa</button>
++                        <button class="btn btn-remove" onclick="removeCartItem(this,'${c.productId}')">Xóa</button>
+                         <img src="${c.thumbnail}" alt="Product 2">
+                         <div class="product-details">
+                             <h5>${c.name}</h5>
+-                            <div class="product-price">${c.getPriceAfterDiscount() } đ</div>
++                            <div class="product-price"><f:formatNumber value="${c.getPriceAfterDiscount() }" type="number" groupingUsed="true" maxFractionDigits="0" /> đ</div>
+                         </div>
+                         <div class="caculator_total">
+                             <div class="quantity-controls">
+-                                <button onclick="decreaseQuantity()">−</button>
+-                                <span>${c.quantity}</span>
+-                                <button onclick="increaseQuantity()">+</button>
++                                <button onclick="changeQuatityCartItem(this,'${c.productId}',false)">−</button>
++                                <span class="quality-product">${c.quantity}</span>
++                                <button onclick="changeQuatityCartItem(this,'${c.productId}',true)">+</button>
+                             </div>
+-                            <div class="total-price">${c.totalPriceCartItem()} đ</div>
++                            <div class="total-price">
++                                <f:formatNumber value="${c.totalPriceCartItem() ==null ?  0 : c.totalPriceCartItem()}" type="number" groupingUsed="true" maxFractionDigits="0" />
++                                    đ</div>
+                         </div>
+                     </div>
+ 
+@@ -86,7 +90,8 @@
+                     <div class="order-summary">
+                         <h4 class="heading_infor">Thông tin đơn hàng</h4>
+                         <div class="des-total-price">
+-                            <p>Tổng tiền:</p> <span class="total-price-checkout">${sessionScope.cart.totalPriceCart()}</span>
++                            <p>Tổng tiền:</p> <span class="total-price-checkout" id="id-total-price-checkout">
++                            <f:formatNumber value="${sessionScope.cart.totalPriceCart() ==null ? 0 :sessionScope.cart.totalPriceCart()}" type="number" groupingUsed="true" maxFractionDigits="0" /> đ</span>
+                         </div>
+                         <div class="des-tip">
+                             <ul class="list-tip">
+@@ -248,7 +253,7 @@
+ 
+ 
+             </div>
+-            <div class="category_list" id="phong-khach">
++            <div class="category_list" id="phong-khach" >
+                 <a class="category-item" href="productSearch.html">
+ 
+                     <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQG-buIdH3shs3NaAiqPwff0BSvhRDRVGKfaA&s"
+@@ -282,8 +287,60 @@
+         var url = "form_checkout.html";
+         window.location.href = url;
+     }
++
++    function changeQuatityCartItem(button,id ,isIncrement) {
++
++        var quantityElement = $(button).siblings('span.quality-product');
++        var productItem = $(button).closest('.product-item');
++        let currentQuantity = parseInt(quantityElement.text());
++        let newQuantity = (isIncrement) ? ++currentQuantity : --currentQuantity;
++        if (newQuantity <= 0) return;
++
++        fetch('/Baya_Project/cart-handler', {
++            method: 'POST',
++            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
++            body: 'action=change&quatity='+ newQuantity +'&productId='+id
++        })
++            .then(response => {
++                return response.json();
++            })
++            .then(data => {
++                quantityElement.text(newQuantity);
++
++                productItem.find('.total-price').text( new Intl.NumberFormat('vi-VN').format(data.totalPriceCartItem) +" đ")
++
++               document.getElementById('id-total-price-checkout').textContent = new Intl.NumberFormat('vi-VN').format(data.totalPriceCart) +" đ"
++                       // Định dạng tổng tiền của giỏ hàng
++            })
++            .catch(error => console.error('Error:', error));
++    }
++
++
++    function removeCartItem(button,id) {
++        var productItem = $(button).closest('.product-item');
++
++        fetch('/Baya_Project/cart-handler', {
++            method: 'POST',
++            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
++            body: 'action=delete&quatity='+ 0 +'&productId='+id
++        })
++            .then(response => {
++                return response.json();
++            })
++            .then(data => {
++
++                productItem.remove();
++                document.getElementById("cart-size").textContent = data.sizeCart + " sản phẩm";
++                document.getElementById('id-total-price-checkout').textContent = new Intl.NumberFormat('vi-VN').format(data.totalPriceCart) +" đ"
++            })
++            .catch(error => console.error('Error:', error));
++    }
++
++
++
+ </script>
+ </body>
++
+ <script src="./assets/js/modal.js"></script>
+ 
+ </html>
+\ No newline at end of file
+Index: src/main/java/com/baya/baya_project/Model/Cart.java
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.BaseRevisionTextPatchEP
+<+>package com.baya.baya_project.Model;\r\n\r\nimport java.util.*;\r\n\r\npublic class Cart {\r\n\r\n    private Map<String, CartItem> carts;\r\n\r\n    public Cart() {\r\n        carts = new HashMap<>();\r\n    }\r\n\r\n    public void addCartItem(Product p, int quantity) {\r\n        if (carts.containsKey(p.getProductID())) {\r\n            CartItem item = carts.get(p.getProductID());\r\n            item.setQuantity(item.getQuantity() + quantity);\r\n        } else {\r\n            CartItem newItem = new CartItem(p.getProductID(), p.getName(), p.getPrice(),\r\n                    p.getDiscountDefault(), p.getThumbnail(), quantity);\r\n            carts.put(p.getProductID(), newItem);\r\n        }\r\n    }\r\n\r\n    public void updateQuantity(String productId, int quantity) {\r\n        if (carts != null && carts.containsKey(productId)) {\r\n            CartItem item = carts.get(productId);\r\n            item.setQuantity(quantity);\r\n        }\r\n    }\r\n\r\n    public void removeCartItem(String productId) {\r\n        if (carts != null && carts.containsKey(productId)) {\r\n            carts.remove(productId);\r\n        }\r\n    }\r\n\r\n    public int totalPriceCart() {\r\n        return carts.values().stream()\r\n                .mapToInt(CartItem::totalPriceCartItem)\r\n                .sum();\r\n    }\r\n\r\n    public int totalPriceCartAddFee() {\r\n        return totalPriceCart() + 10000;\r\n    }\r\n\r\n    public List<CartItem> getAllCartItems() {\r\n        return new ArrayList<>(carts.values());\r\n    }\r\n\r\n    public int cartSize() {\r\n        return carts.size();\r\n    }\r\n\r\n    public void clearCart() {\r\n        carts.clear();\r\n    }\r\n}
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/src/main/java/com/baya/baya_project/Model/Cart.java b/src/main/java/com/baya/baya_project/Model/Cart.java
+--- a/src/main/java/com/baya/baya_project/Model/Cart.java	(revision 2ba256934a83e3a213dd682047cc270cdcaeba74)
++++ b/src/main/java/com/baya/baya_project/Model/Cart.java	(date 1734358524886)
+@@ -55,4 +55,9 @@
+     public void clearCart() {
+         carts.clear();
+     }
+-}
+\ No newline at end of file
++
++    public Map<String, CartItem> getCarts() {
++        return carts;
++    }
++}
++
+Index: pom.xml
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.BaseRevisionTextPatchEP
+<+><?xml version=\"1.0\" encoding=\"UTF-8\"?>\r\n<project xmlns=\"http://maven.apache.org/POM/4.0.0\"\r\n         xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\r\n         xsi:schemaLocation=\"http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd\">\r\n  <modelVersion>4.0.0</modelVersion>\r\n\r\n  <groupId>com.baya</groupId>\r\n  <artifactId>Baya_Project</artifactId>\r\n  <version>1.0-SNAPSHOT</version>\r\n  <name>Baya_Project</name>\r\n  <packaging>war</packaging>\r\n\r\n  <properties>\r\n    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>\r\n    <maven.compiler.target>21</maven.compiler.target>\r\n    <maven.compiler.source>21</maven.compiler.source>\r\n    <junit.version>5.11.0</junit.version>\r\n  </properties>\r\n\r\n  <dependencies>\r\n      <!-- https://mvnrepository.com/artifact/jakarta.servlet.jsp.jstl/jakarta.servlet.jsp.jstl-api -->\r\n      <dependency>\r\n          <groupId>jakarta.servlet.jsp.jstl</groupId>\r\n          <artifactId>jakarta.servlet.jsp.jstl-api</artifactId>\r\n          <version>3.0.2</version>\r\n      </dependency>\r\n\r\n\r\n      <dependency>\r\n      <groupId>jakarta.servlet</groupId>\r\n      <artifactId>jakarta.servlet-api</artifactId>\r\n      <version>6.1.0</version>\r\n      <scope>provided</scope>\r\n    </dependency>\r\n<dependency>\r\n      <groupId>org.junit.jupiter</groupId>\r\n      <artifactId>junit-jupiter-api</artifactId>\r\n      <version>${junit.version}</version>\r\n      <scope>test</scope>\r\n    </dependency>\r\n      <dependency>\r\n        <groupId>org.junit.jupiter</groupId>\r\n        <artifactId>junit-jupiter-engine</artifactId>\r\n        <version>${junit.version}</version>\r\n        <scope>test</scope>\r\n      </dependency>\r\n      <dependency>\r\n          <groupId>org.jdbi</groupId>\r\n          <artifactId>jdbi3-core</artifactId>\r\n          <version>3.41.3</version>\r\n      </dependency>\r\n      <dependency>\r\n          <groupId>mysql</groupId>\r\n          <artifactId>mysql-connector-java</artifactId>\r\n          <version>8.0.33</version>\r\n      </dependency>\r\n      <dependency>\r\n          <groupId>org.glassfish.web</groupId>\r\n          <artifactId>jakarta.servlet.jsp.jstl</artifactId>\r\n          <version>3.0.1</version>\r\n      </dependency>\r\n\r\n      <!-- https://mvnrepository.com/artifact/javax.servlet/jstl -->\r\n      <dependency>\r\n          <groupId>javax.servlet</groupId>\r\n          <artifactId>jstl</artifactId>\r\n          <version>1.2</version>\r\n      </dependency>\r\n\r\n\r\n  </dependencies>\r\n\r\n  <build>\r\n    <plugins>\r\n<plugin>\r\n        <groupId>org.apache.maven.plugins</groupId>\r\n        <artifactId>maven-war-plugin</artifactId>\r\n        <version>3.4.0</version>\r\n      </plugin>    </plugins>\r\n  </build>\r\n</project>
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/pom.xml b/pom.xml
+--- a/pom.xml	(revision 2ba256934a83e3a213dd682047cc270cdcaeba74)
++++ b/pom.xml	(date 1734358524884)
+@@ -68,6 +68,15 @@
+       </dependency>
+ 
+ 
++
++      <dependency>
++          <groupId>org.json</groupId>
++          <artifactId>json</artifactId>
++          <version>20210307</version>
++      </dependency>
++
++
++
+   </dependencies>
+ 
+   <build>
+Index: src/main/java/com/baya/baya_project/Controller/CartHandlerController.java
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.BaseRevisionTextPatchEP
+<+>package com.baya.baya_project.Controller;\r\n\r\nimport com.baya.baya_project.Dao.ProductDao;\r\nimport com.baya.baya_project.Model.Cart;\r\nimport com.baya.baya_project.Model.Product;\r\nimport jakarta.servlet.*;\r\nimport jakarta.servlet.http.*;\r\nimport jakarta.servlet.annotation.*;\r\n\r\nimport java.io.IOException;\r\n\r\n@WebServlet(name = \"/cart-handler\", value = \"/cart-handler\")\r\npublic class CartHandlerController extends HttpServlet {\r\n\r\n    @Override\r\n    protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {\r\n\r\n\r\n\r\n    }\r\n\r\n    @Override\r\n    protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {\r\n        String action = request.getParameter(\"action\");\r\n        String  id= request.getParameter(\"productId\");\r\n        int quatity = Integer.parseInt(request.getParameter(\"quatity\"));\r\n        System.out.println(\"action: \" + action);\r\n        System.out.println(\"id: \" + id);\r\n\r\n\r\n\r\n        ProductDao productDao = new ProductDao();\r\n        Product p = productDao.selectById(id);\r\n\r\n        HttpSession session = request.getSession();\r\n\r\n\r\n        Cart cart = (Cart) session.getAttribute(\"cart\");\r\n\r\n        if(cart == null) {\r\n            cart = new Cart();\r\n        }\r\n\r\n\r\n        if(p!=null) {\r\n            switch (action){\r\n                case \"add\":\r\n                    cart.addCartItem(p,quatity);\r\n                    break;\r\n                case \"remove\":\r\n                    cart.removeCartItem(id);\r\n                    break;\r\n                case \"update\":\r\n                    cart.updateQuantity(id, quatity);\r\n                    break;\r\n            }\r\n            session.setAttribute(\"cart\", cart);\r\n\r\n            System.out.println(\"cart: \" + cart.cartSize());\r\n\r\n\r\n            response.setContentType(\"application/json\");\r\n            response.setCharacterEncoding(\"UTF-8\");\r\n            response.getWriter().write(\"{\\\"message\\\": \\\"Giỏ hàng đã được cập nhật\\\" }\");\r\n\r\n        }else {\r\n            response.sendError(HttpServletResponse.SC_BAD_REQUEST, \"IdProduct không hợp lệ\");\r\n        }\r\n    }\r\n\r\n\r\n}
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/src/main/java/com/baya/baya_project/Controller/CartHandlerController.java b/src/main/java/com/baya/baya_project/Controller/CartHandlerController.java
+--- a/src/main/java/com/baya/baya_project/Controller/CartHandlerController.java	(revision 2ba256934a83e3a213dd682047cc270cdcaeba74)
++++ b/src/main/java/com/baya/baya_project/Controller/CartHandlerController.java	(date 1734358524885)
+@@ -6,6 +6,7 @@
+ import jakarta.servlet.*;
+ import jakarta.servlet.http.*;
+ import jakarta.servlet.annotation.*;
++import org.json.JSONObject;
+ 
+ import java.io.IOException;
+ 
+@@ -23,7 +24,7 @@
+     protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+         String action = request.getParameter("action");
+         String  id= request.getParameter("productId");
+-        int quatity = Integer.parseInt(request.getParameter("quatity"));
++        int quatity = Integer.parseInt(request.getParameter("quatity")==null ? "0" : request.getParameter("quatity"));
+         System.out.println("action: " + action);
+         System.out.println("id: " + id);
+ 
+@@ -42,26 +43,47 @@
+         }
+ 
+ 
++        JSONObject jsonResponse = new JSONObject();
++
++
+         if(p!=null) {
++            String mess="";
+             switch (action){
+                 case "add":
+                     cart.addCartItem(p,quatity);
++                    mess="Thêm sản phẩm vào giỏ hàng thành công ";
++
+                     break;
+-                case "remove":
++                case "delete":
+                     cart.removeCartItem(id);
++                    mess="Xóa sản phẩm  giỏ hàng thành công ";
++                    jsonResponse.put("sizeCart", cart.cartSize());
+                     break;
+-                case "update":
++                case "change":
+                     cart.updateQuantity(id, quatity);
++                    mess="Cập nhật số lượng sản phẩm trong giỏ hàng thành công ";
++                    jsonResponse.put("totalPriceCartItem", cart.getCarts().get(id).totalPriceCartItem());
++
+                     break;
+             }
++
++
++
++            jsonResponse.put("message", mess);
++            jsonResponse.put("totalPriceCart", cart.totalPriceCart());
++
++
++
++            System.out.println(jsonResponse.toString());
++
+             session.setAttribute("cart", cart);
+ 
+-            System.out.println("cart: " + cart.cartSize());
++
+ 
+ 
+             response.setContentType("application/json");
+             response.setCharacterEncoding("UTF-8");
+-            response.getWriter().write("{\"message\": \"Giỏ hàng đã được cập nhật\" }");
++            response.getWriter().write(jsonResponse.toString());
+ 
+         }else {
+             response.sendError(HttpServletResponse.SC_BAD_REQUEST, "IdProduct không hợp lệ");
+Index: src/main/webapp/assets/js/cart.js
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.BaseRevisionTextPatchEP
+<+>function showFormExport(checkbox) {\r\n    var form = document.getElementById('form-bill-export');\r\n    if (checkbox.checked) {\r\n        form.style.display = 'block'\r\n    } else {\r\n        form.style.display = 'none'\r\n\r\n    }\r\n}\r\n\r\nfunction increaseQuantity() {\r\n    var quality = document.getElementById('quality-product')\r\n    quality.innerText = ++quality.innerText\r\n}\r\n\r\nfunction decreaseQuantity() {\r\n    var quality = document.getElementById('quality-product')\r\n    var i = quality.innerText\r\n    var buttonDes = document.getElementById('btnDes')\r\n    if (i == 1) {\r\n        return;\r\n    }\r\n\r\n    quality.innerText = --i\r\n\r\n\r\n}\r\n
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/src/main/webapp/assets/js/cart.js b/src/main/webapp/assets/js/cart.js
+--- a/src/main/webapp/assets/js/cart.js	(revision 2ba256934a83e3a213dd682047cc270cdcaeba74)
++++ b/src/main/webapp/assets/js/cart.js	(date 1734358524886)
+@@ -8,20 +8,3 @@
+     }
+ }
+ 
+-function increaseQuantity() {
+-    var quality = document.getElementById('quality-product')
+-    quality.innerText = ++quality.innerText
+-}
+-
+-function decreaseQuantity() {
+-    var quality = document.getElementById('quality-product')
+-    var i = quality.innerText
+-    var buttonDes = document.getElementById('btnDes')
+-    if (i == 1) {
+-        return;
+-    }
+-
+-    quality.innerText = --i
+-
+-
+-}
