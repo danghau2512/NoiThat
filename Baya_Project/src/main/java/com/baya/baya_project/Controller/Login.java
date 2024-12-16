@@ -23,11 +23,7 @@ public class Login extends HttpServlet {
     public void doGet(HttpServletRequest request, HttpServletResponse response) throws IOException, ServletException {
 
         HttpSession session = request.getSession();
-        if(session.getAttribute("user") != null) {
-            RequestDispatcher rd = request.getRequestDispatcher("profile.jsp");
-            rd.forward(request, response);
-            return;
-        }
+
         System.out.println("ashvfasgd");
         String email = request.getParameter("email");
         String password = request.getParameter("password");
@@ -46,7 +42,6 @@ public class Login extends HttpServlet {
             session.setAttribute("user", user);
             if (user.getRoleID() == 1) {
                 url = "home";
-
             } else {
                 url = "adminPage.jsp";
 

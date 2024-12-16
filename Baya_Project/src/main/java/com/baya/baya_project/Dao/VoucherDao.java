@@ -19,8 +19,27 @@ public class VoucherDao implements DaoInterface<Voucher> {
         return jdbi.withHandle( handle -> {
            return  handle.createQuery("select * from voucher").mapToBean(Voucher.class).list();
         });
+
     }
 
+    public List<Voucher> selectTop10() {
+        return jdbi.withHandle( handle -> {
+            return  handle.createQuery("select * from voucher LIMIT 10").mapToBean(Voucher.class).list();
+        });
+    }
+
+
+
+    public boolean selectByCodeHasCondition(String code,int totalPrice) {
+        Voucher voucher = jdbi.withHandle( handle -> {
+            return  handle.createQuery("select * from voucher WHERE code=? AND minOrderValue <= ?").
+                    bind(0,code)
+                    .bind(1,totalPrice)
+                    .mapToBean(Voucher.class).findFirst().orElse(null);
+        });
+
+        return voucher != null;
+    }
     @Override
     public Voucher selectById(String id) {
         return null;
@@ -51,5 +70,11 @@ public class VoucherDao implements DaoInterface<Voucher> {
     @Override
     public int delete(String id) {
         return 0;
+    }
+
+    public static void main(String[] args) {
+        System.out.println(new VoucherDao().selectByCodeHasCondition("D2TR",1000));
+        System.out.println(new VoucherDao().selectByCodeHasCondition("D2TR",10005345));
+
     }
 }

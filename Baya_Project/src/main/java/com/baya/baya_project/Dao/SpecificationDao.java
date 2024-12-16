@@ -34,6 +34,11 @@ public class SpecificationDao implements DaoInterface<Specification> {
     }
 
     @Override
+    public Specification selectById(int id) {
+        return null;
+    }
+
+    @Override
     public int insert(Specification specification) {
         return 0;
     }

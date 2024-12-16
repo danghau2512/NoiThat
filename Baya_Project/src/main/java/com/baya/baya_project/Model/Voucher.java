@@ -11,14 +11,14 @@ public class Voucher{
     private int voucherCash;
     private int maximumValue;
 
-    private double minOrderValue;
+    private int minOrderValue;
 
     private String startDate;
     private String endDate;
 
     public Voucher(){}
 
-    public Voucher(int voucherID, String code, String name, String description, int typeID, double voucherPercent, int voucherCash, int maximumValue, double minOrderValue, String startDate, String endDate) {
+    public Voucher(int voucherID, String code, String name, String description, int typeID, double voucherPercent, int voucherCash, int maximumValue, int minOrderValue, String startDate, String endDate) {
         this.voucherID = voucherID;
         this.code = code;
         this.name = name;
@@ -96,13 +96,7 @@ public class Voucher{
         this.maximumValue = maximumValue;
     }
 
-    public double getMinOrderValue() {
-        return minOrderValue;
-    }
 
-    public void setMinOrderValue(double minOrderValue) {
-        this.minOrderValue = minOrderValue;
-    }
 
     public String getStartDate() {
         return startDate;
@@ -118,6 +112,14 @@ public class Voucher{
 
     public void setEndDate(String endDate) {
         this.endDate = endDate;
+    }
+
+    public int getMinOrderValue() {
+        return minOrderValue;
+    }
+
+    public void setMinOrderValue(int minOrderValue) {
+        this.minOrderValue = minOrderValue;
     }
 
     @Override

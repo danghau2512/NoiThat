@@ -18,8 +18,15 @@ public class VoucherService {
         return voucherDao.selectAll();
     }
 
-    public static void main(String[] args) {
-        System.out.println(new VoucherService().getAllVouchers());
+    public List<Voucher> getTop10Vouchers(){
+        return voucherDao.selectTop10();
     }
+
+
+    public boolean isValid(String code,int totalPrice){
+    return voucherDao.selectByCodeHasCondition(code,totalPrice);
+    }
+
+
 
 }

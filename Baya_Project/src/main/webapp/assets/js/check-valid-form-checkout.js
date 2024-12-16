@@ -20,4 +20,8 @@ function checkErrorPhone() {
 
         phone_email.innerHTML = "";
     }
+
+
 }
+
+

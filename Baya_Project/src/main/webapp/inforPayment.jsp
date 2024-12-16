@@ -1,11 +1,10 @@
-<%--
-  Created by IntelliJ IDEA.
-  User: ASUS
-  Date: 12/16/24
-  Time: 7:57 PM
-  To change this template use File | Settings | File Templates.
---%>
+
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
+
+<%@ taglib prefix = "c" uri = "http://java.sun.com/jsp/jstl/core" %>
+<%@ taglib prefix = "f" uri = "http://java.sun.com/jsp/jstl/fmt" %>
+
+
 <!DOCTYPE html>
 <html lang="vi">
 
@@ -14,6 +13,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Baya Checkout</title>
     <link href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
+
     <link rel="stylesheet" href="./assets/css/layout/basic.css">
     <link rel="stylesheet" href="./assets/css/reset/reset.css">
     <link rel="stylesheet" href="./assets/fonts/stylesheet.css">
@@ -178,29 +179,26 @@
                         <label for="discount-code">Mã giảm giá</label>
                         <div class="input-group">
                             <input type="text" class="form-input-item" id="discount-code" placeholder="Mã giảm giá">
-                            <button class="btn-default" type="button">Sử dụng</button>
-                        </div>
-                        <div class="voucher-card">
-                            <img src="./assets/images/favicons/discount.webp" alt="">
-                            <div class="content-voucher">
-                                <p> Mã : <span class="bold">SOFAFT200</span></p>
 
-                                <p>Giảm lên đến 200,000đ </p>
-                                <p>áp dụng cho các sản phẩm thuộc SOFA</p>
-                                <p>HSD :20/11/2024</p>
+                            <span id="status-code" style="color: red;margin-top: 0.7rem;padding-left: 0.2rem">
+                                <c:if test="${requestScope.status!=null}">
+                                ${requestScope.status}
+                                </c:if></span>
+                            <button class="btn-default" type="button" onclick="checkValidCode()">Sử dụng</button>
+                        </div>
+                        <c:forEach var="v" items="${requestScope.vouchers}">
+
+                            <div class="voucher-card">
+                                <img src="./assets/images/favicons/discount.webp" alt="">
+                                <div class="content-voucher">
+                                    <p> Mã : <span class="bold">${v.getCode()}</span></p>
+                                    <p>${v.getDescription()}</p>
+                                    <p>Tối đa : ${v.getMaximumValue()} đ </p>
+
+                                    <p>HSD : ${v.getEndDate()}</p>
+                                </div>
                             </div>
-                        </div>
-
-                        <div class="voucher-card">
-                            <img src="./assets/images/favicons/discount.webp" alt="">
-                            <div class="content-voucher">
-                                <p> Mã : <span class="bold">SOFAFT200</span></p>
-
-                                <p>Giảm lên đến 200,000đ </p>
-                                <p>áp dụng cho các sản phẩm thuộc SOFA</p>
-                                <p>HSD :20/11/2024</p>
-                            </div>
-                        </div>
+                        </c:forEach>
                     </div>
 
 
@@ -413,6 +411,36 @@
 </body>
 <script src="./assets/js/modal.js"></script>
 <script src="./assets/js/check-valid.js"></script>
+<script>
+
+     function checkValidCode(){
+
+
+
+         var discountCode = $('#discount-code').val();
+         var error = $('#status-code');
+
+         if(discountCode=='')
+         {
+             error.text("Vui lòng nhập mã giảm giá");
+             return;
+         }
+
+
+         fetch('/Baya_Project/voucher?code='+discountCode, {
+             method: 'GET',
+             headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+         })
+             .then(response => {
+                 return response.json();
+             })
+             .then(data => {
+                 error.text(data.status);
+             })
+             .catch(error => console.error('Error:', error));
+     }
+</script>
 <script src="./assets/js/check-valid-form-checkout.js"></script>
+
 
 </html>
