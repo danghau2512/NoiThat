@@ -28,7 +28,7 @@ function checkFormSignUp() {
         return
     }
     else {
-        var url = "index.html";
+        var url = "/login.jsp";
         window.location.href = url;
         return
     }

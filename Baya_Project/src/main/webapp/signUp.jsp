@@ -122,16 +122,16 @@
     <form class="block_main">
 
       <p>Họ và tên: *</p>
-      <input type="text" class="bg_form-input" placeholder="Nhập họ và tên" id="fullName">
+      <input type="text" class="bg_form-input" placeholder="Nhập họ và tên" id="fullName" name="fullName">
 
       <p>Số điện thoại:</p>
-      <input type="number" class="bg_form-input" placeholder="Nhập số điện thoại" id="phoneNumber">
+      <input type="number" class="bg_form-input" placeholder="Nhập số điện thoại" id="phoneNumber" name="phoneNumber">
       <p>Email: </p>
-      <input type="email" class="bg_form-input" placeholder="Nhập email" id="email">
+      <input type="email" class="bg_form-input" placeholder="Nhập email" id="email" name="email">
       <p>Mật khẩu:</p>
-      <input type="password" class="bg_form-input" placeholder="Nhập mật khẩu" id="password">
+      <input type="password" class="bg_form-input" placeholder="Nhập mật khẩu" id="password" name="password">
       <p>Nhập lại mật khẩu:</p>
-      <input type="password" class="bg_form-input" placeholder="Nhập lại mật khẩu" id="passwordC">
+      <input type="password" class="bg_form-input" placeholder="Nhập lại mật khẩu" id="passwordC" name="passwordC">
 
 
 
@@ -254,6 +254,8 @@
 </script>
 
 </body>
+
+<script src="./assets/js/formCheckSignUp.js"></script>
 <script src="./assets/js/modal.js"></script>
 
 </html>
