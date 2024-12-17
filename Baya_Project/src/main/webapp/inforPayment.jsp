@@ -32,74 +32,9 @@
 
 <body>
 
-<div class="header">
-    <div class="header_main">
+<jsp:include page="SharedViews/header.jsp" />
 
 
-        <div class="header_logo">
-            <a href="index.html"><img src="./assets/images/logo/logo-final (3) (1).png" alt="logo"> </a>
-        </div>
-        <div href="" class="header_item item_category " onclick="openCategory()">
-
-            <div class="item_box ">
-                <i class="fa-solid fa-bars"></i>
-            </div>
-            <div class="item_content">
-                <p>Danh mục</p>
-            </div>
-
-        </div>
-
-        <div class="header_search">
-            <button type="submit" class="search_box search_box_color">
-                <i class="fa-solid fa-magnifying-glass"></i>
-
-            </button>
-
-            <input type="text" class="search_input " placeholder="Bạn tìm gì...">
-
-
-        </div>
-
-        <!-- item header -->
-
-        <a href="cart.html" class="header_item">
-            <div class="item_box ">
-                <i class="fa-solid fa-cart-shopping"></i>
-            </div>
-            <div class="item_content">
-                <p>Giỏ hàng</p>
-            </div>
-        </a>
-
-        <a href="login.html" class="header_item">
-
-            <div class="item_box ">
-                <i class="fa-regular fa-user color-while"></i>
-            </div>
-            <div class="item_content">
-                <p>Đăng nhập</p>
-            </div>
-
-        </a>
-        <a href="storeAddress.html" class="header_address ">
-            <div class="address_alpha">
-                <div class="item_box ">
-                    <i class="fa-solid fa-location-dot"></i>
-                </div>
-                <div class="item_content">
-                    <p>Tp. Hồ Chí Minh</p>
-                </div>
-            </div>
-
-            <div class="item_box address_beta ">
-                <i class="fa-solid fa-angle-right"></i>
-            </div>
-        </a>
-
-
-    </div>
-</div>
 <div class="body_home">
     <div class="main_container">
 
@@ -158,22 +93,18 @@
 
                 <div class="col-md-5 order-summary">
                     <h4 class="bold">Giỏ hàng</h4>
-                    <div class="product-item">
+                    <c:forEach var="c" items="${sessionScope.cart.getAllCartItems()}">
+                        <div class="product-item">
 
-                        <img src="./assets/images/product/bawl.jpg" alt="Product Image">
-                        <span class="des-name">Bát ăn cơm gốm sứ ANNE màu ngẫu nhiên H5.7xD11.3</span>
+                            <img src="${c.thumbnail}" alt="Product Image">
+                            <span class="des-name">${c.name}</span>
 
-                        <span class="price">351,000₫</span>
-                        <p class="quality">2</p>
+                            <span class="price"> <f:formatNumber value="${c.getPriceAfterDiscount()}" type="number" groupingUsed="true" maxFractionDigits="0" /> đ</span>
+                            <p class="quality">${c.quantity}</p>
 
-                    </div>
-                    <div class="product-item">
+                        </div>
+                    </c:forEach>
 
-                        <img src="./assets/images/product/sofa.jpg" alt="Product Image">
-                        <span class="des-name">Sofa ANNE màu ngẫu nhiên H2.5xD9.5</span>
-                        <span class="price">24,000₫</span>
-                        <p class="quality">5</p>
-                    </div>
 
                     <div class="discount">
                         <label for="discount-code">Mã giảm giá</label>
@@ -207,17 +138,33 @@
                     <div class="summary">
                         <div class="summary-price">
                             <span>Tạm tính</span>
-                            <span>375,000₫</span>
+                            <span>
+                                <f:formatNumber value="${sessionScope.cart.totalPriceCartItemInCart()}" type="number" groupingUsed="true" maxFractionDigits="0" /> đ
+                                </span>
                         </div>
                         <div class="summary-ship">
                             <span>Phí vận chuyển</span>
-                            <span>10,000₫</span>
+
+                            <span>
+                              <f:formatNumber value="${sessionScope.cart.getFee()}" type="number" groupingUsed="true" maxFractionDigits="0" /> đ
+                            </span>
+                        </div>
+
+                        <div class="summary-ship">
+                            <span >Giảm giá</span>
+                            <span id="discount-value">
+                               <f:formatNumber value="${sessionScope.cart.discount}" type="number" groupingUsed="true" maxFractionDigits="0" /> đ
+                            </span>
                         </div>
                         <div class="summary-total">
                             <span>Tổng cộng</span>
-                            <span class="price-detail"> 385,000₫</span>
+                            <span class="price-detail">
+                            <f:formatNumber value="${sessionScope.cart.totalPriceCart()}" type="number" groupingUsed="true" maxFractionDigits="0" /> đ
+                            </span>
                         </div>
-                    </div>
+
+
+
                 </div>
 
 
@@ -398,7 +345,7 @@
         </div>
     </div>
 </div>
-
+</div>
 <script src="assets/js/cart.js"></script>
 
 <script>
@@ -419,6 +366,9 @@
 
          var discountCode = $('#discount-code').val();
          var error = $('#status-code');
+         var discountValue = $('#discount-value');
+         var priceTotal = $('.price-detail');
+
 
          if(discountCode=='')
          {
@@ -436,6 +386,12 @@
              })
              .then(data => {
                  error.text(data.status);
+                 discountValue.text(
+                     new Intl.NumberFormat('vi-VN').format(data.discount) +" đ");
+                 priceTotal.text(
+                     new Intl.NumberFormat('vi-VN').format(data.totalPrice) +" đ");
+
+
              })
              .catch(error => console.error('Error:', error));
      }

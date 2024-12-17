@@ -7,7 +7,7 @@ public class Voucher{
     private String name;
     private String description;
     private int typeID;
-    private double voucherPercent;
+    private int voucherPercent;
     private int voucherCash;
     private int maximumValue;
 
@@ -18,7 +18,7 @@ public class Voucher{
 
     public Voucher(){}
 
-    public Voucher(int voucherID, String code, String name, String description, int typeID, double voucherPercent, int voucherCash, int maximumValue, int minOrderValue, String startDate, String endDate) {
+    public Voucher(int voucherID, String code, String name, String description, int typeID, int voucherPercent, int voucherCash, int maximumValue, int minOrderValue, String startDate, String endDate) {
         this.voucherID = voucherID;
         this.code = code;
         this.name = name;
@@ -72,11 +72,11 @@ public class Voucher{
         this.typeID = typeID;
     }
 
-    public double getVoucherPercent() {
+    public int getVoucherPercent() {
         return voucherPercent;
     }
 
-    public void setVoucherPercent(double voucherPercent) {
+    public void setVoucherPercent(int voucherPercent) {
         this.voucherPercent = voucherPercent;
     }
 

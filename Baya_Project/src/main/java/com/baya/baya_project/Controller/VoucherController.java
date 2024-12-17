@@ -1,8 +1,5 @@
 package com.baya.baya_project.Controller;
 
-import com.baya.baya_project.Dao.ProductDao;
-import com.baya.baya_project.Dao.SpecificationDao;
-import com.baya.baya_project.Dao.SubImageDao;
 import com.baya.baya_project.Model.*;
 import com.baya.baya_project.service.VoucherService;
 import jakarta.servlet.*;
@@ -11,7 +8,6 @@ import jakarta.servlet.annotation.*;
 import org.json.JSONObject;
 
 import java.io.IOException;
-import java.util.List;
 
 @WebServlet(name = "Voucher", value = "/voucher")
 public class VoucherController extends HttpServlet {
@@ -33,10 +29,20 @@ public class VoucherController extends HttpServlet {
         JSONObject jsonResponse = new JSONObject();
 
 
-        boolean isValid = voucherService.isValid(code, cart.totalPriceCart());
+        Voucher voucher = voucherService.searchVoucher(code, cart.totalPriceCartItemInCart());
 
-        String status= !isValid ? "Mã không tồn tại hoặc không thể áp dụng" :"Áp dụng voucher  "+code+" thành công";
+        String status= voucher == null ? "Mã không tồn tại hoặc không thể áp dụng" :"Áp dụng voucher  "+code+" thành công";
+        if(voucher!=null) {
+            cart.setDiscount(voucher);
+            jsonResponse.put("discount", cart.getDiscount());
+
+        }else{
+            jsonResponse.put("discount",0);
+        }
+
         jsonResponse.put("status", status);
+        jsonResponse.put("totalPrice", cart.totalPriceCart());
+
 
         response.setContentType("application/json");
         response.setCharacterEncoding("UTF-8");

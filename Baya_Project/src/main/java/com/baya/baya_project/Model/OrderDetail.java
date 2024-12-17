@@ -4,12 +4,20 @@ public class OrderDetail {
 
     private int orderId;
     private String productId;
+    String name;
+    int price;
+    int discountDefault;
+    String thumbnail;
     private int quantity;
     private int totalPrice;
 
-    // Constructor
-    public OrderDetail(String productId, int quantity, int totalPrice) {
+    public OrderDetail(int orderId, String productId, String name, int price, int discountDefault, String thumbnail, int quantity, int totalPrice) {
+        this.orderId = orderId;
         this.productId = productId;
+        this.name = name;
+        this.price = price;
+        this.discountDefault = discountDefault;
+        this.thumbnail = thumbnail;
         this.quantity = quantity;
         this.totalPrice = totalPrice;
     }
@@ -17,10 +25,6 @@ public class OrderDetail {
     public OrderDetail() {
 
     }
-
-
-
-
 
     public int getOrderId() {
         return orderId;
@@ -38,6 +42,38 @@ public class OrderDetail {
         this.productId = productId;
     }
 
+    public String getName() {
+        return name;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public int getPrice() {
+        return price;
+    }
+
+    public void setPrice(int price) {
+        this.price = price;
+    }
+
+    public int getDiscountDefault() {
+        return discountDefault;
+    }
+
+    public void setDiscountDefault(int discountDefault) {
+        this.discountDefault = discountDefault;
+    }
+
+    public String getThumbnail() {
+        return thumbnail;
+    }
+
+    public void setThumbnail(String thumbnail) {
+        this.thumbnail = thumbnail;
+    }
+
     public int getQuantity() {
         return quantity;
     }
@@ -53,6 +89,4 @@ public class OrderDetail {
     public void setTotalPrice(int totalPrice) {
         this.totalPrice = totalPrice;
     }
-
-
 }

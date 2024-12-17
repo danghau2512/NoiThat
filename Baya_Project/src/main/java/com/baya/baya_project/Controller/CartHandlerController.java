@@ -73,15 +73,10 @@ public class CartHandlerController extends HttpServlet {
             jsonResponse.put("message", mess);
             System.out.println(mess);
 
-            jsonResponse.put("totalPriceCart", cart.totalPriceCart());
+            jsonResponse.put("totalPriceCart", cart.totalPriceCartItemInCart());
 
             System.out.println(jsonResponse.toString());
-
             session.setAttribute("cart", cart);
-
-
-
-
             response.setContentType("application/json");
             response.setCharacterEncoding("UTF-8");
             response.getWriter().write(jsonResponse.toString());

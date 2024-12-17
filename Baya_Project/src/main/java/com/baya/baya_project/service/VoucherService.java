@@ -23,7 +23,7 @@ public class VoucherService {
     }
 
 
-    public boolean isValid(String code,int totalPrice){
+    public Voucher searchVoucher(String code, int totalPrice){
     return voucherDao.selectByCodeHasCondition(code,totalPrice);
     }
 

@@ -26,6 +26,7 @@ public class OrderRowMapper implements RowMapper<Order> {
         order.setTotalPrice(rs.getInt("totalPrice"));
         order.setCreateAt(rs.getDate("createAt"));
         order.setDeliveredDate(rs.getDate("deliveredDate"));
+        order.setNote(rs.getString("note"));
 
         List<OrderDetail> items = new ArrayList<>();
         do {
@@ -34,6 +35,10 @@ public class OrderRowMapper implements RowMapper<Order> {
             item.setProductId(rs.getString("productID"));
             item.setQuantity(rs.getInt("quantity"));
             item.setTotalPrice(rs.getInt("totalPrice"));
+            item.setName(rs.getString("name"));
+            item.setPrice(rs.getInt("price"));
+            item.setThumbnail(rs.getString("thumbnail"));
+            item.setDiscountDefault(rs.getInt("discountDefault"));
             items.add(item);
         } while (rs.next());
 

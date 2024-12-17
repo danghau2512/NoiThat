@@ -30,7 +30,7 @@ public class VoucherDao implements DaoInterface<Voucher> {
 
 
 
-    public boolean selectByCodeHasCondition(String code,int totalPrice) {
+    public Voucher selectByCodeHasCondition(String code,int totalPrice) {
         Voucher voucher = jdbi.withHandle( handle -> {
             return  handle.createQuery("select * from voucher WHERE code=? AND minOrderValue <= ?").
                     bind(0,code)
@@ -38,7 +38,7 @@ public class VoucherDao implements DaoInterface<Voucher> {
                     .mapToBean(Voucher.class).findFirst().orElse(null);
         });
 
-        return voucher != null;
+        return voucher;
     }
     @Override
     public Voucher selectById(String id) {

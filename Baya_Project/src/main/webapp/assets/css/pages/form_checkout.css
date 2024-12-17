@@ -46,7 +46,6 @@
 .input-group {
     display: flex;
     flex-direction: column;
-    margin-top: 1rem;
 }
 
 .form-input-item {
@@ -278,3 +277,4 @@ select {
     color: chocolate;
     font-size: 1.5rem;
 }
+
