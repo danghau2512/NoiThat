@@ -41,6 +41,9 @@
       <li class="list-group-item"><strong>Địa chỉ giao hàng:</strong> ${sessionScope.address}</li>
       <li class="list-group-item"><strong>Ngày tạo đơn:</strong> ${sessionScope.date}
       </li>
+
+      <li class="list-group-item"><strong>Ghi chú:</strong> ${sessionScope.note}
+      </li>
     </ul>
   </div>
 

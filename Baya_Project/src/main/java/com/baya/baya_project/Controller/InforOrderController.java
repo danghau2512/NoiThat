@@ -4,6 +4,7 @@ import com.baya.baya_project.Dao.ProductDao;
 import com.baya.baya_project.Dao.SpecificationDao;
 import com.baya.baya_project.Dao.SubImageDao;
 import com.baya.baya_project.Model.*;
+import com.baya.baya_project.service.MailService;
 import com.baya.baya_project.service.OrderService;
 import com.baya.baya_project.service.VoucherService;
 import jakarta.servlet.*;
@@ -22,18 +23,6 @@ public class InforOrderController extends HttpServlet {
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 
         HttpSession session = request.getSession(true);
-
-
-
-
-
-        String name = session.getAttribute("name").toString();
-        String email = session.getAttribute("email").toString();
-        String phone = session.getAttribute("phone").toString();
-        String address = session.getAttribute("address").toString();
-
-        String note = session.getAttribute("note").toString();
-
         session.removeAttribute("method");
         session.removeAttribute("date");
         session.removeAttribute("phone");

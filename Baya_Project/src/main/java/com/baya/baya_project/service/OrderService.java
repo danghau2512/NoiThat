@@ -19,7 +19,7 @@ public class OrderService {
         orderDao = new OrderDao();
     }
 
-    public int insertOrder(User user, Cart cart, String name, String email, String phone, String address, String note, String method) {
+    public Order insertOrder(User user, Cart cart, String name, String email, String phone, String address, String note, String method) {
         Order order = new Order();
         order.setUserId(user.getUserID());
         order.setFullname(name);
@@ -36,12 +36,15 @@ public class OrderService {
 
         order.setDeliveredDate(null);
         order.setTotalPrice(cart.totalPriceCart());
+        order.setFee(cart.getFee());
+        order.setDiscount(cart.getDiscount());
         List<OrderDetail> details = new ArrayList<>();
 
         cart.getAllCartItems().forEach(item ->{
             details.add(new OrderDetail(0,item.getProductId(),item.getName(), item.getPrice(), item.getDiscountDefault(), item.getThumbnail(), item.getQuantity(),item.totalPriceCartItem()));
                 });
         order.setItems(details);
-        return orderDao.insert(order);
+        int rs = orderDao.insert(order);
+        return rs>0?order:null;
     }
 }

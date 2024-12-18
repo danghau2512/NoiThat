@@ -4,6 +4,7 @@ import com.baya.baya_project.Dao.ProductDao;
 import com.baya.baya_project.Dao.SpecificationDao;
 import com.baya.baya_project.Dao.SubImageDao;
 import com.baya.baya_project.Model.*;
+import com.baya.baya_project.service.MailService;
 import com.baya.baya_project.service.OrderService;
 import com.baya.baya_project.service.VoucherService;
 import jakarta.servlet.*;
@@ -11,6 +12,7 @@ import jakarta.servlet.http.*;
 import jakarta.servlet.annotation.*;
 
 import java.io.IOException;
+import java.text.SimpleDateFormat;
 import java.time.LocalDate;
 import java.time.ZoneId;
 import java.util.Date;
@@ -26,7 +28,9 @@ public class MethodPaymentController extends HttpServlet {
         session.setAttribute("method", method);
 
         Date date = Date.from(LocalDate.now().atStartOfDay(ZoneId.systemDefault()).toInstant());
-        session.setAttribute("date", date);
+        SimpleDateFormat dateFormat = new SimpleDateFormat("dd/MM/yyyy HH:mm:ss");
+
+        session.setAttribute("date", dateFormat.format(date));
 
 
         String name = session.getAttribute("name").toString();
@@ -40,10 +44,11 @@ public class MethodPaymentController extends HttpServlet {
 
 
         OrderService service = new OrderService();
-         int status =service.insertOrder((User) session.getAttribute("user"), (Cart)session.getAttribute("cart"),name,email,phone,address,note,method);
-         if(status>0){
-
+         Order order =service.insertOrder((User) session.getAttribute("user"), (Cart)session.getAttribute("cart"),name,email,phone,address,note,method);
+         if(order!=null){
              response.sendRedirect("inforOrder.jsp");
+             MailService mailService = new MailService();
+             mailService.sendMailTo(email,"Thông tin đơn hàng",order);
          }
 
 

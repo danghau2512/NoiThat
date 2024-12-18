@@ -23,6 +23,8 @@ public class Order {
     private Date deliveredDate;
     private List<OrderDetail> items;
     String note;
+    int fee;
+    int discount;
 
     public Order(int orderId, int userId, String fullname, String email, int phoneNumber, String address, int paymentID, String paymentName, String orderStatusName, int orderStatusID, int totalPrice, Date createAt, Date deliveredDate, List<OrderDetail> items, String note) {
         this.orderId = orderId;
@@ -40,6 +42,27 @@ public class Order {
         this.deliveredDate = deliveredDate;
         this.items = items;
         this.note = note;
+    }
+
+
+    public Order(int orderId, int userId, String fullname, String email, int phoneNumber, String address, int paymentID, String paymentName, String orderStatusName, int orderStatusID, int totalPrice, Date createAt, Date deliveredDate, List<OrderDetail> items, String note, int fee, int discount) {
+        this.orderId = orderId;
+        this.userId = userId;
+        this.fullname = fullname;
+        this.email = email;
+        this.phoneNumber = phoneNumber;
+        this.address = address;
+        this.paymentID = paymentID;
+        this.paymentName = paymentName;
+        this.orderStatusName = orderStatusName;
+        this.orderStatusID = orderStatusID;
+        this.totalPrice = totalPrice;
+        this.createAt = createAt;
+        this.deliveredDate = deliveredDate;
+        this.items = items;
+        this.note = note;
+        this.fee = fee;
+        this.discount = discount;
     }
 
     public Order() {
@@ -164,5 +187,21 @@ public class Order {
 
     public void setOrderStatusID(int orderStatusID) {
         this.orderStatusID = orderStatusID;
+    }
+
+    public int getDiscount() {
+        return discount;
+    }
+
+    public int getFee() {
+        return fee;
+    }
+
+    public void setDiscount(int discount) {
+        this.discount = discount;
+    }
+
+    public void setFee(int fee) {
+        this.fee = fee;
     }
 }
