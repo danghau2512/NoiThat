@@ -2,12 +2,12 @@ package com.baya.baya_project.Model;
 
 public class CartItem {
 
-     String productId;
-     String name;
-     int price;
-     int discountDefault;
-     String thumbnail;
-     int quantity;
+    String productId;
+    String name;
+    int price;
+    int discountDefault;
+    String thumbnail;
+    int quantity;
 
     public CartItem(String productId, String name, int price, int discountDefault, String thumbnail, int quantity) {
         this.productId = productId;
@@ -25,7 +25,7 @@ public class CartItem {
 
 
     public int getPriceAfterDiscount() {
-        return(int) ( price - (price * discountDefault/100.0f));
+        return (int) (price - (price * discountDefault / 100.0f));
     }
 
     public String getProductId() {

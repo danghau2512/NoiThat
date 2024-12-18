@@ -6,8 +6,8 @@
   To change this template use File | Settings | File Templates.
 --%>
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
-<%@ taglib prefix = "c" uri = "http://java.sun.com/jsp/jstl/core" %>
-<%@ taglib prefix = "f" uri = "http://java.sun.com/jsp/jstl/fmt" %>
+<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+<%@ taglib prefix="f" uri="http://java.sun.com/jsp/jstl/fmt" %>
 
 <script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
 
@@ -33,12 +33,11 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
 
 
-
 </head>
 
 <body>
 
-<jsp:include page="SharedViews/header.jsp" />
+<jsp:include page="SharedViews/header.jsp"/>
 
 
 <div class="cotainerPage">
@@ -51,7 +50,7 @@
                     <li><a href="">Trang chủ </a></li>
 
                     <li>/</li>
-                    <li> <a href="">Giỏ hàng</a> </li>
+                    <li><a href="">Giỏ hàng</a></li>
                 </ul>
             </div>
         </nav>
@@ -60,29 +59,37 @@
             <div class="row">
                 <div class="col-md-8">
                     <h2 class="cart-title">Giỏ hàng của bạn</h2>
-                    <p class="description-quality">Bạn đang có <strong id="cart-size">${sessionScope.cart.cartSize()} sản phẩm</strong> trong giỏ hàng</p>
+                    <p class="description-quality">Bạn đang có <strong id="cart-size">${sessionScope.cart.cartSize()}
+                        sản phẩm</strong> trong giỏ hàng</p>
                     <c:forEach var="c" items="${sessionScope.cart.getAllCartItems()}">
 
-                    <div class="product-item">
-                        <button class="btn btn-remove" onclick="removeCartItem(this,'${c.productId}')">Xóa</button>
-                        <img src="${c.thumbnail}" alt="Product 2">
-                        <div class="product-details">
-                            <h5>${c.name}</h5>
-                            <div class="product-price"><f:formatNumber value="${c.getPriceAfterDiscount() }" type="number" groupingUsed="true" maxFractionDigits="0" /> đ</div>
-                        </div>
-                        <div class="caculator_total">
-                            <div class="quantity-controls">
-                                <button onclick="changeQuatityCartItem(this,'${c.productId}',false)">−</button>
-                                <span class="quality-product">${c.quantity}</span>
-                                <button onclick="changeQuatityCartItem(this,'${c.productId}',true)">+</button>
+                        <div class="product-item">
+                            <button class="btn btn-remove" onclick="removeCartItem(this,'${c.productId}')">Xóa</button>
+                            <img src="${c.thumbnail}" alt="Product 2">
+                            <div class="product-details">
+                                <h5>${c.name}</h5>
+                                <div class="product-price">
+                                    <f:formatNumber value="${c.getPriceAfterDiscount() }"
+                                                                           type="number" groupingUsed="true"
+                                                                           maxFractionDigits="0"/> đ
+                                </div>
                             </div>
-                            <div class="total-price">
-                                <f:formatNumber value="${c.totalPriceCartItem() ==null ?  0 : c.totalPriceCartItem()}" type="number" groupingUsed="true" maxFractionDigits="0" />
-                                    đ</div>
+                            <div class="caculator_total">
+                                <div class="quantity-controls">
+                                    <button onclick="changeQuatityCartItem(this,'${c.productId}',false)">−</button>
+                                    <span class="quality-product">${c.quantity}</span>
+                                    <button onclick="changeQuatityCartItem(this,'${c.productId}',true)">+</button>
+                                </div>
+                                <div class="total-price">
+                                    <f:formatNumber
+                                            value="${c.totalPriceCartItem() ==null ?  0 : c.totalPriceCartItem()}"
+                                            type="number" groupingUsed="true" maxFractionDigits="0"/>
+                                    đ
+                                </div>
+                            </div>
                         </div>
-                    </div>
 
-                </c:forEach>
+                    </c:forEach>
 
                 </div>
 
@@ -91,7 +98,9 @@
                         <h4 class="heading_infor">Thông tin đơn hàng</h4>
                         <div class="des-total-price">
                             <p>Tổng tiền:</p> <span class="total-price-checkout" id="id-total-price-checkout">
-                            <f:formatNumber value="${sessionScope.cart.totalPriceCart() ==null ? 0 :sessionScope.cart.totalPriceCart()}" type="number" groupingUsed="true" maxFractionDigits="0" /> đ</span>
+                            <f:formatNumber
+                                    value="${sessionScope.cart.totalPriceCart() ==null ? 0 :sessionScope.cart.totalPriceCart()}"
+                                    type="number" groupingUsed="true" maxFractionDigits="0"/> đ</span>
                         </div>
                         <div class="des-tip">
                             <ul class="list-tip">
@@ -142,7 +151,8 @@
                     Điện Biên
                     Phủ,
                     Phường 25, Quận Bình Thạnh, Thành phố Hồ
-                    Chí Minh </li>
+                    Chí Minh
+                </li>
                 <li><i class="fa-solid fa-phone"></i> 1900 63 64 76</li>
                 <li><i class="fa-solid fa-envelope"></i> webshop@baya.vn</li>
             </ul>
@@ -253,7 +263,7 @@
 
 
             </div>
-            <div class="category_list" id="phong-khach" >
+            <div class="category_list" id="phong-khach">
                 <a class="category-item" href="productSearch.html">
 
                     <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQG-buIdH3shs3NaAiqPwff0BSvhRDRVGKfaA&s"
@@ -284,11 +294,11 @@
 
 <script>
     function goToCart() {
-        var url = "form_checkout.html";
+        var url = "infor-payment";
         window.location.href = url;
     }
 
-    function changeQuatityCartItem(button,id ,isIncrement) {
+    function changeQuatityCartItem(button, id, isIncrement) {
 
         var quantityElement = $(button).siblings('span.quality-product');
         var productItem = $(button).closest('.product-item');
@@ -298,8 +308,8 @@
 
         fetch('/Baya_Project/cart-handler', {
             method: 'POST',
-            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-            body: 'action=change&quatity='+ newQuantity +'&productId='+id
+            headers: {'Content-Type': 'application/x-www-form-urlencoded'},
+            body: 'action=change&quatity=' + newQuantity + '&productId=' + id
         })
             .then(response => {
                 return response.json();
@@ -307,22 +317,22 @@
             .then(data => {
                 quantityElement.text(newQuantity);
 
-                productItem.find('.total-price').text( new Intl.NumberFormat('vi-VN').format(data.totalPriceCartItem) +" đ")
+                productItem.find('.total-price').text(new Intl.NumberFormat('vi-VN').format(data.totalPriceCartItem) + " đ")
 
-               document.getElementById('id-total-price-checkout').textContent = new Intl.NumberFormat('vi-VN').format(data.totalPriceCart) +" đ"
-                       // Định dạng tổng tiền của giỏ hàng
+                document.getElementById('id-total-price-checkout').textContent = new Intl.NumberFormat('vi-VN').format(data.totalPriceCart) + " đ"
+                // Định dạng tổng tiền của giỏ hàng
             })
             .catch(error => console.error('Error:', error));
     }
 
 
-    function removeCartItem(button,id) {
+    function removeCartItem(button, id) {
         var productItem = $(button).closest('.product-item');
 
         fetch('/Baya_Project/cart-handler', {
             method: 'POST',
-            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-            body: 'action=delete&quatity='+ 0 +'&productId='+id
+            headers: {'Content-Type': 'application/x-www-form-urlencoded'},
+            body: 'action=delete&quatity=' + 0 + '&productId=' + id
         })
             .then(response => {
                 return response.json();
@@ -331,11 +341,10 @@
 
                 productItem.remove();
                 document.getElementById("cart-size").textContent = data.sizeCart + " sản phẩm";
-                document.getElementById('id-total-price-checkout').textContent = new Intl.NumberFormat('vi-VN').format(data.totalPriceCart) +" đ"
+                document.getElementById('id-total-price-checkout').textContent = new Intl.NumberFormat('vi-VN').format(data.totalPriceCart) + " đ"
             })
             .catch(error => console.error('Error:', error));
     }
-
 
 
 </script>

@@ -1,18 +1,24 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
-  <component name="ArtifactsWorkspaceSettings">
-    <artifacts-to-build>
-      <artifact name="Baya_Project:war" />
-    </artifacts-to-build>
-  </component>
   <component name="AutoImportSettings">
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
+
+    <list default="true" id="d674e8cb-1e9d-4280-a14e-57d872419143" name="Changes" comment="">
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/pom.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/baya/baya_project/Controller/InforOrderController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/baya/baya_project/Controller/InforOrderController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/baya/baya_project/Controller/MethodPaymentController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/baya/baya_project/Controller/MethodPaymentController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/baya/baya_project/Model/Order.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/baya/baya_project/Model/Order.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/baya/baya_project/service/OrderService.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/baya/baya_project/service/OrderService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/webapp/inforOrder.jsp" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/inforOrder.jsp" afterDir="false" />
+
     <list default="true" id="f7bb98f3-81af-4a15-b382-653b110f749f" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/misc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/webapp/adminPage.jsp" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/adminPage.jsp" afterDir="false" />
+
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -22,6 +28,8 @@
   <component name="FileTemplateManagerImpl">
     <option name="RECENT_TEMPLATES">
       <list>
+        <option value="Jsp File" />
+        <option value="CSS File" />
         <option value="JavaScript File" />
         <option value="Jsp File" />
         <option value="new servlet" />
@@ -51,6 +59,7 @@
     <option name="FILTER_DEBUG" value="true" />
     <option name="CUSTOM_FILTER" />
   </component>
+
   <component name="MavenImportPreferences">
     <option name="generalSettings">
       <MavenGeneralSettings>
@@ -59,14 +68,50 @@
     </option>
   </component>
   <component name="ProjectColorInfo">{
-  &quot;customColor&quot;: &quot;&quot;,
-  &quot;associatedIndex&quot;: 8
+  &quot;associatedIndex&quot;: 5
 }</component>
+  <component name="ProjectId" id="2qIYKDylh6hUwhI8DBER9QuoQ4C" />
+  <component name="ProjectLevelVcsManager">
+    <ConfirmationsSetting value="1" id="Add" />
+  </component>
+
   <component name="ProjectId" id="2q6kdTD8PaNE7HNOe883gYLttKl" />
+
   <component name="ProjectViewState">
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
+
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;Application.OrderDao.executor&quot;: &quot;Run&quot;,
+    &quot;Application.VoucherDao.executor&quot;: &quot;Run&quot;,
+    &quot;Application.VoucherService.executor&quot;: &quot;Run&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;Smart Tomcat.tomcat2.executor&quot;: &quot;Run&quot;,
+    &quot;Smart Tomcat.tomcatphuc.executor&quot;: &quot;Run&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;22130217CK&quot;,
+    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
+    &quot;list.type.of.created.stylesheet&quot;: &quot;CSS&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;preferences.pluginManager&quot;,
+    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
+  }
+}</component>
+  <component name="RecentsManager">
+    <key name="CreateClassDialog.RecentsKey">
+      <recent name="com.baya.baya_project.Model" />
+    </key>
+  </component>
+  <component name="RunManager" selected="Smart Tomcat.tomcat2">
+    <configuration name="OrderDao" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
+      <option name="MAIN_CLASS_NAME" value="com.baya.baya_project.Dao.OrderDao" />
+
   <component name="PropertiesComponent"><![CDATA[{
   "keyToString": {
     "Application.CategoryDao.executor": "Run",
@@ -142,6 +187,9 @@
         <option name="Make" enabled="true" />
       </method>
     </configuration>
+    <configuration name="VoucherDao" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
+      <option name="MAIN_CLASS_NAME" value="com.baya.baya_project.Dao.VoucherDao" />
+
     <configuration name="User" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
       <option name="MAIN_CLASS_NAME" value="com.baya.baya_project.Model.User" />
       <module name="Baya_Project" />
@@ -155,12 +203,17 @@
         <option name="Make" enabled="true" />
       </method>
     </configuration>
+
+    <configuration name="VoucherService" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
+      <option name="MAIN_CLASS_NAME" value="com.baya.baya_project.service.VoucherService" />
+
     <configuration name="UserDAO" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
       <option name="MAIN_CLASS_NAME" value="com.baya.baya_project.Dao.UserDAO" />
+
       <module name="Baya_Project" />
       <extension name="coverage">
         <pattern>
-          <option name="PATTERN" value="com.baya.baya_project.Dao.*" />
+          <option name="PATTERN" value="com.baya.baya_project.service.*" />
           <option name="ENABLED" value="true" />
         </pattern>
       </extension>
@@ -168,6 +221,9 @@
         <option name="Make" enabled="true" />
       </method>
     </configuration>
+
+    <configuration name="tomcat2" type="com.poratu.idea.plugins.tomcat">
+
     <configuration name="Tomcat 9.0.65" type="#com.intellij.j2ee.web.tomcat.TomcatRunConfigurationFactory" factoryName="Local" APPLICATION_SERVER_NAME="Tomcat 9.0.65" ALTERNATIVE_JRE_ENABLED="false" nameIsGenerated="true">
       <option name="UPDATING_POLICY" value="restart-server" />
       <deployment>
@@ -256,17 +312,50 @@
       </method>
     </configuration>
     <configuration name="Unnamed" type="com.poratu.idea.plugins.tomcat" nameIsGenerated="true">
+
       <predefined_log_file enabled="true" id="Tomcat Localhost Log" />
       <predefined_log_file enabled="true" id="Tomcat Access Log" />
       <predefined_log_file id="Tomcat Catalina Log" />
       <predefined_log_file id="Tomcat Manager Log" />
       <predefined_log_file id="Tomcat Host Manager Log" />
+
+      <option name="catalinaBase" value="C:\Users\ASUS\.SmartTomcat\Baya_Project\Baya_Project" />
+      <option name="contextPath" value="/Baya_Project" />
+
       <option name="catalinaBase" value="C:\Users\PHAMTAI\.SmartTomcat\Baya_Project\Baya_Project" />
       <option name="contextPath" value="/Baya_Project/" />
+
       <option name="docBase" value="$PROJECT_DIR$/src/main/webapp" />
       <option name="extraClassPath" value="" />
       <option name="tomcatInfo">
         <TomcatInfo>
+
+          <option name="name" value="Apache Tomcat/10.1.17" />
+          <option name="path" value="D:/apache" />
+          <option name="version" value="10.1.17.0" />
+        </TomcatInfo>
+      </option>
+      <option name="vmOptions" value="" />
+      <module name="Baya_Project" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="tomcatphuc" type="com.poratu.idea.plugins.tomcat">
+      <predefined_log_file enabled="true" id="Tomcat Localhost Log" />
+      <predefined_log_file enabled="true" id="Tomcat Access Log" />
+      <predefined_log_file id="Tomcat Catalina Log" />
+      <predefined_log_file id="Tomcat Manager Log" />
+      <predefined_log_file id="Tomcat Host Manager Log" />
+      <option name="catalinaBase" value="C:\Users\ASUS\.SmartTomcat\Baya_Project\Baya_Project" />
+      <option name="contextPath" value="/Baya_Project" />
+      <option name="docBase" value="$PROJECT_DIR$/src/main/webapp" />
+      <option name="extraClassPath" value="" />
+      <option name="tomcatInfo">
+        <TomcatInfo>
+          <option name="name" value="Apache Tomcat/10.1.17" />
+          <option name="path" value="D:/apache" />
+          <option name="version" value="10.1.17.0" />
           <option name="name" value="Apache Tomcat/10.1.34" />
           <option name="path" value="$PROJECT_DIR$/../../../Tomcat11/apache-tomcat-10.1.34" />
           <option name="version" value="10.1.34.0" />
@@ -279,6 +368,19 @@
       </method>
     </configuration>
     <list>
+
+      <item itemvalue="Application.OrderDao" />
+      <item itemvalue="Application.VoucherDao" />
+      <item itemvalue="Application.VoucherService" />
+      <item itemvalue="Smart Tomcat.tomcatphuc" />
+      <item itemvalue="Smart Tomcat.tomcat2" />
+    </list>
+    <recent_temporary>
+      <list>
+        <item itemvalue="Application.OrderDao" />
+        <item itemvalue="Application.VoucherDao" />
+        <item itemvalue="Application.VoucherService" />
+
       <item itemvalue="Application.User" />
       <item itemvalue="Application.UserDAO" />
       <item itemvalue="Application.CategoryDao" />
@@ -293,6 +395,7 @@
         <item itemvalue="Application.CategoryDao" />
         <item itemvalue="Application.ProductDao" />
         <item itemvalue="Application.Product" />
+
       </list>
     </recent_temporary>
   </component>
@@ -307,10 +410,16 @@
   <component name="SpellCheckerSettings" RuntimeDictionaries="0" Folders="0" CustomDictionaries="0" DefaultDictionary="application-level" UseSingleDictionary="true" transferred="true" />
   <component name="TaskManager">
     <task active="true" id="Default" summary="Default task">
-      <changelist id="f7bb98f3-81af-4a15-b382-653b110f749f" name="Changes" comment="" />
-      <created>1733990502773</created>
+      <changelist id="d674e8cb-1e9d-4280-a14e-57d872419143" name="Changes" comment="" />
+      <created>1734351508415</created>
       <option name="number" value="Default" />
       <option name="presentableId" value="Default" />
+      <updated>1734351508415</updated>
+      <workItem from="1734351510984" duration="8364000" />
+      <workItem from="1734364973433" duration="2066000" />
+      <workItem from="1734449211338" duration="5942000" />
+      <workItem from="1734485683735" duration="12385000" />
+      <workItem from="1734501464159" duration="3773000" />
       <updated>1733990502773</updated>
       <workItem from="1733990503956" duration="57000" />
       <workItem from="1734012264130" duration="7474000" />
@@ -336,6 +445,8 @@
   <component name="TypeScriptGeneratedFilesManager">
     <option name="version" value="3" />
   </component>
+
+
   <component name="Vcs.Log.Tabs.Properties">
     <option name="TAB_STATES">
       <map>
@@ -358,4 +469,5 @@
       </breakpoints>
     </breakpoint-manager>
   </component>
+
 </project>

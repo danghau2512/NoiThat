@@ -38,7 +38,7 @@ public class JDBIConnector {
 
     public static void main(String[] args) {
         Jdbi jdbi = getJdbi();
-        List<User> list  = jdbi.withHandle(ha ->{
+        List<User> list = jdbi.withHandle(ha -> {
             return ha.createQuery("SELECT userID, fullName, email, password, phoneNumber, roleID, createAt " +
                     "FROM users").mapToBean(User.class).list();
         });

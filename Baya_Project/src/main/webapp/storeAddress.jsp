@@ -33,14 +33,14 @@
 </head>
 
 <body>
-<jsp:include page="SharedViews/header.jsp" />
+<jsp:include page="SharedViews/header.jsp"/>
 <div class="body_home">
     <div class="main_container">
 
 
         <div class="breadcrumb">
             <ul>
-                <li> <a href="">Trang chủ</a> </li>
+                <li><a href="">Trang chủ</a></li>
                 <li>/</li>
                 <li><a href="">Hệ thống siêu thị</a></li>
             </ul>
@@ -74,7 +74,6 @@
                         khách hàng hoàn hảo.</p>
 
                 </div>
-
 
 
             </div>
@@ -135,7 +134,8 @@
                     Điện Biên
                     Phủ,
                     Phường 25, Quận Bình Thạnh, Thành phố Hồ
-                    Chí Minh </li>
+                    Chí Minh
+                </li>
                 <li><i class="fa-solid fa-phone"></i> 1900 63 64 76</li>
                 <li><i class="fa-solid fa-envelope"></i> webshop@baya.vn</li>
             </ul>

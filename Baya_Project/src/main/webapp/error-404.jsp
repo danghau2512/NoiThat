@@ -22,7 +22,6 @@
 <body>
 
 
-
 <div class="error-body">
     <div class="error_alpha">
         <img src="assets/images/error/error-404.png" alt="404 error image">
