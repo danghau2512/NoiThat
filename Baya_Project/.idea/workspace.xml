@@ -5,10 +5,7 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="d674e8cb-1e9d-4280-a14e-57d872419143" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/baya/baya_project/Controller/MethodPaymentController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/baya/baya_project/Controller/MethodPaymentController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/baya/baya_project/service/OrderService.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/baya/baya_project/service/OrderService.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/webapp/cart.jsp" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/cart.jsp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/webapp/inforOrder.jsp" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/inforOrder.jsp" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -18,9 +15,9 @@
   <component name="FileTemplateManagerImpl">
     <option name="RECENT_TEMPLATES">
       <list>
-        <option value="Class" />
         <option value="Jsp File" />
         <option value="CSS File" />
+        <option value="Class" />
       </list>
     </option>
   </component>
@@ -200,7 +197,7 @@
       <workItem from="1734351510984" duration="8364000" />
       <workItem from="1734364973433" duration="2066000" />
       <workItem from="1734449211338" duration="5942000" />
-      <workItem from="1734485683735" duration="11689000" />
+      <workItem from="1734485683735" duration="12161000" />
     </task>
     <servers />
   </component>

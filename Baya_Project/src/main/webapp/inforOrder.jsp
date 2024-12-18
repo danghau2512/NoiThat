@@ -25,7 +25,7 @@
 
 
   <div class="back-home">
-    <a href="home" class="btn btn-light">
+    <a href="infor-order" class="btn btn-light">
       <i class="bi bi-house-door"></i> Quay về trang chính
     </a>
   </div>
