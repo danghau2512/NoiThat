@@ -71,6 +71,7 @@ public class ProductDao implements DaoInterface<Product> {
     }
 
 
+
     @Override
     public int insert(Product product) {
         return 0;

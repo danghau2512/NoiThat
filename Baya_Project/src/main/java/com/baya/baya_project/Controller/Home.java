@@ -9,7 +9,7 @@ import jakarta.servlet.annotation.*;
 import java.io.IOException;
 import java.util.List;
 
-@WebServlet(name = "home", value = "/home")
+@WebServlet("")
 public class Home extends HttpServlet {
 
     @Override

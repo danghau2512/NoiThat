@@ -140,8 +140,6 @@
 
 
 </div>
-
-
 <div class="modal" id="modal">
     <div class="modal_overlay" onclick="closeCategory()">
 
