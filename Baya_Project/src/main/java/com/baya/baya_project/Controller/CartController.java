@@ -17,12 +17,12 @@ public class CartController extends HttpServlet {
         HttpSession session = request.getSession(true);
         Cart cart = (Cart) session.getAttribute("cart");
 
-        if(cart == null) {
+        if (cart == null) {
             cart = new Cart();
             session.setAttribute("cart", cart);
         }
 
-        response.sendRedirect(getServletContext().getContextPath()+"/cart.jsp");
+        response.sendRedirect(getServletContext().getContextPath() + "/cart.jsp");
     }
 
     @Override

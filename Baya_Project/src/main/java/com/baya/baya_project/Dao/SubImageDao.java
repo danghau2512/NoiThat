@@ -6,10 +6,12 @@ import org.jdbi.v3.core.Jdbi;
 
 import java.util.List;
 
-public class SubImageDao  implements DaoInterface<SubImageDao>{
+public class SubImageDao implements DaoInterface<SubImageDao> {
     Jdbi jdbi;
+
     public SubImageDao() {
-        jdbi = jdbi = JDBIConnector.getJdbi();;
+        jdbi = jdbi = JDBIConnector.getJdbi();
+        ;
     }
 
     @Override
@@ -29,13 +31,14 @@ public class SubImageDao  implements DaoInterface<SubImageDao>{
 
 
     public List<SubImage> selectByProductID(String idProduct) {
-        return jdbi.withHandle(ha ->{
+        return jdbi.withHandle(ha -> {
             return ha.createQuery("SELECT subImagesID,  image,  createDate,  productID\n" +
                     "FROM subimages\n" +
                     "WHERE productID = ?"
             ).bind(0, idProduct).mapToBean(SubImage.class).list();
         });
     }
+
     @Override
     public int insert(SubImageDao subImageDao) {
         return 0;

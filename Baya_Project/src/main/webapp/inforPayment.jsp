@@ -1,8 +1,7 @@
-
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
 
-<%@ taglib prefix = "c" uri = "http://java.sun.com/jsp/jstl/core" %>
-<%@ taglib prefix = "f" uri = "http://java.sun.com/jsp/jstl/fmt" %>
+<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+<%@ taglib prefix="f" uri="http://java.sun.com/jsp/jstl/fmt" %>
 
 
 <!DOCTYPE html>
@@ -32,7 +31,7 @@
 
 <body>
 
-<jsp:include page="SharedViews/header.jsp" />
+<jsp:include page="SharedViews/header.jsp"/>
 
 
 <div class="body_home">
@@ -40,7 +39,7 @@
 
         <div class="breadcrumb">
             <ul>
-                <li> <a href="">Giỏ hàng</a> </li>
+                <li><a href="">Giỏ hàng</a></li>
                 <li>/</li>
                 <li><a href="">Thông tin giao hàng </a></li>
             </ul>
@@ -52,41 +51,48 @@
                 <div class="col-md-7 form-infor-checkout">
                     <h4 class="infor-delivery-label">Thông tin giao hàng</h4>
 
-                    <form>
+                    <form id="form-infor" method="post" action="method-payment">
                         <div class="input-group">
                             <label for="fullname">Họ và tên</label>
-                            <input type="text" class="form-input-item" id="fullname" placeholder="Họ và tên"
+                            <input type="text" name="name" class="form-input-item" id="fullname" placeholder="Họ và tên"
                                    required>
                         </div>
                         <div class="row">
                             <div class="input-group col-md-6">
                                 <label for="email">Email</label>
-                                <input type="email" class="form-input-item" id="email" placeholder="Email" required
+                                <input type="email" name="email" class="form-input-item" id="email" placeholder="Email"
+                                       required
                                        onkeyup="checkErrorEmail()">
                                 <span id="error_email"></span>
                             </div>
                             <div class="input-group col-md-6">
                                 <label for="phone">Số điện thoại</label>
-                                <input type="number" class="form-input-item" id="phone" placeholder="Số điện thoại"
+                                <input type="number" name="phone" class="form-input-item" id="phone"
+                                       placeholder="Số điện thoại"
                                        onkeyup="checkErrorPhone()" required>
                                 <span id="error_phone"></span>
                             </div>
                         </div>
                         <div class="input-group">
                             <label for="address">Địa chỉ</label>
-                            <input type="text" class="form-input-item" id="address" placeholder="Địa chỉ" required>
+                            <input type="text" name="address" class="form-input-item" id="address" placeholder="Địa chỉ"
+                                   required>
+
+                            <span id="error_address"></span>
+
                         </div>
 
                         <div class=" note">
                             <label for="content-notes" class="bold">Ghi chú đơn hàng</label>
                             <textarea class="form-control" id="content-notes" rows="5"
-                                      placeholder="Ghi chú đơn hàng..."></textarea>
+                                      name="note-content" placeholder="Ghi chú đơn hàng..."></textarea>
                         </div>
 
 
-                        <button type="submit" class="btn-default" onclick="goToMethodPayment()">Tiếp tục đến
+                        <button type="button" class="btn-default" onclick="goToMethodPayment()">Tiếp tục đến
                             phương
-                            thức thanh toán</button>
+                            thức thanh toán
+                        </button>
                     </form>
                 </div>
 
@@ -99,7 +105,8 @@
                             <img src="${c.thumbnail}" alt="Product Image">
                             <span class="des-name">${c.name}</span>
 
-                            <span class="price"> <f:formatNumber value="${c.getPriceAfterDiscount()}" type="number" groupingUsed="true" maxFractionDigits="0" /> đ</span>
+                            <span class="price"> <f:formatNumber value="${c.getPriceAfterDiscount()}" type="number"
+                                                                 groupingUsed="true" maxFractionDigits="0"/> đ</span>
                             <p class="quality">${c.quantity}</p>
 
                         </div>
@@ -113,7 +120,7 @@
 
                             <span id="status-code" style="color: red;margin-top: 0.7rem;padding-left: 0.2rem">
                                 <c:if test="${requestScope.status!=null}">
-                                ${requestScope.status}
+                                    ${requestScope.status}
                                 </c:if></span>
                             <button class="btn-default" type="button" onclick="checkValidCode()">Sử dụng</button>
                         </div>
@@ -133,270 +140,324 @@
                     </div>
 
 
-
-
                     <div class="summary">
                         <div class="summary-price">
                             <span>Tạm tính</span>
                             <span>
-                                <f:formatNumber value="${sessionScope.cart.totalPriceCartItemInCart()}" type="number" groupingUsed="true" maxFractionDigits="0" /> đ
+                                <f:formatNumber value="${sessionScope.cart.totalPriceCartItemInCart()}" type="number"
+                                                groupingUsed="true" maxFractionDigits="0"/> đ
                                 </span>
                         </div>
                         <div class="summary-ship">
                             <span>Phí vận chuyển</span>
 
                             <span>
-                              <f:formatNumber value="${sessionScope.cart.getFee()}" type="number" groupingUsed="true" maxFractionDigits="0" /> đ
+                              <f:formatNumber value="${sessionScope.cart.getFee()}" type="number" groupingUsed="true"
+                                              maxFractionDigits="0"/> đ
                             </span>
                         </div>
 
                         <div class="summary-ship">
-                            <span >Giảm giá</span>
+                            <span>Giảm giá</span>
                             <span id="discount-value">
-                               <f:formatNumber value="${sessionScope.cart.discount}" type="number" groupingUsed="true" maxFractionDigits="0" /> đ
+                               <f:formatNumber value="${sessionScope.cart.discount}" type="number" groupingUsed="true"
+                                               maxFractionDigits="0"/> đ
                             </span>
                         </div>
                         <div class="summary-total">
                             <span>Tổng cộng</span>
                             <span class="price-detail">
-                            <f:formatNumber value="${sessionScope.cart.totalPriceCart()}" type="number" groupingUsed="true" maxFractionDigits="0" /> đ
+                            <f:formatNumber value="${sessionScope.cart.totalPriceCart()}" type="number"
+                                            groupingUsed="true" maxFractionDigits="0"/> đ
                             </span>
                         </div>
 
 
+                    </div>
+
 
                 </div>
-
+                <!-- footer  -->
 
             </div>
-            <!-- footer  -->
+        </div>
+
+
+    </div>
+    <div class="footer">
+        <div class="footer-top">
+            <div class="newsletter">
+                <p>Đăng ký nhận tin</p>
+                <div class="newsletter-input">
+                    <input type="email" placeholder="Nhập email của bạn">
+                    <button>ĐĂNG KÝ</button>
+                </div>
+            </div>
+            <div class="social">
+                <p>Kết nối với chúng tôi</p>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+                <hr>
+            </div>
+        </div>
+        <div class="footer-content">
+            <div class="footer-column">
+                <h3>CÔNG TY NỘI THẤT BAYA</h3>
+                <ul>
+
+                    <li>Thương hiệu nội thất và trang trí hàng đầu Việt Nam, góp phần xây dựng thêm nhiều tổ ấm mỗi
+                        ngày.
+                    </li>
+                    <li><i class="fa-solid fa-location-dot"></i> Tầng 08, Tòa nhà Pearl Plaza, Số 561A
+                        Điện Biên
+                        Phủ,
+                        Phường 25, Quận Bình Thạnh, Thành phố Hồ
+                        Chí Minh
+                    </li>
+                    <li><i class="fa-solid fa-phone"></i> 1900 63 64 76</li>
+                    <li><i class="fa-solid fa-envelope"></i> webshop@baya.vn</li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>VỀ BAYA</h3>
+                <ul>
+                    <li><a href="#"><i class="fa-solid fa-circle icon-small"></i>Giới thiệu</a></li>
+                    <li><a href="#"><i class="fa-solid fa-circle icon-small"></i>Liên hệ</a></li>
+                    <li><a href="#"><i class="fa-solid fa-circle icon-small"></i>Blog</a></li>
+                    <li><a href="#"><i class="fa-solid fa-circle icon-small"></i>Hệ thống cửa hàng</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>HỖ TRỢ KHÁCH HÀNG</h3>
+                <ul>
+                    <li><a href="#"><i class="fa-solid fa-circle icon-small"></i>Câu hỏi thường gặp</a></li>
+                    <li><a href="#"><i class="fa-solid fa-circle icon-small"></i>Hướng dẫn đặt hàng</a></li>
+                    <li><a href="#"><i class="fa-solid fa-circle icon-small"></i>Mua hàng trả góp</a></li>
+                    <li><a href="#"><i class="fa-solid fa-circle icon-small"></i>Hướng dẫn thanh toán VNPAY-QR</a>
+                    </li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>CHÍNH SÁCH</h3>
+                <ul>
+                    <li><a href="#"><i class="fa-solid fa-circle icon-small "></i>Chính sách bảo hành</a></li>
+                    <li><a href="#"><i class="fa-solid fa-circle icon-small"></i>Chi phí vận chuyển</a></li>
+                    <li><a href="#"><i class="fa-solid fa-circle icon-small"></i>Chính sách đổi trả và hoàn tiền</a>
+                    </li>
+                    <li><a href="#"><i class="fa-solid fa-circle icon-small"></i>Chính sách vận chuyển</a></li>
+                    <li><a href="#"><i class="fa-solid fa-circle icon-small"></i>Các hình thức thanh toán</a></li>
+                    <li><a href="#"><i class="fa-solid fa-circle icon-small"></i>Chính sách bảo mật thông tin</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>Copyright © 2024 Baya. Powered by Nhóm 1</p>
+        </div>
+
+
+    </div>
+    <div class="modal" id="modal">
+        <div class="modal_overlay" onclick="closeCategory()">
 
         </div>
+        <div class="modal_body-category">
+            <div class="top_menu">
+                <ul>
+                    <li>
+                        <div class="menu_category" data-category="phong-lam-viec">
+                            <p>Phòng làm việc</p>
+                            <i class="fa-solid fa-chevron-right"></i>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="menu_category" data-category="phong-khach">
+                            <p>Phòng khách</p>
+                            <i class="fa-solid fa-chevron-right"></i>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="menu_category" data-category="phong-ngu">
+                            <p>Phòng ngủ</p>
+                            <i class="fa-solid fa-chevron-right"></i>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="menu_category" data-category="tu-bep">
+                            <p>Tủ bếp</p>
+                            <i class="fa-solid fa-chevron-right"></i>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="menu_category" data-category="phong-an">
+                            <p>Phòng ăn</p>
+                            <i class="fa-solid fa-chevron-right"></i>
+                        </div>
+                    </li>
+
+                </ul>
+            </div>
+
+            <div class="sub_category_wrapper">
+                <div class="category_list" id="phong-lam-viec">
+                    <a class="category-item" href="productSearch.html">
+
+                        <img src="https://product.hstatic.net/200000065946/product/pro_nau_noi_that_moho_ghe_bdc5094c1d0a4520b209c54ea88e10ba_master.jpg"
+                             alt="img">
+                        <p>Bàn làm việc</p>
+
+                    </a>
+                    <a class="category-item" href="productSearch.html">
+
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQG-buIdH3shs3NaAiqPwff0BSvhRDRVGKfaA&s"
+                             alt="img">
+                        <p>Ghế văn phòng</p>
+
+                    </a>
+                    <a class="category-item" href="productSearch.html">
+
+                        <img src="https://product.hstatic.net/200000065946/product/pro_nau_noi_that_moho_ghe_bdc5094c1d0a4520b209c54ea88e10ba_master.jpg"
+                             alt="img">
+                        <p>Tủ-kệ</p>
+
+                    </a>
+
+
+                </div>
+                <div class="category_list" id="phong-khach">
+                    <a class="category-item" href="productSearch.html">
+
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQG-buIdH3shs3NaAiqPwff0BSvhRDRVGKfaA&s"
+                             alt="img">
+                        <p>Ghế Sofa</p>
+
+                    </a>
+                    <a class="category-item" href="productSearch.html">
+
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQG-buIdH3shs3NaAiqPwff0BSvhRDRVGKfaA&s"
+                             alt="img">
+                        <p>Bàn </p>
+
+                    </a>
+                </div>
+                <div class="category_list" id="phong-ngu">
+
+                </div>
+                <div class="category_list" id="tu-bep">
+
+                </div>
+                <div class="category_list" id="phong-an">
+
+                </div>
+            </div>
+        </div>
     </div>
-
-
 </div>
-<div class="footer">
-    <div class="footer-top">
-        <div class="newsletter">
-            <p>Đăng ký nhận tin</p>
-            <div class="newsletter-input">
-                <input type="email" placeholder="Nhập email của bạn">
-                <button>ĐĂNG KÝ</button>
-            </div>
-        </div>
-        <div class="social">
-            <p>Kết nối với chúng tôi</p>
-            <div class="social-icons">
-                <a href="#"><i class="fab fa-facebook-f"></i></a>
-                <a href="#"><i class="fab fa-youtube"></i></a>
-            </div>
-            <hr>
-        </div>
-    </div>
-    <div class="footer-content">
-        <div class="footer-column">
-            <h3>CÔNG TY NỘI THẤT BAYA</h3>
-            <ul>
-
-                <li>Thương hiệu nội thất và trang trí hàng đầu Việt Nam, góp phần xây dựng thêm nhiều tổ ấm mỗi
-                    ngày.
-                </li>
-                <li><i class="fa-solid fa-location-dot"></i> Tầng 08, Tòa nhà Pearl Plaza, Số 561A
-                    Điện Biên
-                    Phủ,
-                    Phường 25, Quận Bình Thạnh, Thành phố Hồ
-                    Chí Minh </li>
-                <li><i class="fa-solid fa-phone"></i> 1900 63 64 76</li>
-                <li><i class="fa-solid fa-envelope"></i> webshop@baya.vn</li>
-            </ul>
-        </div>
-        <div class="footer-column">
-            <h3>VỀ BAYA</h3>
-            <ul>
-                <li><a href="#"><i class="fa-solid fa-circle icon-small"></i>Giới thiệu</a></li>
-                <li><a href="#"><i class="fa-solid fa-circle icon-small"></i>Liên hệ</a></li>
-                <li><a href="#"><i class="fa-solid fa-circle icon-small"></i>Blog</a></li>
-                <li><a href="#"><i class="fa-solid fa-circle icon-small"></i>Hệ thống cửa hàng</a></li>
-            </ul>
-        </div>
-        <div class="footer-column">
-            <h3>HỖ TRỢ KHÁCH HÀNG</h3>
-            <ul>
-                <li><a href="#"><i class="fa-solid fa-circle icon-small"></i>Câu hỏi thường gặp</a></li>
-                <li><a href="#"><i class="fa-solid fa-circle icon-small"></i>Hướng dẫn đặt hàng</a></li>
-                <li><a href="#"><i class="fa-solid fa-circle icon-small"></i>Mua hàng trả góp</a></li>
-                <li><a href="#"><i class="fa-solid fa-circle icon-small"></i>Hướng dẫn thanh toán VNPAY-QR</a>
-                </li>
-            </ul>
-        </div>
-        <div class="footer-column">
-            <h3>CHÍNH SÁCH</h3>
-            <ul>
-                <li><a href="#"><i class="fa-solid fa-circle icon-small "></i>Chính sách bảo hành</a></li>
-                <li><a href="#"><i class="fa-solid fa-circle icon-small"></i>Chi phí vận chuyển</a></li>
-                <li><a href="#"><i class="fa-solid fa-circle icon-small"></i>Chính sách đổi trả và hoàn tiền</a>
-                </li>
-                <li><a href="#"><i class="fa-solid fa-circle icon-small"></i>Chính sách vận chuyển</a></li>
-                <li><a href="#"><i class="fa-solid fa-circle icon-small"></i>Các hình thức thanh toán</a></li>
-                <li><a href="#"><i class="fa-solid fa-circle icon-small"></i>Chính sách bảo mật thông tin</a>
-                </li>
-            </ul>
-        </div>
-    </div>
-    <div class="footer-bottom">
-        <p>Copyright © 2024 Baya. Powered by Nhóm 1</p>
-    </div>
 
 
-</div>
-<div class="modal" id="modal">
-    <div class="modal_overlay" onclick="closeCategory()">
-
-    </div>
-    <div class="modal_body-category">
-        <div class="top_menu">
-            <ul>
-                <li>
-                    <div class="menu_category" data-category="phong-lam-viec">
-                        <p>Phòng làm việc</p>
-                        <i class="fa-solid fa-chevron-right"></i>
-                    </div>
-                </li>
-                <li>
-                    <div class="menu_category" data-category="phong-khach">
-                        <p>Phòng khách</p>
-                        <i class="fa-solid fa-chevron-right"></i>
-                    </div>
-                </li>
-                <li>
-                    <div class="menu_category" data-category="phong-ngu">
-                        <p>Phòng ngủ</p>
-                        <i class="fa-solid fa-chevron-right"></i>
-                    </div>
-                </li>
-                <li>
-                    <div class="menu_category" data-category="tu-bep">
-                        <p>Tủ bếp</p>
-                        <i class="fa-solid fa-chevron-right"></i>
-                    </div>
-                </li>
-                <li>
-                    <div class="menu_category" data-category="phong-an">
-                        <p>Phòng ăn</p>
-                        <i class="fa-solid fa-chevron-right"></i>
-                    </div>
-                </li>
-
-            </ul>
-        </div>
-
-        <div class="sub_category_wrapper">
-            <div class="category_list" id="phong-lam-viec">
-                <a class="category-item" href="productSearch.html">
-
-                    <img src="https://product.hstatic.net/200000065946/product/pro_nau_noi_that_moho_ghe_bdc5094c1d0a4520b209c54ea88e10ba_master.jpg"
-                         alt="img">
-                    <p>Bàn làm việc</p>
-
-                </a>
-                <a class="category-item" href="productSearch.html">
-
-                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQG-buIdH3shs3NaAiqPwff0BSvhRDRVGKfaA&s"
-                         alt="img">
-                    <p>Ghế văn phòng</p>
-
-                </a>
-                <a class="category-item" href="productSearch.html">
-
-                    <img src="https://product.hstatic.net/200000065946/product/pro_nau_noi_that_moho_ghe_bdc5094c1d0a4520b209c54ea88e10ba_master.jpg"
-                         alt="img">
-                    <p>Tủ-kệ</p>
-
-                </a>
-
-
-            </div>
-            <div class="category_list" id="phong-khach">
-                <a class="category-item" href="productSearch.html">
-
-                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQG-buIdH3shs3NaAiqPwff0BSvhRDRVGKfaA&s"
-                         alt="img">
-                    <p>Ghế Sofa</p>
-
-                </a>
-                <a class="category-item" href="productSearch.html">
-
-                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQG-buIdH3shs3NaAiqPwff0BSvhRDRVGKfaA&s"
-                         alt="img">
-                    <p>Bàn </p>
-
-                </a>
-            </div>
-            <div class="category_list" id="phong-ngu">
-
-            </div>
-            <div class="category_list" id="tu-bep">
-
-            </div>
-            <div class="category_list" id="phong-an">
-
-            </div>
-        </div>
-    </div>
-</div>
-</div>
-<script src="assets/js/cart.js"></script>
-
-<script>
-
-    function goToMethodPayment() {
-        var url = "method_payment.html";
-        window.location.href = url;
-    }
-</script>
 </body>
+
+
+<script src="./assets/js/check-valid-form-checkout.js"></script>
 <script src="./assets/js/modal.js"></script>
 <script src="./assets/js/check-valid.js"></script>
+
 <script>
 
-     function checkValidCode(){
+    function checkValidCode() {
 
 
-
-         var discountCode = $('#discount-code').val();
-         var error = $('#status-code');
-         var discountValue = $('#discount-value');
-         var priceTotal = $('.price-detail');
-
-
-         if(discountCode=='')
-         {
-             error.text("Vui lòng nhập mã giảm giá");
-             return;
-         }
+        var discountCode = $('#discount-code').val();
+        var error = $('#status-code');
+        var discountValue = $('#discount-value');
+        var priceTotal = $('.price-detail');
 
 
-         fetch('/Baya_Project/voucher?code='+discountCode, {
-             method: 'GET',
-             headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-         })
-             .then(response => {
-                 return response.json();
-             })
-             .then(data => {
-                 error.text(data.status);
-                 discountValue.text(
-                     new Intl.NumberFormat('vi-VN').format(data.discount) +" đ");
-                 priceTotal.text(
-                     new Intl.NumberFormat('vi-VN').format(data.totalPrice) +" đ");
+        if (discountCode == '') {
+            error.text("Vui lòng nhập mã giảm giá");
+            return;
+        }
 
 
-             })
-             .catch(error => console.error('Error:', error));
-     }
+        fetch('/Baya_Project/voucher?code=' + discountCode, {
+            method: 'GET',
+            headers: {'Content-Type': 'application/x-www-form-urlencoded'},
+        })
+            .then(response => {
+                return response.json();
+            })
+            .then(data => {
+                error.text(data.status);
+                discountValue.text(
+                    new Intl.NumberFormat('vi-VN').format(data.discount) + " đ");
+                priceTotal.text(
+                    new Intl.NumberFormat('vi-VN').format(data.totalPrice) + " đ");
+
+
+            })
+            .catch(error => console.error('Error:', error));
+
+    }
+
+    function isValidTelephone(telephone){
+        return telephone.length>=8
+    }
+
+
+    function checkErrorEmail() {
+        var email = document.getElementById("email");
+        var error_email = document.getElementById("error_email");
+        if (!email.checkValidity()) {
+
+            error_email.innerHTML = `<p style="color:red;margin-top :0.5rem"> Nhập đúng định dạng email </p>`;
+            return false;
+        } else {
+
+            error_email.innerHTML = "";
+            return true;
+
+        }
+    }
+
+    function checkErrorPhone() {
+        var phone = document.getElementById("phone");
+        var phone_email = document.getElementById("error_phone");
+
+        if (!isValidTelephone(phone.value)) {
+            phone_email.innerHTML = `<p style="color:red;margin-top :0.5rem">  Nhập số điện thoại trên 8 số </p>`;
+            return false;
+        } else {
+
+            phone_email.innerHTML = "";
+            return true;
+        }
+    }
+
+    function checkErrorAddress(){
+        var address = document.getElementById("address");
+        var err = document.getElementById("error_address");
+        if(address.value== ""){
+            alert('emty')
+            err.innerHTML = `<p style="color:red;margin-top :0.5rem">  Vui lòng nhập địa chỉ </p>`;
+            return false;
+        }
+        alert('no emty')
+
+        err.innerHTML = "";
+        return true;
+    }
+
+
+    function goToMethodPayment() {
+        if (checkErrorEmail() && checkErrorPhone() && checkErrorAddress()) {
+            console.log("start")
+            document.getElementById("form-infor").submit();
+        }
+    }
+
 </script>
-<script src="./assets/js/check-valid-form-checkout.js"></script>
 
 
 </html>

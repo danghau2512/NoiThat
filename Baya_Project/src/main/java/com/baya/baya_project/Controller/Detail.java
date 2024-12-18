@@ -26,7 +26,7 @@ public class Detail extends HttpServlet {
 
 //        request.setAttribute("specification", specification);
         String url;
-        if(productDao.findByID(idProduct)){
+        if (productDao.findByID(idProduct)) {
             SubImageDao subImageDao = new SubImageDao();
 
             Product product = productDao.selectByID(idProduct);
@@ -36,15 +36,11 @@ public class Detail extends HttpServlet {
             url = "productDetail.jsp";
             request.setAttribute("product", product);
 
-        }
-        else{
+        } else {
             url = "error-404.jsp";
         }
         RequestDispatcher dispatcher = request.getRequestDispatcher(url);
         dispatcher.forward(request, response);
-
-
-
 
 
     }

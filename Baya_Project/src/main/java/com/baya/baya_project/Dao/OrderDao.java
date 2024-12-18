@@ -6,8 +6,9 @@ import org.jdbi.v3.core.Jdbi;
 
 import java.util.List;
 
-public class OrderDao implements DaoInterface<Order>{
+public class OrderDao implements DaoInterface<Order> {
     public Jdbi jdbi;
+
     public OrderDao() {
         jdbi = JDBIConnector.getJdbi();
     }
@@ -29,7 +30,7 @@ public class OrderDao implements DaoInterface<Order>{
     public Order selectById(int id) {
         return jdbi.withHandle(handle ->
                 handle.createQuery("SELECT * FROM orders WHERE orderID = ?")
-                        .bind(0,id)
+                        .bind(0, id)
                         .map(new OrderRowMapper()) // Ánh xạ kết quả từ truy vấn vào đối tượng Order
                         .findOne().orElse(null));
     }

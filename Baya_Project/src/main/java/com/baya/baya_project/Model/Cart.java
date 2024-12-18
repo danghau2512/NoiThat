@@ -5,8 +5,8 @@ import java.util.*;
 public class Cart {
 
     private Map<String, CartItem> carts;
-    int fee=0;
-    int discount=0;
+    int fee = 0;
+    int discount = 0;
 
     public Cart() {
         carts = new HashMap<>();
@@ -46,12 +46,13 @@ public class Cart {
     public int totalPriceCartAddFee() {
         return totalPriceCartItemInCart() + fee;
     }
+
     public int totalDiscountCart() {
         return discount;
     }
 
-    public int totalPriceCart(){
-        return totalPriceCartAddFee()-totalDiscountCart();
+    public int totalPriceCart() {
+        return totalPriceCartAddFee() - totalDiscountCart();
     }
 
     public List<CartItem> getAllCartItems() {
@@ -79,20 +80,20 @@ public class Cart {
     }
 
     public void setDiscount(Voucher voucher) {
-        int rs=0;
-        if(voucher.getTypeID()==1) {
-            rs = totalPriceCartItemInCart() - (totalPriceCartItemInCart()*voucher.getVoucherPercent()/100);
-            setDiscount(Math.min(rs,voucher.getMaximumValue()));
-        }else{
+        int rs = 0;
+        if (voucher.getTypeID() == 1) {
+            rs = totalPriceCartItemInCart() - (totalPriceCartItemInCart() * voucher.getVoucherPercent() / 100);
+            setDiscount(Math.min(rs, voucher.getMaximumValue()));
+        } else {
             setDiscount(voucher.getVoucherCash());
         }
     }
 
     public int getFee() {
-       if(fee==0){
-           fee=new Random().nextInt(20000)+15000;
-       }
-       return fee;
+        if (fee == 0) {
+            fee = new Random().nextInt(20000) + 15000;
+        }
+        return fee;
     }
 }
 

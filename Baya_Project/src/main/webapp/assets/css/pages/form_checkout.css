@@ -44,6 +44,7 @@
 
 
 .input-group {
+    margin-top: 0.8rem;
     display: flex;
     flex-direction: column;
 }

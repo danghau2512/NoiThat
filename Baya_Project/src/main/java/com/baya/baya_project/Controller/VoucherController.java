@@ -13,15 +13,12 @@ import java.io.IOException;
 public class VoucherController extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-       String code = request.getParameter("code");
-
-
+        String code = request.getParameter("code");
         VoucherService voucherService = new VoucherService();
-
         HttpSession session = request.getSession(true);
         Cart cart = (Cart) session.getAttribute("cart");
 
-        if(cart == null) {
+        if (cart == null) {
             cart = new Cart();
             session.setAttribute("cart", cart);
         }
@@ -31,13 +28,13 @@ public class VoucherController extends HttpServlet {
 
         Voucher voucher = voucherService.searchVoucher(code, cart.totalPriceCartItemInCart());
 
-        String status= voucher == null ? "Mã không tồn tại hoặc không thể áp dụng" :"Áp dụng voucher  "+code+" thành công";
-        if(voucher!=null) {
+        String status = voucher == null ? "Mã không tồn tại hoặc không thể áp dụng" : "Áp dụng voucher  " + code + " thành công";
+        if (voucher != null) {
             cart.setDiscount(voucher);
             jsonResponse.put("discount", cart.getDiscount());
 
-        }else{
-            jsonResponse.put("discount",0);
+        } else {
+            jsonResponse.put("discount", 0);
         }
 
         jsonResponse.put("status", status);

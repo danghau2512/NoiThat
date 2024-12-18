@@ -17,10 +17,11 @@ public class InforPaymentController extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
         User user = (User) request.getSession().getAttribute("user");
-        if(user == null) {
+        if (user == null) {
             response.sendRedirect("login");
             return;
-        };
+        }
+        ;
 
         VoucherService voucherService = new VoucherService();
 
@@ -28,8 +29,7 @@ public class InforPaymentController extends HttpServlet {
         Cart cart = (Cart) session.getAttribute("cart");
 
 
-
-        if(cart == null) {
+        if (cart == null) {
             cart = new Cart();
             session.setAttribute("cart", cart);
         }

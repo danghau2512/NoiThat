@@ -7,17 +7,19 @@ import java.util.List;
 
 public class ProductDao implements DaoInterface<Product> {
     public Jdbi jdbi;
+
     public ProductDao() {
         jdbi = JDBIConnector.getJdbi();
     }
+
     @Override
     public List<Product> selectAll() {
-        return jdbi.withHandle(ha ->{
+        return jdbi.withHandle(ha -> {
             return ha.createQuery("SELECT  productID,  name,  price,  discountDefault,  description, subCategoryID, quanlityStock,  quanlitySell,  thumbnail,  createAt\n" +
                     "FROM products\n" +
 
                     "LIMIT 20"
-                  ).mapToBean(Product.class).list();
+            ).mapToBean(Product.class).list();
         });
     }
 
@@ -32,16 +34,17 @@ public class ProductDao implements DaoInterface<Product> {
     }
 
     public List<Product> topProductSell() {
-    return jdbi.withHandle(ha ->{
-        return ha.createQuery("    SELECT  productID,  name,  price,  discountDefault,  description, subCategoryID, quanlityStock,  quanlitySell,  thumbnail,  createAt\n" +
-                "    FROM products\n" +
-                "    ORDER BY quanlitySell DESC\n" +
-                "    LIMIT 10"
-        ).mapToBean(Product.class).list();
-    });
-}
+        return jdbi.withHandle(ha -> {
+            return ha.createQuery("    SELECT  productID,  name,  price,  discountDefault,  description, subCategoryID, quanlityStock,  quanlitySell,  thumbnail,  createAt\n" +
+                    "    FROM products\n" +
+                    "    ORDER BY quanlitySell DESC\n" +
+                    "    LIMIT 10"
+            ).mapToBean(Product.class).list();
+        });
+    }
+
     public List<Product> selectTopLastDate() {
-        return jdbi.withHandle(ha ->{
+        return jdbi.withHandle(ha -> {
             return ha.createQuery("SELECT  productID,  name,  price,  discountDefault,  description, subCategoryID, quanlityStock,  quanlitySell,  thumbnail,  createAt\n" +
                     "FROM products\n" +
                     "ORDER BY createAt desc\n" +
@@ -49,14 +52,16 @@ public class ProductDao implements DaoInterface<Product> {
             ).mapToBean(Product.class).list();
         });
     }
+
     public boolean findByID(String id) {
-        if(selectByID(id) != null) {
+        if (selectByID(id) != null) {
             return true;
         }
         return false;
     }
+
     public Product selectByID(String productID) {
-        return jdbi.withHandle(ha ->{
+        return jdbi.withHandle(ha -> {
             return ha.createQuery("SELECT  productID,  name,  price,  discountDefault,  description, subCategoryID, quanlityStock,  quanlitySell,  thumbnail,  createAt\n" +
                     "FROM products\n" +
                     "WHERE productID = ?"
@@ -64,9 +69,6 @@ public class ProductDao implements DaoInterface<Product> {
         });
 
     }
-
-
-
 
 
     @Override
@@ -86,14 +88,15 @@ public class ProductDao implements DaoInterface<Product> {
 
 
     public List<Product> pagingProduct(int index) {
-    return jdbi.withHandle(ha ->{
-        return ha.createQuery("SELECT  productID,  name,  price,  discountDefault,  description, subCategoryID, quanlityStock,  quanlitySell,  thumbnail,  createAt\n" +
-                "FROM products\n" +
-                "ORDER BY createAt desc\n" +
-                "LIMIT 10"
-        ).mapToBean(Product.class).list();
-    });
-}
+        return jdbi.withHandle(ha -> {
+            return ha.createQuery("SELECT  productID,  name,  price,  discountDefault,  description, subCategoryID, quanlityStock,  quanlitySell,  thumbnail,  createAt\n" +
+                    "FROM products\n" +
+                    "ORDER BY createAt desc\n" +
+                    "LIMIT 10"
+            ).mapToBean(Product.class).list();
+        });
+    }
+
     public static void main(String[] args) {
         ProductDao dao = new ProductDao();
         List<Product> products = dao.topProductSell();

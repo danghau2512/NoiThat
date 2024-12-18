@@ -14,19 +14,18 @@ public class VoucherService {
     }
 
 
-    public List<Voucher> getAllVouchers(){
+    public List<Voucher> getAllVouchers() {
         return voucherDao.selectAll();
     }
 
-    public List<Voucher> getTop10Vouchers(){
+    public List<Voucher> getTop10Vouchers() {
         return voucherDao.selectTop10();
     }
 
 
-    public Voucher searchVoucher(String code, int totalPrice){
-    return voucherDao.selectByCodeHasCondition(code,totalPrice);
+    public Voucher searchVoucher(String code, int totalPrice) {
+        return voucherDao.selectByCodeHasCondition(code, totalPrice);
     }
-
 
 
 }

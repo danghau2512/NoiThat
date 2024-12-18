@@ -27,7 +27,7 @@ public class Login extends HttpServlet {
         System.out.println("ashvfasgd");
         String email = request.getParameter("email");
         String password = request.getParameter("password");
-        if(email == null && password == null) {
+        if (email == null && password == null) {
             RequestDispatcher rd = request.getRequestDispatcher("login.jsp");
             rd.forward(request, response);
             return;

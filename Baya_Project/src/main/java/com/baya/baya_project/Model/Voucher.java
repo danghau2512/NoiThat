@@ -1,7 +1,7 @@
 package com.baya.baya_project.Model;
 
 
-public class Voucher{
+public class Voucher {
     private int voucherID;
     private String code;
     private String name;
@@ -16,7 +16,8 @@ public class Voucher{
     private String startDate;
     private String endDate;
 
-    public Voucher(){}
+    public Voucher() {
+    }
 
     public Voucher(int voucherID, String code, String name, String description, int typeID, int voucherPercent, int voucherCash, int maximumValue, int minOrderValue, String startDate, String endDate) {
         this.voucherID = voucherID;
@@ -95,7 +96,6 @@ public class Voucher{
     public void setMaximumValue(int maximumValue) {
         this.maximumValue = maximumValue;
     }
-
 
 
     public String getStartDate() {

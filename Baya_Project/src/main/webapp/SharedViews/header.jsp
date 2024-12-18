@@ -7,7 +7,7 @@
 --%>
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
 <div class="header">
-    <% User user = (User)session.getAttribute("user"); %>
+    <% User user = (User) session.getAttribute("user"); %>
     <div class="header_main">
 
 
@@ -46,7 +46,8 @@
                 <p>Giỏ hàng</p>
             </div>
         </a>
-        <%if(user != null){
+        <%
+            if (user != null) {
 
         %>
         <a href="login.jsp" class="header_item">
@@ -56,15 +57,15 @@
             </div>
 
             <div class="item_content">
-                <p><%= user.getFullName()%></p>
+                <p><%= user.getFullName()%>
+                </p>
             </div>
 
 
-
         </a>
-        <% } else{
+        <% } else {
 
-       %>
+        %>
         <a href="login.jsp" class="header_item">
 
             <div class="item_box ">
@@ -74,7 +75,6 @@
             <div class="item_content">
                 <p>Đăng nhập</p>
             </div>
-
 
 
         </a>

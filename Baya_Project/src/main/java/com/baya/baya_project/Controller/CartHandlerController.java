@@ -20,11 +20,10 @@ public class CartHandlerController extends HttpServlet {
     @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
         String action = request.getParameter("action");
-        String  id= request.getParameter("productId");
-        int quatity = Integer.parseInt(request.getParameter("quatity")==null ? "0" : request.getParameter("quatity"));
+        String id = request.getParameter("productId");
+        int quatity = Integer.parseInt(request.getParameter("quatity") == null ? "0" : request.getParameter("quatity"));
         System.out.println("action: " + action);
         System.out.println("id: " + id);
-
 
 
         ProductDao productDao = new ProductDao();
@@ -35,7 +34,7 @@ public class CartHandlerController extends HttpServlet {
 
         Cart cart = (Cart) session.getAttribute("cart");
 
-        if(cart == null) {
+        if (cart == null) {
             cart = new Cart();
         }
 
@@ -43,31 +42,30 @@ public class CartHandlerController extends HttpServlet {
         JSONObject jsonResponse = new JSONObject();
 
 
-        if(p!=null) {
-            String mess="";
+        if (p != null) {
+            String mess = "";
             System.out.println(0);
 
-            switch (action){
+            switch (action) {
                 case "add":
                     System.out.println(1);
 
-                    cart.addCartItem(p,quatity);
-                    mess="Thêm sản phẩm vào giỏ hàng thành công ";
+                    cart.addCartItem(p, quatity);
+                    mess = "Thêm sản phẩm vào giỏ hàng thành công ";
 
                     break;
                 case "delete":
                     cart.removeCartItem(id);
-                    mess="Xóa sản phẩm  giỏ hàng thành công ";
+                    mess = "Xóa sản phẩm  giỏ hàng thành công ";
                     jsonResponse.put("sizeCart", cart.cartSize());
                     break;
                 case "change":
                     cart.updateQuantity(id, quatity);
-                    mess="Cập nhật số lượng sản phẩm trong giỏ hàng thành công ";
+                    mess = "Cập nhật số lượng sản phẩm trong giỏ hàng thành công ";
                     jsonResponse.put("totalPriceCartItem", cart.getCarts().get(id).totalPriceCartItem());
 
                     break;
             }
-
 
 
             jsonResponse.put("message", mess);
@@ -81,7 +79,7 @@ public class CartHandlerController extends HttpServlet {
             response.setCharacterEncoding("UTF-8");
             response.getWriter().write(jsonResponse.toString());
 
-        }else {
+        } else {
             response.sendError(HttpServletResponse.SC_BAD_REQUEST, "IdProduct không hợp lệ");
         }
     }

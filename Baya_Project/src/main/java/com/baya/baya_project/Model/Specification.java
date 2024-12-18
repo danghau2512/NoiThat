@@ -14,7 +14,8 @@ public class Specification {
         this.original = original;
         this.standard = standard;
     }
-    public Specification(){
+
+    public Specification() {
 
     }
 

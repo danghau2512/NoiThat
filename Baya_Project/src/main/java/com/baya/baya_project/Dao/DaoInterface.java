@@ -6,6 +6,7 @@ public interface DaoInterface<T> {
     public List<T> selectAll();
 
     public T selectById(String id);
+
     public T selectById(int id);
 
 
