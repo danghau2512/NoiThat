@@ -4,6 +4,7 @@ import com.baya.baya_project.Dao.ProductDao;
 import com.baya.baya_project.Dao.SpecificationDao;
 import com.baya.baya_project.Dao.SubImageDao;
 import com.baya.baya_project.Model.*;
+import com.baya.baya_project.service.OrderService;
 import com.baya.baya_project.service.VoucherService;
 import jakarta.servlet.*;
 import jakarta.servlet.http.*;
@@ -19,7 +20,19 @@ public class MethodPaymentController extends HttpServlet {
         HttpSession session = request.getSession(true);
 
         String method = request.getParameter("method");
-        System.out.println(method+ session.getAttribute("name"));
+
+        String name = session.getAttribute("name").toString();
+        String email = session.getAttribute("email").toString();
+        String phone = session.getAttribute("phone").toString();
+        String address = session.getAttribute("address").toString();
+        String note = session.getAttribute("note").toString();
+
+        System.out.println(name + " " + email + " " + phone + " " + address + " " + note);
+
+
+        OrderService service = new OrderService();
+        service.insertOrder((User) session.getAttribute("user"), (Cart)session.getAttribute("cart"),name,email,phone,address,note,method);
+
 
     }
 
@@ -30,6 +43,7 @@ public class MethodPaymentController extends HttpServlet {
         String phone = request.getParameter("phone");
         String address = request.getParameter("address");
         String note = request.getParameter("note-content");
+        System.out.println(name + " " + email + " " + phone + " " + address + " " + note);
 
         HttpSession session = request.getSession(true);
 

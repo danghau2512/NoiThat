@@ -12,24 +12,29 @@ public class Order {
     private int phoneNumber;
     private String address;
 
+    private int paymentID;
+
     private String paymentName;
     private String orderStatusName;
+    private int orderStatusID;
+
     private int totalPrice;
     private Date createAt;
     private Date deliveredDate;
     private List<OrderDetail> items;
     String note;
 
-    public Order(int orderId, int userId, String fullname, String email, int phoneNumber, String address, String paymentName, String orderStatusName, int
-            totalPrice, Date createAt, Date deliveredDate, List<OrderDetail> items, String note) {
+    public Order(int orderId, int userId, String fullname, String email, int phoneNumber, String address, int paymentID, String paymentName, String orderStatusName, int orderStatusID, int totalPrice, Date createAt, Date deliveredDate, List<OrderDetail> items, String note) {
         this.orderId = orderId;
         this.userId = userId;
         this.fullname = fullname;
         this.email = email;
         this.phoneNumber = phoneNumber;
         this.address = address;
+        this.paymentID = paymentID;
         this.paymentName = paymentName;
         this.orderStatusName = orderStatusName;
+        this.orderStatusID = orderStatusID;
         this.totalPrice = totalPrice;
         this.createAt = createAt;
         this.deliveredDate = deliveredDate;
@@ -143,5 +148,21 @@ public class Order {
 
     public void setNote(String note) {
         this.note = note;
+    }
+
+    public int getOrderStatusID() {
+        return orderStatusID;
+    }
+
+    public int getPaymentID() {
+        return paymentID;
+    }
+
+    public void setPaymentID(int paymentID) {
+        this.paymentID = paymentID;
+    }
+
+    public void setOrderStatusID(int orderStatusID) {
+        this.orderStatusID = orderStatusID;
     }
 }

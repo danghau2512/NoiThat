@@ -31,8 +31,8 @@ public class OrderRowMapper implements RowMapper<Order> {
         List<OrderDetail> items = new ArrayList<>();
         do {
             OrderDetail item = new OrderDetail();
-            item.setOrderId(rs.getInt("orderID"));
-            item.setProductId(rs.getString("productID"));
+            item.setOrderID(rs.getInt("orderID"));
+            item.setProductID(rs.getString("productID"));
             item.setQuantity(rs.getInt("quantity"));
             item.setTotalPrice(rs.getInt("totalPrice"));
             item.setName(rs.getString("name"));

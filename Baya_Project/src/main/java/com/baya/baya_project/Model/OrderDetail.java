@@ -2,8 +2,8 @@ package com.baya.baya_project.Model;
 
 public class OrderDetail {
 
-    private int orderId;
-    private String productId;
+    private int orderID;
+    private String productID;
     String name;
     int price;
     int discountDefault;
@@ -12,8 +12,8 @@ public class OrderDetail {
     private int totalPrice;
 
     public OrderDetail(int orderId, String productId, String name, int price, int discountDefault, String thumbnail, int quantity, int totalPrice) {
-        this.orderId = orderId;
-        this.productId = productId;
+        this.orderID = orderId;
+        this.productID = productId;
         this.name = name;
         this.price = price;
         this.discountDefault = discountDefault;
@@ -26,20 +26,20 @@ public class OrderDetail {
 
     }
 
-    public int getOrderId() {
-        return orderId;
+    public int getOrderID() {
+        return orderID;
     }
 
-    public void setOrderId(int orderId) {
-        this.orderId = orderId;
+    public void setOrderID(int orderID) {
+        this.orderID = orderID;
     }
 
-    public String getProductId() {
-        return productId;
+    public String getProductID() {
+        return productID;
     }
 
-    public void setProductId(String productId) {
-        this.productId = productId;
+    public void setProductID(String productID) {
+        this.productID = productID;
     }
 
     public String getName() {
