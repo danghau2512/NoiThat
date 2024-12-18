@@ -19,7 +19,7 @@ public class OrderService {
         orderDao = new OrderDao();
     }
 
-    public void insertOrder(User user, Cart cart, String name, String email, String phone, String address, String note, String method) {
+    public int insertOrder(User user, Cart cart, String name, String email, String phone, String address, String note, String method) {
         Order order = new Order();
         order.setUserId(user.getUserID());
         order.setFullname(name);
@@ -42,6 +42,6 @@ public class OrderService {
             details.add(new OrderDetail(0,item.getProductId(),item.getName(), item.getPrice(), item.getDiscountDefault(), item.getThumbnail(), item.getQuantity(),item.totalPriceCartItem()));
                 });
         order.setItems(details);
-        orderDao.insert(order);
+        return orderDao.insert(order);
     }
 }

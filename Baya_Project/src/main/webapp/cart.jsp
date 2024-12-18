@@ -68,7 +68,8 @@
                             <img src="${c.thumbnail}" alt="Product 2">
                             <div class="product-details">
                                 <h5>${c.name}</h5>
-                                <div class="product-price"><f:formatNumber value="${c.getPriceAfterDiscount() }"
+                                <div class="product-price">
+                                    <f:formatNumber value="${c.getPriceAfterDiscount() }"
                                                                            type="number" groupingUsed="true"
                                                                            maxFractionDigits="0"/> đ
                                 </div>
