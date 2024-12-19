@@ -8,18 +8,19 @@ listImg.forEach((imgElement, index) => {
         updateImgByIndex(index)
     });
 });
+
 function updateImgByIndex(index) {
     //remove active class
     document.querySelectorAll('.list_img div').forEach(item => {
             item.classList.remove('active')
         }
-
     )
     currentIndex = index
     imgFeature.src = listImg[index].getAttribute('src');
     listImg[index].parentElement.classList.add('active')
 
 }
+
 btnPre.addEventListener('click', e => {
     if (currentIndex == 0) {
         currentIndex = listImg.length - 1
@@ -27,7 +28,6 @@ btnPre.addEventListener('click', e => {
         currentIndex--
     }
     updateImgByIndex(currentIndex)
-
 
 
 })
@@ -39,7 +39,6 @@ btnNext.addEventListener('click', e => {
         }
         updateImgByIndex(currentIndex)
     }
-
 )
 updateImgByIndex(0)
 

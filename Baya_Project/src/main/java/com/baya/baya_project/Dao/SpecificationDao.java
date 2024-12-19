@@ -8,6 +8,7 @@ import java.util.List;
 
 public class SpecificationDao implements DaoInterface<Specification> {
     Jdbi jdbi;
+
     public SpecificationDao() {
         jdbi = JDBIConnector.getJdbi();
 
@@ -15,7 +16,7 @@ public class SpecificationDao implements DaoInterface<Specification> {
 
     @Override
     public List<Specification> selectAll() {
-        return jdbi.withHandle(ha ->{
+        return jdbi.withHandle(ha -> {
             return ha.createQuery("\n" +
                     "SELECT specificationID,  dimensions,  material,  original,  standard\n" +
                     "FROM specifications"
@@ -25,12 +26,17 @@ public class SpecificationDao implements DaoInterface<Specification> {
 
     @Override
     public Specification selectById(String id) {
-        return jdbi.withHandle(ha ->{
+        return jdbi.withHandle(ha -> {
             return ha.createQuery("SELECT specificationID,  dimensions,  material,  original,  standard\n" +
                     "FROM specifications\n" +
                     "WHERE specificationID = ?"
             ).bind(0, id).mapToBean(Specification.class).one();
         });
+    }
+
+    @Override
+    public Specification selectById(int id) {
+        return null;
     }
 
     @Override
@@ -50,8 +56,8 @@ public class SpecificationDao implements DaoInterface<Specification> {
 
     public static void main(String[] args) {
         SpecificationDao dao = new SpecificationDao();
-       List<Specification> specifications = dao.selectAll();
-       Specification spe = dao.selectById("MFBNCBD01.B16");
-       System.out.println(spe);
+        List<Specification> specifications = dao.selectAll();
+        Specification spe = dao.selectById("MFBNCBD01.B16");
+        System.out.println(spe);
     }
 }

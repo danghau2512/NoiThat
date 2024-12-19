@@ -8,21 +8,27 @@ import java.util.List;
 
 public class UserDAO implements DaoInterface<User> {
     Jdbi idbi;
+
     public UserDAO() {
-         idbi = JDBIConnector.getJdbi();
+        idbi = JDBIConnector.getJdbi();
     }
 
     @Override
     public List<User> selectAll() {
 
-       return idbi.withHandle(ha ->{
-           return ha.createQuery("SELECT userID, fullName, email, password, phoneNumber, roleID, createAt " +
-                   "FROM users").mapToBean(User.class).list();
-       });
+        return idbi.withHandle(ha -> {
+            return ha.createQuery("SELECT userID, fullName, email, password, phoneNumber, roleID, createAt " +
+                    "FROM users").mapToBean(User.class).list();
+        });
     }
 
     @Override
     public User selectById(String id) {
+        return null;
+    }
+
+    @Override
+    public User selectById(int id) {
         return null;
     }
 
