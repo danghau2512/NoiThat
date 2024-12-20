@@ -1,13 +1,13 @@
 package com.baya.baya_project.Model;
 
 public class SubCategory {
-    private int subCategoryID;
+    private String subCategoryID;
     private String name;
     private String thumbnail;
     private String description;
     private String categoryID;
 
-    public SubCategory(int subCategoryID, String name, String thumbnail, String description, String categoryID) {
+    public SubCategory(String subCategoryID, String name, String thumbnail, String description, String categoryID) {
         this.subCategoryID = subCategoryID;
         this.name = name;
         this.thumbnail = thumbnail;
@@ -18,11 +18,11 @@ public class SubCategory {
 
     }
 
-    public int getSubCategoryID() {
+    public String getSubCategoryID() {
         return subCategoryID;
     }
 
-    public void setSubCategoryID(int subCategoryID) {
+    public void setSubCategoryID(String subCategoryID) {
         this.subCategoryID = subCategoryID;
     }
 
