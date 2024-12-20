@@ -1,3 +1,4 @@
+<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <!DOCTYPE html>
 <html>
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
@@ -43,7 +44,7 @@
           </a>
         </li>
         <li class="sidebar-item">
-          <a href="productsPage.jsp" class="sidebar-link d-flex gap-3 ">
+          <a href="./ListProductAdmin" class="sidebar-link d-flex gap-3 ">
             <i class="fa-solid fa-chair"></i>
             <div>Danh Sách Sản Phẩm </div>
           </a>
@@ -144,33 +145,29 @@
           <table class="table table-bordered table-striped">
             <thead class="table-dark">
               <tr>
-                <th>STT</th>
                 <th>Mã SP</th>
                 <th>Ảnh </th>
                 <th>Tên sản phẩm</th>
                 <th>Danh Mục chính</th>
                 <th>Danh mục Con</th>
                 <th>Giá</th>
-                <th>Bình luận</th>
                 <th>Ngày Tạo</th>
                 <th>Tồn kho</th>
                 <th>Tùy chọn</th>
               </tr>
             </thead>
             <tbody>
+            <c:forEach items="${ListProducts}" var="p">
               <tr>
-                <td>1</td>
-                <td>SP001</td>
-                <td><img src="../assets/images/admin/avatarchair.jpg" alt="Image" style="width: 50px; height: 50px;">
+                <td>${p.getProduct().getProductID()}</td>
+                <td><img src="${p.getProduct().getThumbnail()}" alt="Image" style="width: 50px; height: 50px;">
                 </td> <!-- Thay # bằng ảnh -->
-                <td>Bàn làm việc</td>
-                <td>Bàn</td>
-                <td>Bàn Nội thất văn phòng</td>
-                <td>1,200,000</td>
-                <td>20</td>
-                <td>2023-01-10</td>
-
-                <td>25</td>
+                <td>${p.getProduct().getName()}</td>
+                <td>${p.getCategory().getName()}</td>
+                <td>${p.getSubCategory().getName()}</td>
+                <td>${p.getProduct().getPrice()}</td>
+                <td>${p.getProduct().getCreateAt()}</td>
+                <td>${p.getProduct().getQuanlityStock()}</td>
                 <td>
                   <!-- <button class="btn btn-info btn-sm"><i class="fa-solid fa-circle-info"></i></button> -->
                   <a href="editProductPage.jsp"><button class="btn btn-warning btn-sm"><i
@@ -178,186 +175,7 @@
                   <button class="btn btn-danger btn-sm btn-delete"><i class="fa-solid fa-trash"></i></button>
                 </td>
               </tr>
-              <tr>
-                <td>2</td>
-                <td>SP002</td>
-                <td><img src="../assets/images/admin/avatarchair.jpg" alt="Image" style="width: 50px; height: 50px;">
-                </td> <!-- Thay # bằng ảnh -->
-                <td>Ghế xoay văn phòng</td>
-                <td>Ghế</td>
-                <td>Ghế văn phòng</td>
-                <td>1,000,000</td>
-                <td>10</td>
-
-                <td>2025-02-15</td>
-                <td>40</td>
-                <td>
-                  <!-- <button class="btn btn-info btn-sm"><i class="fa-solid fa-circle-info"></i></button> -->
-                  <a href="editProductPage.jsp"><button class="btn btn-warning btn-sm"><i
-                        class="fa-solid fa-pen-to-square"></i></button></a>
-                  <button class="btn btn-danger btn-sm btn-delete"><i class="fa-solid fa-trash"></i></button>
-                </td>
-              </tr>
-              <tr>
-                <td>3</td>
-                <td>SP003</td>
-                <td><img src="../assets/images/admin/avatarchair.jpg" alt="Image" style="width: 50px; height: 50px;">
-                </td> <!-- Thay # bằng ảnh -->
-                <td>Giường ngủ gỗ</td>
-                <td>Giường </td>
-                <td>Giường ngủ</td>
-                <td>3,500,000</td>
-                <td>7</td>
-
-                <td>2026-03-05</td>
-                <td>15</td>
-                <td>
-                  <!-- <button class="btn btn-info btn-sm"><i class="fa-solid fa-circle-info"></i></button> -->
-                  <a href="editProductPage.jsp"><button class="btn btn-warning btn-sm"><i
-                        class="fa-solid fa-pen-to-square"></i></button></a>
-                  <button class="btn btn-danger btn-sm btn-delete"><i class="fa-solid fa-trash"></i></button>
-                </td>
-              </tr>
-              <tr>
-                <td>4</td>
-                <td>SP004</td>
-                <td><img src="../assets/images/admin/avatarchair.jpg" alt="Image" style="width: 50px; height: 50px;">
-                </td> <!-- Thay # bằng ảnh -->
-                <td>Tủ quần áo</td>
-                <td>Tủ đồ</td>
-                <td>Tủ đồ mini</td>
-                <td>2,800,000</td>
-                <td>53</td>
-
-                <td>2025-01-20</td>
-                <td>20</td>
-                <td>
-                  <!-- <button class="btn btn-info btn-sm"><i class="fa-solid fa-circle-info"></i></button> -->
-                  <a href="editProductPage.jsp"><button class="btn btn-warning btn-sm"><i
-                        class="fa-solid fa-pen-to-square"></i></button></a>
-                  <button class="btn btn-danger btn-sm btn-delete "><i class="fa-solid fa-trash"></i></button>
-                </td>
-              </tr>
-              <tr>
-                <td>5</td>
-                <td>SP005</td>
-                <td><img src="../assets/images/admin/avatarchair.jpg" alt="Image" style="width: 50px; height: 50px;">
-                </td> <!-- Thay # bằng ảnh -->
-                <td>Bàn ăn</td>
-                <td>Bàn</td>
-                <td>Bàn phòng bếp</td>
-                <td>1,500,000</td>
-                <td>24</td>
-
-                <td>2026-04-01</td>
-                <td>30</td>
-                <td>
-                  <!-- <button class="btn btn-info btn-sm"><i class="fa-solid fa-circle-info"></i></button> -->
-                  <a href="editProductPage.jsp"><button class="btn btn-warning btn-sm"><i
-                        class="fa-solid fa-pen-to-square"></i></button></a>
-                  <button class="btn btn-danger btn-sm btn-delete"><i class="fa-solid fa-trash"></i></button>
-                </td>
-              </tr>
-              <tr>
-                <td>6</td>
-                <td>SP006</td>
-                <td><img src="../assets/images/admin/avatarchair.jpg" alt="Image" style="width: 50px; height: 50px;">
-                </td> <!-- Thay # bằng ảnh -->
-                <td>Đèn bàn</td>
-                <td>Đèn</td>
-                <td>Đèn nội thất</td>
-                <td>300,000</td>
-                <td>80</td>
-
-                <td>2025-02-25</td>
-                <td>50</td>
-                <td>
-                  <!-- <button class="btn btn-info btn-sm"><i class="fa-solid fa-circle-info"></i></button> -->
-                  <a href="editProductPage.jsp"><button class="btn btn-warning btn-sm"><i
-                        class="fa-solid fa-pen-to-square"></i></button></a>
-                  <button class="btn btn-danger btn-sm btn-delete"><i class="fa-solid fa-trash"></i></button>
-                </td>
-              </tr>
-              <tr>
-                <td>7</td>
-                <td>SP007</td>
-                <td><img src="../assets/images/admin/avatarchair.jpg" alt="Image" style="width: 50px; height: 50px;">
-                </td> <!-- Thay # bằng ảnh -->
-                <td>Ghế sofa</td>
-                <td>Ghế</td>
-                <td>Sofa phòng khách</td>
-                <td>5,000,000</td>
-                <td>49</td>
-
-                <td>2025-01-10</td>
-                <td>12</td>
-                <td>
-                  <!-- <button class="btn btn-info btn-sm"><i class="fa-solid fa-circle-info"></i></button> -->
-                  <a href="editProductPage.jsp"><button class="btn btn-warning btn-sm"><i
-                        class="fa-solid fa-pen-to-square"></i></button></a>
-                  <button class="btn btn-danger btn-sm btn-delete"><i class="fa-solid fa-trash"></i></button>
-                </td>
-              </tr>
-              <tr>
-                <td>8</td>
-                <td>SP008</td>
-                <td><img src="../assets/images/admin/avatarchair.jpg" alt="Image" style="width: 50px; height: 50px;">
-                </td> <!-- Thay # bằng ảnh -->
-                <td>Kệ sách</td>
-                <td>Kệ</td>
-                <td>Kệ trang trí</td>
-                <td>900,000</td>
-                <td>442</td>
-
-                <td>2026-02-10</td>
-                <td>22</td>
-                <td>
-                  <!-- <button class="btn btn-info btn-sm"><i class="fa-solid fa-circle-info"></i></button> -->
-                  <a href="editProductPage.jsp"><button class="btn btn-warning btn-sm"><i
-                        class="fa-solid fa-pen-to-square"></i></button></a>
-                  <button class="btn btn-danger btn-sm btn-delete"><i class="fa-solid fa-trash"></i></button>
-                </td>
-              </tr>
-              <tr>
-                <td>9</td>
-                <td>SP009</td>
-                <td><img src="../assets/images/admin/avatarchair.jpg" alt="Image" style="width: 50px; height: 50px;">
-                </td> <!-- Thay # bằng ảnh -->
-                <td>Thảm trải sàn</td>
-                <td>Thảm</td>
-                <td>Thảm trang trí</td>
-                <td>700,000</td>
-                <td>45</td>
-                <td>2023-03-01</td>
-
-                <td>40</td>
-                <td>
-                  <!-- <button class="btn btn-info btn-sm"><i class="fa-solid fa-circle-info"></i></button> -->
-                  <a href="editProductPage.jsp"><button class="btn btn-warning btn-sm"><i
-                        class="fa-solid fa-pen-to-square"></i></button></a>
-                  <button class="btn btn-danger btn-sm btn-delete"><i class="fa-solid fa-trash btn-delete"></i></button>
-                </td>
-              </tr>
-              <tr>
-                <td>10</td>
-                <td>SP010</td>
-                <td><img src="../assets/images/admin/avatarchair.jpg" alt="Image" style="width: 50px; height: 50px;">
-                </td> <!-- Thay # bằng ảnh -->
-                <td>Giường ngủ đôi</td>
-                <td>Giường </td>
-                <td>Giường ngủ</td>
-                <td>4,000,000</td>
-                <td>67</td>
-                <td>2023-05-15</td>
-
-                <td>18</td>
-                <td>
-                  <!-- <button class="btn btn-info btn-sm"><i class="fa-solid fa-circle-info"></i></button> -->
-                  <a href="editProductPage.jsp"><button class="btn btn-warning btn-sm"><i
-                        class="fa-solid fa-pen-to-square"></i></button></a>
-                  <button class="btn btn-danger btn-sm btn-delete"><i class="fa-solid fa-trash"></i></button>
-                </td>
-              </tr>
+            </c:forEach>
             </tbody>
           </table>
         </div>

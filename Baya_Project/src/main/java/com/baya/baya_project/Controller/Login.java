@@ -21,15 +21,7 @@ public class Login extends HttpServlet {
     }
 
     public void doGet(HttpServletRequest request, HttpServletResponse response) throws IOException, ServletException {
-<<<<<<< 22130217CK
 
-        HttpSession session = request.getSession();
-
-        System.out.println("ashvfasgd");
-        String email = request.getParameter("email");
-        String password = request.getParameter("password");
-        if (email == null && password == null) {
-=======
         HttpSession session = request.getSession();
         if(session.getAttribute("user") != null) {
                 RequestDispatcher rd = request.getRequestDispatcher("profile.jsp");
@@ -40,7 +32,6 @@ public class Login extends HttpServlet {
         String email = request.getParameter("email");
         String password = request.getParameter("password");
         if(email == null && password == null) {
->>>>>>> main
             RequestDispatcher rd = request.getRequestDispatcher("login.jsp");
             rd.forward(request, response);
             return;

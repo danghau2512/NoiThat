@@ -30,6 +30,11 @@ public class CategoryDao implements DaoInterface<Category> {
     }
 
     @Override
+    public Category selectById(int id) {
+        return null;
+    }
+
+    @Override
     public int insert(Category category) {
         return 0;
     }
