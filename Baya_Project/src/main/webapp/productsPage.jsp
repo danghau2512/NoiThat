@@ -1,3 +1,5 @@
+<%@ page import="java.util.List" %>
+<%@ page import="java.util.ArrayList" %>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <!DOCTYPE html>
 <html>
@@ -110,11 +112,26 @@
                   <i class="fa-solid fa-sort"></i>
                 </button>
                 <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton">
-                  <li><a class="dropdown-item" href="#" data-sort="asc">Mặc định</a></li>
-                  <li><a class="dropdown-item" href="#" data-sort="desc">Giá Từ Thấp Đến Cao</a></li>
-                  <li><a class="dropdown-item" href="#" data-sort="asc">Giá Từ Cao Đến Thấp</a></li>
-                  <li><a class="dropdown-item" href="#" data-sort="desc">Theo Tên</a></li>
-                  <li><a class="dropdown-item" href="#" data-sort="desc">Theo Danh Mục</a></li>
+                  <%  List<String> listCriteria = new ArrayList<>();
+                  listCriteria.add("Mặc Định");
+                  listCriteria.add("Giá Từ Thấp Đến Cao");
+                  listCriteria.add("Giá Từ Cao Đến Thấp");
+                  listCriteria.add("Theo Tên");
+                  listCriteria.add("Theo Danh Mục");
+                  String s = request.getParameter("sortVale");
+                    for (String lc : listCriteria) {
+                      if (lc.equals(s)){
+                  %>
+                  <li><a class="dropdown-item" href="ListProductAdmin?sortValue=<%=s%>" data-sort="asc" selected="true" value="<%=s%>"><%=s%></a></li>
+                    <%}else{%><li><a class="dropdown-item" href="ListProductAdmin?sortValue=<%=lc%>" data-sort="asc" selected="true" value="<%=lc%>"><%=lc%></a></li>
+
+<%--                  <li><a class="dropdown-item" href="#" data-sort="asc">Mặc định</a></li>--%>
+<%--                  <li><a class="dropdown-item" href="#" data-sort="desc">Giá Từ Thấp Đến Cao</a></li>--%>
+<%--                  <li><a class="dropdown-item" href="#" data-sort="asc">Giá Từ Cao Đến Thấp</a></li>--%>
+<%--                  <li><a class="dropdown-item" href="#" data-sort="desc">Theo Tên</a></li>--%>
+<%--                  <li><a class="dropdown-item" href="#" data-sort="desc">Theo Danh Mục</a></li>--%>
+                  <%}%>
+                  <%}%>
                 </ul>
               </div>
 
