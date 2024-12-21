@@ -3,7 +3,18 @@ target/
 !**/src/main/**/target/
 !**/src/test/**/target/
 
+
+
+
 ### IntelliJ IDEA ###
+# Ignore .idea folder and its contents
+Baya_Project/.idea/
+
+# Alternatively, to ignore specific files under .idea
+Baya_Project/.idea/artifacts/Baya_Project_war.xml
+Baya_Project/.idea/artifacts/Baya_Project_war_exploded.xml
+Baya_Project/.idea/misc.xml
+
 .idea/modules.xml
 .idea/jarRepositories.xml
 .idea/compiler.xml
@@ -12,6 +23,7 @@ target/
 *.iws
 *.iml
 *.ipr
+
 
 ### Eclipse ###
 .apt_generated

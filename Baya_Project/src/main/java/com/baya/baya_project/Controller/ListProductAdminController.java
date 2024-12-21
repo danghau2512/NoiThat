@@ -18,13 +18,18 @@ public class ListProductAdminController extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 
-            ProductAdminService service = new ProductAdminService();
-            ProductAdminCateDTO dto = new ProductAdminCateDTO();
-                 System.out.println("Du lieu nehehehehe");
-//            String name = dto.getProduct().getProductID();
-            List<ProductAdminCateDTO> ListProducts = service.selectTableListProducts();
-            request.setAttribute("ListProducts",ListProducts);
-            System.out.println("Products list size: " + ListProducts.size()); // Kiểm tra dữ liệu trong
+        ProductAdminService service = new ProductAdminService();
+        ProductAdminCateDTO dto = new ProductAdminCateDTO();
+        System.out.println("Du lieu nehehehehe");
+        List<ProductAdminCateDTO> ListProducts = service.selectTableListProducts();
+        int totalProducts = service.getTotalProduct();
+
+        request.setAttribute("ListProducts",ListProducts);
+        request.setAttribute("totalProducts",totalProducts);
+        System.out.println("Products list size: " + ListProducts.size()); // Kiểm tra dữ liệu trong
+        //tong so luong san pham
+
+
         //sort
         String sort = request.getParameter("sortValue");
         if (sort != null) {
@@ -51,7 +56,14 @@ public class ListProductAdminController extends HttpServlet {
                 ListProducts.sort((ProductAdminCateDTO o1, ProductAdminCateDTO o2) -> o1.getProduct().getPrice() - o2.getProduct().getPrice());
             }
         }
+        // phân trang
+        String numberPage = request.getParameter("page");
+        if(numberPage==null||numberPage=="0")numberPage= "1";
+        int numberPageInt = Integer.parseInt(numberPage);
+        List<ProductAdminCateDTO> listProductsPage = ProductAdminService.getPaginationPageOwn(numberPageInt,ListProducts);
 
+        request.setAttribute("numberPage",numberPageInt);
+        request.setAttribute("listProductsPage",listProductsPage);
 
         request.getRequestDispatcher("productsPage.jsp").forward(request,response);
 
