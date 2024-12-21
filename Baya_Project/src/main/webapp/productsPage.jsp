@@ -97,7 +97,17 @@
             <div class="name-table">Danh sách sản phẩm</div>
             <div class="d-flex quantity-container">
               <div class="" style="font-size: 1.2rem; font-weight: bold;">Số Lượng:</div>
-              <div class="quantity-item badge bg-success">100</div>
+              <div class="quantity-item badge bg-success">
+                <%
+                  Object totalProductsObj = request.getAttribute("totalProducts");
+                  int numProducts = 0;
+                  if (totalProductsObj != null && totalProductsObj instanceof Integer) {
+                    numProducts = (Integer) totalProductsObj;
+                  }
+                %>
+                <%=numProducts%>
+
+              </div>
               <div>Sản Phẩm</div>
             </div>
           </div>
@@ -182,7 +192,7 @@
                 <td>${p.getProduct().getName()}</td>
                 <td>${p.getCategory().getName()}</td>
                 <td>${p.getSubCategory().getName()}</td>
-                <td>${p.getProduct().getPrice()}</td>
+                <td>${p.getProduct().getPrice()}đ </td>
                 <td>${p.getProduct().getCreateAt()}</td>
                 <td>${p.getProduct().getQuanlityStock()}</td>
                 <td>

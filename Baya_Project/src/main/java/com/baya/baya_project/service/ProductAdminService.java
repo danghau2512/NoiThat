@@ -63,7 +63,9 @@ public ProductAdminService(){
                 }).list()
         );
     }
-
+    public int getTotalProduct(){
+    return selectTableListProducts().size();
+    }
     public static void main(String[] args) {
         ProductAdminService productAdminService = new ProductAdminService();
         List<ProductAdminCateDTO> products = productAdminService.selectTableListProducts();
