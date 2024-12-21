@@ -4,14 +4,16 @@ public class SubCategory {
     private String subCategoryID;
     private String name;
     private String thumbnail;
-    private String description;
+
     private String categoryID;
 
-    public SubCategory(String subCategoryID, String name, String thumbnail, String description, String categoryID) {
+
+    public SubCategory(String subCategoryID, String name, String thumbnail,  String categoryID) {
+
         this.subCategoryID = subCategoryID;
         this.name = name;
         this.thumbnail = thumbnail;
-        this.description = description;
+
         this.categoryID = categoryID;
     }
     public SubCategory() {
@@ -42,13 +44,7 @@ public class SubCategory {
         this.thumbnail = thumbnail;
     }
 
-    public String getDescription() {
-        return description;
-    }
 
-    public void setDescription(String description) {
-        this.description = description;
-    }
 
     public String getCategoryID() {
         return categoryID;
@@ -64,7 +60,7 @@ public class SubCategory {
                 "subCategoryID=" + subCategoryID +
                 ", name='" + name + '\'' +
                 ", thumbnail='" + thumbnail + '\'' +
-                ", description='" + description + '\'' +
+
                 ", categoryID='" + categoryID + '\'' +
                 '}';
     }

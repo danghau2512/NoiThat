@@ -1,3 +1,4 @@
+<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <%@ page import="com.baya.baya_project.Model.User" %><%--
   Created by IntelliJ IDEA.
   User: PHAMTAI
@@ -105,92 +106,41 @@
         <div class="modal_body-category">
             <div class="top_menu">
                 <ul>
+                    <c:forEach var="item" items="${categoryDao}">
+
+
                     <li>
-                        <div class="menu_category" data-category="phong-lam-viec">
-                            <p>Phòng làm việc</p>
+                        <div class="menu_category" data-category="${item.categoryID}">
+                            <p>${item.name}</p>
                             <i class="fa-solid fa-chevron-right"></i>
                         </div>
                     </li>
-                    <li>
-                        <div class="menu_category" data-category="phong-khach">
-                            <p>Phòng khách</p>
-                            <i class="fa-solid fa-chevron-right"></i>
-                        </div>
-                    </li>
-                    <li>
-                        <div class="menu_category" data-category="phong-ngu">
-                            <p>Phòng ngủ</p>
-                            <i class="fa-solid fa-chevron-right"></i>
-                        </div>
-                    </li>
-                    <li>
-                        <div class="menu_category" data-category="tu-bep">
-                            <p>Tủ bếp</p>
-                            <i class="fa-solid fa-chevron-right"></i>
-                        </div>
-                    </li>
-                    <li>
-                        <div class="menu_category" data-category="phong-an">
-                            <p>Phòng ăn</p>
-                            <i class="fa-solid fa-chevron-right"></i>
-                        </div>
-                    </li>
+                    </c:forEach>
 
                 </ul>
             </div>
 
             <div class="sub_category_wrapper">
-                <div class="category_list" id="phong-lam-viec">
+
+                <c:forEach items="${subCategoryList}" var="item">
+
+                <div class="category_list" id="${item.categoryID}">
                     <a class="category-item" href="productSearch.html">
 
-                        <img src="https://product.hstatic.net/200000065946/product/pro_nau_noi_that_moho_ghe_bdc5094c1d0a4520b209c54ea88e10ba_master.jpg"
+                        <img src="${item.thumbnail}"
                              alt="img">
-                        <p>Bàn làm việc</p>
-
-                    </a>
-                    <a class="category-item" href="productSearch.html">
-
-                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQG-buIdH3shs3NaAiqPwff0BSvhRDRVGKfaA&s"
-                             alt="img">
-                        <p>Ghế văn phòng</p>
-
-                    </a>
-                    <a class="category-item" href="productSearch.html">
-
-                        <img src="https://product.hstatic.net/200000065946/product/pro_nau_noi_that_moho_ghe_bdc5094c1d0a4520b209c54ea88e10ba_master.jpg"
-                             alt="img">
-                        <p>Tủ-kệ</p>
+                        <p>${item.name}</p>
 
                     </a>
 
 
-                </div>
-                <div class="category_list" id="phong-khach">
-                    <a class="category-item" href="productSearch.html">
-
-                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQG-buIdH3shs3NaAiqPwff0BSvhRDRVGKfaA&s"
-                             alt="img">
-                        <p>Ghế Sofa</p>
-
-                    </a>
-                    <a class="category-item" href="productSearch.html">
-
-                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQG-buIdH3shs3NaAiqPwff0BSvhRDRVGKfaA&s"
-                             alt="img">
-                        <p>Bàn </p>
-
-                    </a>
-                </div>
-                <div class="category_list" id="phong-ngu">
 
                 </div>
-                <div class="category_list" id="tu-bep">
+                </c:forEach>
 
-                </div>
-                <div class="category_list" id="phong-an">
 
-                </div>
             </div>
+
         </div>
     </div>
 
