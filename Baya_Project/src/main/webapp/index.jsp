@@ -1,7 +1,7 @@
 <%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%--<%@taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>--%>
-<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
-<%@ taglib prefix="f" uri="http://java.sun.com/jsp/jstl/fmt" %>
+<%@ taglib prefix = "c" uri = "http://java.sun.com/jsp/jstl/core" %>
+<%@ taglib prefix = "f" uri = "http://java.sun.com/jsp/jstl/fmt" %>
 <!DOCTYPE html>
 <html lang="en">
 
@@ -21,7 +21,7 @@
     <link rel="stylesheet" href="assets/css/layout/modal.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.1/css/all.min.css"
           integrity="sha512-5Hs3dF2AEPkpNAR7UiOHba+lRSJNeM2ECkwxUIxC1Q/FLycGTbNapWXB4tP889k5T5Ju8fs4b1P5z/iB4nMfSQ=="
-          crossorigin="anonymous" referrerpolicy="no-referrer"/>
+          crossorigin="anonymous" referrerpolicy="no-referrer" />
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
 
@@ -31,7 +31,7 @@
 <body>
 <div class="container">
     <!-- HEADER  -->
-    <jsp:include page="SharedViews/header.jsp"/>
+    <jsp:include page="SharedViews/header.jsp" />
     <!-- end header  -->
 
     <div class="body_home">
@@ -39,18 +39,20 @@
         <div class="main_container">
 
 
+
             <div class="block_top" id="block_top">
 
                 <div class="top_slide">
                     <div class="slides">
 
-                        <img class="slide" src="./assets/images/slide/slide_3_img.jpeg">
+                        <img  class="slide" src="./assets/images/slide/slide_3_img.jpeg">
                         <img class="slide"
                              src="https://theme.hstatic.net/200000796751/1001266995/14/slide_3_img.jpg?v=69">
                         <img class="slide"
                              src="https://theme.hstatic.net/200000796751/1001266995/14/slide_2_img.jpg?v=66">
 
                         <img class="slide" src="./assets/images/slide/slide_1_img.jpeg">
+
 
 
                     </div>
@@ -66,72 +68,19 @@
                          alt="">
                 </div>
 
+                <c:forEach var="subList" items="${subCategoryList}">
 
-                <a class="category_item" href="productSearch.html">
-                    <img src="./assets/images/category/banlamviec.png" alt="">
-                    <p>Bàn làm việc</p>
-                </a>
-                <a class="category_item" href="productSearch.html">
-                    <img src="./assets/images/category/banlamviec.png" alt="">
-                    <p>Bàn làm việc</p>
-                </a>
-                <a class="category_item" href="productSearch.html">
-                    <img src="./assets/images/category/banlamviec.png" alt="">
-                    <p>Bàn làm việc</p>
-                </a>
-                <a class="category_item" href="productSearch.html">
-                    <img src="./assets/images/category/banlamviec.png" alt="">
-                    <p>Bàn làm việc</p>
-                </a>
-                <a class="category_item" href="productSearch.html">
-                    <img src="./assets/images/category/banlamviec.png" alt="">
-                    <p>Bàn làm việc</p>
-                </a>
-                <a class="category_item" href="productSearch.html">
-                    <img src="./assets/images/category/banlamviec.png" alt="">
-                    <p>Bàn làm việc</p>
-                </a>
-                <a class="category_item" href="productSearch.html">
-                    <img src="./assets/images/category/banlamviec.png" alt="">
-                    <p>Bàn làm việc</p>
-                </a>
-                <a class="category_item" href="productSearch.html">
-                    <img src="./assets/images/category/banlamviec.png" alt="">
-                    <p>Bàn làm việc</p>
-                </a>
-                <a class="category_item" href="productSearch.html">
-                    <img src="./assets/images/category/banlamviec.png" alt="">
-                    <p>Bàn làm việc</p>
-                </a>
-                <a class="category_item" href="productSearch.html">
-                    <img src="./assets/images/category/banlamviec.png" alt="">
-                    <p>Bàn làm việc</p>
-                </a>
-                <a class="category_item" href="productSearch.html">
-                    <img src="./assets/images/category/banlamviec.png" alt="">
-                    <p>Bàn làm việc</p>
-                </a>
-                <a class="category_item" href="productSearch.html">
-                    <img src="./assets/images/category/banlamviec.png" alt="">
-                    <p>Bàn làm việc</p>
-                </a>
-                <a class="category_item" href="productSearch.html">
-                    <img src="./assets/images/category/banlamviec.png" alt="">
-                    <p>Bàn làm việc</p>
-                </a>
-                <a class="category_item" href="productSearch.html">
-                    <img src="./assets/images/category/banlamviec.png" alt="">
-                    <p>Bàn làm việc</p>
-                </a>
-                <a class="category_item" href="productSearch.html">
-                    <img src="./assets/images/category/banlamviec.png" alt="">
-                    <p>Bàn làm việc</p>
-                </a>
+
+                    <a class="category_item" href="productSearch.html">
+                        <img src="${subList.thumbnail}" alt="">
+                        <p>${subList.name}</p>
+                    </a>
+
+                </c:forEach>
                 <a class="category_item" href="productSearch.html">
                     <img src="./assets/images/category/banlamviec.png" alt="">
                     <p>Tất cả sản phẩm</p>
                 </a>
-
 
                 <div class="category_img img_right_bottom">
                     <img src="https://cdnv2.tgdd.vn/webmwg/2024/ContentMwg/images/noel/2024/dmx/icon-promo-r.png"
@@ -152,6 +101,8 @@
                 </div>
                 <div class="product_list">
                     <c:forEach var="itemProduct" items="${listProductSale}">
+
+
 
 
                         <div class="product_card" onclick="goToProDetail('${itemProduct.productID}')">
@@ -179,8 +130,7 @@
                                     <p>187</p>)</p>
 
                                 </div>
-                                <div class="card_add-cart"
-                                     onclick="event.stopPropagation();AddCart('${itemProduct.productID}')">
+                                <div class="card_add-cart" onclick="AddCart('${itemProduct.productID}')">
                                     <i class="fa-solid fa-cart-arrow-down">
 
                                     </i>
@@ -195,80 +145,13 @@
                     </c:forEach>
 
 
-    <div class="main_container">
 
 
 
-      <div class="block_top" id="block_top">
-
-        <div class="top_slide">
-          <div class="slides">
-
-            <img  class="slide" src="./assets/images/slide/slide_3_img.jpeg">
-            <img class="slide"
-                 src="https://theme.hstatic.net/200000796751/1001266995/14/slide_3_img.jpg?v=69">
-            <img class="slide"
-                 src="https://theme.hstatic.net/200000796751/1001266995/14/slide_2_img.jpg?v=66">
-
-            <img class="slide" src="./assets/images/slide/slide_1_img.jpeg">
-
-
-
-          </div>
-          <div class="close_slides" onclick="closeSlider()">
-            <i class="fa-regular fa-circle-xmark"></i>
-          </div>
-        </div>
-
-      </div>
-      <div class="block_category bg-while">
-        <div class="category_img img_top_left">
-          <img src="https://cdnv2.tgdd.vn/webmwg/2024/ContentMwg/images/noel/2024/dmx/icon-promo-l.png"
-               alt="">
-        </div>
-
-    <c:forEach var="subList" items="${subCategoryList}">
-
-
-        <a class="category_item" href="productSearch.html">
-          <img src="${subList.thumbnail}" alt="">
-          <p>${subList.name}</p>
-        </a>
-
-        </c:forEach>
-        <a class="category_item" href="productSearch.html">
-          <img src="./assets/images/category/banlamviec.png" alt="">
-          <p>Tất cả sản phẩm</p>
-        </a>
-
-        <div class="category_img img_right_bottom">
-          <img src="https://cdnv2.tgdd.vn/webmwg/2024/ContentMwg/images/noel/2024/dmx/icon-promo-r.png"
-               alt="">
-        </div>
-
-
-      </div>
-
-      <div class="block_sale">
-        <div class="sale_title">
-          <div class="title-alpha">
-            <img src="https://cdn2.cellphones.com.vn/x/media/catalog/product/b/f/bf2024__title_flashsale.png"
-                 alt="banner">
-          </div>
-
-
-        </div>
-        <div class="product_list">
-          <c:forEach var="itemProduct" items="${listProductSale}">
-
-
-
-
-          <div class="product_card" onclick="goToProDetail('${itemProduct.productID}')">
-            <div class="card_image">
-              <img src="${itemProduct.thumbnail}"
-                   alt="product">
-
+                </div>
+                <div class="view-more_sale">
+                    <a href="productSearch.html">Xem tất cả sản phẩm <i class="fa-solid fa-chevron-right"></i></a>
+                </div>
             </div>
 
             <div class="block_product bg-while">
@@ -757,8 +640,7 @@
                         Điện Biên
                         Phủ,
                         Phường 25, Quận Bình Thạnh, Thành phố Hồ
-                        Chí Minh
-                    </li>
+                        Chí Minh </li>
                     <li><i class="fa-solid fa-phone"></i> 1900 63 64 76</li>
                     <li><i class="fa-solid fa-envelope"></i> webshop@baya.vn</li>
                 </ul>
@@ -905,16 +787,20 @@
 <script src="./assets/js/modal.js"></script>
 <script>
     function goToProDetail(id) {
-        var url = "detailProduct?id=" + id;
+
+
+        var url = "detailProduct?id="+id;
         window.location.href = url;
+
+
+
     }
 
-    function AddCart(id) {
-
+    function AddCart(id){
         fetch('/Baya_Project/cart-handler', {
             method: 'POST',
-            headers: {'Content-Type': 'application/x-www-form-urlencoded'},
-            body: 'action=add&quatity=1&productId=' + id
+            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+            body: 'action=add&quatity=1&productId='+id
         })
             .then(response => {
                 return response.json();
