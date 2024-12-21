@@ -195,10 +195,80 @@
                     </c:forEach>
 
 
-                </div>
-                <div class="view-more_sale">
-                    <a href="productSearch.html">Xem tất cả sản phẩm <i class="fa-solid fa-chevron-right"></i></a>
-                </div>
+    <div class="main_container">
+
+
+
+      <div class="block_top" id="block_top">
+
+        <div class="top_slide">
+          <div class="slides">
+
+            <img  class="slide" src="./assets/images/slide/slide_3_img.jpeg">
+            <img class="slide"
+                 src="https://theme.hstatic.net/200000796751/1001266995/14/slide_3_img.jpg?v=69">
+            <img class="slide"
+                 src="https://theme.hstatic.net/200000796751/1001266995/14/slide_2_img.jpg?v=66">
+
+            <img class="slide" src="./assets/images/slide/slide_1_img.jpeg">
+
+
+
+          </div>
+          <div class="close_slides" onclick="closeSlider()">
+            <i class="fa-regular fa-circle-xmark"></i>
+          </div>
+        </div>
+
+      </div>
+      <div class="block_category bg-while">
+        <div class="category_img img_top_left">
+          <img src="https://cdnv2.tgdd.vn/webmwg/2024/ContentMwg/images/noel/2024/dmx/icon-promo-l.png"
+               alt="">
+        </div>
+
+    <c:forEach var="subList" items="${subCategoryList}">
+
+
+        <a class="category_item" href="productSearch.html">
+          <img src="${subList.thumbnail}" alt="">
+          <p>${subList.name}</p>
+        </a>
+
+        </c:forEach>
+        <a class="category_item" href="productSearch.html">
+          <img src="./assets/images/category/banlamviec.png" alt="">
+          <p>Tất cả sản phẩm</p>
+        </a>
+
+        <div class="category_img img_right_bottom">
+          <img src="https://cdnv2.tgdd.vn/webmwg/2024/ContentMwg/images/noel/2024/dmx/icon-promo-r.png"
+               alt="">
+        </div>
+
+
+      </div>
+
+      <div class="block_sale">
+        <div class="sale_title">
+          <div class="title-alpha">
+            <img src="https://cdn2.cellphones.com.vn/x/media/catalog/product/b/f/bf2024__title_flashsale.png"
+                 alt="banner">
+          </div>
+
+
+        </div>
+        <div class="product_list">
+          <c:forEach var="itemProduct" items="${listProductSale}">
+
+
+
+
+          <div class="product_card" onclick="goToProDetail('${itemProduct.productID}')">
+            <div class="card_image">
+              <img src="${itemProduct.thumbnail}"
+                   alt="product">
+
             </div>
 
             <div class="block_product bg-while">
