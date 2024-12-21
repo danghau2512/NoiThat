@@ -7,6 +7,7 @@ import com.baya.baya_project.Model.ProductAdminCateDTO;
 import com.baya.baya_project.Model.SubCategory;
 
 import java.time.LocalDate;
+import java.util.ArrayList;
 import java.util.List;
 
 import static com.baya.baya_project.Dao.JDBIConnector.jdbi;
@@ -66,6 +67,23 @@ public ProductAdminService(){
     public int getTotalProduct(){
     return selectTableListProducts().size();
     }
+    public static List<ProductAdminCateDTO> getPaginationPageOwn(int page, List<ProductAdminCateDTO> data) {
+
+        List<ProductAdminCateDTO> result = new ArrayList<>();
+        // biến lưu vị trí phần tử đầu cho mỗi 15 sản phẩm, vd:trang1 begin=0, trang 2 thì begin=15
+        int begin = (page - 1) * 15;
+        // vị trí cuối
+        int endList = begin + 15;
+
+        if (begin > data.size() - 15) {
+            endList = data.size();
+        }
+        for (int i = begin; i < endList; i++) {
+            result.add(data.get(i));
+        }
+        return result;
+    }
+
     public static void main(String[] args) {
         ProductAdminService productAdminService = new ProductAdminService();
         List<ProductAdminCateDTO> products = productAdminService.selectTableListProducts();

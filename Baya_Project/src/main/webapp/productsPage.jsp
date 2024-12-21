@@ -217,11 +217,19 @@
               <td colspan="10">
                 <nav aria-label="Page navigation">
                   <ul class="pagination justify-content-end pagination-menu">
-                    <li class="page-item"><a class="page-link" href="#">Trước</a></li>
-                    <li class="page-item"><a class="page-link" href="#">1</a></li>
-                    <li class="page-item"><a class="page-link" href="#">2</a></li>
-                    <li class="page-item"><a class="page-link" href="#">3</a></li>
-                    <li class="page-item"><a class="page-link" href="#">Sau</a></li>
+                    <% int numberPage = (int) request.getAttribute("numberPage");%>
+
+                    <li class="page-item"><a class="page-link" href="ListProductAdmin?page=<%=numberPage-1%>">Trước</a></li>
+                    <%for(int i = numberPage-1; i <= numberPage+2; i++){
+                      if(i<1){
+                        continue;
+                      }
+                      if(i==numberPage){%>
+                    <li class="page-item page-item-light"><a class="page-link" href="ListProductAdmin?page=<%=i%>"><%=numberPage%></a></li>
+                    <%}else {%><li class="page-item "><a class="page-link" href="ListProductAdmin?page=<%=i%>"><%=i%></a></li>
+                    <%}%>
+                    <%}%>
+                    <li class="page-item"><a class="page-link" href="ListProductAdmin?page=<%=numberPage+1%>">Sau</a></li>
                   </ul>
                 </nav>
               </td>

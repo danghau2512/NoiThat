@@ -56,7 +56,14 @@ public class ListProductAdminController extends HttpServlet {
                 ListProducts.sort((ProductAdminCateDTO o1, ProductAdminCateDTO o2) -> o1.getProduct().getPrice() - o2.getProduct().getPrice());
             }
         }
+        // phân trang
+        String numberPage = request.getParameter("page");
+        if(numberPage==null||numberPage=="0")numberPage= "1";
+        int numberPageInt = Integer.parseInt(numberPage);
+        List<ProductAdminCateDTO> listProductsPage = ProductAdminService.getPaginationPageOwn(numberPageInt,ListProducts);
 
+        request.setAttribute("numberPage",numberPageInt);
+        request.setAttribute("listProductsPage",listProductsPage);
 
         request.getRequestDispatcher("productsPage.jsp").forward(request,response);
 
