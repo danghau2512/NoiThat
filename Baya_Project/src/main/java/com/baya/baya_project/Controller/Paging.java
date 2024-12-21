@@ -8,8 +8,7 @@ import java.io.IOException;
 
 @WebServlet(name = "Paging", value = "/paging")
 public class Paging extends HttpServlet {
-   public static final int PAGE_SIZE = 20;
-
+    public static final int PAGE_SIZE = 20;
 
 
     @Override

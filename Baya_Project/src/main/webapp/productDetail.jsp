@@ -32,7 +32,7 @@
 <body>
 <div class="container">
 
-    <jsp:include page="SharedViews/header.jsp" />
+    <jsp:include page="SharedViews/header.jsp"/>
     <!-- end header  -->
 
 
@@ -94,7 +94,7 @@
                         <div class="list_img list_img-center">
 
                             <c:forEach var="item" begin="1" end="${listImg.size()}" items="${requestScope.listImg}">
-                                <div ><img
+                                <div><img
                                         src="${item.image}"
                                         alt="img">
                                 </div>
@@ -214,7 +214,8 @@
                              alt="banner">
                     </a>
                     <div class="block_price">
-                        <p class="price-present">${product.formatPrice(product.getPriceAfterDiscount())} <sup>đ</sup></p>
+                        <p class="price-present">${product.formatPrice(product.getPriceAfterDiscount())} <sup>đ</sup>
+                        </p>
                         <p class="price-old">${product.formatPrice(product.price)} <sup>đ</sup></p>
                         <p class="price-percent">-${product.discountDefault}%</p>
 

@@ -3,10 +3,10 @@ package com.baya.baya_project.Model;
 import java.time.LocalDateTime;
 
 public class SubImage {
-     String subImagesID;
-     String image;
-     LocalDateTime createDate;
-     String productID;
+    String subImagesID;
+    String image;
+    LocalDateTime createDate;
+    String productID;
 
     public SubImage(String subImagesID, String image, LocalDateTime createDate, String productID) {
         this.subImagesID = subImagesID;
@@ -14,7 +14,8 @@ public class SubImage {
         this.createDate = createDate;
         this.productID = productID;
     }
-    public SubImage(){
+
+    public SubImage() {
 
     }
 

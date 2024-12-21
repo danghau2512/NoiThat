@@ -32,67 +32,42 @@
                 <i class="fa-solid fa-border-all fa-lg"></i>
             </button>
             <div class="sidebar-logo">
-                <a href="adminPage.html">Admin </a>
+                <a href="adminPage.jsp">Admin </a>
             </div>
         </div>
         <ul class="sidebar-nav">
             <li class="sidebar-item ">
-                <a href="adminPage.html" class="sidebar-link d-flex gap-3">
+                <a href="adminPage.jsp" class="sidebar-link d-flex gap-3">
                     <i class="fa-solid fa-house"></i>
                     <div>Tổng Quan</div>
                 </a>
             </li>
             <li class="sidebar-item ">
-                <a href="userPage.html" class="sidebar-link d-flex gap-3">
+                <a href="userPage.jsp" class="sidebar-link d-flex gap-3">
                     <i class="fa-solid fa-person"></i>
                     <div>Danh Sách Người Dùng</div>
                 </a>
             </li>
             <li class="sidebar-item">
-                <a href="productsPage.html" class="sidebar-link d-flex gap-3 ">
+                <a href="productsPage.jsp" class="sidebar-link d-flex gap-3 ">
                     <i class="fa-solid fa-chair"></i>
                     <div>Danh Sách Sản Phẩm</div>
                 </a>
             </li>
             <li class="sidebar-item">
-                <a href="orderPage.html" class="sidebar-link d-flex gap-3">
+                <a href="orderPage.jsp" class="sidebar-link d-flex gap-3">
                     <i class="fa-solid fa-file-invoice-dollar"></i>
                     <div>Danh Sách Đơn Hàng</div>
                 </a>
             </li>
-            <!-- <li class="sidebar-item"> -->
-            <!-- databstoggle: collapse như bảng điều khiển để chỉ định mở/đóng phần tử khác
-                        collapsed: ẩn menu con
-                        collapse: đặt ở menu con để ẩn nó, khi ấp vào lớp này sẽ xóa để hiển thị ra
-                        data-bs-parent="#sidebar": nó quy định chỉ có 1 menu được mở ở trong sidebar nếu mở 1 cái all cái đóng lại.
-
-                        -->
-            <!-- <a href="#####" class=" d-flex gap-3 sidebar-link has-dropdown collapsed" data-bs-toggle="collapse"
-                data-bs-target="#auth" aria-expanded="false" aria-controls="auth">
-                <i class="fa-solid fa-user"></i>
-                <div>Tài Khoản</div>
-              </a>
-              <ul id="auth" class="sidebar-dropdown list-unstyled collapse" data-bs-parent="#sidebar">
-                <li class="sidebar-item">
-                  <a href="###" class="sidebar-link">
-                    Hồ Sơ
-                  </a>
-                </li>
-                <li class="sidebar-item">
-                  <a href="###" class="sidebar-link">
-                    Đăng Xuất
-                  </a>
-                </li>
-              </ul>
-            </li> -->
             <li class="sidebar-item">
-                <a href="promotionPage.html" class="sidebar-link d-flex gap-3">
+                <a href="promotionPage.jsp" class="sidebar-link d-flex gap-3">
                     <i class="fa-solid fa-gift"></i>
                     <div>Danh Sách Khuyến Mãi</div>
                 </a>
             </li>
             <li class="sidebar-item">
-                <a href="newsPage.html" class="sidebar-link d-flex gap-3" id="btn-logout">
+                <a href="newsPage.jsp" class="sidebar-link d-flex gap-3" id="btn-logout">
                     <i class="fa-solid fa-newspaper"></i>
                     <div>Danh Sách Tin Tức</div>
                 </a>
@@ -130,14 +105,14 @@
                             </div>
                         </button>
                         <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton">
-                            <li><a class="dropdown-item" href="profilePage.html">Hồ Sơ</a></li>
+                            <li><a class="dropdown-item" href="profilePage.jsp">Hồ Sơ</a></li>
                             <li><a class="dropdown-item" href="#">Đăng Xuất</a></li>
                         </ul>
                     </div>
 
 
                     <div class="avatar align-items-end pl-6 justify-content-end">
-                        <a href="profilePage.html"><img src="../assets/images/admin/avatarchair.jpg" alt="Avatar"
+                        <a href="profilePage.jsp"><img src="../assets/images/admin/avatarchair.jpg" alt="Avatar"
                                                         class="rounded-circle img-avatar" width="40" height="40"></a>
                     </div>
                 </div>
@@ -203,7 +178,7 @@
         <div class="row mb-4 detail-report-container ">
             <div class="col-md-6">
                 <h2 style="font-weight: bold;">Báo Cáo Doanh Thu Chi Tiết</h2>
-                <a class="detail-report" href="detailReport.html" style="border: 2px solid black; padding-top: 12px;"><i
+                <a class="detail-report" href="detailReport.jsp" style="border: 2px solid black; padding-top: 12px;"><i
                         class="fa-solid fa-chart-line fa-2x mr-1"></i></a>
             </div>
         </div>
@@ -213,7 +188,7 @@
             <h2 class="mb-4 listorder " style="color: black;">Danh Sách Đơn Hàng</h2>
             <div class="d-flex alldisplay">
                 <div class="col-md-6 recent" style="color: black;">Đơn Hàng Gần Đây</div>
-                <div class="col-md-6 align-items-end all" style=""><a href="orderPage.html"> Xem Tất Cả</a></div>
+                <div class="col-md-6 align-items-end all" style=""><a href="orderPage.jsp"> Xem Tất Cả</a></div>
             </div>
             <table class="table table-bordered table-striped">
                 <thead class="table-dark">
@@ -241,11 +216,11 @@
                         <button class="btn btn-success btn-sm" data-bs-toggle="modal"
                                 data-bs-target="#confirmOrderModal"><i
                                 class="fa-solid fa-check"></i></button>
-                        <a href="detailOrderPage.html">
+                        <a href="detailOrderPage.jsp">
                             <button class="btn btn-info btn-sm"><i
                                     class="fa-solid fa-circle-info"></i></button>
                         </a>
-                        <a href="editOrderPage.html">
+                        <a href="editOrderPage.jsp">
                             <button class="btn btn-warning btn-sm"><i
                                     class="fa-solid fa-pen-to-square"></i></button>
                         </a>
@@ -264,11 +239,11 @@
                         <button class="btn btn-success btn-sm" data-bs-toggle="modal"
                                 data-bs-target="#confirmOrderModal"><i
                                 class="fa-solid fa-check"></i></button>
-                        <a href="detailOrderPage.html">
+                        <a href="detailOrderPage.jsp">
                             <button class="btn btn-info btn-sm"><i
                                     class="fa-solid fa-circle-info"></i></button>
                         </a>
-                        <a href="editOrderPage.html">
+                        <a href="editOrderPage.jsp">
                             <button class="btn btn-warning btn-sm"><i
                                     class="fa-solid fa-pen-to-square"></i></button>
                         </a>
@@ -284,7 +259,7 @@
                     <td>7,800,000 VND</td>
                     <td><span class="badge" style="background-color: rgb(18, 245, 147);">Đã giao</span></td>
                     <td>
-                        <a href="detailOrderPage.html">
+                        <a href="detailOrderPage.jsp">
                             <button class="btn btn-info btn-sm"><i
                                     class="fa-solid fa-circle-info"></i></button>
                         </a>
@@ -299,7 +274,7 @@
                     <td>3,500,000 VND</td>
                     <td><span class="badge" style="background-color: rgb(18, 245, 147);">Đã giao</span></td>
                     <td>
-                        <a href="detailOrderPage.html">
+                        <a href="detailOrderPage.jsp">
                             <button class="btn btn-info btn-sm"><i
                                     class="fa-solid fa-circle-info"></i></button>
                         </a>
@@ -317,11 +292,11 @@
                         <button class="btn btn-success btn-sm" data-bs-toggle="modal"
                                 data-bs-target="#confirmOrderModal"><i
                                 class="fa-solid fa-check"></i></button>
-                        <a href="detailOrderPage.html">
+                        <a href="detailOrderPage.jsp">
                             <button class="btn btn-info btn-sm"><i
                                     class="fa-solid fa-circle-info"></i></button>
                         </a>
-                        <a href="editOrderPage.html">
+                        <a href="editOrderPage.jsp">
                             <button class="btn btn-warning btn-sm"><i
                                     class="fa-solid fa-pen-to-square"></i></button>
                         </a>
@@ -335,7 +310,7 @@
             <h2 class="listorder " style="color: black;">Sản Phẩm Bán Chạy Trong Tháng</h2>
             <div class="d-flex alldisplay">
                 <div class="col-md-6 recent" style="color: black;">Sản Phẩm Gần Đây</div>
-                <div class="col-md-6 align-items-end all" style=""><a href="productsPage.html">Xem Tất Cả</a></div>
+                <div class="col-md-6 align-items-end all" style=""><a href="productsPage.jsp">Xem Tất Cả</a></div>
             </div>
             <table class="table table-bordered table-striped">
                 <thead class="table-dark">
@@ -370,7 +345,7 @@
                     <td>25</td>
                     <td>
                         <!-- <button class="btn btn-info btn-sm"><i class="fa-solid fa-circle-info"></i></button> -->
-                        <a href="editProductPage.html">
+                        <a href="editProductPage.jsp">
                             <button class="btn btn-warning btn-sm"><i
                                     class="fa-solid fa-pen-to-square"></i></button>
                         </a>
@@ -393,7 +368,7 @@
                     <td>40</td>
                     <td>
                         <!-- <button class="btn btn-info btn-sm"><i class="fa-solid fa-circle-info"></i></button> -->
-                        <a href="editProductPage.html">
+                        <a href="editProductPage.jsp">
                             <button class="btn btn-warning btn-sm"><i
                                     class="fa-solid fa-pen-to-square"></i></button>
                         </a>
@@ -416,7 +391,7 @@
                     <td>15</td>
                     <td>
                         <!-- <button class="btn btn-info btn-sm"><i class="fa-solid fa-circle-info"></i></button> -->
-                        <a href="editProductPage.html">
+                        <a href="editProductPage.jsp">
                             <button class="btn btn-warning btn-sm"><i
                                     class="fa-solid fa-pen-to-square"></i></button>
                         </a>
@@ -439,7 +414,7 @@
                     <td>20</td>
                     <td>
                         <!-- <button class="btn btn-info btn-sm"><i class="fa-solid fa-circle-info"></i></button> -->
-                        <a href="editProductPage.html">
+                        <a href="editProductPage.jsp">
                             <button class="btn btn-warning btn-sm"><i
                                     class="fa-solid fa-pen-to-square"></i></button>
                         </a>
@@ -462,7 +437,7 @@
                     <td>30</td>
                     <td>
                         <!-- <button class="btn btn-info btn-sm"><i class="fa-solid fa-circle-info"></i></button> -->
-                        <a href="editProductPage.html">
+                        <a href="editProductPage.jsp">
                             <button class="btn btn-warning btn-sm"><i
                                     class="fa-solid fa-pen-to-square"></i></button>
                         </a>
@@ -478,7 +453,7 @@
 </div>
 <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.6/dist/umd/popper.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
-<script src="../assets/js/scriptAdmin.js"></script>
+<script src="assets/js/scriptAdmin.js"></script>
 
 </body>
 

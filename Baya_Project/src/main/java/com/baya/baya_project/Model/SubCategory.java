@@ -7,7 +7,9 @@ public class SubCategory {
 
     private String categoryID;
 
+
     public SubCategory(String subCategoryID, String name, String thumbnail,  String categoryID) {
+
         this.subCategoryID = subCategoryID;
         this.name = name;
         this.thumbnail = thumbnail;

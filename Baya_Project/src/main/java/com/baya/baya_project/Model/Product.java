@@ -33,6 +33,7 @@ public class Product {
         this.rating = rating;
         this.createAt = createAt;
     }
+
     public Product() {
 
     }
@@ -126,13 +127,14 @@ public class Product {
     }
 
     public int getPriceAfterDiscount() {
-        return(int) ( price - (price * discountDefault/100.0f));
+        return (int) (price - (price * discountDefault / 100.0f));
     }
+
     public String formatPrice(int price) {
-        DecimalFormatSymbols    dec = new DecimalFormatSymbols();
+        DecimalFormatSymbols dec = new DecimalFormatSymbols();
         dec.setDecimalSeparator('.');
 
-        DecimalFormat decimalFormat = new DecimalFormat("#,###",  dec);
+        DecimalFormat decimalFormat = new DecimalFormat("#,###", dec);
         return decimalFormat.format(price);
 
 
@@ -153,10 +155,5 @@ public class Product {
                 ", thumbnail='" + thumbnail + '\'' +
                 ", createAt=" + createAt +
                 '}';
-    }
-
-    public static void main(String[] args) {
-        ProductDao dao = new ProductDao();
-        System.out.println(dao.selectByID("MFSNCC802.N18"));
     }
 }

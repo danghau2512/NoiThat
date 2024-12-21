@@ -21,6 +21,7 @@ public class Login extends HttpServlet {
     }
 
     public void doGet(HttpServletRequest request, HttpServletResponse response) throws IOException, ServletException {
+
         HttpSession session = request.getSession();
         if(session.getAttribute("user") != null) {
                 RequestDispatcher rd = request.getRequestDispatcher("profile.jsp");
@@ -45,7 +46,6 @@ public class Login extends HttpServlet {
             session.setAttribute("user", user);
             if (user.getRoleID() == 1) {
                 url = "home";
-
             } else {
                 url = "adminPage.jsp";
 
@@ -59,6 +59,5 @@ public class Login extends HttpServlet {
         RequestDispatcher rd = request.getRequestDispatcher(url);
         rd.forward(request, response);
     }
-
 
 }

@@ -18,10 +18,12 @@ public class Home extends HttpServlet {
 
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+
     ProductDao productDao = new ProductDao();
         SubCategoryDao subCategoryDao = new SubCategoryDao();
         CategoryDao categoryDao = new CategoryDao();
         List<Category> categoryList = categoryDao.selectAll();
+
         List<Product> listProductSale = productDao.selectTopLastDate();
         List<SubCategory> subCategoryList = subCategoryDao.selectTop15();
         HttpSession session = request.getSession();
