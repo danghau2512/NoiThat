@@ -21,18 +21,14 @@ public class SubCategoryDao implements DaoInterface<SubCategory>{
             ).mapToBean(SubCategory.class).list();
         });
     }
-    public List<SubCategory> selectTop15(){
-        return jdbi.withHandle(ha ->{
-            return ha.createQuery("\n" +
-                    "SELECT subcategoryID, name,  thumbnail,    categoryID\n" +
-                    "FROM subcategory\n" +
-                    "LIMIT 15"
-            ).mapToBean(SubCategory.class).list();
-        });
-    }
 
     @Override
     public SubCategory selectById(String id) {
+        return null;
+    }
+
+    @Override
+    public SubCategory selectById(int id) {
         return null;
     }
 
@@ -50,6 +46,17 @@ public class SubCategoryDao implements DaoInterface<SubCategory>{
     public int delete(String id) {
         return 0;
     }
+
+    public List<SubCategory> selectTop15(){
+        return jdbi.withHandle(ha ->{
+            return ha.createQuery("\n" +
+                    "SELECT subcategoryID, name,  thumbnail,    categoryID\n" +
+                    "FROM subcategory\n" +
+                    "LIMIT 15"
+            ).mapToBean(SubCategory.class).list();
+        });
+    }
+
 
     public static void main(String[] args) {
         SubCategoryDao dao = new SubCategoryDao();
