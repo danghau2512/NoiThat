@@ -37,8 +37,8 @@
     <div class="grid bg-while">
         <div class="row">
             <div class="col-md-3 sidebar">
-                <h4 class="username">Anh Phúc</h4>
-                <a class="order" href="order-history.html"> <i class="fa-solid fa-money-bill-1-wave icon"
+                <h4 class="username">Anh</h4>
+                <a class="order" href="order-history"> <i class="fa-solid fa-money-bill-1-wave icon"
                                                                style="color: #63E6BE;"></i>
                     Lịch sử đơn hàng</a>
                 <p class="infor-account"><i class="fa-solid fa-address-card icon" style="color: #74C0FC;"></i>
@@ -122,7 +122,10 @@
                         <div class="btn-address">
                             <button type="submit" class="btn-default update">CẬP NHẬT</button>
                         </div>
+
+                    </form>
                 </div>
+
             </div>
             <!-- footer  -->
 

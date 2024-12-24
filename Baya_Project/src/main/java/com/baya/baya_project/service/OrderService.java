@@ -52,6 +52,17 @@ public class OrderService {
         return orderDao.selectByUserId(userID);
     }
 
+    public List<OrderDetail> getAllOrderDetailsByUser(int userID) {
+        List<Order> orderList = getOrderByID(userID);
+        List<OrderDetail> allOrderDetails = new ArrayList<>();
+
+        for (Order order : orderList) {
+            allOrderDetails.addAll(order.getItems());
+        }
+
+        return allOrderDetails;
+    }
+
     public static void main(String[] args) {
         System.out.println(new OrderService().getOrderByID(1));
     }

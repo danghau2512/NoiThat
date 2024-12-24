@@ -1,3 +1,5 @@
+<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+<%@ taglib prefix="f" uri="http://java.sun.com/jsp/jstl/fmt" %>
 <%--
   Created by IntelliJ IDEA.
   User: ASUS
@@ -39,7 +41,7 @@
       <div class="col-md-3 menu-left">
         <div class="avatar">
 
-          <p class="font-weight-bold mt-2">Phuc Lam</p>
+          <p class="font-weight-bold mt-2">${sessionScope.user.fullName}</p>
 
         </div>
         <hr>
@@ -74,87 +76,61 @@
 
           </ul>
 
-          <div class="product">
-            <div class="des-state">
-              <span class=>Sản phẩm:</span>
+          <c:forEach var="o" items="${requestScope.orders}">
+            <div class="product">
 
-              <label class="state">Chờ xác nhận</label>
+              <h3 class="order_Cod">Mã đơn hàng : ${o.orderId}</h3>
 
-            </div>
+              <span class="status-order">Trạng thái : ${o.orderStatusName}</span>
+              <p class="createAt-order">Ngày Đặt : ${o.createAt}</p>
 
-            <div class="product-item">
-              <img src="./assets/images/product/bawl.jpg" alt="Product" class="product-image mr-3">
-              <div>
-                <p class="name">Sofa ANNE màu ngẫu nhiên H2.5xD9.5</p>
-                <span class="quality">Số lượng x5</span>
+              <p class="total-order">
+                Tổng tiền : <f:formatNumber value="${o.totalPrice}"
+                                type="number" groupingUsed="true" maxFractionDigits="0"/> đ
+                 </p>
+
+              <c:forEach var="p" items="${o.items}">
+              <div class="product-item">
+                <img src="${p.thumbnail}" alt="Product" class="product-image mr-3">
+                <div>
+                  <p class="name">${p.name}</p>
+                  <span class="quality">x ${p.quantity}</span>
+                </div>
+                <div class="ml-auto text-right infor_price">
+                        <span class="color-default">
+                            <f:formatNumber value="${p.getPriceAfterDiscount()}"
+                                            type="number" groupingUsed="true"
+                                            maxFractionDigits="0"/> đ
+                        </span>
+                  <p class="color-default">
+                    <f:formatNumber value="${p.totalPriceCartItem()}"
+                                    type="number" groupingUsed="true"
+                                    maxFractionDigits="0"/> đ
+                  </p>
+                </div>
               </div>
-              <div class="ml-auto text-right infor_price">
-                <span class="color-default">3,300₫</span>
-                <p class=" color-default">19,500₫</p>
-              </div>
-            </div>
-            <hr>
+            </c:forEach>
 
-            <div class="btn-another">
-              <button class=" btn-review">Đánh Giá</button>
-              <button class=" btn-cancel">Hủy Đơn</button>
 
-            </div>
-          </div>
+              <hr>
 
-          <div class="product">
-            <div class="des-state">
-              <span class=>Sản phẩm:</span>
+              <div class="btn-another">
+                <button class="btn-review">Đánh Giá</button>
+                <c:if test="${o.orderStatusID==1}">
+                  <button class="btn-cancel">Hủy đơn</button>
+                </c:if>
 
-              <label class="state">Hoàn thành</label>
-            </div>
-
-            <div class="product-item">
-              <img src="./assets/images/product/sofa.jpg" alt="Product" class="product-image mr-3">
-              <div>
-                <p class="name">Sofa ANNE màu ngẫu nhiên H2.5xD9.5</p>
-                <span class="quality">Số lượng x2</span>
-              </div>
-              <div class="ml-auto text-right infor_price">
-                <span class="color-default">2,500,00₫</span>
-                <p class=" color-default">5,000,00₫</p>
-              </div>
-            </div>
-            <hr>
-
-            <div class="btn-another">
-              <button class=" btn-review">Đánh Giá</button>
-              <button class=" btn-cancel">Xác nhận</button>
-
-            </div>
-          </div>
-
-          <div class="product">
-            <div class="des-state">
-              <span class=>Sản phẩm:</span>
-
-              <label class="state">Hoàn thành</label>
-            </div>
-
-            <div class="product-item">
-              <img src="./assets/images/product/bawl.jpg" alt="Product" class="product-image mr-3">
-              <div>
-                <p class="name">Sofa ANNE màu ngẫu nhiên H2.5xD9.5</p>
-                <span class="quality">Số lượng x5</span>
-              </div>
-              <div class="ml-auto text-right infor_price">
-                <span class="color-default">3,300₫</span>
-                <p class=" color-default">19,500₫</p>
+                <c:if test="${o.orderStatusID==2}">
+                  <button class="btn-cancel">Hoàn Thành</button>
+                </c:if>
               </div>
             </div>
-            <hr>
+          </c:forEach>
 
-            <div class="btn-another">
-              <button class=" btn-review">Đánh Giá</button>
-              <button class=" btn-cancel">Xác nhận</button>
 
-            </div>
-          </div>
+
+
+
 
 
         </div>
@@ -245,4 +221,11 @@
 </div>
 </body>
 
+
+
+<script>
+  function formatCurrency(amount) {
+    return amount.toLocaleString('vi-VN');
+  }
+</script>
 </html>

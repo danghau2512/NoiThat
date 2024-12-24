@@ -18,15 +18,16 @@ public class OrderHistoryController extends HttpServlet {
 
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-       User user = (User) request.getSession(true).getAttribute("auth");
+       User user = (User) request.getSession(true).getAttribute("user");
 
        if(user == null) {
            response.sendRedirect("login.jsp");
            return;
        }
         OrderService orderService = new OrderService();
-       List<Order> orderList= orderService.getOrderByID(user.getUserID());
 
+       request.setAttribute("orders", orderService.getOrderByID(user.getUserID()));
+       request.getRequestDispatcher("orderHistory.jsp").forward(request, response);
 
 
     }
