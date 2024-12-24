@@ -47,4 +47,12 @@ public class OrderService {
         int rs = orderDao.insert(order);
         return rs>0?order:null;
     }
+
+    public List<Order> getOrderByID(int userID) {
+        return orderDao.selectByUserId(userID);
+    }
+
+    public static void main(String[] args) {
+        System.out.println(new OrderService().getOrderByID(1));
+    }
 }

@@ -89,4 +89,18 @@ public class OrderDetail {
     public void setTotalPrice(int totalPrice) {
         this.totalPrice = totalPrice;
     }
+
+    @Override
+    public String toString() {
+        return "OrderDetail{" +
+                "orderID=" + orderID +
+                ", productID='" + productID + '\'' +
+                ", name='" + name + '\'' +
+                ", price=" + price +
+                ", discountDefault=" + discountDefault +
+                ", thumbnail='" + thumbnail + '\'' +
+                ", quantity=" + quantity +
+                ", totalPrice=" + totalPrice +
+                '}';
+    }
 }
