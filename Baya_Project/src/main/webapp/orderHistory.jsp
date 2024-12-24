@@ -1,5 +1,7 @@
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <%@ taglib prefix="f" uri="http://java.sun.com/jsp/jstl/fmt" %>
+<script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
+
 <%--
   Created by IntelliJ IDEA.
   User: ASUS
@@ -117,10 +119,13 @@
               <div class="btn-another">
                 <button class="btn-review">Đánh Giá</button>
                 <c:if test="${o.orderStatusID==1}">
-                  <button class="btn-cancel">Hủy đơn</button>
+                  <button class="btn-cancel" onclick="cancelOrder(this,'${o.orderId}')">Hủy đơn</button>
                 </c:if>
 
                 <c:if test="${o.orderStatusID==2}">
+                  <button class="btn-cancel" disabled style="opacity: 0.7">Đã hủy</button>
+                </c:if>
+                <c:if test="${o.orderStatusID==3}">
                   <button class="btn-cancel">Hoàn Thành</button>
                 </c:if>
               </div>
@@ -219,13 +224,37 @@
     <p>Copyright © 2024 Baya. Powered by Nhóm 1</p>
   </div>
 </div>
+
+<script>
+
+  function formatCurrency(amount) {
+    return amount.toLocaleString('vi-VN');
+  }
+
+
+  function cancelOrder(button,id){
+    var productItem = $(button).closest('.product');
+
+    fetch('/Baya_Project/cancel-order', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/x-www-form-urlencoded'},
+      body: 'orderId=' + id
+    })
+            .then(response => {
+              return response.json();
+            })
+            .then(data => {
+              if(data.success){
+                $(button).text('Đã hủy').prop('disabled', true);
+                productItem.find('.status-order').text('Trạng thái : Đã hủy');
+              }
+            })
+            .catch(error => console.error('Error:', error));
+  }
+</script>
 </body>
 
 
 
-<script>
-  function formatCurrency(amount) {
-    return amount.toLocaleString('vi-VN');
-  }
-</script>
+
 </html>

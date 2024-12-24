@@ -131,7 +131,12 @@ public class OrderDao implements DaoInterface<Order> {
 
     @Override
     public int delete(String id) {
-        return 0;
+        return jdbi.withHandle(handle ->
+                handle.createUpdate("UPDATE orders SET orderStatusID = :statusID WHERE orderID = :orderID")
+                        .bind("statusID", 2)
+                        .bind("orderID", id)
+                        .execute()
+        );
     }
 
     public static void main(String[] args) {

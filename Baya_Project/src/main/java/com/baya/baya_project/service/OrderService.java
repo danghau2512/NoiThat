@@ -63,7 +63,9 @@ public class OrderService {
         return allOrderDetails;
     }
 
-    public static void main(String[] args) {
-        System.out.println(new OrderService().getOrderByID(1));
+
+
+    public int removeOrderById(String id) {
+        return orderDao.delete(id);
     }
 }
