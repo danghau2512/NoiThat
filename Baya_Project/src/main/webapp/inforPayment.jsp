@@ -439,7 +439,6 @@
         var address = document.getElementById("address");
         var err = document.getElementById("error_address");
         if(address.value== ""){
-            alert('emty')
             err.innerHTML = `<p style="color:red;margin-top :0.5rem">  Vui lòng nhập địa chỉ </p>`;
             return false;
         }

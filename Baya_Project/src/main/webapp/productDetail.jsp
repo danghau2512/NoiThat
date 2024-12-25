@@ -195,7 +195,7 @@
 
                     </div>
                     <div class="product_rate alpha bg-while  magin-bottom">
-                        <a class="btn_view buy_now" href="reviews.html">
+                        <a class="btn_view buy_now" href="reviewProduct.jsp">
 
                             <p>Xem
                                 đánh giá</p>

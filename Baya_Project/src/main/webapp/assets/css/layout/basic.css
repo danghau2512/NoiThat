@@ -53,6 +53,30 @@ html {
     font-weight: bold;
 }
 
+.order_Cod{
+    margin-bottom: 1rem;
+    font-size: 1.2rem;
+    font-weight: bold;
+}
+
+.status-order{
+}
+.createAt-order{
+    font-size: 1rem;
+
+    margin: 1rem 0;
+}
+
+.total-order{
+    color: rgb(239, 21, 21);
+
+    margin-bottom: 1rem;
+}
+
+
+.product-item{
+    margin-bottom: 1rem;
+}
 .color-default {
     color: var(--color-default);
 }

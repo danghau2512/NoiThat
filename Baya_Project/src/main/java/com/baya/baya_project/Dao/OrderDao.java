@@ -1,5 +1,6 @@
 package com.baya.baya_project.Dao;
 
+import com.baya.baya_project.Dao.mapper.OrderListRowMapper;
 import com.baya.baya_project.Dao.mapper.OrderRowMapper;
 import com.baya.baya_project.Model.Order;
 import com.baya.baya_project.Model.OrderDetail;
@@ -35,6 +36,53 @@ public class OrderDao implements DaoInterface<Order> {
                         .bind(0, id)
                         .map(new OrderRowMapper()) // Ánh xạ kết quả từ truy vấn vào đối tượng Order
                         .findOne().orElse(null));
+    }
+
+    public List<Order> selectByUserId(int customerId) {
+
+        return jdbi.withHandle(handle ->
+                handle.createQuery("SELECT \n" +
+                                "    o.orderID,\n" +
+                                "    o.userID,\n" +
+                                "    o.fullname,\n" +
+                                "    o.email,\n" +
+                                "    o.phoneNumber,\n" +
+                                "    o.address,\n" +
+                                "    o.paymentID,\n" +
+                                "    pm.paymentName,\n" +
+                                "    os.orderStatusName,\n" +
+                                "    o.orderStatusID,\n" +
+                                "    o.totalPrice,\n" +
+                                "    o.createAt,\n" +
+                                "    o.deliveredDate,\n" +
+                                "    o.note,\n" +
+                                "    od.productID,\n" +
+                                "    p.name,\n" +
+                                "    p.price,\n" +
+                                "    p.discountDefault,\n" +
+                                "    p.thumbnail,\n" +
+                                "    od.quantity,\n" +
+                                "    od.totalPrice As totalPriceDetail\n" +
+                                "FROM \n" +
+                                "    orders o\n" +
+                                "LEFT JOIN \n" +
+                                "    order_detail od ON o.orderID = od.orderID\n" +
+                                "LEFT JOIN \n" +
+                                "    payment pm ON o.paymentID = pm.paymentID\n" +
+                                "LEFT JOIN \n" +
+                                "    order_status os ON o.orderStatusID = os.orderStatusID\n" +
+                                "LEFT JOIN \n" +
+                                "    products p ON p.productID = od.productID \n" +
+                                "    \n" +
+                                "    WHERE o.userID=?\n" +
+                                "    \n" +
+                                "ORDER BY \n" +
+                                "    o.orderId, od.productId;\n")
+                        .bind(0, customerId)
+                        .map(new OrderListRowMapper())
+                        .findOne().orElse(null));
+
+
     }
 
     @Override
@@ -83,7 +131,12 @@ public class OrderDao implements DaoInterface<Order> {
 
     @Override
     public int delete(String id) {
-        return 0;
+        return jdbi.withHandle(handle ->
+                handle.createUpdate("UPDATE orders SET orderStatusID = :statusID WHERE orderID = :orderID")
+                        .bind("statusID", 2)
+                        .bind("orderID", id)
+                        .execute()
+        );
     }
 
     public static void main(String[] args) {
@@ -105,6 +158,51 @@ public class OrderDao implements DaoInterface<Order> {
 //
 //        System.out.println(new OrderDao().insert(order));
 
+    }
+
+    public List<Order> selectByUserIdAndStatus(int userID, int statusID) {
+        return jdbi.withHandle(handle ->
+                handle.createQuery("SELECT \n" +
+                                "    o.orderID,\n" +
+                                "    o.userID,\n" +
+                                "    o.fullname,\n" +
+                                "    o.email,\n" +
+                                "    o.phoneNumber,\n" +
+                                "    o.address,\n" +
+                                "    o.paymentID,\n" +
+                                "    pm.paymentName,\n" +
+                                "    os.orderStatusName,\n" +
+                                "    o.orderStatusID,\n" +
+                                "    o.totalPrice,\n" +
+                                "    o.createAt,\n" +
+                                "    o.deliveredDate,\n" +
+                                "    o.note,\n" +
+                                "    od.productID,\n" +
+                                "    p.name,\n" +
+                                "    p.price,\n" +
+                                "    p.discountDefault,\n" +
+                                "    p.thumbnail,\n" +
+                                "    od.quantity,\n" +
+                                "    od.totalPrice As totalPriceDetail\n" +
+                                "FROM \n" +
+                                "    orders o\n" +
+                                "LEFT JOIN \n" +
+                                "    order_detail od ON o.orderID = od.orderID\n" +
+                                "LEFT JOIN \n" +
+                                "    payment pm ON o.paymentID = pm.paymentID\n" +
+                                "LEFT JOIN \n" +
+                                "    order_status os ON o.orderStatusID = os.orderStatusID\n" +
+                                "LEFT JOIN \n" +
+                                "    products p ON p.productID = od.productID \n" +
+                                "    \n" +
+                                "    WHERE o.userID = ? AND o.orderStatusID = ?" +
+                                "    \n" +
+                                "ORDER BY \n" +
+                                "    o.orderId, od.productId;\n")
+                        .bind(0,userID)
+                        .bind(1,statusID)
+                        .map(new OrderListRowMapper())
+                        .findFirst().orElse(null));
     }
 }
 

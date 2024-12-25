@@ -1,0 +1,206 @@
+<%--
+  Created by IntelliJ IDEA.
+  User: ASUS
+  Date: 12/25/24
+  Time: 11:15 PM
+  To change this template use File | Settings | File Templates.
+--%>
+<%@ page contentType="text/html;charset=UTF-8" language="java" %>
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <link rel="stylesheet" href="./assets/css/reset/reset.css">
+    <link rel="stylesheet" href="./assets/fonts/stylesheet.css">
+    <link rel="stylesheet" href="./assets/css/pages/home.css">
+
+    <link rel="stylesheet" href="./assets/css/pages/productDetail.css">
+    <link rel="stylesheet" href="./assets/css/layout/header.css">
+    <link rel="stylesheet" href="./assets/css/layout/footer.css">
+    <link rel="stylesheet" href="./assets/css/pages/reviews.css">
+    <link rel="stylesheet" href="./assets/css/layout/breadcrumb.css">
+    <link rel="stylesheet" href="./assets/css/styles.css">
+
+    <link rel="shortcut icon" href="./assets/images/favicons/favicon_logo.png" type="image/x-icon">
+    <title>Document</title>
+
+    <style>
+        #modal{
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+<div class="container">
+  <jsp:include page="SharedViews/header.jsp"></jsp:include>
+
+    <div class="body_home">
+        <div class="main_container">
+
+
+            <div class="product_name">
+                <h1>Ghế Sofa Góc HOBRO 301 Bên Phải</h1>
+            </div>
+
+            <div class="product_name_rating">
+                <ul>
+                    <li>
+                        <p>Đã bán:</p>
+                        <p>779</p>
+                    </li>
+                    <li>
+                        <p><i class="fa-solid fa-star"></i></p>
+                        <p>4.5</p>
+                    </li>
+                    <li>
+                        <p><i class="fa-solid fa-ruler"></i></p>
+                        <p>Thông số</p>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="review-container bg-while">
+                <div class="filter-section">
+                    <h2>Lọc đánh giá</h2>
+                    <div class="filter-options">
+                        <button class="filter-btn active">Tất cả</button>
+                        <button class="filter-btn">5 ★</button>
+                        <button class="filter-btn">4 ★</button>
+                        <button class="filter-btn">3 ★</button>
+                        <button class="filter-btn">2 ★</button>
+                        <button class="filter-btn">1 ★</button>
+                    </div>
+
+                </div>
+
+                <div class="reviews-section">
+                    <div class="review">
+                        <h3>Hải Dương</h3>
+                        <div class="rating">★★★★★</div>
+                        <p>Ngon bổ rẻ. Ghế rất chắc chắn. Giá tiền rất hợp lí. 10đ.</p>
+                        <p class="timestamp">Đã dùng khoảng 1 ngày</p>
+                    </div>
+
+                    <div class="review">
+                        <h3>Vũ</h3>
+                        <div class="rating">★★★★</div>
+                        <p>Ok! Giá cả hợp lí</p>
+                        <p class="timestamp">Đã dùng khoảng 2 tuần</p>
+                    </div>
+
+                    <!-- Phần Thêm Đánh Giá Mới -->
+                    <div class="add-review">
+                        <h3>Thêm Đánh Giá Của Bạn</h3>
+                        <form action="#" method="POST">
+
+                            <div class="form-group">
+                                <label for="review-rating">Đánh giá của bạn:</label>
+                                <div class="rating-input">
+                                    <input type="radio" id="star5" name="rating" value="5" /><label for="star5">★</label>
+                                    <input type="radio" id="star4" name="rating" value="4" /><label for="star4">★</label>
+                                    <input type="radio" id="star3" name="rating" value="3" /><label for="star3">★</label>
+                                    <input type="radio" id="star2" name="rating" value="2" /><label for="star2">★</label>
+                                    <input type="radio" id="star1" name="rating" value="1" /><label for="star1">★</label>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="review-text">Nội dung đánh giá:</label>
+                                <textarea id="review-text" name="review-text" rows="7" required></textarea>
+                            </div>
+                            <button type="submit" class="send-review-btn">
+                                <i class="fa-solid fa-paper-plane"></i> Gửi
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+    <!-- footer  -->
+    <div class="footer">
+        <div class="footer-top">
+            <div class="newsletter">
+                <p>Đăng ký nhận tin</p>
+                <div class="newsletter-input">
+                    <input type="email" placeholder="Nhập email của bạn">
+                    <button>ĐĂNG KÝ</button>
+                </div>
+            </div>
+            <div class="social">
+                <p>Kết nối với chúng tôi</p>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+
+                <hr>
+            </div>
+        </div>
+        <div class="footer-content">
+            <div class="footer-column">
+                <h3>CÔNG TY NỘI THẤT BAYA</h3>
+                <ul>
+
+                    <li>Thương hiệu nội thất và trang trí hàng đầu Việt Nam, góp phần xây dựng thêm nhiều tổ ấm mỗi
+                        ngày.
+                    </li>
+                    <li><i class="fa-solid fa-location-dot"></i> Tầng 08, Tòa nhà Pearl Plaza, Số 561A
+                        Điện Biên
+                        Phủ,
+                        Phường 25, Quận Bình Thạnh, Thành phố Hồ
+                        Chí Minh </li>
+                    <li><i class="fa-solid fa-phone"></i> 1900 63 64 76</li>
+                    <li><i class="fa-solid fa-envelope"></i> webshop@baya.vn</li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>VỀ BAYA</h3>
+                <ul>
+                    <li><a href="introduce.html"><i class="fa-solid fa-circle icon-small"></i>Giới thiệu</a></li>
+                    <li><a href="contact.html"><i class="fa-solid fa-circle icon-small"></i>Liên hệ</a></li>
+                    <li><a href="#"><i class="fa-solid fa-circle icon-small"></i>Blog</a></li>
+                    <li><a href="#"><i class="fa-solid fa-circle icon-small"></i>Hệ thống cửa hàng</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>HỖ TRỢ KHÁCH HÀNG</h3>
+                <ul>
+                    <li><a href="#"><i class="fa-solid fa-circle icon-small"></i>Câu hỏi thường gặp</a></li>
+                    <li><a href="#"><i class="fa-solid fa-circle icon-small"></i>Hướng dẫn đặt hàng</a></li>
+                    <li><a href="#"><i class="fa-solid fa-circle icon-small"></i>Mua hàng trả góp</a></li>
+                    <li><a href="#"><i class="fa-solid fa-circle icon-small"></i>Hướng dẫn thanh toán VNPAY-QR</a>
+                    </li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>CHÍNH SÁCH</h3>
+                <ul>
+                    <li><a href="#"><i class="fa-solid fa-circle icon-small "></i>Chính sách bảo hành</a></li>
+                    <li><a href="#"><i class="fa-solid fa-circle icon-small"></i>Chi phí vận chuyển</a></li>
+                    <li><a href="#"><i class="fa-solid fa-circle icon-small"></i>Chính sách đổi trả và hoàn tiền</a>
+                    </li>
+                    <li><a href="#"><i class="fa-solid fa-circle icon-small"></i>Chính sách vận chuyển</a></li>
+                    <li><a href="#"><i class="fa-solid fa-circle icon-small"></i>Các hình thức thanh toán</a></li>
+                    <li><a href="#"><i class="fa-solid fa-circle icon-small"></i>Chính sách bảo mật thông tin</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>Copyright © 2024 Baya. Powered by Nhóm 1</p>
+        </div>
+    </div>
+    <!-- end footer  -->
+</div>
+
+<script src="sliderProduct.js"></script>
+</body>
+
+</html>
