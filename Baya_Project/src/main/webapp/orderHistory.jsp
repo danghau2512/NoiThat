@@ -117,7 +117,6 @@
                 <hr>
 
                 <div class="btn-another">
-                  <button class="btn-review">Đánh Giá</button>
                   <c:if test="${o.orderStatusID==1}">
                     <button class="btn-cancel" onclick="cancelOrder(this,'${o.orderId}')">Hủy đơn</button>
                   </c:if>
@@ -305,7 +304,6 @@
                         itemsHtml +
                         '<hr>' +
                         '<div class="btn-another">' +
-                        '<button class="btn-review">Đánh Giá</button>' +
                         actionButton +
                         '</div>' +
                         '</div>';
