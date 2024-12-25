@@ -5,6 +5,8 @@ import com.baya.baya_project.Model.Cart;
 import com.baya.baya_project.Model.Order;
 import com.baya.baya_project.Model.OrderDetail;
 import com.baya.baya_project.Model.User;
+import com.google.gson.Gson;
+import org.json.JSONObject;
 
 import java.time.LocalDate;
 import java.time.ZoneId;
@@ -67,5 +69,29 @@ public class OrderService {
 
     public int removeOrderById(String id) {
         return orderDao.delete(id);
+    }
+
+    public List<Order> getOrderByUserIDAndStatus(int userID, String status) {
+        int statusID = 0;
+        if(status.equals("Đang xử lí")){
+            statusID = 1;
+        }else if(status.equals("Đã hủy")){
+            statusID = 2;
+        }else if(status.equals("Hoàn Thành")){
+            statusID = 3;
+        }
+        return orderDao.selectByUserIdAndStatus(userID,statusID);
+    }
+
+    public static void main(String[] args) {
+        OrderService orderService = new OrderService();
+        List<Order> rs = orderService.getOrderByUserIDAndStatus(1,"Đang xử lí");
+        JSONObject jsonResponse = new JSONObject();
+
+        if(rs.size() != 0 && rs!=null) {
+            Gson gson = new Gson();
+            jsonResponse.put("data", gson.toJson(rs));
+            System.out.println(jsonResponse.get("data"));
+        }
     }
 }

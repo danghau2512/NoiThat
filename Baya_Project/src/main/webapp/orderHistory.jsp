@@ -67,77 +67,72 @@
               <a class="nav-link active" href="#">Tất cả</a>
             </li>
             <li class="nav-item">
-              <a class="nav-link" href="#">Chờ xác nhận</a>
+              <a class="nav-link" onclick="filterStatusOrder('Đang xử lí')">Chờ xác nhận</a>
             </li>
             <li class="nav-item">
-              <a class="nav-link" href="#">Hoàn thành</a>
+              <a class="nav-link" onclick="filterStatusOrder('Hoàn thành')" >Hoàn thành</a>
             </li>
             <li class="nav-item">
-              <a class="nav-link" href="#">Đã hủy</a>
+              <a class="nav-link" onclick="filterStatusOrder('Đã hủy')">Đã hủy</a>
             </li>
 
           </ul>
+          <div class="list-product">
+            <c:forEach var="o" items="${requestScope.orders}">
+              <div class="product">
 
-          <c:forEach var="o" items="${requestScope.orders}">
-            <div class="product">
+                <h3 class="order_Cod">Mã đơn hàng : ${o.orderId}</h3>
 
-              <h3 class="order_Cod">Mã đơn hàng : ${o.orderId}</h3>
+                <span class="status-order">Trạng thái : ${o.orderStatusName}</span>
+                <p class="createAt-order">Ngày Đặt : ${o.createAt}</p>
 
-              <span class="status-order">Trạng thái : ${o.orderStatusName}</span>
-              <p class="createAt-order">Ngày Đặt : ${o.createAt}</p>
+                <p class="total-order">
+                  Tổng tiền : <f:formatNumber value="${o.totalPrice}"
+                                              type="number" groupingUsed="true" maxFractionDigits="0"/> đ
+                </p>
 
-              <p class="total-order">
-                Tổng tiền : <f:formatNumber value="${o.totalPrice}"
-                                type="number" groupingUsed="true" maxFractionDigits="0"/> đ
-                 </p>
-
-              <c:forEach var="p" items="${o.items}">
-              <div class="product-item">
-                <img src="${p.thumbnail}" alt="Product" class="product-image mr-3">
-                <div>
-                  <p class="name">${p.name}</p>
-                  <span class="quality">x ${p.quantity}</span>
-                </div>
-                <div class="ml-auto text-right infor_price">
+                <c:forEach var="p" items="${o.items}">
+                  <div class="product-item">
+                    <img src="${p.thumbnail}" alt="Product" class="product-image mr-3">
+                    <div>
+                      <p class="name">${p.name}</p>
+                      <span class="quality">x ${p.quantity}</span>
+                    </div>
+                    <div class="ml-auto text-right infor_price">
                         <span class="color-default">
                             <f:formatNumber value="${p.getPriceAfterDiscount()}"
                                             type="number" groupingUsed="true"
                                             maxFractionDigits="0"/> đ
                         </span>
-                  <p class="color-default">
-                    <f:formatNumber value="${p.totalPriceCartItem()}"
-                                    type="number" groupingUsed="true"
-                                    maxFractionDigits="0"/> đ
-                  </p>
+                      <p class="color-default">
+                        <f:formatNumber value="${p.totalPriceCartItem()}"
+                                        type="number" groupingUsed="true"
+                                        maxFractionDigits="0"/> đ
+                      </p>
+                    </div>
+                  </div>
+                </c:forEach>
+
+
+                <hr>
+
+                <div class="btn-another">
+                  <button class="btn-review">Đánh Giá</button>
+                  <c:if test="${o.orderStatusID==1}">
+                    <button class="btn-cancel" onclick="cancelOrder(this,'${o.orderId}')">Hủy đơn</button>
+                  </c:if>
+
+                  <c:if test="${o.orderStatusID==2}">
+                    <button class="btn-cancel" disabled style="opacity: 0.7">Đã hủy</button>
+                  </c:if>
+                  <c:if test="${o.orderStatusID==3}">
+                    <button class="btn-cancel">Hoàn Thành</button>
+                  </c:if>
                 </div>
               </div>
             </c:forEach>
 
-
-              <hr>
-
-              <div class="btn-another">
-                <button class="btn-review">Đánh Giá</button>
-                <c:if test="${o.orderStatusID==1}">
-                  <button class="btn-cancel" onclick="cancelOrder(this,'${o.orderId}')">Hủy đơn</button>
-                </c:if>
-
-                <c:if test="${o.orderStatusID==2}">
-                  <button class="btn-cancel" disabled style="opacity: 0.7">Đã hủy</button>
-                </c:if>
-                <c:if test="${o.orderStatusID==3}">
-                  <button class="btn-cancel">Hoàn Thành</button>
-                </c:if>
-              </div>
-            </div>
-          </c:forEach>
-
-
-
-
-
-
-
+          </div>
         </div>
       </div>
       <!-- footer  -->
@@ -250,6 +245,83 @@
               }
             })
             .catch(error => console.error('Error:', error));
+  }
+
+
+  function filterStatusOrder(status) {
+    fetch(`/Baya_Project/status-order?status=` + status, {
+      method: 'GET',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+    })
+            .then(response => response.json())
+            .then(data => {
+              const orderContent = document.querySelector('.list-product');
+              orderContent.innerHTML = '';
+
+
+              data.forEach(order => {
+                let itemsHtml = '';
+
+                if (Array.isArray(order.items) && order.items.length > 0) {
+                  order.items.forEach(item => {
+                    itemsHtml +=
+                            '<div class="product-item">' +
+                            '<img src="' + item.thumbnail + '" alt="Product" class="product-image mr-3">' +
+                            '<div>' +
+                            '<p class="name">' + item.name + '</p>' +
+                            '<span class="quality">x ' + item.quantity + '</span>' +
+                            '</div>' +
+                            '<div class="ml-auto text-right infor_price">' +
+                            '<span class="color-default">' +
+                            (item.price - item.discountDefault).toLocaleString('vi-VN') + ' đ' +
+                            '</span>' +
+                            '<p class="color-default">' +
+                            item.totalPrice.toLocaleString('vi-VN') + ' đ' +
+                            '</p>' +
+                            '</div>' +
+                            '</div>';
+                  });
+                } else {
+                  itemsHtml = '<p>Không có sản phẩm nào trong đơn hàng này.</p>';
+                }
+
+                let actionButton = '';
+                if (order.orderStatusID === 1) {
+                  actionButton = '<button class="btn-cancel" onclick="cancelOrder(this,\'' + order.orderId + '\')">Hủy đơn</button>';
+                } else if (order.orderStatusID === 2) {
+                  actionButton = '<button class="btn-cancel" disabled style="opacity: 0.7">Đã hủy</button>';
+                } else if (order.orderStatusID === 3) {
+                  actionButton = '<button class="btn-cancel">Hoàn Thành</button>';
+                }
+
+                let orderHtml =
+                        '<div class="product">' +
+                        '<h3 class="order_Cod">Mã đơn hàng: ' + order.orderId + '</h3>' +
+                        '<span class="status-order">Trạng thái: ' + order.orderStatusName + '</span>' +
+                        '<p class="createAt-order">Ngày Đặt: ' + order.createAt + '</p>' +
+                        '<p class="total-order">' +
+                        'Tổng tiền: ' + order.totalPrice.toLocaleString('vi-VN') + ' đ' +
+                        '</p>' +
+                        itemsHtml +
+                        '<hr>' +
+                        '<div class="btn-another">' +
+                        '<button class="btn-review">Đánh Giá</button>' +
+                        actionButton +
+                        '</div>' +
+                        '</div>';
+
+                orderContent.innerHTML += orderHtml;
+              });
+            })
+            .catch(error => console.error('Error:', error));
+  }
+
+
+  function render(id){
+    alert(id);
+    return `<div class="product"
+            <h3 class="order_Cod">Mã đơn hàng: ${id}</h3>
+            </div>`;
   }
 </script>
 </body>
