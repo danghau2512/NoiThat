@@ -46,4 +46,22 @@ public class ReviewProductDao implements DaoInterface <ReviewProduct>{
     public int delete(String id) {
         return 0;
     }
+
+    public List<ReviewProduct> selectByProductId(String productId) {
+
+        return jdbi.withHandle(handle -> {
+            return handle.createQuery(
+                    "SELECT pr.reviewID,pr.productID,pr.userID,pr.`comment`,pr.createdAt,pr.rating,u.fullName,p.name,p.quanlitySell from product_reviews pr JOIN users u ON PR.userID=U.userID JOIN products p ON p.productID=pr.productID\n" +
+                            "WHERE pr.productID = ?"
+            ).
+            bind(0, productId).
+        map(new ReviewProductRowMapper()).list();
+        });
+    }
+
+    public static void main(String[] args) {
+        System.out.println(new ReviewProductDao().selectByProductId("MFBNCB801.B16"));
+    }
+
+
 }

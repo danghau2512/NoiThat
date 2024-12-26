@@ -1,11 +1,9 @@
 package com.baya.baya_project.Controller;
 
 import com.baya.baya_project.Dao.ProductDao;
-import com.baya.baya_project.Model.Cart;
-import com.baya.baya_project.Model.Order;
-import com.baya.baya_project.Model.Product;
-import com.baya.baya_project.Model.User;
+import com.baya.baya_project.Model.*;
 import com.baya.baya_project.service.OrderService;
+import com.baya.baya_project.service.ReviewProductService;
 import jakarta.servlet.*;
 import jakarta.servlet.http.*;
 import jakarta.servlet.annotation.*;
@@ -19,6 +17,13 @@ public class ReviewProductController extends HttpServlet {
 
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+        String idProdct = request.getParameter("id");
+        ReviewProductService service = new ReviewProductService();
+        List<ReviewProduct> list = service.getReviewProductByProductId(idProdct);
+       double avg = service.averageRating(list);
+        request.setAttribute("list", list);
+        request.setAttribute("avg", avg);
+        request.getRequestDispatcher("reviewProduct.jsp").forward(request, response);
 
     }
 

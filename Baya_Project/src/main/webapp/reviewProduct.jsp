@@ -1,3 +1,4 @@
+<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <%--
   Created by IntelliJ IDEA.
   User: ASUS
@@ -43,18 +44,18 @@
 
 
             <div class="product_name">
-                <h1>Ghế Sofa Góc HOBRO 301 Bên Phải</h1>
+                <h1>${requestScope.list.get(0).name}</h1>
             </div>
 
             <div class="product_name_rating">
                 <ul>
                     <li>
                         <p>Đã bán:</p>
-                        <p>779</p>
+                        <p>${requestScope.list.get(0).quanlitySell}</p>
                     </li>
                     <li>
                         <p><i class="fa-solid fa-star"></i></p>
-                        <p>4.5</p>
+                        <p>${requestScope.avg}</p>
                     </li>
                     <li>
                         <p><i class="fa-solid fa-ruler"></i></p>
@@ -78,19 +79,27 @@
                 </div>
 
                 <div class="reviews-section">
-                    <div class="review">
-                        <h3>Hải Dương</h3>
-                        <div class="rating">★★★★★</div>
-                        <p>Ngon bổ rẻ. Ghế rất chắc chắn. Giá tiền rất hợp lí. 10đ.</p>
-                        <p class="timestamp">Đã dùng khoảng 1 ngày</p>
-                    </div>
+                    <c:forEach var="pr" items="${requestScope.list}">
+                        <div class="review">
+                            <h3>${pr.fullName}</h3>
+                            <div class="rating">
+                                <c:forEach begin="1" end="5" var="i">
+                                <c:choose>
+                                    <c:when test="${i <= pr.rating}">
+                                        ★
+                                    </c:when>
+                                    <c:otherwise>
+                                        ☆
+                                    </c:otherwise>
+                                </c:choose>
+                            </c:forEach>
+                            </div>
+                            <p>${pr.comment}</p>
+                            <p class="timestamp">Đã bình luận vào ${pr.formatCreateAt()}</p>
+                        </div>
+                    </c:forEach>
 
-                    <div class="review">
-                        <h3>Vũ</h3>
-                        <div class="rating">★★★★</div>
-                        <p>Ok! Giá cả hợp lí</p>
-                        <p class="timestamp">Đã dùng khoảng 2 tuần</p>
-                    </div>
+
 
                     <!-- Phần Thêm Đánh Giá Mới -->
                     <div class="add-review">
@@ -98,7 +107,7 @@
                         <form action="#" method="POST">
 
                             <div class="form-group">
-                                <label for="review-rating">Đánh giá của bạn:</label>
+                                <label >Đánh giá của bạn:</label>
                                 <div class="rating-input">
                                     <input type="radio" id="star5" name="rating" value="5" /><label for="star5">★</label>
                                     <input type="radio" id="star4" name="rating" value="4" /><label for="star4">★</label>
