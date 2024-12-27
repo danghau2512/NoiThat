@@ -71,12 +71,12 @@
                 <div class="filter-section">
                     <h2>Lọc đánh giá</h2>
                     <div class="filter-options">
-                        <button class="filter-btn active">Tất cả</button>
-                        <button class="filter-btn">5 ★</button>
-                        <button class="filter-btn">4 ★</button>
-                        <button class="filter-btn">3 ★</button>
-                        <button class="filter-btn">2 ★</button>
-                        <button class="filter-btn">1 ★</button>
+                        <button class="filter-btn active "onclick="filterByStar(0,'${requestScope.productID}',this)">Tất cả</button>
+                        <button class="filter-btn" onclick="filterByStar(5,'${requestScope.productID}',this)">5 ★</button>
+                        <button class="filter-btn" onclick="filterByStar(4,'${requestScope.productID}',this)">4 ★</button>
+                        <button class="filter-btn" onclick="filterByStar(3,'${requestScope.productID}',this)">3 ★</button>
+                        <button class="filter-btn" onclick="filterByStar(2,'${requestScope.productID}',this)">2 ★</button>
+                        <button class="filter-btn" onclick="filterByStar(1,'${requestScope.productID}',this)">1 ★</button>
                     </div>
 
                 </div>
@@ -267,6 +267,16 @@
                         '</div>';
                     reviewSection.insertAdjacentHTML('beforeend', newReview);
 
+
+                    $('#review-text').val('');
+                    const radios = document.querySelectorAll('input[type="radio"]');
+
+                    radios.forEach(radio => {
+                        radio.checked = false;
+                    });
+
+
+
                 }
             })
             .catch(error => {
@@ -274,6 +284,50 @@
                 alert('Đã xảy ra lỗi, vui lòng thử lại.');
             });
     }
+
+    function filterByStar(rating,id,btn) {
+        fetch('/Baya_Project/filter-review-product?' + 'rating=' + rating + '&id=' + id, {
+            method: 'GET',
+            headers: {'Content-Type': 'application/x-www-form-urlencoded'},
+        })
+            .then(response => response.json())
+            .then(data => {
+                const reviewSection = document.querySelector('.reviews-section');
+                reviewSection.innerHTML = '';
+
+                if (data.length > 0) {
+                    data.forEach(review => {
+                        let stars = '';
+                        for (let i = 1; i <= 5; i++) {
+                            stars += (i <= review.rating) ? '★' : '☆';
+                        }
+
+                        const reviewHTML =
+                            '<div class="review">' +
+                            '<h3>' + review.fullName + '</h3>' +
+                            '<div class="rating">' + stars + '</div>' +
+                            '<p>' + review.comment + '</p>' +
+                            '<p class="timestamp">Đã bình luận vào ' + review.createdAt+ '</p>' +
+                            '</div>';
+
+                        reviewSection.insertAdjacentHTML('beforeend', reviewHTML);
+                    });
+
+
+                } else {
+                    reviewSection.innerHTML = '<p>Không có đánh giá nào phù hợp.</p>';
+                }
+
+                const buttons = document.querySelectorAll('.filter-btn');
+                buttons.forEach(btn => btn.classList.remove('active'));
+                btn.classList.add('active');
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                alert('Đã xảy ra lỗi, vui lòng thử lại.');
+            });
+    }
+
 </script>
 </body>
 

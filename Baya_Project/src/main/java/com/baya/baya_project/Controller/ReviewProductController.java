@@ -29,6 +29,8 @@ public class ReviewProductController extends HttpServlet {
         request.setAttribute("nameProduct",p.getName());
         request.setAttribute("quantitySell",p.getQuanlitySell());
         System.out.println(idProdct);
+
+
         request.getRequestDispatcher("reviewProduct.jsp").forward(request, response);
 
     }

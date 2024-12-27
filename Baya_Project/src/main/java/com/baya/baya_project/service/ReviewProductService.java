@@ -48,7 +48,20 @@ public class ReviewProductService {
     }
 
     public static void main(String[] args) {
-        System.out.println(new ReviewProductService().getReviewProductByProductId("MFBNCB801.B16"));
+        System.out.println(new ReviewProductService().getReviewProductByStar("MD.CS-1M21",5));
+    }
+
+
+    public List<ReviewProduct> getReviewProductByStar(String productId, int rating) {
+        List<ReviewProduct> list;
+        if(rating==0){
+            list = dao.selectByProductId(productId);
+        }else{
+            list = dao.selectByStar(productId,rating);
+
+        }
+
+        return list == null ? new ArrayList<ReviewProduct>() : list;
     }
 
 
