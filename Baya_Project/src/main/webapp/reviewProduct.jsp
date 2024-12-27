@@ -1,3 +1,4 @@
+<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <%--
   Created by IntelliJ IDEA.
   User: ASUS
@@ -23,6 +24,9 @@
     <link rel="stylesheet" href="./assets/css/pages/reviews.css">
     <link rel="stylesheet" href="./assets/css/layout/breadcrumb.css">
     <link rel="stylesheet" href="./assets/css/styles.css">
+    <script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
+
+
 
     <link rel="shortcut icon" href="./assets/images/favicons/favicon_logo.png" type="image/x-icon">
     <title>Document</title>
@@ -43,18 +47,18 @@
 
 
             <div class="product_name">
-                <h1>Ghế Sofa Góc HOBRO 301 Bên Phải</h1>
+                <h1>${requestScope.nameProduct}</h1>
             </div>
 
             <div class="product_name_rating">
                 <ul>
                     <li>
                         <p>Đã bán:</p>
-                        <p>779</p>
+                        <p>${requestScope.quantitySell}</p>
                     </li>
                     <li>
                         <p><i class="fa-solid fa-star"></i></p>
-                        <p>4.5</p>
+                        <p>${requestScope.avg}</p>
                     </li>
                     <li>
                         <p><i class="fa-solid fa-ruler"></i></p>
@@ -67,63 +71,70 @@
                 <div class="filter-section">
                     <h2>Lọc đánh giá</h2>
                     <div class="filter-options">
-                        <button class="filter-btn active">Tất cả</button>
-                        <button class="filter-btn">5 ★</button>
-                        <button class="filter-btn">4 ★</button>
-                        <button class="filter-btn">3 ★</button>
-                        <button class="filter-btn">2 ★</button>
-                        <button class="filter-btn">1 ★</button>
+                        <button class="filter-btn active "onclick="filterByStar(0,'${requestScope.productID}',this)">Tất cả</button>
+                        <button class="filter-btn" onclick="filterByStar(5,'${requestScope.productID}',this)">5 ★</button>
+                        <button class="filter-btn" onclick="filterByStar(4,'${requestScope.productID}',this)">4 ★</button>
+                        <button class="filter-btn" onclick="filterByStar(3,'${requestScope.productID}',this)">3 ★</button>
+                        <button class="filter-btn" onclick="filterByStar(2,'${requestScope.productID}',this)">2 ★</button>
+                        <button class="filter-btn" onclick="filterByStar(1,'${requestScope.productID}',this)">1 ★</button>
                     </div>
 
                 </div>
 
                 <div class="reviews-section">
-                    <div class="review">
-                        <h3>Hải Dương</h3>
-                        <div class="rating">★★★★★</div>
-                        <p>Ngon bổ rẻ. Ghế rất chắc chắn. Giá tiền rất hợp lí. 10đ.</p>
-                        <p class="timestamp">Đã dùng khoảng 1 ngày</p>
-                    </div>
-
-                    <div class="review">
-                        <h3>Vũ</h3>
-                        <div class="rating">★★★★</div>
-                        <p>Ok! Giá cả hợp lí</p>
-                        <p class="timestamp">Đã dùng khoảng 2 tuần</p>
-                    </div>
-
-                    <!-- Phần Thêm Đánh Giá Mới -->
-                    <div class="add-review">
-                        <h3>Thêm Đánh Giá Của Bạn</h3>
-                        <form action="#" method="POST">
-
-                            <div class="form-group">
-                                <label for="review-rating">Đánh giá của bạn:</label>
-                                <div class="rating-input">
-                                    <input type="radio" id="star5" name="rating" value="5" /><label for="star5">★</label>
-                                    <input type="radio" id="star4" name="rating" value="4" /><label for="star4">★</label>
-                                    <input type="radio" id="star3" name="rating" value="3" /><label for="star3">★</label>
-                                    <input type="radio" id="star2" name="rating" value="2" /><label for="star2">★</label>
-                                    <input type="radio" id="star1" name="rating" value="1" /><label for="star1">★</label>
-                                </div>
+                    <c:forEach var="pr" items="${requestScope.list}">
+                        <div class="review">
+                            <h3>${pr.fullName}</h3>
+                            <div class="rating">
+                                <c:forEach begin="1" end="5" var="i">
+                                <c:choose>
+                                    <c:when test="${i <= pr.rating}">
+                                        ★
+                                    </c:when>
+                                    <c:otherwise>
+                                        ☆
+                                    </c:otherwise>
+                                </c:choose>
+                            </c:forEach>
                             </div>
-                            <div class="form-group">
-                                <label for="review-text">Nội dung đánh giá:</label>
-                                <textarea id="review-text" name="review-text" rows="7" required></textarea>
+                            <p>${pr.comment}</p>
+                            <p class="timestamp">Đã bình luận vào ${pr.formatCreateAt()}</p>
+                        </div>
+                    </c:forEach>
+
+
+                </div>
+
+                <div class="add-review">
+                    <h3>Thêm Đánh Giá Của Bạn</h3>
+                    <div >
+                        <div class="form-group">
+                            <label >Đánh giá của bạn:</label>
+                            <div class="rating-input">
+                                <input type="radio" id="star5" name="rating" value="5" /><label for="star5">★</label>
+                                <input type="radio" id="star4" name="rating" value="4" /><label for="star4">★</label>
+                                <input type="radio" id="star3" name="rating" value="3" /><label for="star3">★</label>
+                                <input type="radio" id="star2" name="rating" value="2" /><label for="star2">★</label>
+                                <input type="radio" id="star1" name="rating" value="1" /><label for="star1">★</label>
                             </div>
-                            <button type="submit" class="send-review-btn">
-                                <i class="fa-solid fa-paper-plane"></i> Gửi
-                            </button>
-                        </form>
+                        </div>
+                        <div class="form-group">
+                            <label for="review-text">Nội dung đánh giá:</label>
+                            <textarea id="review-text" name="review-text" rows="7" required></textarea>
+                        </div>
+                        <button type="button" onclick="comment('${requestScope.productID}')" class="send-review-btn">
+                            <i class="fa-solid fa-paper-plane"></i> Gửi
+                        </button>
+
                     </div>
                 </div>
+
             </div>
         </div>
     </div>
 
 
 
-    <!-- footer  -->
     <div class="footer">
         <div class="footer-top">
             <div class="newsletter">
@@ -197,10 +208,127 @@
             <p>Copyright © 2024 Baya. Powered by Nhóm 1</p>
         </div>
     </div>
-    <!-- end footer  -->
+
 </div>
 
 <script src="sliderProduct.js"></script>
+
+<script>
+
+    function comment(id){
+        var rating = document.querySelector('input[name="rating"]:checked');
+        var cmt =$('#review-text').val();
+      if(rating== null){
+          alert('Vui long danh gia sao')
+          return;
+      }
+      if(cmt.length==0){
+          alert('Vui nhap noi dung')
+          return;
+      }
+
+
+      rating=rating.value;
+
+
+
+       // window.location.href='write-review-product?'+'content='+cmt+'&rating='+rating+'&id='+'MFBNCB801.B16'
+        fetch('/Baya_Project/write-review-product', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/x-www-form-urlencoded'},
+            body: 'content='+cmt+'&rating='+rating+'&id='+ id
+        })
+            .then(response => response.json())
+            .then(data => {
+                if(!data.islogin){
+                    alert(data.message)
+                }
+
+                if(data.success) {
+
+                    const reviewSection = document.querySelector('.reviews-section');
+                    let stars = '';
+                    for (let i = 1; i <= 5; i++) {
+                        if (i <= data.rating) {
+                            stars += '★';
+                        } else {
+                            stars += '☆';
+                        }
+                    }
+
+                    const newReview =
+                        '<div class="review">' +
+                        '<h3>' + data.fullName + '</h3>' +
+                        '<div class="rating">' +
+                        stars +
+                        '</div>' +
+                        '<p>' + data.comment + '</p>' +
+                        '<p class="timestamp">Đã bình luận vào ' + data.createAt + '</p>' +
+                        '</div>';
+                    reviewSection.insertAdjacentHTML('beforeend', newReview);
+
+
+                    $('#review-text').val('');
+                    const radios = document.querySelectorAll('input[type="radio"]');
+
+                    radios.forEach(radio => {
+                        radio.checked = false;
+                    });
+
+
+
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                alert('Đã xảy ra lỗi, vui lòng thử lại.');
+            });
+    }
+
+    function filterByStar(rating,id,btn) {
+        fetch('/Baya_Project/filter-review-product?' + 'rating=' + rating + '&id=' + id, {
+            method: 'GET',
+            headers: {'Content-Type': 'application/x-www-form-urlencoded'},
+        })
+            .then(response => response.json())
+            .then(data => {
+                const reviewSection = document.querySelector('.reviews-section');
+                reviewSection.innerHTML = '';
+
+                if (data.length > 0) {
+                    data.forEach(review => {
+                        let stars = '';
+                        for (let i = 1; i <= 5; i++) {
+                            stars += (i <= review.rating) ? '★' : '☆';
+                        }
+
+                        const reviewHTML =
+                            '<div class="review">' +
+                            '<h3>' + review.fullName + '</h3>' +
+                            '<div class="rating">' + stars + '</div>' +
+                            '<p>' + review.comment + '</p>' +
+                            '<p class="timestamp">Đã bình luận vào ' + review.createdAt+ '</p>' +
+                            '</div>';
+
+                        reviewSection.insertAdjacentHTML('beforeend', reviewHTML);
+                    });
+
+
+                } else {
+                    reviewSection.innerHTML = '<p>Không có đánh giá nào phù hợp.</p>';
+                }
+
+                const buttons = document.querySelectorAll('.filter-btn');
+                buttons.forEach(btn => btn.classList.remove('active'));
+                btn.classList.add('active');
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                alert('Đã xảy ra lỗi, vui lòng thử lại.');
+            });
+    }
+
+</script>
 </body>
 
 </html>

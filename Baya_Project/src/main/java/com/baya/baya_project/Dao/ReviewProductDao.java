@@ -1,7 +1,6 @@
 package com.baya.baya_project.Dao;
 
 import com.baya.baya_project.Dao.mapper.ReviewProductRowMapper;
-import com.baya.baya_project.Model.Product;
 import com.baya.baya_project.Model.ReviewProduct;
 import org.jdbi.v3.core.Jdbi;
 
@@ -29,13 +28,34 @@ public class ReviewProductDao implements DaoInterface <ReviewProduct>{
 
     @Override
     public ReviewProduct selectById(int id) {
-        return null;
+
+        return jdbi.withHandle(handle -> {
+            return handle.createQuery(
+                            "SELECT pr.reviewID,pr.productID,pr.userID,pr.`comment`,pr.createdAt,pr.rating,u.fullName,p.name,p.quanlitySell from product_reviews pr JOIN users u ON PR.userID=U.userID JOIN products p ON p.productID=pr.productID\n" +
+                                    "WHERE pr.productID = ?"
+                    ).
+                    bind(0, id).
+                    map(new ReviewProductRowMapper()).findOne().orElse(null);
+        });
+
     }
 
     @Override
     public int insert(ReviewProduct reviewProduct) {
-        return 0;
+        return jdbi.withHandle(handle -> {
+            return handle.createUpdate("INSERT INTO product_reviews (productID, userID, createdAt, comment, rating) " + "VALUES (:productID, :userID, :createdAt, :comment, :rating)")
+                    .bind("productID", reviewProduct.getProductID())
+                    .bind("userID", reviewProduct.getUserID())
+                    .bind("createdAt", reviewProduct.getCreatedAt())
+                    .bind("comment", reviewProduct.getComment())
+                    .bind("rating", reviewProduct.getRating())
+                    .execute();
+        });
+
     }
+
+
+
 
     @Override
     public int update(ReviewProduct reviewProduct) {
@@ -45,5 +65,34 @@ public class ReviewProductDao implements DaoInterface <ReviewProduct>{
     @Override
     public int delete(String id) {
         return 0;
+    }
+
+    public List<ReviewProduct> selectByProductId(String productId) {
+
+        return jdbi.withHandle(handle -> {
+            return handle.createQuery(
+                    "SELECT pr.reviewID,pr.productID,pr.userID,pr.`comment`,pr.createdAt,pr.rating,u.fullName,p.name,p.quanlitySell from product_reviews pr JOIN users u ON PR.userID=U.userID JOIN products p ON p.productID=pr.productID\n" +
+                            "WHERE pr.productID = ?"
+            ).
+            bind(0, productId).
+        map(new ReviewProductRowMapper()).list();
+        });
+    }
+
+    public static void main(String[] args) {
+        System.out.println(new ReviewProductDao().selectByProductId("MFBNCB801.B16"));
+    }
+
+
+    public List<ReviewProduct> selectByStar(String productId, int rating) {
+        return jdbi.withHandle(handle -> {
+            return handle.createQuery(
+                            "SELECT pr.reviewID,pr.productID,pr.userID,pr.`comment`,pr.createdAt,pr.rating,u.fullName,p.name,p.quanlitySell from product_reviews pr JOIN users u ON PR.userID=U.userID JOIN products p ON p.productID=pr.productID\n" +
+                                    "WHERE pr.productID = ? AND rating = ?"
+                    ).
+                    bind(0, productId).
+                    bind(1, rating).
+                    map(new ReviewProductRowMapper()).list();
+        });
     }
 }
