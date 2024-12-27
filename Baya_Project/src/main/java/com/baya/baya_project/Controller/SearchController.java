@@ -17,12 +17,9 @@ public class SearchController extends HttpServlet {
 
         String keyword = request.getParameter("keySearch");
         List<Product> list = productDao.searchProduct(keyword, 0);
-        if(list ==null){
-            request.setAttribute("error", "Không tìm thấy sản phẩm bạn cần tìm");
-        }
-        else{
+
             request.setAttribute("list", list);
-        }
+
 
         RequestDispatcher dispatcher = request.getRequestDispatcher("productSearch.jsp");
         dispatcher.forward(request, response);
