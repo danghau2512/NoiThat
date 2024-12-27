@@ -37,6 +37,11 @@ public class SubCategoryDao implements DaoInterface<SubCategory>{
     }
 
     @Override
+    public SubCategory selectById(int id) {
+        return null;
+    }
+
+    @Override
     public int insert(SubCategory subCategory) {
         return 0;
     }

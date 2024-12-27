@@ -74,6 +74,17 @@ public class ProductDao implements DaoInterface<Product> {
                 return "";
         }
     }
+    public List<Product> searchProduct(String keyword, int offset){
+        return jdbi.withHandle(ha -> {
+            return ha.createQuery(" \n" +
+                    "SELECT  productID,  name,  price,  discountDefault,  description, subCategoryID, quanlityStock,  quanlitySell,  thumbnail,  createAt\n" +
+                    "FROM products\n" +
+                    "WHERE NAME LIKE ? \n" +
+                    "LIMIT 20 OFFSET 0"
+            ).bind(0,"%"+keyword+"%").mapToBean(Product.class).list();
+        });
+
+    }
 
     @Override
     public Product selectById(String id) {
@@ -152,7 +163,10 @@ public class ProductDao implements DaoInterface<Product> {
 
     public static void main(String[] args) {
         ProductDao dao = new ProductDao();
-        List<Product> products = dao.selectBySubCategory("LV-BLV", 3, 5, 0);
+        List<Product> products = dao.searchProduct("t", 0);
+        for (Product product : products) {
+            System.out.println(product);
+        }
     }
 
 }

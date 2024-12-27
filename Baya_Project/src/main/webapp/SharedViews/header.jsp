@@ -26,16 +26,16 @@
 
         </div>
 
-        <div class="header_search">
+        <form class="header_search" method="get" action="/search">
             <button type="submit" class="search_box search_box_color">
                 <i class="fa-solid fa-magnifying-glass"></i>
 
             </button>
 
-            <input type="text" class="search_input " placeholder="Bạn tìm gì...">
+            <input type="text" class="search_input " placeholder="Bạn tìm gì..." name="keySearch">
 
 
-        </div>
+        </form>
 
         <!-- item header -->
 
