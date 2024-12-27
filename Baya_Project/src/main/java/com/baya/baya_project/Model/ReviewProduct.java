@@ -12,7 +12,7 @@ public class ReviewProduct {
     String fullName;
     int rating;
     String comment;
-    Date createAt;
+    Date createdAt;
 
 
     public ReviewProduct(int reviewID, String productID, String name, int quanlitySell, int userID, String fullName, int rating, String comment, Date createAt) {
@@ -24,7 +24,15 @@ public class ReviewProduct {
         this.fullName = fullName;
         this.rating = rating;
         this.comment = comment;
-        this.createAt = createAt;
+        this.createdAt = createAt;
+    }
+
+    public ReviewProduct(String productID, int userID, Date createAt, String comment, int rating) {
+        this.productID = productID;
+        this.userID = userID;
+        this.createdAt = createAt;
+        this.comment = comment;
+        this.rating = rating;
     }
 
     public ReviewProduct() {
@@ -71,12 +79,12 @@ public class ReviewProduct {
         this.comment = comment;
     }
 
-    public Date getCreateAt() {
-        return createAt;
+    public Date getCreatedAt() {
+        return createdAt;
     }
 
-    public void setCreateAt(Date createAt) {
-        this.createAt = createAt;
+    public void setCreatedAt(Date createdAt) {
+        this.createdAt = createdAt;
     }
 
     public String getFullName() {
@@ -105,7 +113,7 @@ public class ReviewProduct {
 
     public String formatCreateAt() {
         Date currentDate = new Date();
-        long diffInMillies = currentDate.getTime() - createAt.getTime();
+        long diffInMillies = currentDate.getTime() - createdAt.getTime();
         long daysDiff = TimeUnit.DAYS.convert(diffInMillies, TimeUnit.MILLISECONDS);
 
         if (daysDiff == 0) {
@@ -126,7 +134,7 @@ public class ReviewProduct {
                 ", fullName='" + fullName + '\'' +
                 ", rating=" + rating +
                 ", comment='" + comment + '\'' +
-                ", createAt=" + createAt +
+                ", createAt=" + createdAt +
                 '}';
     }
 }

@@ -24,6 +24,9 @@
     <link rel="stylesheet" href="./assets/css/pages/reviews.css">
     <link rel="stylesheet" href="./assets/css/layout/breadcrumb.css">
     <link rel="stylesheet" href="./assets/css/styles.css">
+    <script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
+
+
 
     <link rel="shortcut icon" href="./assets/images/favicons/favicon_logo.png" type="image/x-icon">
     <title>Document</title>
@@ -44,14 +47,14 @@
 
 
             <div class="product_name">
-                <h1>${requestScope.list.get(0).name}</h1>
+                <h1>${requestScope.nameProduct}</h1>
             </div>
 
             <div class="product_name_rating">
                 <ul>
                     <li>
                         <p>Đã bán:</p>
-                        <p>${requestScope.list.get(0).quanlitySell}</p>
+                        <p>${requestScope.quantitySell}</p>
                     </li>
                     <li>
                         <p><i class="fa-solid fa-star"></i></p>
@@ -100,39 +103,38 @@
                     </c:forEach>
 
 
+                </div>
 
-                    <!-- Phần Thêm Đánh Giá Mới -->
-                    <div class="add-review">
-                        <h3>Thêm Đánh Giá Của Bạn</h3>
-                        <form action="#" method="POST">
+                <div class="add-review">
+                    <h3>Thêm Đánh Giá Của Bạn</h3>
+                    <div >
+                        <div class="form-group">
+                            <label >Đánh giá của bạn:</label>
+                            <div class="rating-input">
+                                <input type="radio" id="star5" name="rating" value="5" /><label for="star5">★</label>
+                                <input type="radio" id="star4" name="rating" value="4" /><label for="star4">★</label>
+                                <input type="radio" id="star3" name="rating" value="3" /><label for="star3">★</label>
+                                <input type="radio" id="star2" name="rating" value="2" /><label for="star2">★</label>
+                                <input type="radio" id="star1" name="rating" value="1" /><label for="star1">★</label>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="review-text">Nội dung đánh giá:</label>
+                            <textarea id="review-text" name="review-text" rows="7" required></textarea>
+                        </div>
+                        <button type="button" onclick="comment('${requestScope.productID}')" class="send-review-btn">
+                            <i class="fa-solid fa-paper-plane"></i> Gửi
+                        </button>
 
-                            <div class="form-group">
-                                <label >Đánh giá của bạn:</label>
-                                <div class="rating-input">
-                                    <input type="radio" id="star5" name="rating" value="5" /><label for="star5">★</label>
-                                    <input type="radio" id="star4" name="rating" value="4" /><label for="star4">★</label>
-                                    <input type="radio" id="star3" name="rating" value="3" /><label for="star3">★</label>
-                                    <input type="radio" id="star2" name="rating" value="2" /><label for="star2">★</label>
-                                    <input type="radio" id="star1" name="rating" value="1" /><label for="star1">★</label>
-                                </div>
-                            </div>
-                            <div class="form-group">
-                                <label for="review-text">Nội dung đánh giá:</label>
-                                <textarea id="review-text" name="review-text" rows="7" required></textarea>
-                            </div>
-                            <button type="submit" class="send-review-btn">
-                                <i class="fa-solid fa-paper-plane"></i> Gửi
-                            </button>
-                        </form>
                     </div>
                 </div>
+
             </div>
         </div>
     </div>
 
 
 
-    <!-- footer  -->
     <div class="footer">
         <div class="footer-top">
             <div class="newsletter">
@@ -206,10 +208,73 @@
             <p>Copyright © 2024 Baya. Powered by Nhóm 1</p>
         </div>
     </div>
-    <!-- end footer  -->
+
 </div>
 
 <script src="sliderProduct.js"></script>
+
+<script>
+
+    function comment(id){
+        var rating = document.querySelector('input[name="rating"]:checked');
+        var cmt =$('#review-text').val();
+      if(rating== null){
+          alert('Vui long danh gia sao')
+          return;
+      }
+      if(cmt.length==0){
+          alert('Vui nhap noi dung')
+          return;
+      }
+
+
+      rating=rating.value;
+
+
+
+       // window.location.href='write-review-product?'+'content='+cmt+'&rating='+rating+'&id='+'MFBNCB801.B16'
+        fetch('/Baya_Project/write-review-product', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/x-www-form-urlencoded'},
+            body: 'content='+cmt+'&rating='+rating+'&id='+ id
+        })
+            .then(response => response.json())
+            .then(data => {
+                if(!data.islogin){
+                    alert(data.message)
+                }
+
+                if(data.success) {
+
+                    const reviewSection = document.querySelector('.reviews-section');
+                    let stars = '';
+                    for (let i = 1; i <= 5; i++) {
+                        if (i <= data.rating) {
+                            stars += '★';
+                        } else {
+                            stars += '☆';
+                        }
+                    }
+
+                    const newReview =
+                        '<div class="review">' +
+                        '<h3>' + data.fullName + '</h3>' +
+                        '<div class="rating">' +
+                        stars +
+                        '</div>' +
+                        '<p>' + data.comment + '</p>' +
+                        '<p class="timestamp">Đã bình luận vào ' + data.createAt + '</p>' +
+                        '</div>';
+                    reviewSection.insertAdjacentHTML('beforeend', newReview);
+
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                alert('Đã xảy ra lỗi, vui lòng thử lại.');
+            });
+    }
+</script>
 </body>
 
 </html>

@@ -19,10 +19,16 @@ public class ReviewProductController extends HttpServlet {
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
         String idProdct = request.getParameter("id");
         ReviewProductService service = new ReviewProductService();
+        ProductDao dao = new ProductDao();
+        Product p =dao.selectById(idProdct);
         List<ReviewProduct> list = service.getReviewProductByProductId(idProdct);
-       double avg = service.averageRating(list);
+        double avg = service.averageRating(list);
         request.setAttribute("list", list);
         request.setAttribute("avg", avg);
+        request.setAttribute("productID", idProdct);
+        request.setAttribute("nameProduct",p.getName());
+        request.setAttribute("quantitySell",p.getQuanlitySell());
+        System.out.println(idProdct);
         request.getRequestDispatcher("reviewProduct.jsp").forward(request, response);
 
     }

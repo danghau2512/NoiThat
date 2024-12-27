@@ -15,7 +15,7 @@ public class ReviewProductRowMapper implements RowMapper<ReviewProduct> {
         rp.setReviewID(rs.getInt("reviewID"));
         rp.setProductID(rs.getString("productID"));
         rp.setUserID(rs.getInt("userID"));
-        rp.setCreateAt(rs.getDate("createdAt"));
+        rp.setCreatedAt(rs.getDate("createdAt"));
         rp.setComment(rs.getString("comment"));
         rp.setRating(rs.getInt("rating"));
         rp.setFullName(rs.getString("fullName"));
