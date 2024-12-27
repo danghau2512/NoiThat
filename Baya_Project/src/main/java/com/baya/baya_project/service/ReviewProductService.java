@@ -1,0 +1,68 @@
+package com.baya.baya_project.service;
+
+import com.baya.baya_project.Dao.ReviewProductDao;
+import com.baya.baya_project.Model.ReviewProduct;
+
+import java.text.DecimalFormat;
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.time.ZoneId;
+import java.time.format.DateTimeFormatter;
+import java.util.ArrayList;
+import java.util.Date;
+import java.util.List;
+
+public class ReviewProductService {
+
+    ReviewProductDao dao;
+    public ReviewProductService() {
+        dao = new ReviewProductDao();
+    }
+
+    public List<ReviewProduct> getReviewProductByProductId(String productId) {
+        if(dao.selectByProductId(productId)==null && dao.selectByProductId(productId).isEmpty()){
+            return new ArrayList<ReviewProduct>();
+        }
+        return dao.selectByProductId(productId);
+    }
+
+    public double averageRating(List<ReviewProduct> list) {
+        if(list==null || list.isEmpty()) return 0;
+        double total = list.stream().mapToDouble(ReviewProduct::getRating).sum();
+
+        double average = total / (double) list.size();
+
+        DecimalFormat df = new DecimalFormat("#.0");
+        return Double.parseDouble(df.format(average));
+    }
+
+
+    public ReviewProduct insertReviewComment(String productId, int userID, String rating, String reviewText) {
+        LocalDateTime currentDateTime = LocalDateTime.now();
+        Date date = Date.from(currentDateTime.atZone(ZoneId.systemDefault()).toInstant());
+
+        ReviewProduct reviewProduct = new ReviewProduct(productId,userID,date,reviewText,Integer.parseInt(rating));
+
+
+        return dao.insert(reviewProduct) > 0 ? reviewProduct : null;
+    }
+
+    public static void main(String[] args) {
+        System.out.println(new ReviewProductService().getReviewProductByStar("MD.CS-1M21",5));
+    }
+
+
+    public List<ReviewProduct> getReviewProductByStar(String productId, int rating) {
+        List<ReviewProduct> list;
+        if(rating==0){
+            list = dao.selectByProductId(productId);
+        }else{
+            list = dao.selectByStar(productId,rating);
+
+        }
+
+        return list == null ? new ArrayList<ReviewProduct>() : list;
+    }
+
+
+}

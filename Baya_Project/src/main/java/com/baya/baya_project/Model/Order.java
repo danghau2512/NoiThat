@@ -204,4 +204,30 @@ public class Order {
     public void setFee(int fee) {
         this.fee = fee;
     }
+
+
+
+
+    @Override
+    public String toString() {
+        return "Order{" +
+                "orderId=" + orderId +
+                ", userId=" + userId +
+                ", fullname='" + fullname + '\'' +
+                ", email='" + email + '\'' +
+                ", phoneNumber=" + phoneNumber +
+                ", address='" + address + '\'' +
+                ", paymentID=" + paymentID +
+                ", paymentName='" + paymentName + '\'' +
+                ", orderStatusName='" + orderStatusName + '\'' +
+                ", orderStatusID=" + orderStatusID +
+                ", totalPrice=" + totalPrice +
+                ", createAt=" + createAt +
+                ", deliveredDate=" + deliveredDate +
+                ", items=" + items +
+                ", note='" + note + '\'' +
+                ", fee=" + fee +
+                ", discount=" + discount +
+                '}';
+    }
 }

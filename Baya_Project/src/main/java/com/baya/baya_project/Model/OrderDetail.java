@@ -89,4 +89,29 @@ public class OrderDetail {
     public void setTotalPrice(int totalPrice) {
         this.totalPrice = totalPrice;
     }
+
+    public int totalPriceCartItem() {
+        int discountedPrice = (int) (price * (1 - discountDefault / 100.0));
+        return discountedPrice * quantity;
+    }
+
+
+    public int getPriceAfterDiscount() {
+        return (int) (price - (price * discountDefault / 100.0f));
+    }
+
+
+    @Override
+    public String toString() {
+        return "OrderDetail{" +
+                "orderID=" + orderID +
+                ", productID='" + productID + '\'' +
+                ", name='" + name + '\'' +
+                ", price=" + price +
+                ", discountDefault=" + discountDefault +
+                ", thumbnail='" + thumbnail + '\'' +
+                ", quantity=" + quantity +
+                ", totalPrice=" + totalPrice +
+                '}';
+    }
 }

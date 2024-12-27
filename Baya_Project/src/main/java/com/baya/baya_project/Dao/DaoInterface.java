@@ -10,6 +10,7 @@ public interface DaoInterface<T> {
     public T selectById(int id);
 
 
+
     public int insert(T t);
 
     public int update(T t);
