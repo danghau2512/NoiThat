@@ -21,8 +21,8 @@ public class FilterReviewProductController extends HttpServlet {
 
         ReviewProductService service = new ReviewProductService();
         List<ReviewProduct> list =  service.getReviewProductByStar(productId,Integer.parseInt(rating));
-
-
+//fgrthy
+//
 
 
         response.setContentType("application/json");
