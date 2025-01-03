@@ -99,7 +99,7 @@
                         <div class="des-total-price">
                             <p>Tổng tiền:</p> <span class="total-price-checkout" id="id-total-price-checkout">
                             <f:formatNumber
-                                    value="${sessionScope.cart.totalPriceCart() ==null ? 0 :sessionScope.cart.totalPriceCart()}"
+                                    value="${sessionScope.cart.totalPriceCart() ==null ? 0 :sessionScope.cart.totalPriceCartItemInCart()}"
                                     type="number" groupingUsed="true" maxFractionDigits="0"/> đ</span>
                         </div>
                         <div class="des-tip">

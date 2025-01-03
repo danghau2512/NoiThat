@@ -246,6 +246,8 @@
 
                 if(data.success) {
 
+
+
                     const reviewSection = document.querySelector('.reviews-section');
                     let stars = '';
                     for (let i = 1; i <= 5; i++) {
@@ -255,7 +257,7 @@
                             stars += '☆';
                         }
                     }
-
+w
                     const newReview =
                         '<div class="review">' +
                         '<h3>' + data.fullName + '</h3>' +
@@ -292,6 +294,8 @@
         })
             .then(response => response.json())
             .then(data => {
+
+
                 const reviewSection = document.querySelector('.reviews-section');
                 reviewSection.innerHTML = '';
 
@@ -307,7 +311,7 @@
                             '<h3>' + review.fullName + '</h3>' +
                             '<div class="rating">' + stars + '</div>' +
                             '<p>' + review.comment + '</p>' +
-                            '<p class="timestamp">Đã bình luận vào ' + review.createdAt+ '</p>' +
+                            '<p class="timestamp"> Đã bình luận vào hôm nay' + '</p>' +
                             '</div>';
 
                         reviewSection.insertAdjacentHTML('beforeend', reviewHTML);

@@ -1,5 +1,6 @@
 package com.baya.baya_project.Model;
 
+import java.text.SimpleDateFormat;
 import java.util.Date;
 import java.util.List;
 
@@ -206,6 +207,11 @@ public class Order {
     }
 
 
+    public String getFormattedDate() {
+        SimpleDateFormat formatter = new SimpleDateFormat("'Ngày' dd 'tháng' MM 'năm' yyyy");
+        return formatter.format(createAt);
+    }
+
 
 
     @Override
@@ -229,5 +235,9 @@ public class Order {
                 ", fee=" + fee +
                 ", discount=" + discount +
                 '}';
+    }
+
+    public int totalPriceAfterFeeAndDiscount(){
+        return totalPrice - discount +fee;
     }
 }

@@ -34,6 +34,7 @@ public class VoucherController extends HttpServlet {
             jsonResponse.put("discount", cart.getDiscount());
 
         } else {
+            cart.setDiscount(0);
             jsonResponse.put("discount", 0);
         }
 

@@ -20,7 +20,7 @@ public class OrderDao implements DaoInterface<Order> {
     public List<Order> selectAll() {
         return jdbi.withHandle(handle ->
                 handle.createQuery("SELECT * FROM orders")
-                        .map(new OrderRowMapper()) // Ánh xạ kết quả từ truy vấn vào đối tượng Order
+                        .map(new OrderRowMapper())
                         .list());
     }
 
@@ -31,11 +31,47 @@ public class OrderDao implements DaoInterface<Order> {
 
     @Override
     public Order selectById(int id) {
+
         return jdbi.withHandle(handle ->
-                handle.createQuery("SELECT * FROM orders WHERE orderID = ?")
-                        .bind(0, id)
-                        .map(new OrderRowMapper()) // Ánh xạ kết quả từ truy vấn vào đối tượng Order
-                        .findOne().orElse(null));
+                handle.createQuery("SELECT \n" +
+                                "    o.orderID,\n" +
+                                "    o.userID,\n" +
+                                "    o.fullname,\n" +
+                                "    o.email,\n" +
+                                "    o.phoneNumber,\n" +
+                                "    o.address,\n" +
+                                "    o.paymentID,\n" +
+                                "    pm.paymentName,\n" +
+                                "    os.orderStatusName,\n" +
+                                "    o.orderStatusID,\n" +
+                                "    o.totalPrice,\n" +
+                                "    o.createAt,\n" +
+                                "    o.deliveredDate,\n" +
+                                "    o.note,\n" +
+                                "    od.productID,\n" +
+                                "    p.name,\n" +
+                                "    p.price,\n" +
+                                "    p.discountDefault,\n" +
+                                "    p.thumbnail,\n" +
+                                "    od.quantity,\n" +
+                                "    o.fee,\n"+
+                                "    o.discount,\n"+
+                                "    od.totalPrice As totalPriceDetail\n" +
+                                "FROM \n" +
+                                "    orders o\n" +
+                                "LEFT JOIN \n" +
+                                "order_detail od ON o.orderID = od.orderID\n" +
+                                "LEFT JOIN \n" +
+                                "    payment pm ON o.paymentID = pm.paymentID\n" +
+                                "LEFT JOIN \n" +
+                                "    order_status os ON o.orderStatusID = os.orderStatusID\n" +
+                                "LEFT JOIN \n" +
+                                "    products p ON p.productID = od.productID \n" +
+                                "    \n" +
+                                "    WHERE o.orderId = ?")
+                        .bind(0,id)
+                        .map(new OrderRowMapper())
+                        .findFirst().orElse(null));
     }
 
     public List<Order> selectByUserId(int customerId) {
@@ -62,6 +98,8 @@ public class OrderDao implements DaoInterface<Order> {
                                 "    p.discountDefault,\n" +
                                 "    p.thumbnail,\n" +
                                 "    od.quantity,\n" +
+                                "    o.fee,\n"+
+                                "    o.discount,\n"+
                                 "    od.totalPrice As totalPriceDetail\n" +
                                 "FROM \n" +
                                 "    orders o\n" +
@@ -90,8 +128,8 @@ public class OrderDao implements DaoInterface<Order> {
         AtomicInteger orderID= new AtomicInteger();
         jdbi.useTransaction(handle -> {
             orderID.set(handle.createUpdate(
-                            "INSERT INTO orders (userID,fullname, email, phoneNumber, address,paymentID, orderStatusID, totalPrice, createAt, deliveredDate,note) " +
-                                    "VALUES (:userID,:fullname, :email, :phoneNumber, :address, :paymentID, :orderStatusID, :totalPrice, :createAt, :deliveredDate,:note)")
+                            "INSERT INTO orders (userID,fullname, email, phoneNumber, address,paymentID, orderStatusID, totalPrice, createAt, deliveredDate,note,fee,discount) " +
+                                    "VALUES (:userID,:fullname, :email, :phoneNumber, :address, :paymentID, :orderStatusID, :totalPrice, :createAt, :deliveredDate,:note,:fee,:discount)")
                     .bind("userID", order.getUserId())
                     .bind("fullname", order.getFullname())
                     .bind("email", order.getEmail())
@@ -103,6 +141,8 @@ public class OrderDao implements DaoInterface<Order> {
                     .bind("createAt", order.getCreateAt())
                     .bind("deliveredDate", order.getDeliveredDate())
                     .bind("note", order.getNote())
+                    .bind("fee", order.getFee())
+                    .bind("discount", order.getDiscount())
 
                     .executeAndReturnGeneratedKeys("orderID")
                     .mapTo(Integer.class)
@@ -133,32 +173,12 @@ public class OrderDao implements DaoInterface<Order> {
     public int delete(String id) {
         return jdbi.withHandle(handle ->
                 handle.createUpdate("UPDATE orders SET orderStatusID = :statusID WHERE orderID = :orderID")
-                        .bind("statusID", 2)
+                        .bind("statusID", 4)
                         .bind("orderID", id)
                         .execute()
         );
     }
 
-    public static void main(String[] args) {
-
-//        Order order = new Order();
-//        order.setUserId(1);
-//        order.setFullname("Nguyen Van A");
-//        order.setEmail("nguyenvana@example.com");
-//        order.setPhoneNumber(Integer.parseInt("0123456789"));
-//        order.setAddress("123, Đường ABC, Thành phố XYZ");
-//        order.setPaymentID(1); // Giả sử 1 là "COD"
-//        order.setOrderStatusID(1); // Giả sử 1 là "Đang xử lý"
-//        order.setTotalPrice(500000);
-//        Date date = Date.from(LocalDate.now().atStartOfDay(ZoneId.systemDefault()).toInstant());
-//
-//        order.setCreateAt(date);
-//        order.setDeliveredDate(null); // Chưa giao hàng
-//        order.setNote("Giao hàng vào buổi tối");
-//
-//        System.out.println(new OrderDao().insert(order));
-
-    }
 
     public List<Order> selectByUserIdAndStatus(int userID, int statusID) {
         return jdbi.withHandle(handle ->
@@ -183,6 +203,8 @@ public class OrderDao implements DaoInterface<Order> {
                                 "    p.discountDefault,\n" +
                                 "    p.thumbnail,\n" +
                                 "    od.quantity,\n" +
+                                "    o.fee,\n"+
+                                "    o.discount,\n"+
                                 "    od.totalPrice As totalPriceDetail\n" +
                                 "FROM \n" +
                                 "    orders o\n" +
@@ -204,6 +226,12 @@ public class OrderDao implements DaoInterface<Order> {
                         .map(new OrderListRowMapper())
                         .findFirst().orElse(null));
     }
+
+
+    public static void main(String[] args) {
+        System.out.println(new OrderDao().selectById(1));
+    }
+
 }
 
 
