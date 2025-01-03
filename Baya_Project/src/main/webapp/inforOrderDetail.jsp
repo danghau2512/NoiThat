@@ -1,3 +1,4 @@
+<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <%--
   Created by IntelliJ IDEA.
   User: ASUS
@@ -16,16 +17,14 @@
 
     <link rel="stylesheet" href="./assets/fonts/stylesheet.css">
     <link rel="stylesheet" href="./assets/css/styles.css">
-    
+
 
 </head>
 
 
-
-<body>
 <div class="order-details">
     <div class="order-header">
-        <h2>ĐƠN HÀNG #${requestScope.order.orderId}</h2>
+        <h2>ĐƠN HÀNG #52</h2>
         <span>Ngày 10 tháng 24 năm 2024</span>
     </div>
     <div class="customer-info">
@@ -80,6 +79,7 @@
         <button class="btn-cancel" onclick="">Quay lai</button>
     </div>
 </div>
+<body>
 
 
 </body>

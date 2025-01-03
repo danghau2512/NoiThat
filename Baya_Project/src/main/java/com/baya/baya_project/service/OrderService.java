@@ -37,7 +37,7 @@ public class OrderService {
         order.setPaymentID(method.equals("cod")?1:2);
 
         order.setDeliveredDate(null);
-        order.setTotalPrice(cart.totalPriceCart());
+        order.setTotalPrice(cart.totalPriceCartItemInCart());
         order.setFee(cart.getFee());
         order.setDiscount(cart.getDiscount());
         List<OrderDetail> details = new ArrayList<>();

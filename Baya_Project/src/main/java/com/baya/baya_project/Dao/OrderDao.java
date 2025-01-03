@@ -20,7 +20,7 @@ public class OrderDao implements DaoInterface<Order> {
     public List<Order> selectAll() {
         return jdbi.withHandle(handle ->
                 handle.createQuery("SELECT * FROM orders")
-                        .map(new OrderRowMapper()) // Ánh xạ kết quả từ truy vấn vào đối tượng Order
+                        .map(new OrderRowMapper())
                         .list());
     }
 
@@ -54,6 +54,8 @@ public class OrderDao implements DaoInterface<Order> {
                                 "    p.discountDefault,\n" +
                                 "    p.thumbnail,\n" +
                                 "    od.quantity,\n" +
+                                "    o.fee,\n"+
+                                "    o.discount,\n"+
                                 "    od.totalPrice As totalPriceDetail\n" +
                                 "FROM \n" +
                                 "    orders o\n" +
@@ -96,6 +98,8 @@ public class OrderDao implements DaoInterface<Order> {
                                 "    p.discountDefault,\n" +
                                 "    p.thumbnail,\n" +
                                 "    od.quantity,\n" +
+                                "    o.fee,\n"+
+                                "    o.discount,\n"+
                                 "    od.totalPrice As totalPriceDetail\n" +
                                 "FROM \n" +
                                 "    orders o\n" +
@@ -124,8 +128,8 @@ public class OrderDao implements DaoInterface<Order> {
         AtomicInteger orderID= new AtomicInteger();
         jdbi.useTransaction(handle -> {
             orderID.set(handle.createUpdate(
-                            "INSERT INTO orders (userID,fullname, email, phoneNumber, address,paymentID, orderStatusID, totalPrice, createAt, deliveredDate,note) " +
-                                    "VALUES (:userID,:fullname, :email, :phoneNumber, :address, :paymentID, :orderStatusID, :totalPrice, :createAt, :deliveredDate,:note)")
+                            "INSERT INTO orders (userID,fullname, email, phoneNumber, address,paymentID, orderStatusID, totalPrice, createAt, deliveredDate,note,fee,discount) " +
+                                    "VALUES (:userID,:fullname, :email, :phoneNumber, :address, :paymentID, :orderStatusID, :totalPrice, :createAt, :deliveredDate,:note,:fee,:discount)")
                     .bind("userID", order.getUserId())
                     .bind("fullname", order.getFullname())
                     .bind("email", order.getEmail())
@@ -137,6 +141,8 @@ public class OrderDao implements DaoInterface<Order> {
                     .bind("createAt", order.getCreateAt())
                     .bind("deliveredDate", order.getDeliveredDate())
                     .bind("note", order.getNote())
+                    .bind("fee", order.getFee())
+                    .bind("discount", order.getDiscount())
 
                     .executeAndReturnGeneratedKeys("orderID")
                     .mapTo(Integer.class)
@@ -197,6 +203,8 @@ public class OrderDao implements DaoInterface<Order> {
                                 "    p.discountDefault,\n" +
                                 "    p.thumbnail,\n" +
                                 "    od.quantity,\n" +
+                                "    o.fee,\n"+
+                                "    o.discount,\n"+
                                 "    od.totalPrice As totalPriceDetail\n" +
                                 "FROM \n" +
                                 "    orders o\n" +
@@ -219,6 +227,10 @@ public class OrderDao implements DaoInterface<Order> {
                         .findFirst().orElse(null));
     }
 
+
+    public static void main(String[] args) {
+        System.out.println(new OrderDao().selectById(1));
+    }
 
 }
 

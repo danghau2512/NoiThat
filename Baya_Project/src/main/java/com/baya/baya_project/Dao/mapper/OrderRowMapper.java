@@ -27,6 +27,8 @@ public class OrderRowMapper implements RowMapper<Order> {
         order.setCreateAt(rs.getDate("createAt"));
         order.setDeliveredDate(rs.getDate("deliveredDate"));
         order.setNote(rs.getString("note"));
+        order.setFee(rs.getInt("fee"));
+        order.setDiscount(rs.getInt("discount"));
 
         List<OrderDetail> items = new ArrayList<>();
         do {
