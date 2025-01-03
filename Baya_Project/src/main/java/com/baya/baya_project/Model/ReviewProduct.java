@@ -13,6 +13,7 @@ public class ReviewProduct {
     int rating;
     String comment;
     Date createdAt;
+    String formatCreatedAt;
 
 
     public ReviewProduct(int reviewID, String productID, String name, int quanlitySell, int userID, String fullName, int rating, String comment, Date createAt) {
@@ -25,6 +26,7 @@ public class ReviewProduct {
         this.rating = rating;
         this.comment = comment;
         this.createdAt = createAt;
+        this.formatCreatedAt= this.formatCreateAt();
     }
 
     public ReviewProduct(String productID, int userID, Date createAt, String comment, int rating) {
@@ -33,6 +35,7 @@ public class ReviewProduct {
         this.createdAt = createAt;
         this.comment = comment;
         this.rating = rating;
+        this.formatCreatedAt= this.formatCreateAt();
     }
 
     public ReviewProduct() {

@@ -50,12 +50,16 @@ public class OrderService {
         return rs>0?order:null;
     }
 
-    public List<Order> getOrderByID(int userID) {
+    public List<Order> getOrderByUserID(int userID) {
         return orderDao.selectByUserId(userID);
     }
 
+    public Order getOrderByID(int orderID) {
+        return orderDao.selectById(orderID);
+    }
+
     public List<OrderDetail> getAllOrderDetailsByUser(int userID) {
-        List<Order> orderList = getOrderByID(userID);
+        List<Order> orderList = getOrderByUserID(userID);
         List<OrderDetail> allOrderDetails = new ArrayList<>();
 
         for (Order order : orderList) {
