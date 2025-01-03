@@ -167,6 +167,10 @@ a {
     border: var(--color-default) solid 1px;
     background-color: #fff;
     border-radius: 5px;
+
+}
+.btn-detail{
+    margin-right: 0.3rem;
 }
 
 .btn-cancel:hover {

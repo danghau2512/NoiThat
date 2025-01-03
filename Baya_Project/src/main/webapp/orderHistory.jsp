@@ -83,7 +83,7 @@
           </ul>
           <div class="list-product">
             <c:forEach var="o" items="${requestScope.orders}">
-              <div class="product" onclick="goToInforOrderDetail('${o.orderId}')">
+              <div class="product" >
 
                 <h3 class="order_Cod">Mã đơn hàng : ${o.orderId}</h3>
 
@@ -114,16 +114,16 @@
                 <hr>
 
                 <div class="btn-another">
-                  <c:if test="${o.orderStatusID==1}">
+                  <button class="btn-cancel btn-detail" onclick="goToInforOrderDetail('${o.orderId}')">Xem chi tiết</button>
+
+                  <c:if test="${o.orderStatusID==1 || o.orderStatusID==2}">
                     <button class="btn-cancel" onclick="cancelOrder(this,'${o.orderId}')">Hủy đơn</button>
                   </c:if>
 
-                  <c:if test="${o.orderStatusID==2}">
-                    <button class="btn-cancel" disabled style="opacity: 0.7">Đã hủy</button>
-                  </c:if>
-                  <c:if test="${o.orderStatusID==3}">
-                    <button class="btn-cancel">Hoàn Thành</button>
-                  </c:if>
+
+
+
+
                 </div>
               </div>
             </c:forEach>
@@ -313,7 +313,6 @@
 
 
   function render(id){
-    alert(id);
     return `<div class="product"
             <h3 class="order_Cod">Mã đơn hàng: ${id}</h3>
             </div>`;

@@ -173,7 +173,7 @@ public class OrderDao implements DaoInterface<Order> {
     public int delete(String id) {
         return jdbi.withHandle(handle ->
                 handle.createUpdate("UPDATE orders SET orderStatusID = :statusID WHERE orderID = :orderID")
-                        .bind("statusID", 2)
+                        .bind("statusID", 4)
                         .bind("orderID", id)
                         .execute()
         );

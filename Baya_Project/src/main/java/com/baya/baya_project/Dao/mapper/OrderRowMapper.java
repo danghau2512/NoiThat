@@ -23,6 +23,8 @@ public class OrderRowMapper implements RowMapper<Order> {
         order.setAddress(rs.getString("address"));
         order.setPaymentName(rs.getString("paymentName"));
         order.setOrderStatusName(rs.getString("orderStatusName"));
+        order.setOrderStatusID(rs.getInt("orderStatusID"));
+        order.setPaymentID(rs.getInt("paymentID"));
         order.setTotalPrice(rs.getInt("totalPrice"));
         order.setCreateAt(rs.getDate("createAt"));
         order.setDeliveredDate(rs.getDate("deliveredDate"));

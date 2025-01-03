@@ -69,7 +69,7 @@
     border-radius: 50%;
     margin: 0 auto;
 }
-.status-active .status-circle {
+.status-active{
     background: #ff9800;
 }
 .status-completed .status-circle {
