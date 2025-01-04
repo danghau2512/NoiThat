@@ -64,7 +64,7 @@
           </a>
         </li>
         <li class="sidebar-item">
-          <a href="newsPage.jsp" class="sidebar-link d-flex gap-3" id="btn-logout">
+          <a href="newsPage.jsp" class="sidebar-link d-flex gap-3" id="btn-logout ">
             <i class="fa-solid fa-newspaper"></i>
             <div>Danh Sách Tin Tức</div>
           </a>

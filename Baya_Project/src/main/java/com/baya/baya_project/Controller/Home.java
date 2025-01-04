@@ -19,7 +19,7 @@ public class Home extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 
-    ProductDao productDao = new ProductDao();
+        ProductDao productDao = new ProductDao();
         SubCategoryDao subCategoryDao = new SubCategoryDao();
         CategoryDao categoryDao = new CategoryDao();
         List<Category> categoryList = categoryDao.selectAll();
@@ -28,7 +28,7 @@ public class Home extends HttpServlet {
         List<SubCategory> subCategoryList = subCategoryDao.selectTop15();
         HttpSession session = request.getSession();
         request.setAttribute("listProductSale", listProductSale);
-       session.setAttribute("subCategoryList", subCategoryList);
+        session.setAttribute("subCategoryList", subCategoryList);
         List<Product> productSell = productDao.topProductSell();
         request.setAttribute("topProductSell", productSell);
         session.setAttribute("categoryDao", categoryList);
