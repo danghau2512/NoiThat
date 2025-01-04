@@ -35,6 +35,7 @@
                     <input type="text" class="search_input " id="keySearch" name="keySearch"  value="${keySearch}"  placeholder="Bạn tìm gì..." >
                     <input type="hidden" name="o" value="0">
                     <input type="hidden" name="f" value="10">
+
             <input type="hidden" name="pi" value="0">
 
 

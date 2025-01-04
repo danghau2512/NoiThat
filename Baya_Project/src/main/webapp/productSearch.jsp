@@ -18,7 +18,8 @@
     <link rel="stylesheet" href="./assets/css/reset/reset.css">
     <link rel="stylesheet" href="./assets/fonts/stylesheet.css">
     <link rel="stylesheet" href="./assets/css/styles.css">
-
+<%--    <script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>--%>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/fetch/3.6.20/fetch.min.js"></script>
     <link rel="stylesheet" href="./assets/css/pages/home.css">
     <link rel="stylesheet" href="./assets/css/pages/productDetail.css">
     <link rel="stylesheet" href="./assets/css/layout/header.css">
@@ -135,7 +136,7 @@
                 </div>
 
                 <div class="see_more-product">
-                    <div class="btn_rate buy_now view_more" href="writeReview.html" onclick="loadProduct(number, '${keySearch}', )">
+                    <div class="btn_rate buy_now view_more" href="writeReview.html" onclick="loadMoreProduct()">
                         <p>Xem thêm sản phẩm</p>
                     </div>
                 </div>
@@ -329,9 +330,42 @@
     }
 </script>
 <script>
-    const productCart = document.querySelectorAll('.product_card')
-    const numberProduct = productCart.length
-    console.log('so product la '+numberProduct)
+
+
+</script>
+<script>
+    function loadMoreProduct(){
+        var numberProduct = document.querySelectorAll('.product_card').length
+        console.log('so product la '+numberProduct)
+        var keySearch = document.getElementById('keySearch').value;
+        var pageNumber = numberProduct-20
+        console.log('so page Number' + pageNumber)
+
+
+
+        fetch('/Baya_Project/search?keySearch=tu&o=0&f=10&pi=20', {
+            method: 'GET',
+            headers: {'Content-Type': 'application/x-www-form-urlencoded'},
+        })
+            .then(response => response.json())
+            .then(data => {
+                console.log(data);
+
+
+
+
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                alert('Đã xảy ra lỗi, vui lòng thử lại.');
+            });
+
+        fetch('/Baya_Project/search?keySearch=tu&o=0&f=10&pi=20')
+            .then(response => response.json())
+            .then(data => console.log(data))
+            .catch(error => console.error('Error:', error));
+
+    }
 </script>
 </body>
 

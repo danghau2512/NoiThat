@@ -22,58 +22,9 @@ public class ProductDao implements DaoInterface<Product> {
             ).mapToBean(Product.class).list();
         });
     }
-    public List<Product> selectBySubCategory(String subCategoryID, int sort, int filter, int countProduct) {
 
-        return jdbi.withHandle(ha ->{
-            return ha.createQuery(
-                    "SELECT productID,  name,  price,  discountDefault,  description, subCategoryID, quanlityStock,  quanlitySell,  thumbnail,  createAt\n" +
-                    "FROM products\n" +
-                    "WHERE subCategoryID = ? \n" +
-                    "ORDER BY ? ?" +
-                    "\n" +
-                    "LIMIT 20 OFFSET ?"
-            ).bind(0, subCategoryID)
-                   .bind(1, sort(sort))
-                    .bind(2, filter(filter)).bind(4, countProduct)
-                    .mapToBean(Product.class).list();
-        });
 
-    }
-    public String  sort(int id){
-        String sortUrl ;
-        switch (id){
-            case 0:
-                sortUrl = "quanlitySell desc";
-                return sortUrl;
-            case 1:
-                sortUrl = "discountDefault desc";
-                return sortUrl;
-            case 2:
-                sortUrl = "createAt desc";
-                return sortUrl;
 
-            default:
-                return "";
-        }
-
-    }
-    public String filter(int id){
-        String filterUrl ;
-
-        switch (id){
-            case 5:
-                filterUrl ="";
-                return filterUrl;
-            case 3:
-                filterUrl =", price desc";
-                return filterUrl;
-            case 4:
-                filterUrl =", price asc";
-                return filterUrl;
-            default:
-                return "";
-        }
-    }
     public String filterProduct(int id){
         switch (id){
             case 10:
