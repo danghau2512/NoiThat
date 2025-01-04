@@ -167,7 +167,7 @@
                         <div class="summary-total">
                             <span>Tổng cộng</span>
                             <span class="price-detail">
-                            <f:formatNumber value="${sessionScope.cart.totalPriceCart()}" type="number"
+                            <f:formatNumber value="${sessionScope.cart.totalPriceCartAddFee()}" type="number"
                                             groupingUsed="true" maxFractionDigits="0"/> đ
                             </span>
                         </div>

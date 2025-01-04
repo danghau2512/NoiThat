@@ -37,7 +37,7 @@ public class OrderService {
         order.setPaymentID(method.equals("cod")?1:2);
 
         order.setDeliveredDate(null);
-        order.setTotalPrice(cart.totalPriceCart());
+        order.setTotalPrice(cart.totalPriceCartItemInCart());
         order.setFee(cart.getFee());
         order.setDiscount(cart.getDiscount());
         List<OrderDetail> details = new ArrayList<>();
@@ -50,12 +50,16 @@ public class OrderService {
         return rs>0?order:null;
     }
 
-    public List<Order> getOrderByID(int userID) {
+    public List<Order> getOrderByUserID(int userID) {
         return orderDao.selectByUserId(userID);
     }
 
+    public Order getOrderByID(int orderID) {
+        return orderDao.selectById(orderID);
+    }
+
     public List<OrderDetail> getAllOrderDetailsByUser(int userID) {
-        List<Order> orderList = getOrderByID(userID);
+        List<Order> orderList = getOrderByUserID(userID);
         List<OrderDetail> allOrderDetails = new ArrayList<>();
 
         for (Order order : orderList) {

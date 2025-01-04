@@ -38,9 +38,10 @@ public class OrderListRowMapper implements RowMapper<List<Order>> {
                         rs.getDate("createAt"),
                         rs.getDate("deliveredDate"),
                         new ArrayList<>(),
-                        rs.getString("note")
-                );
-                orderMap.put(orderId, order);
+                        rs.getString("note"),
+                        rs.getInt("fee"),
+                        rs.getInt("discount"));
+                        orderMap.put(orderId, order);
             }
 
             // Tạo OrderDetail

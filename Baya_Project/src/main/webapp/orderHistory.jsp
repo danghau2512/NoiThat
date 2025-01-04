@@ -67,7 +67,11 @@
               <a class="nav-link active" href="#">Tất cả</a>
             </li>
             <li class="nav-item">
-              <a class="nav-link" onclick="filterStatusOrder('Đang xử lí')">Chờ xác nhận</a>
+              <a class="nav-link" onclick="filterStatusOrder('Đang xử lí')">Đang xử lí</a>
+            </li>
+
+            <li class="nav-item">
+              <a class="nav-link" onclick="filterStatusOrder('Đang vận chuyển')">Đang vận chuyển</a>
             </li>
             <li class="nav-item">
               <a class="nav-link" onclick="filterStatusOrder('Hoàn thành')" >Hoàn thành</a>
@@ -79,24 +83,17 @@
           </ul>
           <div class="list-product">
             <c:forEach var="o" items="${requestScope.orders}">
-              <div class="product">
+              <div class="product" >
 
                 <h3 class="order_Cod">Mã đơn hàng : ${o.orderId}</h3>
 
                 <span class="status-order">Trạng thái : ${o.orderStatusName}</span>
-                <p class="createAt-order">Ngày Đặt : ${o.createAt}</p>
-
-                <p class="total-order">
-                  Tổng tiền : <f:formatNumber value="${o.totalPrice}"
-                                              type="number" groupingUsed="true" maxFractionDigits="0"/> đ
-                </p>
-
                 <c:forEach var="p" items="${o.items}">
                   <div class="product-item">
                     <img src="${p.thumbnail}" alt="Product" class="product-image mr-3">
                     <div>
                       <p class="name">${p.name}</p>
-                      <span class="quality">x ${p.quantity}</span>
+                      <span class="quality">Số lượng : x${p.quantity}</span>
                     </div>
                     <div class="ml-auto text-right infor_price">
                         <span class="color-default">
@@ -117,16 +114,16 @@
                 <hr>
 
                 <div class="btn-another">
-                  <c:if test="${o.orderStatusID==1}">
+                  <button class="btn-cancel btn-detail" onclick="goToInforOrderDetail('${o.orderId}')">Xem chi tiết</button>
+
+                  <c:if test="${o.orderStatusID==1 || o.orderStatusID==2}">
                     <button class="btn-cancel" onclick="cancelOrder(this,'${o.orderId}')">Hủy đơn</button>
                   </c:if>
 
-                  <c:if test="${o.orderStatusID==2}">
-                    <button class="btn-cancel" disabled style="opacity: 0.7">Đã hủy</button>
-                  </c:if>
-                  <c:if test="${o.orderStatusID==3}">
-                    <button class="btn-cancel">Hoàn Thành</button>
-                  </c:if>
+
+
+
+
                 </div>
               </div>
             </c:forEach>
@@ -316,10 +313,13 @@
 
 
   function render(id){
-    alert(id);
     return `<div class="product"
             <h3 class="order_Cod">Mã đơn hàng: ${id}</h3>
             </div>`;
+  }
+
+  function goToInforOrderDetail(id){
+    window.location.href ='infor-order-detail?id='+id;
   }
 </script>
 </body>

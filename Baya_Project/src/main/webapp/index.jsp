@@ -2,6 +2,10 @@
 <%--<%@taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>--%>
 <%@ taglib prefix = "c" uri = "http://java.sun.com/jsp/jstl/core" %>
 <%@ taglib prefix = "f" uri = "http://java.sun.com/jsp/jstl/fmt" %>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/notyf@3/notyf.min.css">
+<script src="https://cdn.jsdelivr.net/npm/notyf@3/notyf.min.js"></script>
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -130,7 +134,7 @@
                                     <p>187</p>)</p>
 
                                 </div>
-                                <div class="card_add-cart" onclick="AddCart('${itemProduct.productID}')">
+                                <div class="card_add-cart" onclick="AddCart('${itemProduct.productID}',event)">
                                     <i class="fa-solid fa-cart-arrow-down">
 
                                     </i>
@@ -796,7 +800,9 @@
 
     }
 
-    function AddCart(id){
+    function AddCart(id,event){
+        event.stopPropagation();
+
         fetch('/Baya_Project/cart-handler', {
             method: 'POST',
             headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
@@ -807,7 +813,10 @@
             })
             .then(data => {
 
-                alert(data.message)
+                const notyf = new Notyf();
+                notyf.success(`Thêm vào giỏ hàng thành công`);
+
+
             })
             .catch(error => console.error('Error:', error));
 
