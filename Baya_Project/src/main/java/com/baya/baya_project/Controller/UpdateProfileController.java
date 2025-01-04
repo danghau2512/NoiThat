@@ -12,9 +12,13 @@ import java.io.IOException;
 public class UpdateProfileController extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+
         HttpSession session = request.getSession();
         User user = (User) session.getAttribute("user");
-
+    if (user == null) {
+        response.sendRedirect("error-404.jsp");
+        return;
+    }
         String fullName = request.getParameter("name");
         int phone = Integer.parseInt(request.getParameter("phoneNumber"));
         user.setFullName(fullName);
@@ -28,7 +32,7 @@ public class UpdateProfileController extends HttpServlet {
             message = "Đã xảy ra lỗi";
         }
         request.setAttribute("message", message);
-        RequestDispatcher rd = request.getRequestDispatcher("user");
+        RequestDispatcher rd = request.getRequestDispatcher("login");
         rd.forward(request, response);
 
 

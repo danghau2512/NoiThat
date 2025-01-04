@@ -1,3 +1,4 @@
+<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <%--
   Created by IntelliJ IDEA.
   User: PHAMTAI
@@ -27,10 +28,27 @@
     <link rel="stylesheet" href="./assets/css/layout/footer.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
 
+<style>
+    .block_error-profile {
+        display: flex;
+        align-items: center;
+        border-radius: 5px;
+        justify-content: center;
+        height: 40px;
+        width: 100%;
+        background-color: #ffced2;
+    }
 
+    .block_error-profile p {
+        color: #dd2f2c;
+
+
+    }
+</style>
 
 
 </head>
+
 
 <body>
 <div class="body_home">
@@ -58,11 +76,20 @@
             </div>
 
             <!-- Content -->
-            <div class="col-md-9 content">
-                <div class="block_error" id="block_error">
-                    <p id="error_text">day la thong bao loi</p>
+            <c:choose>
+                <c:when test="${message== null}">
 
-                </div>
+                </c:when>
+                <c:otherwise>
+                    <div class="block_error-profile" id="block_error-profile">
+                        <p id="error_text">${message}</p>
+
+                    </div>
+                </c:otherwise>
+
+            </c:choose>
+            <div class="col-md-9 content">
+
                 <h3>Thông tin tài khoản</h3>
                 <div class="profile-info">
                     <h5 class="bold">THÔNG TIN CÁ NHÂN</h5>
