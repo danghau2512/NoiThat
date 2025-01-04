@@ -46,7 +46,7 @@ public class ProductDao implements DaoInterface<Product> {
                 sortUrl = "quanlitySell desc";
                 return sortUrl;
             case 1:
-                sortUrl = "discountDefault asc";
+                sortUrl = "discountDefault desc";
                 return sortUrl;
             case 2:
                 sortUrl = "createAt desc";
@@ -73,6 +73,40 @@ public class ProductDao implements DaoInterface<Product> {
             default:
                 return "";
         }
+    }
+    public String filterProduct(int id){
+        switch (id){
+            case 10:
+                return "";
+                case 11:
+                    return " order by  price desc ";
+                    case 12:
+                        return " order by  price asc ";
+                        case 13:
+                            return " order by quanlitySell desc ";
+                           case 14:
+                               return " order by  discountDefault desc ";
+                         default:
+                             return ""     ;
+
+        }
+
+    }
+
+    public List<Product> searchP(String keyword, int idFilter, int pageIndex){
+        String orderBy = filterProduct(idFilter);
+        return jdbi.withHandle(ha ->{
+            return ha.createQuery(
+                            "SELECT productID,  name,  price,  discountDefault,  description, subCategoryID, quanlityStock,  quanlitySell,  thumbnail,  createAt\n" +
+                                    "FROM products\n" +
+                                    "WHERE NAME LIKE ? \n" +
+                                    " ? " +
+                                    "LIMIT 20 OFFSET ?\n"
+                    ).bind(0, "%"+ keyword +"%")
+                    .bind(1,orderBy )
+                    .bind(2, pageIndex)
+                    .mapToBean(Product.class).list();
+        });
     }
     public List<Product> searchProduct(String keyword, int offset){
         return jdbi.withHandle(ha -> {
@@ -167,7 +201,7 @@ public class ProductDao implements DaoInterface<Product> {
 
     public static void main(String[] args) {
         ProductDao dao = new ProductDao();
-        List<Product> products = dao.searchProduct("t", 0);
+        List<Product> products = dao.searchP("tu", 10, 0);
         for (Product product : products) {
             System.out.println(product);
         }

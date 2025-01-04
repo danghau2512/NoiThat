@@ -16,8 +16,9 @@ public class SearchController extends HttpServlet {
         ProductDao productDao = new ProductDao();
 
         String keyword = request.getParameter("keySearch");
-        List<Product> list = productDao.searchProduct(keyword, 0);
 
+             List<Product> list = productDao.searchProduct(keyword, 0);
+            request.setAttribute("keySearch", keyword);
             request.setAttribute("list", list);
 
 

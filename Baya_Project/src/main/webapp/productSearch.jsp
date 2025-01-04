@@ -135,7 +135,7 @@
                 </div>
 
                 <div class="see_more-product">
-                    <div class="btn_rate buy_now view_more" href="writeReview.html">
+                    <div class="btn_rate buy_now view_more" href="writeReview.html" onclick="loadProduct(number, '${keySearch}', )">
                         <p>Xem thêm sản phẩm</p>
                     </div>
                 </div>
@@ -327,6 +327,11 @@
 
 
     }
+</script>
+<script>
+    const productCart = document.querySelectorAll('.product_card')
+    const numberProduct = productCart.length
+    console.log('so product la '+numberProduct)
 </script>
 </body>
 

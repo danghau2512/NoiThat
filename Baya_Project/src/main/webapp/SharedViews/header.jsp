@@ -26,13 +26,16 @@
 
         </div>
 
-        <form class="header_search" method="get" action="/search">
-            <button type="submit" class="search_box search_box_color">
-                <i class="fa-solid fa-magnifying-glass"></i>
+        <form class="header_search"method="get" action="/search">
+            <button type="submit"  class="search_box search_box_color" id="searchButton">
+                <i class="fa-solid fa-magnifying-glass" ></i>
 
             </button>
 
-            <input type="text" class="search_input " placeholder="Bạn tìm gì..." name="keySearch">
+                    <input type="text" class="search_input " id="keySearch" name="keySearch"  value="${keySearch}"  placeholder="Bạn tìm gì..." >
+                    <input type="hidden" name="o" value="0">
+                    <input type="hidden" name="f" value="10">
+            <input type="hidden" name="pi" value="0">
 
 
         </form>
@@ -146,3 +149,6 @@
 
 </div>
 <script src="assets/js/modal.js"></script>
+
+
+</script>
