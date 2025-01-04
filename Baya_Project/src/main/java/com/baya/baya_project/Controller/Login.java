@@ -24,11 +24,11 @@ public class Login extends HttpServlet {
 
         HttpSession session = request.getSession();
         if(session.getAttribute("user") != null) {
-                RequestDispatcher rd = request.getRequestDispatcher("profile.jsp");
+                RequestDispatcher rd = request.getRequestDispatcher("profile");
                 rd.forward(request, response);
                 return;
         }
-        System.out.println("ashvfasgd");
+
         String email = request.getParameter("email");
         String password = request.getParameter("password");
         if(email == null && password == null) {

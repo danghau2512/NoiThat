@@ -44,7 +44,7 @@
 
 
     <div class="body_home">
-        <div class="main_container  ">
+        <div class="main_container">
             <div class="breadcrumb">
                 <ul>
                     <li> <a href="">Trang chủ</a> </li>

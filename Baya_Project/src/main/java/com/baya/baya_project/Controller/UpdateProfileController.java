@@ -1,0 +1,41 @@
+package com.baya.baya_project.Controller;
+
+import com.baya.baya_project.Dao.UserDAO;
+import com.baya.baya_project.Model.User;
+import jakarta.servlet.*;
+import jakarta.servlet.http.*;
+import jakarta.servlet.annotation.*;
+
+import java.io.IOException;
+
+@WebServlet(name = "UpdateProfileController", value = "/updateProfile")
+public class UpdateProfileController extends HttpServlet {
+    @Override
+    protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+        HttpSession session = request.getSession();
+        User user = (User) session.getAttribute("user");
+
+        String fullName = request.getParameter("name");
+        int phone = Integer.parseInt(request.getParameter("phoneNumber"));
+        user.setFullName(fullName);
+        user.setPhoneNumber(phone);
+        String message;
+        UserDAO dao = new UserDAO();
+        if(dao.update(user) ==1 ){
+            message = "Cập nhập thông tin thành công";
+
+        }else{
+            message = "Đã xảy ra lỗi";
+        }
+        request.setAttribute("message", message);
+        RequestDispatcher rd = request.getRequestDispatcher("user");
+        rd.forward(request, response);
+
+
+    }
+
+    @Override
+    protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+
+    }
+}
