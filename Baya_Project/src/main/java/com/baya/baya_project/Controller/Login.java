@@ -24,8 +24,7 @@ public class Login extends HttpServlet {
 
         HttpSession session = request.getSession();
         if(session.getAttribute("user") != null) {
-                RequestDispatcher rd = request.getRequestDispatcher("profile");
-                rd.forward(request, response);
+               response.sendRedirect("profile");
                 return;
         }
 
@@ -47,7 +46,8 @@ public class Login extends HttpServlet {
             if (user.getRoleID() == 1) {
                 url = "home";
             } else {
-                url = "adminPage.jsp";
+                response.sendRedirect("adminPage.jsp");
+                return;
 
             }
         } else {

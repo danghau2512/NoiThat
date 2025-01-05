@@ -117,12 +117,16 @@ public class UserDAO implements DaoInterface<User> {
 
     public static void main(String[] args) {
         User user = new User();
-        user.setUserID(1);
-
-
-        UserDAO dao = new UserDAO();
-        System.out.println( dao.update(user));
-
+//        user.setUserID(1);
+//
+//
+//        UserDAO dao = new UserDAO();
+//        System.out.println( dao.update(user));
+UserDAO dao = new UserDAO();
+List<User> list = dao.selectAll();
+for (User user1 : list) {
+    System.out.println(user1);
+}
 
 
 

@@ -62,7 +62,8 @@
                     Lịch sử đơn hàng</a>
                 <p class="infor-account"><i class="fa-solid fa-address-card icon" style="color: #74C0FC;"></i>
                     Thông tin tài khoản</p>
-                <button class="btn-default signout">Đăng Xuất</button>
+                <a href="/logout">
+                <button class="btn-default signout" >Đăng Xuất</button></a>
                 <div class="points-section">
                     <p>Tải app để trải nghiệm </p>
                     <img src="https://via.placeholder.com/100x100.png?text=QR+Code" alt="QR Code">
