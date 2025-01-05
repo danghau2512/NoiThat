@@ -40,68 +40,7 @@
 
 <body>
     <div class="wrapper">
-        <aside id="sidebar">
-            <div class="d-flex">
-                <button class="toggle-btn" type="button">
-                    <i class="fa-solid fa-border-all fa-lg"></i>
-                </button>
-                <div class="sidebar-logo">
-                    <a href="adminPage.jsp">Admin </a>
-                </div>
-            </div>
-            <ul class="sidebar-nav">
-                <li class="sidebar-item ">
-                    <a href="adminPage.jsp" class="sidebar-link d-flex gap-3">
-                        <i class="fa-solid fa-house"></i>
-                        <div>Tổng Quan</div>
-                    </a>
-                </li>
-                <li class="sidebar-item ">
-                    <a href="userPage.jsp" class="sidebar-link d-flex gap-3">
-                        <i class="fa-solid fa-person"></i>
-                        <div>Danh Sách Người Dùng</div>
-                    </a>
-                </li>
-                <li class="sidebar-item">
-                    <a href="productsPage.jsp" class="sidebar-link d-flex gap-3 ">
-                        <i class="fa-solid fa-chair"></i>
-                        <div>Danh Sách Sản Phẩm </div>
-                    </a>
-                </li>
-                <li class="sidebar-item">
-                    <a href="orderPage.jsp" class="sidebar-link d-flex gap-3">
-                        <i class="fa-solid fa-file-invoice-dollar"></i>
-                        <div>Danh Sách Đơn Hàng</div>
-                    </a>
-                </li>
-
-                <!-- databstoggle: collapse như bảng điều khiển để chỉ định mở/đóng phần tử khác
-                    collapsed: ẩn menu con
-                    collapse: đặt ở menu con để ẩn nó, khi ấp vào lớp này sẽ xóa để hiển thị ra
-                    data-bs-parent="#sidebar": nó quy định chỉ có 1 menu được mở ở trong sidebar nếu mở 1 cái all cái đóng lại.
-                    
-                    -->
-                </li>
-                <li class="sidebar-item">
-                    <a href="promotionPage.jsp" class="sidebar-link d-flex gap-3">
-                        <i class="fa-solid fa-gift"></i>
-                        <div>Danh Sách Khuyến Mãi</div>
-                    </a>
-                </li>
-                <li class="sidebar-item">
-                    <a href="newsPage.jsp" class="sidebar-link d-flex gap-3" id=" btn-logout ">
-                        <i class="fa-solid fa-newspaper"></i>
-                        <div>Danh Sách Tin Tức</div>
-                    </a>
-                </li>
-                <li class="sidebar-item">
-                    <a href="#####" class="sidebar-link d-flex gap-3" id="btn-logout">
-                        <i class="fa-solid fa-right-from-bracket"></i>
-                        <div>Đăng Xuất</div>
-                    </a>
-                </li>
-            </ul>
-        </aside>
+        <jsp:include page="SharedViews/SideBarAdmin.jsp" />
         <!-- phần main -->
         <div class="container addnew-container">
             <div class="row">
@@ -249,10 +188,11 @@
             return false
         }
         else{
+
             document.getElementById('content').value = content
 
             console.log( "value cua name content: " +document.getElementById('content').value)
-            return true
+            return false
         }
 
 
