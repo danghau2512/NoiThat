@@ -18,7 +18,8 @@
     <link rel="stylesheet" href="./assets/css/reset/reset.css">
     <link rel="stylesheet" href="./assets/fonts/stylesheet.css">
     <link rel="stylesheet" href="./assets/css/styles.css">
-
+<%--    <script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>--%>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/fetch/3.6.20/fetch.min.js"></script>
     <link rel="stylesheet" href="./assets/css/pages/home.css">
     <link rel="stylesheet" href="./assets/css/pages/productDetail.css">
     <link rel="stylesheet" href="./assets/css/layout/header.css">
@@ -40,78 +41,11 @@
 
 
     <!-- HEADER  -->
-    <div class="header">
-        <div class="header_main">
-
-
-            <div class="header_logo">
-                <a href="index.html"><img src="./assets/images/logo/logo-final (3) (1).png" alt="logo"> </a>
-            </div>
-            <div href="" class="header_item item_category " onclick="openCategory()">
-
-                <div class="item_box ">
-                    <i class="fa-solid fa-bars"></i>
-                </div>
-                <div class="item_content">
-                    <p>Danh mục</p>
-                </div>
-
-            </div>
-
-            <div class="header_search">
-                <button type="submit" class="search_box search_box_color">
-                    <i class="fa-solid fa-magnifying-glass"></i>
-
-                </button>
-
-                <input type="text" class="search_input " placeholder="Bạn tìm gì...">
-
-
-            </div>
-
-            <!-- item header -->
-
-            <a href="cart.html" class="header_item">
-                <div class="item_box ">
-                    <i class="fa-solid fa-cart-shopping"></i>
-                </div>
-                <div class="item_content">
-                    <p>Giỏ hàng</p>
-                </div>
-            </a>
-
-            <a href="login.html" class="header_item">
-
-                <div class="item_box ">
-                    <i class="fa-regular fa-user color-while"></i>
-                </div>
-                <div class="item_content">
-                    <p>Đăng nhập</p>
-                </div>
-
-            </a>
-            <a href="storeAddress.html" class="header_address ">
-                <div class="address_alpha">
-                    <div class="item_box ">
-                        <i class="fa-solid fa-location-dot"></i>
-                    </div>
-                    <div class="item_content">
-                        <p>Tp. Hồ Chí Minh</p>
-                    </div>
-                </div>
-
-                <div class="item_box address_beta ">
-                    <i class="fa-solid fa-angle-right"></i>
-                </div>
-            </a>
-
-
-        </div>
-    </div>
+    <jsp:include page="SharedViews/header.jsp" />
 
 
     <div class="body_home">
-        <div class="main_container  ">
+        <div class="main_container">
             <div class="breadcrumb">
                 <ul>
                     <li> <a href="">Trang chủ</a> </li>
@@ -147,60 +81,62 @@
                         </div>
                     </div>
                 </div>
-<%--                <c:choose>--%>
-<%--                    <c:when test ="${list}!=null"  >--%>
-<%--                        <p>Không có sản phẩm nào được tìm thấy</p>--%>
-<%--                    </c:when>--%>
-<%--                    <c:otherwise>--%>
-<%--                        <c:forEach>--%>
-<%--                            <div class="product_list sale_list" items="${list}" var ="itemProduct">--%>
-
-<%--                                <div class="product_card" onclick="goToProDetail('${itemProduct.productID}')">--%>
-<%--                                    <div class="card_image">--%>
-<%--                                        <img src="${itemProduct.thumbnail}"--%>
-<%--                                             alt="product">--%>
-<%--                                    </div>--%>
-<%--                                    <div class="card_tilte">--%>
-<%--                                        <h4>${itemProduct.name}</h4>--%>
-<%--                                    </div>--%>
-
-<%--                                    <p class="card_price-show">${itemProduct.formatPrice(itemProduct.price)} đ</p>--%>
-
-<%--                                    <div class="card_price-discount">--%>
-<%--                                        <p class="card_price-through">${itemProduct.formatPrice(itemProduct.price)} đ</p>--%>
-<%--                                        <b>-${itemProduct.discountDefault}%</b>--%>
-<%--                                    </div>--%>
+                <div class="product_list sale_list">
+                   <c:choose>
+                       <c:when test="${list.isEmpty()}">
+                          <h1>list dang bi rong</h1>
 
 
-<%--                                    <div class="card_bottom">--%>
-<%--                                        <div class="card_vote">--%>
-<%--                                            <i class="fa-solid fa-star"></i>--%>
-<%--                                            <p class="magin-right">4.2</p>--%>
-<%--                                            <p>(--%>
-<%--                                            <p>187</p>)</p>--%>
-
-<%--                                        </div>--%>
-<%--                                        <div class="card_add-cart" onclick="AddCart('${itemProduct.productID}')">--%>
-<%--                                            <i class="fa-solid fa-cart-arrow-down">--%>
-
-<%--                                            </i>--%>
-
-<%--                                        </div>--%>
-
-<%--                                    </div>--%>
-
-<%--                                </div>--%>
+                       </c:when>
+                       <c:otherwise>
+                           <c:forEach var="itemProduct" items="${list}">
 
 
-<%--                            </div>--%>
-<%--                        </c:forEach>--%>
-<%--                    </c:otherwise>--%>
-<%--                </c:choose>--%>
+                           <div class="product_card " onclick="goToProDetail('${itemProduct.productID}')">
+                               <div class="card_image">
+                                   <img src="${itemProduct.thumbnail}"
+                                        alt="product">
+                               </div>
+                               <div class="card_tilte">
+                                   <h4>${itemProduct.name}</h4>
+                               </div>
+
+                               <p class="card_price-show">${itemProduct.formatPrice(itemProduct.price)} đ</p>
+
+                               <div class="card_price-discount">
+                                   <p class="card_price-through">${itemProduct.formatPrice(itemProduct.price)} đ</p>
+                                   <b>${itemProduct.discountDefault}%</b>
+                               </div>
 
 
+                               <div class="card_bottom">
+                                   <div class="card_vote">
+                                       <i class="fa-solid fa-star"></i>
+                                       <p class="magin-right">4.2</p>
+                                       <p>(
+                                       <p>187</p>)</p>
+
+                                   </div>
+                                   <div class="card_add-cart">
+                                       <i class="fa-solid fa-cart-arrow-down">
+
+                                       </i>
+
+                                   </div>
+
+                               </div>
+
+                           </div>
+                           </c:forEach>
+                       </c:otherwise>
+                   </c:choose>
+
+
+
+                </div>
 
                 <div class="see_more-product">
-                    <div class="btn_rate buy_now view_more" href="writeReview.html">
+                    <div class="btn_rate buy_now view_more" href="writeReview.html" onclick="loadMoreProduct()">
                         <p>Xem thêm sản phẩm</p>
                     </div>
                 </div>
@@ -383,9 +319,52 @@
 <script src="./assets/js/sliderSearchPro.js"></script>
 <script src="./assets/js/modal.js"></script>
 <script>
-    function goToProDetail() {
-        var url = "productDetail.html";
+    function goToProDetail(id) {
+
+
+        var url = "detailProduct?id="+id;
         window.location.href = url;
+
+
+
+    }
+</script>
+<script>
+
+
+</script>
+<script>
+    function loadMoreProduct(){
+        var numberProduct = document.querySelectorAll('.product_card').length
+        console.log('so product la '+numberProduct)
+        var keySearch = document.getElementById('keySearch').value;
+        var pageNumber = numberProduct-20
+        console.log('so page Number' + pageNumber)
+
+
+
+        fetch('/Baya_Project/search?keySearch=tu&o=0&f=10&pi=20', {
+            method: 'GET',
+            headers: {'Content-Type': 'application/x-www-form-urlencoded'},
+        })
+            .then(response => response.json())
+            .then(data => {
+                console.log(data);
+
+
+
+
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                alert('Đã xảy ra lỗi, vui lòng thử lại.');
+            });
+
+        fetch('/Baya_Project/search?keySearch=tu&o=0&f=10&pi=20')
+            .then(response => response.json())
+            .then(data => console.log(data))
+            .catch(error => console.error('Error:', error));
+
     }
 </script>
 </body>

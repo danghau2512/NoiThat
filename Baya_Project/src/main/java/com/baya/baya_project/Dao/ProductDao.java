@@ -22,57 +22,42 @@ public class ProductDao implements DaoInterface<Product> {
             ).mapToBean(Product.class).list();
         });
     }
-    public List<Product> selectBySubCategory(String subCategoryID, int sort, int filter, int countProduct) {
 
+
+
+    public String filterProduct(int id){
+        switch (id){
+            case 10:
+                return "";
+                case 11:
+                    return " order by  price desc ";
+                    case 12:
+                        return " order by  price asc ";
+                        case 13:
+                            return " order by quanlitySell desc ";
+                           case 14:
+                               return " order by  discountDefault desc ";
+                         default:
+                             return ""     ;
+
+        }
+
+    }
+
+    public List<Product> searchP(String keyword, int idFilter, int pageIndex){
+        String orderBy = filterProduct(idFilter);
         return jdbi.withHandle(ha ->{
             return ha.createQuery(
-                    "SELECT productID,  name,  price,  discountDefault,  description, subCategoryID, quanlityStock,  quanlitySell,  thumbnail,  createAt\n" +
-                    "FROM products\n" +
-                    "WHERE subCategoryID = ? \n" +
-                    "ORDER BY ? ?" +
-                    "\n" +
-                    "LIMIT 20 OFFSET ?"
-            ).bind(0, subCategoryID)
-                   .bind(1, sort(sort))
-                    .bind(2, filter(filter)).bind(4, countProduct)
+                            "SELECT productID,  name,  price,  discountDefault,  description, subCategoryID, quanlityStock,  quanlitySell,  thumbnail,  createAt\n" +
+                                    "FROM products\n" +
+                                    "WHERE NAME LIKE ? \n" +
+                                    " ? " +
+                                    "LIMIT 20 OFFSET ?\n"
+                    ).bind(0, "%"+ keyword +"%")
+                    .bind(1,orderBy )
+                    .bind(2, pageIndex)
                     .mapToBean(Product.class).list();
         });
-
-    }
-    public String  sort(int id){
-        String sortUrl ;
-        switch (id){
-            case 0:
-                sortUrl = "quanlitySell desc";
-                return sortUrl;
-            case 1:
-                sortUrl = "discountDefault asc";
-                return sortUrl;
-            case 2:
-                sortUrl = "createAt desc";
-                return sortUrl;
-
-            default:
-                return "";
-        }
-
-    }
-    public String filter(int id){
-        String filterUrl ;
-
-        switch (id){
-            case 5:
-                filterUrl ="";
-                return filterUrl;
-            case 3:
-                filterUrl =", price desc";
-                return filterUrl;
-            case 4:
-                filterUrl =", price asc";
-                return filterUrl;
-            default:
-                return "";
-        }
     }
     public List<Product> searchProduct(String keyword, int offset){
         return jdbi.withHandle(ha -> {
@@ -167,7 +152,7 @@ public class ProductDao implements DaoInterface<Product> {
 
     public static void main(String[] args) {
         ProductDao dao = new ProductDao();
-        List<Product> products = dao.searchProduct("t", 0);
+        List<Product> products = dao.searchP("tu", 10, 0);
         for (Product product : products) {
             System.out.println(product);
         }

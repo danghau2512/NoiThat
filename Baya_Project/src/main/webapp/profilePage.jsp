@@ -59,13 +59,13 @@
                     </a>
                 </li>
                 <li class="sidebar-item">
-                    <a href="newsPage.jsp" class="sidebar-link d-flex gap-3" id="btn-logout">
+                    <a href="newsPage.jsp" class="sidebar-link d-flex gap-3" id=" btn-logout ">
                         <i class="fa-solid fa-newspaper"></i>
                         <div>Danh Sách Tin Tức</div>
                     </a>
                 </li>
                 <li class="sidebar-item">
-                    <a href="#####" class="sidebar-link d-flex gap-3" id="btn-logout">
+                    <a href="#####" class="sidebar-link d-flex gap-3" id="btn-logout ">
                         <i class="fa-solid fa-right-from-bracket"></i>
                         <div>Đăng Xuất</div>
                     </a>
@@ -91,7 +91,7 @@
                 </div>
             </div>
             <div class="row main-editorder main-profile ">
-                <form action="" method="" class="d-flex">
+                <form action="" method="get" class="d-flex">
                     <div class=" editorder-left profile-left col-12">
                         <div class="col-lg-6 col-md-6">
                             <div class="form">
@@ -153,6 +153,8 @@
 
                                 <button onclick="changePass()" class="btn btn-primary mt-3" style="margin-bottom: 30px;">Đổi mật khẩu</button>
                             </div>
+                        </div>
+                    </div>
                 </form>
             </div>
             <div class="row footer-addproduct">

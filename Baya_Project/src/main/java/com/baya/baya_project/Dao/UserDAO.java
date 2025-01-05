@@ -55,6 +55,37 @@ public class UserDAO implements DaoInterface<User> {
                 // Thực thi câu lệnh update
         );
     }
+    public int updateProfile(User user) {
+
+        return 1;
+
+    }
+    public int  updateNameUser (User user){
+        String name = user.getFullName();
+        return idbi.withHandle(handle ->
+                        handle.createUpdate("UPDATE USERs\n" +
+                                        "SET fullName = ? \n" +
+                                        "WHERE userID = ?")
+                                .bind(0,  name)
+                                .bind(1, user.getUserID())
+
+                                .execute()
+                // Thực thi câu lệnh update
+        );
+       
+    }
+    public int updatePhoneNumber(User user){
+        return idbi.withHandle(handle ->
+                        handle.createUpdate("UPDATE USERs\n" +
+                                        "SET phoneNumber = ? \n" +
+                                        "WHERE userID = ?")
+                                .bind(0,  user.getPhoneNumber())
+                                .bind(1, user.getUserID())
+
+                                .execute()
+                // Thực thi câu lệnh update
+        );
+    }
 
     public User findUser(String email, String password) {
         List<User> list = selectAll();
@@ -66,11 +97,16 @@ public class UserDAO implements DaoInterface<User> {
         return null;
     }
 
-    ;
+
+
 
     @Override
     public int update(User user) {
-      return 1;
+
+        if(updatePhoneNumber(user)>=1 && updateNameUser(user)>=1){
+            return 1;
+        }
+        return 0;
     }
 
     @Override
@@ -80,6 +116,20 @@ public class UserDAO implements DaoInterface<User> {
 
 
     public static void main(String[] args) {
+        User user = new User();
+//        user.setUserID(1);
+//
+//
+//        UserDAO dao = new UserDAO();
+//        System.out.println( dao.update(user));
+UserDAO dao = new UserDAO();
+List<User> list = dao.selectAll();
+for (User user1 : list) {
+    System.out.println(user1);
+}
+
+
+
 
 
     }

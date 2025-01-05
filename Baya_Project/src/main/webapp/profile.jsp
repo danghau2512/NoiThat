@@ -1,3 +1,4 @@
+<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <%--
   Created by IntelliJ IDEA.
   User: PHAMTAI
@@ -17,8 +18,9 @@
     <link rel="stylesheet" href="./assets/css/layout/basic.css">
     <link rel="stylesheet" href="./assets/css/reset/reset.css">
     <link rel="stylesheet" href="./assets/fonts/stylesheet.css">
-
+    <link rel="stylesheet" href="./assets/css/pages/login.css">
     <link rel="stylesheet" href="./assets/css/styles.css">
+    <link rel="stylesheet" href="./assets/css/pages/login.css">
     <link rel="stylesheet" href="./assets/css/pages/order-history.css">
     <link rel="stylesheet" href="./assets/css/pages/profile.css">
     <link rel="stylesheet" href="./assets/css/pages/home.css">
@@ -26,10 +28,27 @@
     <link rel="stylesheet" href="./assets/css/layout/footer.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
 
+<style>
+    .block_error-profile {
+        display: flex;
+        align-items: center;
+        border-radius: 5px;
+        justify-content: center;
+        height: 40px;
+        width: 100%;
+        background-color: #ffced2;
+    }
 
+    .block_error-profile p {
+        color: #dd2f2c;
+
+
+    }
+</style>
 
 
 </head>
+
 
 <body>
 <div class="body_home">
@@ -37,13 +56,14 @@
     <div class="grid bg-while">
         <div class="row">
             <div class="col-md-3 sidebar">
-                <h4 class="username">Anh</h4>
+                <h4 class="username">${user.fullName}</h4>
                 <a class="order" href="order-history"> <i class="fa-solid fa-money-bill-1-wave icon"
                                                                style="color: #63E6BE;"></i>
                     Lịch sử đơn hàng</a>
                 <p class="infor-account"><i class="fa-solid fa-address-card icon" style="color: #74C0FC;"></i>
                     Thông tin tài khoản</p>
-                <button class="btn-default signout">Đăng Xuất</button>
+                <a href="/logout">
+                <button class="btn-default signout" >Đăng Xuất</button></a>
                 <div class="points-section">
                     <p>Tải app để trải nghiệm </p>
                     <img src="https://via.placeholder.com/100x100.png?text=QR+Code" alt="QR Code">
@@ -57,35 +77,41 @@
             </div>
 
             <!-- Content -->
+            <c:choose>
+                <c:when test="${message== null}">
+
+                </c:when>
+                <c:otherwise>
+                    <div class="block_error-profile" id="block_error-profile">
+                        <p id="error_text">${message}</p>
+
+                    </div>
+                </c:otherwise>
+
+            </c:choose>
             <div class="col-md-9 content">
+
                 <h3>Thông tin tài khoản</h3>
                 <div class="profile-info">
                     <h5 class="bold">THÔNG TIN CÁ NHÂN</h5>
-                    <form class="">
+                    <form class="" action="updateProfile" method="get">
 
                         <div class="row">
                             <div class="col-md-6">
                                 <label for="name" class="form-label-profile">Họ & Tên</label>
-                                <input type="text" class="form-input-profile" id="name"
+                                <input type="text" class="form-input-profile" name="name" id="name" value="${user.fullName}"
                                        placeholder="Nhập họ và tên">
                             </div>
                             <div class="col-md-6">
                                 <label for="phone" class="form-label-profile">Số điện thoại</label>
-                                <input type="text" class="form-input-profile" id="phone"
+                                <input type="number" class="form-input-profile" name="phoneNumber" id="phone" value="${user.phoneNumber}"
                                        placeholder="Nhập Số điện thoại">
                             </div>
                         </div>
 
-                        <div class="gender">
-                            <p class="label_gender">Giới tính</p>
-                            <input type="radio" name="gender" id="gender-male" value="Anh"> <label
-                                for="gender-male">Anh</label>
-                            <input type="radio" name="gender" id="gender-female" value="Chị"> <label
-                                for="gender-female">Chị</label>
-                        </div>
                         <div class="btn-option">
-                            <button type="submit" class="btn-default save">Lưu</button>
-                            <button type="button" class="btn-default cancel">Hủy</button>
+                            <button type="submit" class="btn-default save" >Cập nhập thông tin</button>
+
 
                         </div>
                     </form>

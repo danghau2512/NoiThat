@@ -1,3 +1,4 @@
+<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <!DOCTYPE html>
 <html>
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
@@ -12,68 +13,42 @@
 
     <script src="https://kit.fontawesome.com/68512d5542.js" crossorigin="anonymous"></script>
 
+    <link rel="stylesheet" href="//cdn.datatables.net/2.1.8/css/dataTables.dataTables.min.css">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.1.0/jquery.min.js"></script>
+    <script type="text/javascript" src="https://cdn.datatables.net/1.10.16/js/jquery.dataTables.min.js"></script>
 
+
+    <!-- css data table -->
+    <link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap5.min.css">
+    <script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap5.min.js"></script>
 
 
     <link rel="stylesheet" href="assets/css/layout/styleAdmin.css">
+    <style>
+        .block_error {
+            display: flex;
+
+            align-items: center;
+            border-radius: 5px;
+            justify-content: center;
+            height: 40px;
+            width: 100%;
+            background-color: #04aa6d;
+        }
+
+        .block_error p {
+            font-size: 18px;
+            font-weight: bold;
+            color: #ffffff;
+
+
+        }
+    </style>
 </head>
 
 <body>
     <div class="wrapper">
-        <aside id="sidebar">
-            <div class="d-flex">
-                <button class="toggle-btn" type="button">
-                    <i class="fa-solid fa-border-all fa-lg"></i>
-                </button>
-                <div class="sidebar-logo">
-                    <a href="adminPage.jsp">Admin </a>
-                </div>
-            </div>
-            <ul class="sidebar-nav">
-                <li class="sidebar-item ">
-                    <a href="adminPage.jsp" class="sidebar-link d-flex gap-3">
-                        <i class="fa-solid fa-house"></i>
-                        <div>Tổng Quan</div>
-                    </a>
-                </li>
-                <li class="sidebar-item ">
-                    <a href="userPage.jsp" class="sidebar-link d-flex gap-3">
-                        <i class="fa-solid fa-person"></i>
-                        <div>Danh Sách Người Dùng</div>
-                    </a>
-                </li>
-                <li class="sidebar-item">
-                    <a href="productsPage.jsp" class="sidebar-link d-flex gap-3 ">
-                        <i class="fa-solid fa-chair"></i>
-                        <div>Danh Sách Sản Phẩm </div>
-                    </a>
-                </li>
-                <li class="sidebar-item">
-                    <a href="orderPage.jsp" class="sidebar-link d-flex gap-3">
-                        <i class="fa-solid fa-file-invoice-dollar"></i>
-                        <div>Danh Sách Đơn Hàng</div>
-                    </a>
-                </li>
-                <li class="sidebar-item">
-                    <a href="promotionPage.jsp" class="sidebar-link d-flex gap-3">
-                        <i class="fa-solid fa-gift"></i>
-                        <div>Danh Sách Khuyến Mãi</div>
-                    </a>
-                </li>
-                <li class="sidebar-item">
-                    <a href="newsPage.jsp" class="sidebar-link d-flex gap-3" id="btn-logout">
-                        <i class="fa-solid fa-newspaper"></i>
-                        <div>Danh Sách Tin Tức</div>
-                    </a>
-                </li>
-                <li class="sidebar-item">
-                    <a href="#####" class="sidebar-link d-flex gap-3" id="btn-logout">
-                        <i class="fa-solid fa-right-from-bracket"></i>
-                        <div>Đăng Xuất</div>
-                    </a>
-                </li>
-            </ul>
-        </aside>
+        <jsp:include page="SharedViews/SideBarAdmin.jsp" />
         <!-- phần main -->
         <div class="container orders-container">
             <div class="row">
@@ -88,49 +63,49 @@
                 </nav>
             </div>
             <!-- phần header -->
-            <div class="row header-list">
-                <div class="col-md-4 left-header">
-                    <div class="col-12">
-                        <div class="name-table">Danh Sách Tin Tức</div>
-                        <div class="d-flex quantity-container">
-                            <div class="" style="font-size: 1.2rem; font-weight: bold;">Số Lượng:</div>
-                            <div class="quantity-item badge bg-success">100</div>
-                            <div>Tin Tức</div>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-md-8 right-header">
-                    <div class="d-flex">
-                        <div class="dropdown sort-container justify-content-between align-items-center">
-                            <div class="d-flex">
-                                <div class="pt-1">Sắp Xếp Theo:</div>
-                                <button class="btn btn-sortlist" type="button" style="" id="dropdownMenuButton"
-                                    data-bs-toggle="dropdown" aria-expanded="false">
-                                    <i class="fa-solid fa-sort"></i>
-                                </button>
-                                <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton">
-                                    <li><a class="dropdown-item" href="#" data-sort="asc">Mặc định</a></li>
-                                    <li><a class="dropdown-item" href="#" data-sort="desc">Ngày đặt</a></li>
-                                    <li><a class="dropdown-item" href="#" data-sort="asc">Tên</a></li>
-                                </ul>
-                            </div>
+<%--            <div class="row header-list">--%>
+<%--                <div class="col-md-4 left-header">--%>
+<%--                    <div class="col-12">--%>
+<%--                        <div class="name-table">Danh Sách Tin Tức</div>--%>
+<%--                        <div class="d-flex quantity-container">--%>
+<%--                            <div class="" style="font-size: 1.2rem; font-weight: bold;">Số Lượng:</div>--%>
+<%--                            <div class="quantity-item badge bg-success">100</div>--%>
+<%--                            <div>Tin Tức</div>--%>
+<%--                        </div>--%>
+<%--                    </div>--%>
+<%--                </div>--%>
+<%--                <div class="col-md-8 right-header">--%>
+<%--                    <div class="d-flex">--%>
+<%--                        <div class="dropdown sort-container justify-content-between align-items-center">--%>
+<%--                            <div class="d-flex">--%>
+<%--                                <div class="pt-1">Sắp Xếp Theo:</div>--%>
+<%--                                <button class="btn btn-sortlist" type="button" style="" id="dropdownMenuButton"--%>
+<%--                                    data-bs-toggle="dropdown" aria-expanded="false">--%>
+<%--                                    <i class="fa-solid fa-sort"></i>--%>
+<%--                                </button>--%>
+<%--                                <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton">--%>
+<%--                                    <li><a class="dropdown-item" href="#" data-sort="asc">Mặc định</a></li>--%>
+<%--                                    <li><a class="dropdown-item" href="#" data-sort="desc">Ngày đặt</a></li>--%>
+<%--                                    <li><a class="dropdown-item" href="#" data-sort="asc">Tên</a></li>--%>
+<%--                                </ul>--%>
+<%--                            </div>--%>
 
-                        </div>
+<%--                        </div>--%>
 
-                        <form class="d-flex search-container">
-                            <input class="form-control custom-search me-2" type="search" placeholder="Tìm kiếm..."
-                                aria-label="Search">
-                            <button class="btn btn-search" type="submit"><i
-                                    class="fa-solid fa-magnifying-glass"></i></button>
-                        </form>
-                    </div>
+<%--                        <form class="d-flex search-container">--%>
+<%--                            <input class="form-control custom-search me-2" type="search" placeholder="Tìm kiếm..."--%>
+<%--                                aria-label="Search">--%>
+<%--                            <button class="btn btn-search" type="submit"><i--%>
+<%--                                    class="fa-solid fa-magnifying-glass"></i></button>--%>
+<%--                        </form>--%>
+<%--                    </div>--%>
 
-                </div>
-            </div>
+<%--                </div>--%>
+<%--            </div>--%>
             <!-- Hai nút thêm và xem sản phẩm đã xóa -->
             <div class="row button-center-container">
                 <div class="col-md-6 button-left">
-                    <button class="btn btn-light btn-primary" id="btn-add"><a href="addNewPage.jsp"
+                    <button class="btn btn-light btn-primary" id="btn-add"><a href="/newsArticle"
                             style="color: #fff;">Thêm Tin Tức</a></button>
                 </div>
                 <!-- <div class="col-md-6 button-right d-flex justify-content-end align-items-end">
@@ -146,169 +121,70 @@
             <!-- phần danh sách sản phẩm -->
             <div class="row table-container">
                 <div class="col-12">
-                    <table class="table table-bordered table-striped">
+
+                    <c:choose>
+                        <c:when test="${message!=null}">
+
+                            <div class="block_error " >
+                                <p  >${message}</p>
+
+                            </div>
+
+
+                        </c:when>
+
+                        <c:otherwise>
+
+                        </c:otherwise>
+                    </c:choose>
+
+                    </div>
+                    <table class="table table-bordered table-striped" id="list">
                         <thead class="table-dark">
                             <tr>
                                 <th>STT</th>
                                 <th>Tiêu Đề</th>
-                                <th>Ngày Tạo</th>
                                 <th>Ảnh</th>
-                                <th>Nội Dung</th>
+                                <th>Thể loại</th>
+                                <th>Ngày tạo</th>
+
                                 <th>Tùy Chọn</th>
                             </tr>
                         </thead>
                         <tbody>
                             <!-- Dữ liệu giả -->
+                            <c:set  var="count" value="0"></c:set>
+                            <c:forEach items="${listNews}" var="items">
+                                <c:set  var="count" value="${count+1}"></c:set>
+
                             <tr>
-                                <td>1</td>
-                                <td>Tin Tức Mới 1</td>
-                                <td>2024-11-25</td>
-                                <td><img src="../assets/images/admin/anhtin.jpg" alt="Image"
+                                <td>${count}</td>
+                                <td>${items.title}</td>
+
+                                <td><img src="${items.thumbnail}" alt="Image"
                                         style="width: 50px; height: 50px;"></td>
-                                <td>Đây là nội dung tin tức 1. Nội dung ngắn gọn về tin tức này.</td>
+                                <td>
+                                    <c:choose>
+                                        <c:when test="${items.newsTypeID ==1}">Bài viết bình thường</c:when>
+                                        <c:when test="${items.newsTypeID ==2}">Bài viết Quảng cáo</c:when>
+                                        <c:otherwise>
+                                            Không xác định
+                                        </c:otherwise>
+                                    </c:choose>
+                                </td>
+
+                                <td> </td>
+
                                 <td>
 
-                                    <a href="editArticlePage.jsp"><button class="btn btn-warning btn-sm"><i
+                                    <a href="article?id=${items.newsID}"><button class="btn btn-warning btn-sm"><i
                                                 class="fa-solid fa-pen-to-square"></i></button></a>
                                     <button class="btn btn-danger btn-sm btn-delete"><i
                                             class="fa-solid fa-trash"></i></button>
                                 </td>
                             </tr>
-                            <tr>
-                                <td>2</td>
-                                <td>Tin Tức Mới 2</td>
-                                <td>2024-11-26</td>
-                                <td><img src="../assets/images/admin/anhtin.jpg" alt="Image"
-                                        style="width: 50px; height: 50px;"></td>
-                                <td>Đây là nội dung tin tức 2. Nội dung chi tiết hơn về tin tức thứ hai này.</td>
-                                <td>
+                            </c:forEach>
 
-                                    <a href="editArticlePage.jsp"><button class="btn btn-warning btn-sm"><i
-                                                class="fa-solid fa-pen-to-square"></i></button></a>
-                                    <button class="btn btn-danger btn-sm btn-delete"><i
-                                            class="fa-solid fa-trash"></i></button>
-                                </td>
-                            </tr>
-                            <tr>
-                                <td>3</td>
-                                <td>Tin Tức Mới 3</td>
-                                <td>2024-11-27</td>
-                                <td><img src="../assets/images/admin/anhtin.jpg" alt="Image"
-                                        style="width: 50px; height: 50px;"></td>
-                                <td>Đây là nội dung tin tức 3. Thông tin về sự kiện mới nhất được cập nhật.</td>
-                                <td>
-
-                                    <a href="editArticlePage.jsp"><button class="btn btn-warning btn-sm"><i
-                                                class="fa-solid fa-pen-to-square"></i></button></a>
-                                    <button class="btn btn-danger btn-sm btn-delete"><i
-                                            class="fa-solid fa-trash"></i></button>
-                                </td>
-                            </tr>
-                            <tr>
-                                <td>4</td>
-                                <td>Tin Tức Mới 4</td>
-                                <td>2024-11-28</td>
-                                <td><img src="../assets/images/admin/anhtin.jpg" alt="Image"
-                                        style="width: 50px; height: 50px;"></td>
-                                <td>Đây là nội dung tin tức 4. Một tin tức quan trọng về sự kiện quốc tế.</td>
-                                <td>
-
-                                    <a href="editArticlePage.jsp"><button class="btn btn-warning btn-sm"><i
-                                                class="fa-solid fa-pen-to-square"></i></button></a>
-                                    <button class="btn btn-danger btn-sm btn-delete"><i
-                                            class="fa-solid fa-trash"></i></button>
-                                </td>
-                            </tr>
-                            <tr>
-                                <td>5</td>
-                                <td>Tin Tức Mới 5</td>
-                                <td>2024-11-29</td>
-                                <td><img src="../assets/images/admin/anhtin.jpg" alt="Image"
-                                        style="width: 50px; height: 50px;"></td>
-                                <td>Đây là nội dung tin tức 5. Cập nhật mới nhất về các xu hướng thị trường.</td>
-                                <td>
-
-                                    <a href="editArticlePage.jsp"><button class="btn btn-warning btn-sm"><i
-                                                class="fa-solid fa-pen-to-square"></i></button></a>
-                                    <button class="btn btn-danger btn-sm btn-delete"><i
-                                            class="fa-solid fa-trash"></i></button>
-                                </td>
-                            </tr>
-                            <tr>
-                                <td>6</td>
-                                <td>Tin Tức Mới 6</td>
-                                <td>2024-11-30</td>
-                                <td><img src="../assets/images/admin/anhtin.jpg" alt="Image"
-                                        style="width: 50px; height: 50px;"></td>
-                                <td>Đây là nội dung tin tức 6. Sự kiện thể thao đáng chú ý trong tuần này.</td>
-                                <td>
-
-                                    <a href="editArticlePage.jsp"><button class="btn btn-warning btn-sm"><i
-                                                class="fa-solid fa-pen-to-square"></i></button></a>
-                                    <button class="btn btn-danger btn-sm btn-delete"><i
-                                            class="fa-solid fa-trash"></i></button>
-                                </td>
-                            </tr>
-                            <tr>
-                                <td>7</td>
-                                <td>Tin Tức Mới 7</td>
-                                <td>2024-11-30</td>
-                                <td><img src="../assets/images/admin/anhtin.jpg" alt="Image"
-                                        style="width: 50px; height: 50px;"></td>
-                                <td>Đây là nội dung tin tức 7. Phân tích về các sự kiện chính trị trong tuần.</td>
-                                <td>
-
-                                    <a href="editArticlePage.jsp"><button class="btn btn-warning btn-sm"><i
-                                                class="fa-solid fa-pen-to-square"></i></button></a>
-                                    <button class="btn btn-danger btn-sm btn-delete"><i
-                                            class="fa-solid fa-trash"></i></button>
-                                </td>
-                            </tr>
-                            <tr>
-                                <td>8</td>
-                                <td>Tin Tức Mới 8</td>
-                                <td>2024-11-25</td>
-                                <td><img src="../assets/images/admin/anhtin.jpg" alt="Image"
-                                        style="width: 50px; height: 50px;"></td>
-                                <td>Đây là nội dung tin tức 8. Những thay đổi trong chính sách của các công ty lớn.</td>
-                                <td>
-
-                                    <a href="editArticlePage.jsp"><button class="btn btn-warning btn-sm"><i
-                                                class="fa-solid fa-pen-to-square"></i></button></a>
-                                    <button class="btn btn-danger btn-sm btn-delete"><i
-                                            class="fa-solid fa-trash"></i></button>
-                                </td>
-                            </tr>
-                            <tr>
-                                <td>9</td>
-                                <td>Tin Tức Mới 9</td>
-                                <td>2024-11-29</td>
-                                <td><img src="../assets/images/admin/anhtin.jpg" alt="Image"
-                                        style="width: 50px; height: 50px;"></td>
-                                <td>Đây là nội dung tin tức 9. Những câu chuyện hấp dẫn về doanh nhân nổi bật.</td>
-                                <td>
-
-                                    <a href="editArticlePage.jsp"><button class="btn btn-warning btn-sm"><i
-                                                class="fa-solid fa-pen-to-square"></i></button></a>
-                                    <button class="btn btn-danger btn-sm btn-delete"><i
-                                            class="fa-solid fa-trash"></i></button>
-                                </td>
-                            </tr>
-                            <tr>
-                                <td>10</td>
-                                <td>Tin Tức Mới 10</td>
-                                <td>2024-11-30</td>
-                                <td><img src="../assets/images/admin/anhtin.jpg" alt="Image"
-                                        style="width: 50px; height: 50px;"></td>
-                                <td>Đây là nội dung tin tức 10. Tin tức về công nghệ mới nhất và xu hướng AI.</td>
-                                <td>
-
-                                    <a href="editArticlePage.jsp"><button class="btn btn-warning btn-sm"><i
-                                                class="fa-solid fa-pen-to-square"></i></button></a>
-                                    <button class="btn btn-danger btn-sm btn-delete"><i
-                                            class="fa-solid fa-trash"></i></button>
-                                </td>
-                            </tr>
                         </tbody>
                     </table>
                 </div>
@@ -317,23 +193,23 @@
                 <div class="col-md-6 pagination-left">
 
                 </div>
-                <div class="col-md-6 pagination-right d-flex justify-content-end">
-                    <table>
-                        <tr>
-                            <td colspan="10">
-                                <nav aria-label="Page navigation">
-                                    <ul class="pagination justify-content-end pagination-menu">
-                                        <li class="page-item"><a class="page-link" href="#">Trước</a></li>
-                                        <li class="page-item"><a class="page-link" href="#">1</a></li>
-                                        <li class="page-item"><a class="page-link" href="#">2</a></li>
-                                        <li class="page-item"><a class="page-link" href="#">3</a></li>
-                                        <li class="page-item"><a class="page-link" href="#">Sau</a></li>
-                                    </ul>
-                                </nav>
-                            </td>
-                        </tr>
-                    </table>
-                </div>
+<%--                <div class="col-md-6 pagination-right d-flex justify-content-end">--%>
+<%--                    <table>--%>
+<%--                        <tr>--%>
+<%--                            <td colspan="10">--%>
+<%--                                <nav aria-label="Page navigation">--%>
+<%--                                    <ul class="pagination justify-content-end pagination-menu">--%>
+<%--                                        <li class="page-item"><a class="page-link" href="#">Trước</a></li>--%>
+<%--                                        <li class="page-item"><a class="page-link" href="#">1</a></li>--%>
+<%--                                        <li class="page-item"><a class="page-link" href="#">2</a></li>--%>
+<%--                                        <li class="page-item"><a class="page-link" href="#">3</a></li>--%>
+<%--                                        <li class="page-item"><a class="page-link" href="#">Sau</a></li>--%>
+<%--                                    </ul>--%>
+<%--                                </nav>--%>
+<%--                            </td>--%>
+<%--                        </tr>--%>
+<%--                    </table>--%>
+<%--                </div>--%>
             </div>
         </div>
     </div>
@@ -382,6 +258,15 @@
     <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.6/dist/umd/popper.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
     <script src="assets/js/scriptAdmin.js"></script>
+    <script>
+
+    </script>
+    <script>
+        $(document).ready(function () {
+            $('#list').DataTable();
+        });
+    </script>
 </body>
+
 
 </html>
