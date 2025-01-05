@@ -14,8 +14,10 @@
     <script src="https://kit.fontawesome.com/68512d5542.js" crossorigin="anonymous"></script>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/simplemde/latest/simplemde.min.css">
     <script src="https://cdn.jsdelivr.net/simplemde/latest/simplemde.min.js"></script>
-    <link rel="stylesheet" href="https://cdn.ckeditor.com/ckeditor5/43.3.1/ckeditor5.css">
+
     <link rel="stylesheet" href="assets/css/layout/styleAdmin.css">
+    <link rel="stylesheet" href="https://cdn.ckeditor.com/ckeditor5/44.1.0/ckeditor5.css">
+
 </head>
 
 <body>
@@ -69,7 +71,7 @@
                     </a>
                 </li>
                 <li class="sidebar-item">
-                    <a href="newsPage.jsp" class="sidebar-link d-flex gap-3" id="btn-logout">
+                    <a href="newsPage.jsp" class="sidebar-link d-flex gap-3" id="btn-logout ">
                         <i class="fa-solid fa-newspaper"></i>
                         <div>Danh Sách Tin Tức</div>
                     </a>
@@ -117,12 +119,12 @@
 
                         <!-- Nội dung -->
                         <div class="mb-1 ">
-                            <label for="material" class="form-label ">Nội Dung Tin Tức</label>
+                            <label for=" material " class="form-label ">Nội Dung Tin Tức</label>
                             <!-- <textarea type="text" class="form-control size_textarea color-input ckeditor_height "
                                 id="material" style="height: 200px;" placeholder="Nhập Nội Dung Tin Tức"
                                 required></textarea> -->
-                            <textarea name="" id="markdown-editor"
-                                class="form-control size_textarea color-input ckeditor_height "
+                            <textarea name="editor"  id="markdown-editor"
+                                class="form-control size_textarea color-input ckeditor_height ckeditor "
                                 style="height: 400px;"></textarea>
                         </div>
                         <!-- ngày tạo -->
@@ -165,6 +167,7 @@
     <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.6/dist/umd/popper.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
     <script src="assets/js/scriptAdmin.js"></script>
+    <script src="https://cdn.ckeditor.com/ckeditor5/44.1.0/ckeditor5.umd.js"></script>
     <script>
 
         var simplemde = new SimpleMDE({ element: document.getElementById("markdown-editor") });
