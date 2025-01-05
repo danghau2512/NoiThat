@@ -19,8 +19,9 @@
     <link rel="stylesheet" href="assets/css/layout/styleAdmin.css">
 
     <style>
+
         .block_error {
-            display: flex;
+            display: none   ;
 
             align-items: center;
             border-radius: 5px;
@@ -31,6 +32,7 @@
         }
 
         .block_error p {
+            font-weight: bold;
             color: #dd2f2c;
 
 
@@ -50,19 +52,19 @@
                                                                             style="margin:2px ;"></i>Tổng Quan</a></li>
                     <li class="breadcrumb-item"><a href="newsPage.jsp"> <i class="fa-solid fa-chair"
                                                                            style="margin:2px ;"></i>Danh Sách Tin Tức</a></li>
-                    <li class="breadcrumb-item active" aria-current="page">Thêm Tin Tức</li>
+                    <li class="breadcrumb-item active" aria-current="page">Chỉnh sửa bài viết</li>
                 </ul>
             </nav>
         </div>
         <div class="row header-addproduct">
             <div class="col-12">
                 <div class="title-addproduct">
-                    Thêm Tin Tức
+                    Chỉnh sửa bài viết
                 </div>
             </div>
         </div>
         <div class="row  main-addnew mt-3">
-            <form action="/addArticle" method="get" class="form-addnew d-flex" onsubmit="return checkAddArticle()">
+            <form action="/editArticle" method="get" class="form-addnew d-flex" onsubmit="return checkAddArticle()">
 
                 <div class="col-12 form_right " >
 
@@ -74,13 +76,14 @@
 
                     <div class="mb-1">
                         <label  class="form-label">Tiêu Đề bài viết</label>
-                        <input type="text" class="form-control color-input size_textarea" value="${news.title}" id="title" name="title"
-                               placeholder="Nhập tên tiêu đề" >
+                        <input type="text" class="form-control color-input size_textarea" value="${news.title}"id="title" name="title"
+                               >
                     </div>
+                    <input  type="hidden" name="newsID" value="${news.newsID}">
                     <div class="mb-1">
                         <label  class="form-label">Hình ảnh bài viết</label>
                         <input type="text" class="form-control color-input size_textarea"
-                               placeholder="Nhập tên tiêu đề"  name="thumbnail" id="thumbnail" value="${news.thumbnail}">
+                              name="thumbnail" id="thumbnail" value="${news.thumbnail}">
                     </div>
                     <div class="mb-1">
                         <label  class="form-label">Lựa chọn loại bài viết</label>
@@ -105,7 +108,7 @@
                                   class="form-control size_textarea color-input ckeditor_height "
                                   style="height: 400px;"></textarea >
                         <input type="hidden" name="content" id="content">
-                        <input type="hidden" name="newsID"  value="${news.newsID}">
+
                     </div>
                     <!-- ngày tạo -->
                     <%--                        <div class="mb-1 new-date-input">--%>
@@ -114,7 +117,7 @@
                     <%--                                placeholder="Chọn ngày tạo">--%>
                     <%--                        </div>--%>
                     <button  class="btn btn-primary btn-light " style="color: white;"
-                             id="btn-addnew" >Thêm Tin Tức</button>
+                             id="btn-addnew" >Hoàn tất</button>
                 </div>
             </form>
         </div>
@@ -169,11 +172,12 @@
         console.log(content)
         if(typeId == 0 ){
             document.getElementById('error_text').innerHTML = 'Vui lòng lựa chọn loại bài viết'
+            document.getElementById('block_error').style.display = 'flex'
             return false
         }
         if(title.length ==0 || thumbnail.length ==0|| content.length == 0){
             document.getElementById('error_text').innerHTML = 'Các trường dữ liệu không đuơcj bỏ trống'
-            // document.getElementById('block_error').style.display = 'flex'
+            document.getElementById('block_error').style.display = 'flex'
             return false
         }
         else{
@@ -181,7 +185,7 @@
             document.getElementById('content').value = content
 
             console.log( "value cua name content: " +document.getElementById('content').value)
-            return false
+            return true
         }
 
 

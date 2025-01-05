@@ -1,6 +1,7 @@
 package com.baya.baya_project.Controller;
 
 import com.baya.baya_project.Dao.NewsTypeDao;
+import com.baya.baya_project.Model.News;
 import com.baya.baya_project.Model.NewsType;
 import jakarta.servlet.*;
 import jakarta.servlet.http.*;
@@ -18,10 +19,18 @@ public class NewsArticleAdmin extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
         NewsTypeDao dao = new NewsTypeDao();
-
+        News news =(News) request.getAttribute("news");
         List<NewsType> list = dao.selectAll();
         request.setAttribute("listType", list);
-        RequestDispatcher rd = request.getRequestDispatcher("addNewPage.jsp");
+        String url ;
+        if(news != null){
+            url = "editArticlePage.jsp";
+        }
+        else{
+            url ="addNewPage.jsp";
+        }
+
+        RequestDispatcher rd = request.getRequestDispatcher(url);
         rd.forward(request, response);
 
 

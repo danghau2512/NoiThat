@@ -33,11 +33,13 @@
             justify-content: center;
             height: 40px;
             width: 100%;
-            background-color: #ffced2;
+            background-color: #04aa6d;
         }
 
         .block_error p {
-            color: #dd2f2c;
+            font-size: 18px;
+            font-weight: bold;
+            color: #ffffff;
 
 
         }
@@ -127,6 +129,8 @@
                                 <p  >${message}</p>
 
                             </div>
+
+
                         </c:when>
 
                         <c:otherwise>

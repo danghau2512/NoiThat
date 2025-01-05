@@ -17,6 +17,7 @@ public class ArticleAdmin extends HttpServlet {
         News news = newsDao.selectById(id);
         String url;
         if(news!=null){
+
             request.setAttribute("news", news);
             url = "/newsArticle";
         }

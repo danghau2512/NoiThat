@@ -19,8 +19,14 @@
     <link rel="stylesheet" href="assets/css/layout/styleAdmin.css">
 
     <style>
-        .block_error {
+        .block_error{
+            display: none;
+        }
+        .block_error-message{
             display: flex;
+        }
+        .block_error {
+
 
             align-items: center;
             border-radius: 5px;
@@ -180,11 +186,12 @@
         console.log(content)
         if(typeId == 0 ){
             document.getElementById('error_text').innerHTML = 'Vui lòng lựa chọn loại bài viết'
+            document.getElementById('block_error').style.display = 'flex'
             return false
         }
         if(title.length ==0 || thumbnail.length ==0|| content.length == 0){
             document.getElementById('error_text').innerHTML = 'Các trường dữ liệu không đuơcj bỏ trống'
-            // document.getElementById('block_error').style.display = 'flex'
+            document.getElementById('block_error').style.display = 'flex'
             return false
         }
         else{
@@ -192,7 +199,7 @@
             document.getElementById('content').value = content
 
             console.log( "value cua name content: " +document.getElementById('content').value)
-            return false
+            return true
         }
 
 
