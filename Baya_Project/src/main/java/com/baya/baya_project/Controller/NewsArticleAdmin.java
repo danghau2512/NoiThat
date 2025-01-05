@@ -1,8 +1,6 @@
 package com.baya.baya_project.Controller;
 
-import com.baya.baya_project.Dao.NewsDao;
 import com.baya.baya_project.Dao.NewsTypeDao;
-import com.baya.baya_project.Model.News;
 import com.baya.baya_project.Model.NewsType;
 import jakarta.servlet.*;
 import jakarta.servlet.http.*;
@@ -14,8 +12,8 @@ import java.io.IOException;
 import java.util.List;
 
 @WebServlet(name = "NewsArticle", value = "/newsArticle")
-public class NewsArticle extends HttpServlet {
-    private static final Logger log = LoggerFactory.getLogger(NewsArticle.class);
+public class NewsArticleAdmin extends HttpServlet {
+    private static final Logger log = LoggerFactory.getLogger(NewsArticleAdmin.class);
 
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {

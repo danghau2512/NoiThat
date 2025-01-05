@@ -1,3 +1,4 @@
+<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <!DOCTYPE html>
 <html>
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
@@ -23,6 +24,24 @@
 
 
     <link rel="stylesheet" href="assets/css/layout/styleAdmin.css">
+    <style>
+        .block_error {
+            display: flex;
+
+            align-items: center;
+            border-radius: 5px;
+            justify-content: center;
+            height: 40px;
+            width: 100%;
+            background-color: #ffced2;
+        }
+
+        .block_error p {
+            color: #dd2f2c;
+
+
+        }
+    </style>
 </head>
 
 <body>
@@ -137,7 +156,7 @@
             <!-- Hai nút thêm và xem sản phẩm đã xóa -->
             <div class="row button-center-container">
                 <div class="col-md-6 button-left">
-                    <button class="btn btn-light btn-primary" id="btn-add"><a href="addNewPage.jsp"
+                    <button class="btn btn-light btn-primary" id="btn-add"><a href="/newsArticle"
                             style="color: #fff;">Thêm Tin Tức</a></button>
                 </div>
                 <!-- <div class="col-md-6 button-right d-flex justify-content-end align-items-end">
@@ -153,26 +172,58 @@
             <!-- phần danh sách sản phẩm -->
             <div class="row table-container">
                 <div class="col-12">
+
+                    <c:choose>
+                        <c:when test="${message!=null}">
+
+                            <div class="block_error " >
+                                <p  >${message}</p>
+
+                            </div>
+                        </c:when>
+
+                        <c:otherwise>
+
+                        </c:otherwise>
+                    </c:choose>
+
+                    </div>
                     <table class="table table-bordered table-striped" id="list">
                         <thead class="table-dark">
                             <tr>
                                 <th>STT</th>
                                 <th>Tiêu Đề</th>
-                                <th>Ngày Tạo</th>
                                 <th>Ảnh</th>
-                                <th>Nội Dung</th>
+                                <th>Thể loại</th>
+                                <th>Ngày tạo</th>
+
                                 <th>Tùy Chọn</th>
                             </tr>
                         </thead>
                         <tbody>
                             <!-- Dữ liệu giả -->
+                            <c:set  var="count" value="0"></c:set>
+                            <c:forEach items="${listNews}" var="items">
+                                <c:set  var="count" value="${count+1}"></c:set>
+
                             <tr>
-                                <td>1</td>
-                                <td>Tin Tức Mới 1</td>
-                                <td>2024-11-25</td>
-                                <td><img src="../assets/images/admin/anhtin.jpg" alt="Image"
+                                <td>${count}</td>
+                                <td>${items.title}</td>
+
+                                <td><img src="${items.thumbnail}" alt="Image"
                                         style="width: 50px; height: 50px;"></td>
-                                <td>Đây là nội dung tin tức 1. Nội dung ngắn gọn về tin tức này.</td>
+                                <td>
+                                    <c:choose>
+                                        <c:when test="${items.newsTypeID ==1}">Bài viết bình thường</c:when>
+                                        <c:when test="${items.newsTypeID ==2}">Bài viết Quảng cáo</c:when>
+                                        <c:otherwise>
+                                            Không xác định
+                                        </c:otherwise>
+                                    </c:choose>
+                                </td>
+
+                                <td> </td>
+
                                 <td>
 
                                     <a href="editArticlePage.jsp"><button class="btn btn-warning btn-sm"><i
@@ -181,141 +232,8 @@
                                             class="fa-solid fa-trash"></i></button>
                                 </td>
                             </tr>
-                            <tr>
-                                <td>2</td>
-                                <td>Tin Tức Mới 2</td>
-                                <td>2024-11-26</td>
-                                <td><img src="../assets/images/admin/anhtin.jpg" alt="Image"
-                                        style="width: 50px; height: 50px;"></td>
-                                <td>Đây là nội dung tin tức 2. Nội dung chi tiết hơn về tin tức thứ hai này.</td>
-                                <td>
+                            </c:forEach>
 
-                                    <a href="editArticlePage.jsp"><button class="btn btn-warning btn-sm"><i
-                                                class="fa-solid fa-pen-to-square"></i></button></a>
-                                    <button class="btn btn-danger btn-sm btn-delete"><i
-                                            class="fa-solid fa-trash"></i></button>
-                                </td>
-                            </tr>
-                            <tr>
-                                <td>3</td>
-                                <td>Tin Tức Mới 3</td>
-                                <td>2024-11-27</td>
-                                <td><img src="../assets/images/admin/anhtin.jpg" alt="Image"
-                                        style="width: 50px; height: 50px;"></td>
-                                <td>Đây là nội dung tin tức 3. Thông tin về sự kiện mới nhất được cập nhật.</td>
-                                <td>
-
-                                    <a href="editArticlePage.jsp"><button class="btn btn-warning btn-sm"><i
-                                                class="fa-solid fa-pen-to-square"></i></button></a>
-                                    <button class="btn btn-danger btn-sm btn-delete"><i
-                                            class="fa-solid fa-trash"></i></button>
-                                </td>
-                            </tr>
-                            <tr>
-                                <td>4</td>
-                                <td>Tin Tức Mới 4</td>
-                                <td>2024-11-28</td>
-                                <td><img src="../assets/images/admin/anhtin.jpg" alt="Image"
-                                        style="width: 50px; height: 50px;"></td>
-                                <td>Đây là nội dung tin tức 4. Một tin tức quan trọng về sự kiện quốc tế.</td>
-                                <td>
-
-                                    <a href="editArticlePage.jsp"><button class="btn btn-warning btn-sm"><i
-                                                class="fa-solid fa-pen-to-square"></i></button></a>
-                                    <button class="btn btn-danger btn-sm btn-delete"><i
-                                            class="fa-solid fa-trash"></i></button>
-                                </td>
-                            </tr>
-                            <tr>
-                                <td>5</td>
-                                <td>Tin Tức Mới 5</td>
-                                <td>2024-11-29</td>
-                                <td><img src="../assets/images/admin/anhtin.jpg" alt="Image"
-                                        style="width: 50px; height: 50px;"></td>
-                                <td>Đây là nội dung tin tức 5. Cập nhật mới nhất về các xu hướng thị trường.</td>
-                                <td>
-
-                                    <a href="editArticlePage.jsp"><button class="btn btn-warning btn-sm"><i
-                                                class="fa-solid fa-pen-to-square"></i></button></a>
-                                    <button class="btn btn-danger btn-sm btn-delete"><i
-                                            class="fa-solid fa-trash"></i></button>
-                                </td>
-                            </tr>
-                            <tr>
-                                <td>6</td>
-                                <td>Tin Tức Mới 6</td>
-                                <td>2024-11-30</td>
-                                <td><img src="../assets/images/admin/anhtin.jpg" alt="Image"
-                                        style="width: 50px; height: 50px;"></td>
-                                <td>Đây là nội dung tin tức 6. Sự kiện thể thao đáng chú ý trong tuần này.</td>
-                                <td>
-
-                                    <a href="editArticlePage.jsp"><button class="btn btn-warning btn-sm"><i
-                                                class="fa-solid fa-pen-to-square"></i></button></a>
-                                    <button class="btn btn-danger btn-sm btn-delete"><i
-                                            class="fa-solid fa-trash"></i></button>
-                                </td>
-                            </tr>
-                            <tr>
-                                <td>7</td>
-                                <td>Tin Tức Mới 7</td>
-                                <td>2024-11-30</td>
-                                <td><img src="../assets/images/admin/anhtin.jpg" alt="Image"
-                                        style="width: 50px; height: 50px;"></td>
-                                <td>Đây là nội dung tin tức 7. Phân tích về các sự kiện chính trị trong tuần.</td>
-                                <td>
-
-                                    <a href="editArticlePage.jsp"><button class="btn btn-warning btn-sm"><i
-                                                class="fa-solid fa-pen-to-square"></i></button></a>
-                                    <button class="btn btn-danger btn-sm btn-delete"><i
-                                            class="fa-solid fa-trash"></i></button>
-                                </td>
-                            </tr>
-                            <tr>
-                                <td>8</td>
-                                <td>Tin Tức Mới 8</td>
-                                <td>2024-11-25</td>
-                                <td><img src="../assets/images/admin/anhtin.jpg" alt="Image"
-                                        style="width: 50px; height: 50px;"></td>
-                                <td>Đây là nội dung tin tức 8. Những thay đổi trong chính sách của các công ty lớn.</td>
-                                <td>
-
-                                    <a href="editArticlePage.jsp"><button class="btn btn-warning btn-sm"><i
-                                                class="fa-solid fa-pen-to-square"></i></button></a>
-                                    <button class="btn btn-danger btn-sm btn-delete"><i
-                                            class="fa-solid fa-trash"></i></button>
-                                </td>
-                            </tr>
-                            <tr>
-                                <td>9</td>
-                                <td>Tin Tức Mới 9</td>
-                                <td>2024-11-29</td>
-                                <td><img src="../assets/images/admin/anhtin.jpg" alt="Image"
-                                        style="width: 50px; height: 50px;"></td>
-                                <td>Đây là nội dung tin tức 9. Những câu chuyện hấp dẫn về doanh nhân nổi bật.</td>
-                                <td>
-
-                                    <a href="editArticlePage.jsp"><button class="btn btn-warning btn-sm"><i
-                                                class="fa-solid fa-pen-to-square"></i></button></a>
-                                    <button class="btn btn-danger btn-sm btn-delete"><i
-                                            class="fa-solid fa-trash"></i></button>
-                                </td>
-                            </tr>
-                            <tr>
-                                <td>10</td>
-                                <td>Tin Tức Mới 10</td>
-                                <td>2024-11-30</td>
-                                <td><img src="../assets/images/admin/anhtin.jpg" alt="Image"
-                                        style="width: 50px; height: 50px;"></td>
-                                <td>Đây là nội dung tin tức 10. Tin tức về công nghệ mới nhất và xu hướng AI.</td>
-                                <td>
-
-                                    <a href="editArticlePage.jsp"><button class="btn btn-warning btn-sm"><i
-                                                class="fa-solid fa-pen-to-square"></i></button></a>
-                                    <button class="btn btn-danger btn-sm btn-delete"><i
-                                            class="fa-solid fa-trash"></i></button>
-                                </td>
-                            </tr>
                         </tbody>
                     </table>
                 </div>

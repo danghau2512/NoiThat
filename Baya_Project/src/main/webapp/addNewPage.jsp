@@ -123,13 +123,26 @@
                 </div>
             </div>
             <div class="row  main-addnew mt-3">
-                <form action="" class="form-addnew d-flex" onsubmit="return checkAddArticle()">
+                <form action="/addArticle" method="get" class="form-addnew d-flex" onsubmit="return checkAddArticle()">
 
                     <div class="col-12 form_right " >
-                        <div class="block_error " id="block_error">
-                            <p  id="error_text"></p>
+                        <c:choose>
+                            <c:when test="${message!=null}">
+
+
+                        <div class="block_error " >
+                            <p  >${message}</p>
 
                         </div>
+                            </c:when>
+
+                            <c:otherwise>
+                                <div class="block_error " id="block_error">
+                                    <p  id="error_text"></p>
+
+                                </div>
+                            </c:otherwise>
+                        </c:choose>
                         <!-- Tên tin tức -->
 
                         <div class="mb-1">
@@ -161,9 +174,10 @@
                             <!-- <textarea type="text" class="form-control size_textarea color-input ckeditor_height "
                                 id="material" style="height: 200px;" placeholder="Nhập Nội Dung Tin Tức"
                                 required></textarea> -->
-                            <textarea name="" id="markdown-editor" name="content"
+                            <textarea name="" id="markdown-editor"
                                 class="form-control size_textarea color-input ckeditor_height "
                                 style="height: 400px;"></textarea>
+                            <input type="hidden" name="content" id="content">
                         </div>
                         <!-- ngày tạo -->
 <%--                        <div class="mb-1 new-date-input">--%>
@@ -218,20 +232,26 @@
     </script>
 <script>
     function checkAddArticle(){
+
         var  title = document.getElementById('title').value
         var thumbnail = document.getElementById('thumbnail').value
         var content = document.getElementById('markdown-editor').value
+
         var typeId = document.getElementById('newsTypeID').value
+        console.log(content)
         if(typeId == 0 ){
             document.getElementById('error_text').innerHTML = 'Vui lòng lựa chọn loại bài viết'
             return false
         }
-        if(title.length ==0 || thumbnail.length ==0|| content.length ==0){
+        if(title.length ==0 || thumbnail.length ==0|| content.length == 0){
             document.getElementById('error_text').innerHTML = 'Các trường dữ liệu không đuơcj bỏ trống'
             // document.getElementById('block_error').style.display = 'flex'
             return false
         }
         else{
+            document.getElementById('content').value = content
+
+            console.log( "value cua name content: " +document.getElementById('content').value)
             return true
         }
 
