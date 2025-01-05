@@ -1,0 +1,65 @@
+package com.baya.baya_project.Dao;
+
+import com.baya.baya_project.Model.News;
+import com.baya.baya_project.Model.Product;
+import org.jdbi.v3.core.Jdbi;
+
+import java.util.List;
+
+public class NewsDao implements DaoInterface<News>{
+    Jdbi jdbi;
+    public NewsDao() {
+        jdbi = JDBIConnector.getJdbi();
+    }
+
+    @Override
+    public List<News> selectAll() {
+        return jdbi.withHandle(ha -> {
+            return ha.createQuery("SELECT newsID, title, content, createAt, thumbnail, newsTypeID\n" +
+                    "FROM news"
+            ).mapToBean(News.class).list();
+        });
+    }
+
+    @Override
+    public News selectById(String id) {
+        return null;
+    }
+
+    @Override
+    public News selectById(int id) {
+        return null;
+    }
+
+    @Override
+    public int insert(News news) {
+        return jdbi.withHandle(handle ->
+                handle.createUpdate("INSERT INTO news (title, content, thumbnail, newsTypeID) VALUE(?, ?, ?, ?)")  // Câu truy vấn với dấu ?
+                        .bind(0, news.getTitle())   // Gắn tham số name vào vị trí 0
+                        .bind(1, news.getContent())  // Gắn tham số email vào vị trí 1
+                        .bind(2, news.getThumbnail())
+                        .bind(3, news.getNewsTypeID())// Gắn tham số id vào vị trí 2
+                        .execute()       // Thực thi câu lệnh update
+        );
+    }
+
+    @Override
+    public int update(News news) {
+        return 0;
+    }
+
+    @Override
+    public int delete(String id) {
+        return 0;
+    }
+
+    public static void main(String[] args) {
+        NewsDao dao = new NewsDao();
+        List<News> list = dao.selectAll();
+
+        for(News news:list){
+            System.out.println(news);
+        }
+
+    }
+}
