@@ -21,6 +21,7 @@ public class NewsDao implements DaoInterface<News>{
         });
     }
 
+
     @Override
     public News selectById(String id) {
         return null;
@@ -55,11 +56,12 @@ public class NewsDao implements DaoInterface<News>{
 
     public static void main(String[] args) {
         NewsDao dao = new NewsDao();
-        List<News> list = dao.selectAll();
+//      News news = new News();
+//      news.setTitle("day la bai viet thu 2");
+//      news.setContent("jahfshedg");
+//      news.setThumbnail("agdfusdf");
+//      news.setNewsTypeID(1);
 
-        for(News news:list){
-            System.out.println(news);
-        }
 
     }
 }
