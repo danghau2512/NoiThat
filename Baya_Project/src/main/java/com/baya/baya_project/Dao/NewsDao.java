@@ -24,12 +24,17 @@ public class NewsDao implements DaoInterface<News>{
 
     @Override
     public News selectById(String id) {
-        return null;
+          return null;
     }
 
     @Override
     public News selectById(int id) {
-        return null;
+
+        return jdbi.withHandle(ha -> {
+            return ha.createQuery("SELECT newsID, title, content, createAt, thumbnail, newsTypeID\n" +
+                    "FROM news where newsID = ?"
+            ).bind(0, id).mapToBean(News.class).findOne().orElse(null);
+        });
     }
 
     @Override
@@ -46,7 +51,16 @@ public class NewsDao implements DaoInterface<News>{
 
     @Override
     public int update(News news) {
-        return 0;
+        return jdbi.withHandle(handle ->
+                handle.createUpdate("UPDATE news\n" +
+                                "SET title = ?, content =?, thumbnail =?\n" +
+                                "WHERE newsID =?")  // Câu truy vấn với dấu ?
+                        .bind(0, news.getTitle())   // Gắn tham số name vào vị trí 0
+                        .bind(1, news.getContent())  // Gắn tham số email vào vị trí 1
+                        .bind(2, news.getThumbnail())
+                        .bind(3, news.getNewsID())// Gắn tham số id vào vị trí 2
+                        .execute()       // Thực thi câu lệnh update
+        );
     }
 
     @Override
@@ -56,6 +70,9 @@ public class NewsDao implements DaoInterface<News>{
 
     public static void main(String[] args) {
         NewsDao dao = new NewsDao();
+        News news = new News(7, "dâybsđá", "content", null,"thumbnail", 1 );
+
+        System.out.println(dao.update(news));
 //      News news = new News();
 //      news.setTitle("day la bai viet thu 2");
 //      news.setContent("jahfshedg");

@@ -173,7 +173,7 @@
 
                                 <td>
 
-                                    <a href="editArticlePage.jsp"><button class="btn btn-warning btn-sm"><i
+                                    <a href="article?id=${items.newsID}"><button class="btn btn-warning btn-sm"><i
                                                 class="fa-solid fa-pen-to-square"></i></button></a>
                                     <button class="btn btn-danger btn-sm btn-delete"><i
                                             class="fa-solid fa-trash"></i></button>
