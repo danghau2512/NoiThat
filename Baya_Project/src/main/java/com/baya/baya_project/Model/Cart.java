@@ -82,7 +82,7 @@ public class Cart {
     public void setDiscount(Voucher voucher) {
         int rs = 0;
         if (voucher.getTypeID() == 1) {
-            rs = totalPriceCartItemInCart() - (totalPriceCartItemInCart() * voucher.getVoucherPercent() / 100);
+            rs =(totalPriceCartItemInCart() * voucher.getVoucherPercent() / 100);
             setDiscount(Math.min(rs, voucher.getMaximumValue()));
         } else {
             setDiscount(voucher.getVoucherCash());

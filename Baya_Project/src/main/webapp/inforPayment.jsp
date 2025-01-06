@@ -88,6 +88,30 @@
                                       name="note-content" placeholder="Ghi chú đơn hàng..."></textarea>
                         </div>
 
+                        <div class="container mt-4">
+                            <div class="row">
+                                <div class="col-md-4 mb-3">
+                                    <label for="province" class="form-label">Tỉnh/Thành phố:</label>
+                                    <select id="province" class="form-select">
+                                        <option value="">Chọn Tỉnh/Thành phố</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-4 mb-3">
+                                    <label for="district" class="form-label">Quận/Huyện:</label>
+                                    <select id="district" class="form-select" disabled>
+                                        <option value="">Chọn Quận/Huyện</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-4 mb-3">
+                                    <label for="ward" class="form-label">Phường/Xã:</label>
+                                    <select id="ward" class="form-select" disabled>
+                                        <option value="">Chọn Phường/Xã</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+
 
                         <button type="button" class="btn-default" onclick="goToMethodPayment()">Tiếp tục đến
                             phương
