@@ -41,6 +41,9 @@
 
         </form>
 
+
+
+
         <!-- item header -->
 
         <a href="cart" class="header_item">
@@ -150,6 +153,17 @@
 
 </div>
 <script src="assets/js/modal.js"></script>
+<script>
+    $('#keySearch').on('keypress', function(event) {
+        if (event.key === 'Enter') {
+            const keyword = $('#keySearch').val().trim();
+            if (keyword) {
+
+                window.location.href = `/search?keySearch=${keyword}&o=0&f=10&pi=0`;
+            }
+        }
+    });
+</script>
 
 
 </script>

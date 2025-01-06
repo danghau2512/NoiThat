@@ -64,15 +64,15 @@
 
                     <div class="sort-options">
                         <span>Sắp xếp theo:</span>
-                        <button class="sort-button active">Nổi bật</button>
-                        <button class="sort-button">Bán chạy</button>
-                        <button class="sort-button">Giảm giá</button>
+                        <button class="sort-button active"  onclick="loadMoreProduct(10)">Nổi bật</button>
+                        <button class="sort-button" onclick="loadMoreProduct(13)" >Bán chạy</button>
+                        <button class="sort-button"  onclick="loadMoreProduct(14)" >Giảm giá</button>
                         <button class="sort-button">Mới</button>
                         <button class="sort-button btn_hover-price">
                             <p>Giá </p>
                             <ul>
-                                <li>Từ cao đến thấp</li>
-                                <li>Từ thấp đến cao</li>
+                                <li value="11" onclick="loadMoreProduct(11)" >Từ cao đến thấp</li>
+                                <li value="12" onclick="loadMoreProduct(12)" >Từ thấp đến cao</li>
                             </ul>
 
                         </button>
@@ -89,45 +89,47 @@
 
                        </c:when>
                        <c:otherwise>
+
                            <c:forEach var="itemProduct" items="${list}">
 
 
-                           <div class="product_card " onclick="goToProDetail('${itemProduct.productID}')">
-                               <div class="card_image">
-                                   <img src="${itemProduct.thumbnail}"
-                                        alt="product">
-                               </div>
-                               <div class="card_tilte">
-                                   <h4>${itemProduct.name}</h4>
-                               </div>
-
-                               <p class="card_price-show">${itemProduct.formatPrice(itemProduct.price)} đ</p>
-
-                               <div class="card_price-discount">
-                                   <p class="card_price-through">${itemProduct.formatPrice(itemProduct.price)} đ</p>
-                                   <b>${itemProduct.discountDefault}%</b>
-                               </div>
-
-
-                               <div class="card_bottom">
-                                   <div class="card_vote">
-                                       <i class="fa-solid fa-star"></i>
-                                       <p class="magin-right">4.2</p>
-                                       <p>(
-                                       <p>187</p>)</p>
-
+                               <div class="product_card " onclick="goToProDetail('${itemProduct.productID}')">
+                                   <div class="card_image">
+                                       <img src="${itemProduct.thumbnail}"
+                                            alt="product">
                                    </div>
-                                   <div class="card_add-cart">
-                                       <i class="fa-solid fa-cart-arrow-down">
-
-                                       </i>
-
+                                   <div class="card_tilte">
+                                       <h4>${itemProduct.name}</h4>
                                    </div>
 
-                               </div>
+                                   <p class="card_price-show">${itemProduct.formatPrice(itemProduct.price)} đ</p>
 
-                           </div>
+                                   <div class="card_price-discount">
+                                       <p class="card_price-through">${itemProduct.formatPrice(itemProduct.price)} đ</p>
+                                       <b>${itemProduct.discountDefault}%</b>
+                                   </div>
+
+
+                                   <div class="card_bottom">
+                                       <div class="card_vote">
+                                           <i class="fa-solid fa-star"></i>
+                                           <p class="magin-right">4.2</p>
+                                           <p>(
+                                           <p>187</p>)</p>
+
+                                       </div>
+                                       <div class="card_add-cart">
+                                           <i class="fa-solid fa-cart-arrow-down">
+
+                                           </i>
+
+                                       </div>
+
+                                   </div>
+
+                               </div>
                            </c:forEach>
+
                        </c:otherwise>
                    </c:choose>
 
@@ -135,8 +137,8 @@
 
                 </div>
 
-                <div class="see_more-product">
-                    <div class="btn_rate buy_now view_more" href="writeReview.html" onclick="loadMoreProduct()">
+                <div class="see_more-product" style="display: flex" id="see_more-product">
+                    <div class="btn_rate buy_now view_more" href="writeReview.html" onclick="loadMoreProduct(10)">
                         <p>Xem thêm sản phẩm</p>
                     </div>
                 </div>
@@ -320,53 +322,176 @@
 <script src="./assets/js/modal.js"></script>
 <script>
     function goToProDetail(id) {
-
-
         var url = "detailProduct?id="+id;
         window.location.href = url;
 
-
-
     }
-</script>
-<script>
 
 
+
+
+
+
+
 </script>
+
 <script>
-    function loadMoreProduct(){
-        var numberProduct = document.querySelectorAll('.product_card').length
-        console.log('so product la '+numberProduct)
+
+function sortData(i){
+
+    console.log("da click"+ i)
+    var filter = i;
+
+    var productContainer = document.querySelector('.product_card').parentNode; // Lấy phần tử chứa danh sách sản phẩm
+    var numberProduct = document.querySelectorAll('.product_card').length;
+    console.log('Số sản phẩm hiện có: ' + numberProduct);
+
+    var keySearch = document.getElementById('keySearch').value;
+
+
+    console.log('/sort?keySearch=' + keySearch + '&o=0&f='+filter+'&numb=' + numberProduct)
+    fetch('/search?keySearch=' + keySearch + '&o=0&f='+filter+'&numb=' + pageNumber, {           method: 'GET',
+        headers: {'Content-Type': 'application/x-www-form-urlencoded'},
+    })
+        .then(function(response) {
+            return response.json();
+        })
+        .then(function(data) {
+            console.log('Dữ liệu nhận được:', data);
+            data.list.forEach(function(product) {
+                var productHTML =
+                    '<div class="product_card" onchange=" goToProDetail(\'' + product.productID + '\')">' +
+                    '<div class="card_image">' +
+                    '<img src="' + product.thumbnail + '" alt="product">' +
+                    '</div>' +
+                    '<div class="card_tilte">' +
+                    '<h4>' + product.name + '</h4>' +
+                    '</div>' +
+                    '<p class="card_price-show">' + formatPrice(product.priceAfterDiscount) + ' đ</p>' +
+                    '<div class="card_price-discount">' +
+                    '<p class="card_price-through">' + formatPrice(product.price) + ' đ</p>' +
+                    '<b>' + product.discountDefault + '%</b>' +
+                    '</div>' +
+                    '<div class="card_bottom">' +
+                    '<div class="card_vote">' +
+                    '<i class="fa-solid fa-star"></i>' +
+                    '<p class="magin-right">' + product.rating + '</p>' +
+                    '<p>(' + product.quanlitySell + ')</p>' +
+                    '</div>' +
+                    '<div class="card_add-cart">' +
+                    '<i class="fa-solid fa-cart-arrow-down"></i>' +
+                    '</div>' +
+                    '</div>' +
+                    '</div>';
+
+                productContainer.insertAdjacentHTML('beforeend', productHTML);
+
+            });
+
+            var updateNumberProduct = document.querySelectorAll('.product_card').length
+            if(updateNumberProduct%20 !=0){
+                document.getElementById('see_more-product').style.display ='none'
+                return
+            }
+        })
+
+
+
+
+
+
+
+        .catch(function(error) {
+            console.error('Lỗi:', error);
+            alert('Đã xảy ra lỗi, vui lòng thử lại.');
+        });
+
+
+}
+    function loadMoreProduct(i) {
+
+        var filter = i;
+
+        var productContainer = document.querySelector('.product_card').parentNode; // Lấy phần tử chứa danh sách sản phẩm
+        var numberProduct = document.querySelectorAll('.product_card').length;
+        console.log('Số sản phẩm hiện có: ' + numberProduct);
+
         var keySearch = document.getElementById('keySearch').value;
-        var pageNumber = numberProduct-20
-        console.log('so page Number' + pageNumber)
+        var pageNumber = Math.floor(numberProduct / 20);
+        console.log('Số trang hiện tại: ' + pageNumber);
 
-
-
-        fetch('/Baya_Project/search?keySearch=tu&o=0&f=10&pi=20', {
-            method: 'GET',
+console.log('/search?keySearch=' + keySearch + '&o=0&f='+filter+'&pi=' + pageNumber)
+        fetch('/search?keySearch=' + keySearch + '&o=0&f='+filter+'&pi=' + pageNumber, {           method: 'GET',
             headers: {'Content-Type': 'application/x-www-form-urlencoded'},
         })
-            .then(response => response.json())
-            .then(data => {
-                console.log(data);
-
-
-
-
+            .then(function(response) {
+                return response.json();
             })
-            .catch(error => {
-                console.error('Error:', error);
+            .then(function(data) {
+                console.log('Dữ liệu nhận được:', data);
+                data.list.forEach(function(product) {
+                    var productHTML =
+                        '<div class="product_card" onchange=" goToProDetail(\'' + product.productID + '\')">' +
+                        '<div class="card_image">' +
+                        '<img src="' + product.thumbnail + '" alt="product">' +
+                        '</div>' +
+                        '<div class="card_tilte">' +
+                        '<h4>' + product.name + '</h4>' +
+                        '</div>' +
+                        '<p class="card_price-show">' + formatPrice(product.priceAfterDiscount) + ' đ</p>' +
+                        '<div class="card_price-discount">' +
+                        '<p class="card_price-through">' + formatPrice(product.price) + ' đ</p>' +
+                        '<b>' + product.discountDefault + '%</b>' +
+                        '</div>' +
+                        '<div class="card_bottom">' +
+                        '<div class="card_vote">' +
+                        '<i class="fa-solid fa-star"></i>' +
+                        '<p class="magin-right">' + product.rating + '</p>' +
+                        '<p>(' + product.quanlitySell + ')</p>' +
+                        '</div>' +
+                        '<div class="card_add-cart">' +
+                        '<i class="fa-solid fa-cart-arrow-down"></i>' +
+                        '</div>' +
+                        '</div>' +
+                        '</div>';
+
+                    productContainer.insertAdjacentHTML('beforeend', productHTML);
+
+                });
+
+                var updateNumberProduct = document.querySelectorAll('.product_card').length
+                if(updateNumberProduct%20 !=0){
+                    document.getElementById('see_more-product').style.display ='none'
+                    return
+                }
+            })
+
+
+
+
+
+
+
+            .catch(function(error) {
+                console.error('Lỗi:', error);
                 alert('Đã xảy ra lỗi, vui lòng thử lại.');
             });
 
-        fetch('/Baya_Project/search?keySearch=tu&o=0&f=10&pi=20')
-            .then(response => response.json())
-            .then(data => console.log(data))
-            .catch(error => console.error('Error:', error));
-
     }
+
+    // Hàm định dạng giá tiền
+    function formatPrice(price) {
+        return price.toLocaleString('vi-VN');
+    }
+
 </script>
+<script>
+
+
+</script>
+
+
+
 </body>
 
 </html>
