@@ -39,6 +39,15 @@ public class ProductDao implements DaoInterface<Product> {
         });
 
     }
+    public List<Product> listTopComboProd (){
+        return jdbi.withHandle(ha -> {
+            return ha.createQuery("SELECT  productID,  name,  price,  discountDefault,  description, subCategoryID, quanlityStock,  quanlitySell,  thumbnail,  createAt\n" +
+                    "FROM products\n" +
+                    "where name like '%Combo%' "+
+                    "LIMIT 10"
+            ).mapToBean(Product.class).list();
+        });
+    }
 
 
 
@@ -189,7 +198,7 @@ public class ProductDao implements DaoInterface<Product> {
 
     public static void main(String[] args) {
         ProductDao dao = new ProductDao();
-        List<Product> products = dao.sort("tu", 13, 40);
+        List<Product> products = dao.listTopComboProd();
         System.out.println(products.size());
         for (Product product : products) {
             System.out.println(product);

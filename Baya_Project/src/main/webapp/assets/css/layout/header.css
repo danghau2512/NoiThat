@@ -27,18 +27,10 @@
 
 }
 
+
 .header_logo img {
     height: 100%;
     width: 100%;
-
-
-}
-
-.header_item {
-    display: flex;
-    width: 85px;
-    justify-content: center;
-    align-items: center;
 
 
 }

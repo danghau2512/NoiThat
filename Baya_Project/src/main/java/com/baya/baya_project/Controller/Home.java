@@ -22,6 +22,10 @@ public class Home extends HttpServlet {
         ProductDao productDao = new ProductDao();
         SubCategoryDao subCategoryDao = new SubCategoryDao();
         CategoryDao categoryDao = new CategoryDao();
+        List<Product> listCombo = productDao.listTopComboProd();
+
+        request.setAttribute("listCombo", listCombo);
+
         List<Category> categoryList = categoryDao.selectAll();
 
         List<Product> listProductSale = productDao.selectTopLastDate();

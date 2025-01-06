@@ -360,7 +360,7 @@ function sortData(i){
             console.log('Dữ liệu nhận được:', data);
             data.list.forEach(function(product) {
                 var productHTML =
-                    '<div class="product_card" onchange=" goToProDetail(\'' + product.productID + '\')">' +
+                    '<div class="product_card" onclick=" goToProDetail(\'' + product.productID + '\')">' +
                     '<div class="card_image">' +
                     '<img src="' + product.thumbnail + '" alt="product">' +
                     '</div>' +

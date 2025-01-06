@@ -6,11 +6,31 @@
   Time: 9:45 PM
   To change this template use File | Settings | File Templates.
 --%>
+
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
 <div class="header">
     <% User user = (User) session.getAttribute("user"); %>
     <div class="header_main">
+        <div class="input_recom" id="input_recom">
+            <a class="recom_item" href="sdf">
+                <p> Full combo hang noi that moi 2024 noi that moi 2024</p>
+            </a>
+            <a class="recom_item" href="sdf">
+                <p> Full combo hang noi that moi 2024 noi that moi 2024</p>
+            </a>
+            <a class="recom_item" href="sdf">
+                <p> Full combo hang noi that moi 2024 noi that moi 2024</p>
+            </a>
+            <a class="recom_item" href="sdf">
+                <p> Full combo hang noi that moi 2024 noi that moi 2024</p>
+            </a>
+            <a class="recom_item" href="sdf">
+                <p> Full combo hang noi that moi 2024 noi that moi 2024</p>
+            </a>
 
+
+
+        </div>
 
         <div class="header_logo">
             <a href="/home"><img src="./assets/images/logo/logo-final (3) (1).png" alt="logo"> </a>
@@ -32,16 +52,40 @@
 
             </button>
 
-                    <input type="text" class="search_input " id="keySearch" name="keySearch"  value="${keySearch}"  placeholder="Bạn tìm gì..." >
+                    <input type="text" class="search_input " autocomplete="off" id="keySearch" name="keySearch"  value="${keySearch}"  placeholder="Bạn tìm gì..." >
                     <input type="hidden" name="o" value="0">
                     <input type="hidden" name="f" value="10">
 
             <input type="hidden" name="pi" value="0">
 
+            <div class="input_recom">
+                ansihasds
+
+
+            </div>
 
         </form>
 
 
+
+        <script>
+
+            var keySearch = document.getElementById('keySearch')
+            keySearch.addEventListener('focus', function () {
+
+                document.getElementById('input_recom').style.display = 'block';
+            });
+
+            keySearch.addEventListener('blur', function () {
+
+                document.getElementById('input_recom').style.display = 'none';
+            });
+
+            function loadRecomm() {
+
+            }
+
+        </script>
 
 
         <!-- item header -->
