@@ -48,6 +48,16 @@ public class ProductDao implements DaoInterface<Product> {
             ).mapToBean(Product.class).list();
         });
     }
+    public List<String> searchRecom (String keyword){
+        return jdbi.withHandle(ha -> {
+            return ha.createQuery("\n" +
+                    "SELECT NAME\n" +
+                    "FROM products\n" +
+                    "WHERE NAME LIKE ?\n" +
+                    "LIMIT 5"
+            ).bind(0, keyword+"%").mapTo(String.class).list();
+        });
+    }
 
 
 
@@ -198,11 +208,12 @@ public class ProductDao implements DaoInterface<Product> {
 
     public static void main(String[] args) {
         ProductDao dao = new ProductDao();
-        List<Product> products = dao.listTopComboProd();
+        List<String> products = dao.searchRecom("giuong");
         System.out.println(products.size());
-        for (Product product : products) {
+        for (String product : products) {
             System.out.println(product);
         }
+
     }
 
 }

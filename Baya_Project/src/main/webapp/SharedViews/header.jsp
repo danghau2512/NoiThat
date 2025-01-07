@@ -38,24 +38,66 @@
                     <input type="hidden" name="f" value="10">
 
             <input type="hidden" name="pi" value="0">
-            <div class="search_recom">
-                <a class="recom_item" href="https://www.youtube.com/watch?v=5SdRX36FECY">
-                    <p> Full combo hang noi that moi 2024 noi that moi 2024</p>
-                </a>
-                <a class="recom_item" href="https://www.youtube.com/watch?v=5SdRX36FECY">
-                    <p> Full combo hang noi that moi 2024 noi that moi 2024</p>
-                </a>
-                <a class="recom_item" href="https://www.youtube.com/watch?v=5SdRX36FECY">
-                    <p> Full combo hang noi that moi 2024 noi that moi 2024</p>
-                </a>
-                <a class="recom_item" href="https://www.youtube.com/watch?v=5SdRX36FECY">
-                    <p> Full combo hang noi that moi 2024 noi that moi 2024</p>
-                </a>
-                <a class="recom_item" href="https://www.youtube.com/watch?v=5SdRX36FECY">
-                    <p> Full combo hang noi that moi 2024 noi that moi 2024</p>
-                </a>
+            <div class="search_recom" id="search_recom">
+<%--                <a class="recom_item" href="https://www.youtube.com/watch?v=5SdRX36FECY">--%>
+<%--                    <p> Full combo hang noi that moi 2024 noi that moi 2024</p>--%>
+<%--                </a>--%>
+<%--                <a class="recom_item" href="https://www.youtube.com/watch?v=5SdRX36FECY">--%>
+<%--                    <p> Full combo hang noi that moi 2024 noi that moi 2024</p>--%>
+<%--                </a>--%>
+<%--                <a class="recom_item" href="https://www.youtube.com/watch?v=5SdRX36FECY">--%>
+<%--                    <p> Full combo hang noi that moi 2024 noi that moi 2024</p>--%>
+<%--                </a>--%>
+<%--                <a class="recom_item" href="https://www.youtube.com/watch?v=5SdRX36FECY">--%>
+<%--                    <p> Full combo hang noi that moi 2024 noi that moi 2024</p>--%>
+<%--                </a>--%>
+
 
             </div>
+            <script>
+                document.getElementById("keySearch").addEventListener("input", function() {
+                    console.log('da chay vao function')
+                    let query = this.value.trim();
+                    if (query.length === 0) {
+
+                        document.getElementById("search_recom").style.display = 'none'; // Xóa gợi ý khi không có input
+
+                    }
+
+
+                    fetch("/searchRecom?keyword=" + query, {
+                        method: 'GET',
+                        headers: {'Content-Type': 'application/x-www-form-urlencoded'},
+                    })
+                        .then(function (response) {
+                            return response.json();
+                        })
+                        .then(function (data) {
+                            console.log('chay vao trong fetch')
+                            console.log(data) //luc nay la list json
+
+                            //hien thi ra item tu json do
+                            data.list.forEach(function(item) {
+                              console.log('hien thi item '+item)
+                                // Giả sử dữ liệu là một danh sách các từ khóa
+                                var html = '<a class="recom_item"  href="https://www.youtube.com/watch?v=5SdRX36FECY">'+
+                                    '<p>${item}</p>'+'    </a> '
+
+                                document.getElementById('search_recom').innerHTML += html;
+                            });
+                        })
+
+
+                        .catch(function (error) {
+                            console.error('Lỗi:', error);
+                            alert('Đã xảy ra lỗi, vui lòng thử lại.');
+
+
+                        });
+                })
+
+            </script>
+
 
         </form>
 

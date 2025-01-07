@@ -75,6 +75,9 @@
     background-color: #fff;
 
   }
+  .recom_item p{
+    color: #0e2238;
+  }
 .header_search{
   width: 100%  !important;
   height: 100%  !important;
