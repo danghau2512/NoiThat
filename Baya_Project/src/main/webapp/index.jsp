@@ -30,29 +30,41 @@
   <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
 
 <style>
+  .body_home{
+    position: relative;
+  }
 
-  .header_item {
-    display: flex;
-    width: 85px;
-    justify-content: center;
-    align-items: center;
+  /*.header_item {*/
+  /*  display: flex;*/
+  /*  width: 85px;*/
+  /*  justify-content: center;*/
+  /*  align-items: center;*/
 
+
+  /*}*/
+  .input_recom-wrap {
+
+    position: relative;
+    flex: 1;
+    width: 415px;
+    margin: 0 25px;
 
   }
 
-  .input_recom {
-    font-size: 15px;
+  .search_recom {
+
     z-index: 1000;
-    top: 100%;
-    left: 26%;
-    width: 550px;
-    height: 250px;
+    top: 140%;
+    left: 0;
+    width: 100%;
+    height: 200px;
     position: absolute;
-    background: #0c5adb;
+    background-color: #0c5adb;
     display: none;
+  }
 
-
-
+  .header_search:focus-within .search_recom {
+    display: block;
   }
 
   .recom_item {
@@ -63,17 +75,22 @@
     background-color: #fff;
 
   }
+.header_search{
+  width: 100%  !important;
+  height: 100%  !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+}
+  /*.recom_item p {*/
+  /*  color: var(--color-black);*/
+  /*  margin: auto 0;*/
+  /*}*/
 
-  .recom_item p {
-    color: var(--color-black);
-    margin: auto 0;
-  }
-
-  .recom_item:hover {
-    cursor: pointer;
-    background-color: rgb(239, 239, 239);
-    color: var(--main_bg);
-  }
+  /*.recom_item:hover {*/
+  /*  cursor: pointer;*/
+  /*  background-color: rgb(239, 239, 239);*/
+  /*  color: var(--main_bg);*/
+  /*}*/
 
 </style>
 </head>
@@ -85,6 +102,8 @@
   <!-- end header  -->
 
   <div class="body_home">
+
+
 
     <div class="main_container">
 

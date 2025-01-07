@@ -11,26 +11,7 @@
 <div class="header">
     <% User user = (User) session.getAttribute("user"); %>
     <div class="header_main">
-        <div class="input_recom" id="input_recom">
-            <a class="recom_item" href="sdf">
-                <p> Full combo hang noi that moi 2024 noi that moi 2024</p>
-            </a>
-            <a class="recom_item" href="sdf">
-                <p> Full combo hang noi that moi 2024 noi that moi 2024</p>
-            </a>
-            <a class="recom_item" href="sdf">
-                <p> Full combo hang noi that moi 2024 noi that moi 2024</p>
-            </a>
-            <a class="recom_item" href="sdf">
-                <p> Full combo hang noi that moi 2024 noi that moi 2024</p>
-            </a>
-            <a class="recom_item" href="sdf">
-                <p> Full combo hang noi that moi 2024 noi that moi 2024</p>
-            </a>
 
-
-
-        </div>
 
         <div class="header_logo">
             <a href="/home"><img src="./assets/images/logo/logo-final (3) (1).png" alt="logo"> </a>
@@ -45,7 +26,7 @@
             </div>
 
         </div>
-
+        <div class="input_recom-wrap" id="input_recom-wrap">
         <form class="header_search"method="get" action="/search">
             <button type="submit"  class="search_box search_box_color" id="searchButton">
                 <i class="fa-solid fa-magnifying-glass" ></i>
@@ -57,35 +38,30 @@
                     <input type="hidden" name="f" value="10">
 
             <input type="hidden" name="pi" value="0">
-
-            <div class="input_recom">
-                ansihasds
-
+            <div class="search_recom">
+                <a class="recom_item" href="https://www.youtube.com/watch?v=5SdRX36FECY">
+                    <p> Full combo hang noi that moi 2024 noi that moi 2024</p>
+                </a>
+                <a class="recom_item" href="https://www.youtube.com/watch?v=5SdRX36FECY">
+                    <p> Full combo hang noi that moi 2024 noi that moi 2024</p>
+                </a>
+                <a class="recom_item" href="https://www.youtube.com/watch?v=5SdRX36FECY">
+                    <p> Full combo hang noi that moi 2024 noi that moi 2024</p>
+                </a>
+                <a class="recom_item" href="https://www.youtube.com/watch?v=5SdRX36FECY">
+                    <p> Full combo hang noi that moi 2024 noi that moi 2024</p>
+                </a>
+                <a class="recom_item" href="https://www.youtube.com/watch?v=5SdRX36FECY">
+                    <p> Full combo hang noi that moi 2024 noi that moi 2024</p>
+                </a>
 
             </div>
 
         </form>
 
+        </div>
 
 
-        <script>
-
-            var keySearch = document.getElementById('keySearch')
-            keySearch.addEventListener('focus', function () {
-
-                document.getElementById('input_recom').style.display = 'block';
-            });
-
-            keySearch.addEventListener('blur', function () {
-
-                document.getElementById('input_recom').style.display = 'none';
-            });
-
-            function loadRecomm() {
-
-            }
-
-        </script>
 
 
         <!-- item header -->
