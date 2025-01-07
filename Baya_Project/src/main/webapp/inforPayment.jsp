@@ -175,7 +175,7 @@
                         <div class="summary-ship">
                             <span>Phí vận chuyển</span>
 
-                            <span>
+                            <span id="feeValue">
                               <f:formatNumber value="${sessionScope.cart.getFee()}" type="number" groupingUsed="true"
                                               maxFractionDigits="0"/> đ
                             </span>
@@ -406,7 +406,7 @@
 
 
         fetch('/Baya_Project/voucher?code=' + discountCode, {
-            method: 'GET',
+            method: 'POST',
             headers: {'Content-Type': 'application/x-www-form-urlencoded'},
         })
             .then(response => {
@@ -497,15 +497,6 @@
             .then(response => {
                 if (!response.ok) {
                     throw new Error(`HTTP error! status: ${response.status}`);
-                    $('#district').val("")
-                    $('#district').disabled =true;
-                    $('#ward').val("")
-
-                    $('#ward').disabled =true;
-
-
-
-
                 }
                 return response.json();
             })
@@ -580,7 +571,7 @@
     function getShippingFee() {
         const toDistrictID = document.getElementById('district').value;
         const toWardID = document.getElementById('ward').value;
-        const weight = 10000;
+        const weight = 25000;
 
         if (!toDistrictID || !toWardID || !weight) {
             alert('Vui lòng nhập đầy đủ thông tin!');
@@ -598,7 +589,7 @@
                 from_ward_code: "90735",
                 to_district_id: parseInt(toDistrictID, 10),
                 to_ward_code: toWardID,
-                weight: parseInt(10000, 10),
+                weight: parseInt(weight, 10),
                 service_type_id: 2,
                 shop_id: 2509459
             })
@@ -610,7 +601,8 @@
             .then(data => {
 
 
-                $('#discount-value').text(data.data.total.toLocaleString()+" đ")  ;
+
+                updateFeeInCart(data.data.total);
 
             })
             .catch(error => {
@@ -618,16 +610,22 @@
             });
     }
 
-
-
-
-
-
-
     document.getElementById('province').addEventListener('change', function () {
+        const provinceSelect = document.getElementById('province');
+        const districtSelect = document.getElementById('district');
+        const wardSelect = document.getElementById('ward');
 
+        if(this.value == ''){
+
+            districtSelect.innerHTML = '<option value="">Chọn Quận/Huyện</option>';
+            districtSelect.disabled = true;
+
+            wardSelect.innerHTML = '<option value="">Chọn Phường/Xã</option>';
+            wardSelect.disabled = true;
+
+        }else{
             loadDistricts(this.value);
-        
+        }
     });
 
     document.getElementById('district').addEventListener('change', function () {
@@ -640,10 +638,32 @@
         getShippingFee();
 
     });
-
-
-
     loadProvinces();
+
+    function updateFeeInCart(fee){
+
+        fetch('/Baya_Project/update-fee', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({ fee: fee })
+        })
+            .then(response => {
+                if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
+                return response.json();
+            })
+            .then (data =>{
+                if(data.success){
+                    $('#feeValue').text(fee.toLocaleString()+" đ")  ;
+                    $('.price-detail').text(data.totalPrice.toLocaleString()+ "đ")
+                }
+
+            })
+            .catch(error => {
+                console.error('Error updating session fee:', error);
+            });
+    }
 </script>
 
 

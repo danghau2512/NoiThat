@@ -44,7 +44,7 @@ public class Cart {
     }
 
     public int totalPriceCartAddFee() {
-        return totalPriceCartItemInCart() + fee;
+        return totalPriceCartItemInCart() + getFee();
     }
 
     public int totalDiscountCart() {
@@ -90,10 +90,12 @@ public class Cart {
     }
 
     public int getFee() {
-        if (fee == 0) {
-            fee = new Random().nextInt(20000) + 15000;
-        }
+
         return fee;
+    }
+
+    public void setFee(int fee) {
+        this.fee = fee;
     }
 }
 
