@@ -51,15 +51,17 @@
 
   }
 
+
+
   .search_recom {
 
     z-index: 1000;
     top: 140%;
     left: 0;
     width: 100%;
-    height: 200px;
+    height: fit-content;
     position: absolute;
-    background-color: #0c5adb;
+    background-color: #246fdf;
     display: none;
   }
 
@@ -68,15 +70,16 @@
   }
 
   .recom_item {
-    padding: 0 20px;
+    padding: 20px 20px;
     display: flex;
 
     height: 20%;
     background-color: #fff;
+    color: #0e2238;
 
   }
   .recom_item p{
-    color: #0e2238;
+    color: #0e2238 !important;
   }
 .header_search{
   width: 100%  !important;
