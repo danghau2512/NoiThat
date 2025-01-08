@@ -17,8 +17,8 @@ public class LoginFacebookHandler extends HttpServlet {
         FacebookDTO dto = new FacebookDTO();
         String tokens = dto.getToken(code);
         System.out.println(tokens);
-//        AccountFB acc = dto.getUserInfo(tokens);
-//        System.out.println(acc);
+        AccountFB acc = dto.getUserInfo(tokens);
+        System.out.println(acc);
 
     }
 

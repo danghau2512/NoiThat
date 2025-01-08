@@ -116,7 +116,7 @@
                 <img class="" src="./assets/images/logo/google-logo.png" alt="logo-google">
                 <p>Google</p>
             </a>
-            <a href="https://www.facebook.com/v19.0/dialog/oauth?
+            <a href="https://www.facebook.com/v20.0/dialog/oauth?
 client_id=1107088940891688
 
 &redirect_uri=http://localhost:8080/loginFacebookHandler" class="login-fb">
