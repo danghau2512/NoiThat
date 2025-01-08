@@ -103,20 +103,28 @@
             <img src="./assets/images/logo/logo-baya.png" alt="img">
             <h1>Đăng nhập</h1>
         </div>
-        <!-- <div class="block_login">
-            <div class="login-gg">
+         <div class="block_login">
+            <a href="https://accounts.google.com/o/oauth2/auth?scope=email profile openid
+
+&redirect_uri=http://localhost:8080/loginGoogleHandler
+
+&response_type=code
+
+&client_id=819070432768-gc11ucpgo2vd5lm4oe0loap8tsg4qlrq.apps.googleusercontent.com
+
+&approval_prompt=force" class="login-gg">
                 <img class="" src="./assets/images/logo/google-logo.png" alt="logo-google">
                 <p>Google</p>
-            </div>
+            </a>
             <div class="login-fb">
                 <img class="" src="./assets/images/logo/facebook-logo.webp" alt="logo-google">
                 <p>Facebook</p>
             </div>
-        </div> -->
+        </div>
         <div class="block_line-through">
-            <!--
-            <p>hoặc</p> -->
-            <hr>
+
+            <p>hoặc</p>
+<%--            <hr>--%>
         </div>
         <form class="block_main" action="login" method="get">
             <p>Email: </p>
