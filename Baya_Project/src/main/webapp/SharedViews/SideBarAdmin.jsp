@@ -23,7 +23,7 @@
             </a>
         </li>
         <li class="sidebar-item ">
-            <a href="userPage.jsp" class="sidebar-link d-flex gap-3">
+            <a href="/userPage" class="sidebar-link d-flex gap-3">
                 <i class="fa-solid fa-person"></i>
                 <div>Danh Sách Người Dùng</div>
             </a>

@@ -6,6 +6,7 @@
   Time: 9:45 PM
   To change this template use File | Settings | File Templates.
 --%>
+
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
 <div class="header">
     <% User user = (User) session.getAttribute("user"); %>
@@ -25,21 +26,89 @@
             </div>
 
         </div>
-
+        <div class="input_recom-wrap" id="input_recom-wrap">
         <form class="header_search"method="get" action="/search">
             <button type="submit"  class="search_box search_box_color" id="searchButton">
                 <i class="fa-solid fa-magnifying-glass" ></i>
 
             </button>
 
-                    <input type="text" class="search_input " id="keySearch" name="keySearch"  value="${keySearch}"  placeholder="Bạn tìm gì..." >
+                    <input type="text" class="search_input " autocomplete="off" id="keySearch" name="keySearch"  value="${keySearch}"  placeholder="Bạn tìm gì..." >
                     <input type="hidden" name="o" value="0">
                     <input type="hidden" name="f" value="10">
 
             <input type="hidden" name="pi" value="0">
+            <div class="search_recom" id="search_recom">
+
+
+
+
+            </div>
+            <script>
+                document.getElementById("keySearch").addEventListener("input", function() {
+                    var searchRecom = document.getElementById('searchRecom')
+
+                    console.log('da chay vao function')
+                    let query = this.value.trim();
+
+
+
+
+
+                    fetch("/searchRecom?keyword=" + query, {
+                        method: 'GET',
+                        headers: {'Content-Type': 'application/x-www-form-urlencoded'},
+                    })
+                        .then(function (response) {
+                            return response.json();
+                        })
+                        .then(function (data) {
+
+
+
+                            //hien thi ra item tu json do
+                            console.log('chay vao trong fetch');
+                            console.log(data); // Danh sách gợi ý từ API
+
+                            // Xóa nội dung cũ trước khi thêm mới
+
+
+                            // Hiển thị danh sách gợi ý
+                            var result = "";
+                            for (var i = 0; i < data.list.length; i++) {
+                                var item = data.list[i];
+                                console.log('hien thi item ' + item);
+
+                                // Sử dụng chuỗi thông thường để nối
+                                var html = '<a class="recom_item" href="https://www.youtube.com/watch?v=5SdRX36FECY">' +
+                                    '<p>' + item + '</p>' +
+                                    '</a>';
+                                console.log(html);
+                                result += html;
+                            }
+
+                            // document.getElementById('search_recom').insertAdjacentHTML('beforeend', result);
+                            document.getElementById('search_recom').innerHTML = result;
+                        })
+
+
+                        .catch(function (error) {
+                            console.error('Lỗi:', error);
+                            alert('Đã xảy ra lỗi, vui lòng thử lại.');
+
+
+                        });
+                })
+
+            </script>
 
 
         </form>
+
+        </div>
+
+
+
 
         <!-- item header -->
 
@@ -150,6 +219,17 @@
 
 </div>
 <script src="assets/js/modal.js"></script>
+<script>
+    $('#keySearch').on('keypress', function(event) {
+        if (event.key === 'Enter') {
+            const keyword = $('#keySearch').val().trim();
+            if (keyword) {
+
+                window.location.href = `/search?keySearch=${keyword}&o=0&f=10&pi=0`;
+            }
+        }
+    });
+</script>
 
 
 </script>

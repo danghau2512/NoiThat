@@ -27,18 +27,10 @@
 
 }
 
+
 .header_logo img {
     height: 100%;
     width: 100%;
-
-
-}
-
-.header_item {
-    display: flex;
-    width: 85px;
-    justify-content: center;
-    align-items: center;
 
 
 }
@@ -54,8 +46,8 @@
     display: flex;
     justify-content: center;
     align-items: center;
-    width: 415px;
-    margin: 0 25px;
+    width: 100%;
+   height: 100%;
     background-color: var(--bg-while);
 }
 
@@ -96,6 +88,7 @@
 }
 
 .header_item {
+    display: flex;
     border-radius: 20px;
     color: var(--bg-while);
     padding-right: 5px;
