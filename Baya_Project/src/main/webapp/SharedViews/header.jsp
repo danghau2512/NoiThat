@@ -42,6 +42,7 @@
 
 
 
+
             </div>
             <script>
                 document.getElementById("keySearch").addEventListener("input", function() {
@@ -49,6 +50,9 @@
 
                     console.log('da chay vao function')
                     let query = this.value.trim();
+
+
+
 
 
                     fetch("/searchRecom?keyword=" + query, {
@@ -61,6 +65,7 @@
                         .then(function (data) {
 
 
+
                             //hien thi ra item tu json do
                             console.log('chay vao trong fetch');
                             console.log(data); // Danh sách gợi ý từ API
@@ -69,24 +74,21 @@
 
 
                             // Hiển thị danh sách gợi ý
-let result;
-                                data.list.forEach(function(item) {
-                                    console.log('hien thi item ' + item);
+                            var result = "";
+                            for (var i = 0; i < data.list.length; i++) {
+                                var item = data.list[i];
+                                console.log('hien thi item ' + item);
 
-                                    // Sử dụng backticks để nội suy chuỗi
-                                    let html = `<a class="recom_item" href="https://www.youtube.com/watch?v=5SdRX36FECY">
-                                <p>${item}</p>
-                            </a>`;
-                                console.log(html)
-                                    result += html
+                                // Sử dụng chuỗi thông thường để nối
+                                var html = '<a class="recom_item" href="https://www.youtube.com/watch?v=5SdRX36FECY">' +
+                                    '<p>' + item + '</p>' +
+                                    '</a>';
+                                console.log(html);
+                                result += html;
+                            }
 
-                                });
-                                document.getElementById('search_recom').insertAdjacentHTML('beforeend', result)
-
-
-
-
-
+                            // document.getElementById('search_recom').insertAdjacentHTML('beforeend', result);
+                            document.getElementById('search_recom').innerHTML = result;
                         })
 
 
