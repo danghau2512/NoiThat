@@ -1,4 +1,5 @@
 package com.baya.baya_project.Controller;
+import com.baya.baya_project.Handle.AccountGoogle;
 import com.baya.baya_project.Handle.GoogleDTO;
 import jakarta.servlet.*;
 import jakarta.servlet.http.*;
@@ -20,6 +21,10 @@ public class LoginGoogleHandler extends HttpServlet {
         GoogleDTO googleDTO = new GoogleDTO();
         String tokens = googleDTO.getToken(code);
         System.out.println(tokens);
+        AccountGoogle acc = googleDTO.getUserInfo(tokens);
+        System.out.println(acc);
+
+
 //        RequestDispatcher rd = request.getRequestDispatcher("/index.jsp");
 //        rd.forward(request, response);
 
