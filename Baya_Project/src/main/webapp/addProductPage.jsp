@@ -45,7 +45,7 @@
                         <!-- Ảnh chính -->
                         <div class="mb-1">
                             <div class="form-img-left">
-                                <label for="form-img-upload">Thumbnail </label>
+                                <label for="form-img-upload" style="display: block;">Thumbnail </label>
                                 <input id="form-img-upload" onchange="chooseFile(this)" name="upload" type="file"
                                     accept=".png, .jpg, .jpeg" required="">
                                 <img id="form-img-left" src="" alt="">
@@ -90,8 +90,9 @@
                             <div class="mb-1">
                                 <label for="related-images" class="form-label">Ảnh liên quan:</label>
                                 <input type="file" class="form-control" id="related-images" name="related_images[]" accept="image/*" multiple>
-                                <small id="image-help" class="form-text text-muted">Tối đa 3 ảnh.</small>
+                                <small id="image-help" class="form-text text-muted">thêm 3 ảnh.</small>
                             </div>
+                            <div id="related-images-preview" class="mt-2"></div>
 
                         </div>
                     </div>
@@ -100,13 +101,13 @@
                               <div class="mb-1">
                                 <label for="product-name" class="form-label ">Tên Sản Phẩm</label>
                                 <input type="text" class="form-control input-size-addproduct color-input" id="product-name"
-                                    placeholder="Nhập tên sản phẩm" value="" required>
+                                 name="pname"   placeholder="Nhập tên sản phẩm" value="" required>
                             </div>
                              <!-- Mã sản phẩm-->
                              <div class="mb-1">
                                 <label for="description-product" class="form-label ">Mã Sản Phẩm</label>
-                                <input type="text" class="form-control input-size-addproduct color-input" id="sizeproduct" 
-                                    placeholder="Nhập Mã Sản Phẩm" value="" required>
+                                <input type="text" class="form-control input-size-addproduct color-input" id="sizeproduct"
+                                  name="pcode"  placeholder="Nhập Mã Sản Phẩm" value="" required>
                             </div>
     
                             
@@ -114,46 +115,46 @@
                             <div class="mb-1">
                                 <label for="material" class="form-label ">Mô Tả Sản Phẩm</label>
                                 <textarea type="text" class="form-control input-size-addproduct color-input" id="sizeproduct" style="height: 200px;"
-                                    placeholder="Nhập Mô Tả Sản Phẩm" required></textarea>
+                                          name="pdescription"   placeholder="Nhập Mô Tả Sản Phẩm" required></textarea>
                             </div>
     
                             <!-- Chất liệu -->
                             <div class="mb-1">
                                 <label for="material-product" class="form-label ">Chất Liệu</label>
                                 <input type="text" class="form-control input-size-addproduct color-input" id="material"
-                                    placeholder="Nhập chất liệu sản phẩm" required>
+                                       name="pmaterial"  placeholder="Nhập chất liệu sản phẩm" required>
                             </div>
                             <!-- Chất liệu -->
                             <div class="mb-1">
                                 <label for="size-product" class="form-label ">Kích Thước</label>
                                 <input type="text" class="form-control input-size-addproduct color-input" id="sizeproduct"
-                                    placeholder="Nhập kích thước sản phẩm" required>
+                                       name="psize" placeholder="Nhập kích thước sản phẩm" required>
                             </div>
     
                             <!-- Xuất xứ -->
                             <div class="mb-1">
                                 <label for="origin" class="form-label">Xuất Xứ</label>
                                 <input type="text" class="form-control input-size-addproduct color-input" id="origin"
-                                    placeholder="Nhập xuất xứ sản phẩm" required>
+                                       name="porigin"  placeholder="Nhập xuất xứ sản phẩm" required>
                             </div>
     
                             <!-- Số lượng -->
                             <div class="mb-1">
                                 <label for="quantity" class="form-label">Số Lượng Trong Kho</label>
                                 <input type="text" class="form-control input-size-addproduct color-input" id="quantity"
-                                    placeholder="Nhập số lượng sản phẩm" required>
+                                       name="pquanlity"  placeholder="Nhập số lượng sản phẩm" required>
                             </div>
     
                             <!-- Giá -->
                             <div class="mb-1">
                                 <label for="product-price" class="form-label">Giá</label>
                                 <input type="text" class="form-control input-size-addproduct color-input" id="product-price"
-                                    placeholder="Nhập giá sản phẩm" required>
+                                       name="pprice"   placeholder="Nhập giá sản phẩm" required>
                             </div>
                               <!-- ngày tạo -->
                               <div class="mb-1 new-date-input">
                                 <label for="createDate" class="form-label">Ngày Tạo</label>
-                                <input type="date" class="form-control input-size-addproduct" id="createDate" placeholder="Chọn ngày tạo">
+                                <input type="date" class="form-control input-size-addproduct" name="pcreatedate" id="createDate" placeholder="Chọn ngày tạo">
                             </div>
                         
                         <button type="submit" class="btn btn-primary btn-light " style="color: white;" id="btn-addproduct">Thêm Sản Phẩm</button>
@@ -190,26 +191,78 @@
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
     <script src="assets/js/scriptAdmin.js"></script>
     <script>
-         // Hiển thị trường nhập danh mục mới nếu người dùng chọn "Khác"
-         document.getElementById('category').addEventListener('change', function() {
-            var selectedCategory = this.value;
-            var newCategoryInput = document.querySelector('.new-category-input');
-            var newSubCategoryInput = document.querySelector('.new-subcategory-input');
-            var subCategorySelect = document.getElementById('subCategory');
-            
-            if (selectedCategory === 'other') {
-                // Hiển thị trường nhập danh mục mới
-                newCategoryInput.style.display = 'block';
-                // Ẩn danh mục con mặc định
-                subCategorySelect.style.display = 'none';
-                newSubCategoryInput.style.display = 'block';  // Hiển thị nhập danh mục con mới
-            } else {
-                // Ẩn trường nhập danh mục mới
-                newCategoryInput.style.display = 'none';
-                newSubCategoryInput.style.display = 'none';
-                subCategorySelect.style.display = 'block';  // Hiển thị các lựa chọn danh mục con mặc định
+        // Hiển thị ảnh thumbnail khi chọn file
+        function chooseFile(input) {
+            const file = input.files[0];
+            const imgPreview = document.getElementById('form-img-left');
+            const label = document.getElementById('thumbnail-label');
+
+            if (file) {
+                const reader = new FileReader();
+
+                reader.onload = function(e) {
+                    imgPreview.src = e.target.result;
+                    imgPreview.style.display = 'block';
+                    label.style.display = 'none';// Hiển thị ảnh sau khi chọn
+                };
+
+                reader.readAsDataURL(file);
+            }
+        }
+
+        // Hiển thị ảnh liên quan khi chọn file
+        // Hiển thị ảnh liên quan khi chọn file
+        document.getElementById('related-images').addEventListener('change', function(event) {
+            const files = event.target.files;
+            const fileListContainer = document.getElementById('related-images-preview');
+
+            // Xóa ảnh cũ trước khi hiển thị ảnh mới
+            fileListContainer.innerHTML = '';
+
+            // Kiểm tra xem số lượng ảnh có vượt quá 3 hay không
+            // Hiển thị ảnh liên quan
+            for (let i = 0; i < files.length; i++) {
+                const file = files[i];
+                const reader = new FileReader();
+
+                reader.onload = function(e) {
+                    const imgElement = document.createElement('img');
+                    imgElement.src = e.target.result;
+                    imgElement.style.width = '100px'; // Đặt kích thước hiển thị ảnh
+                    imgElement.style.margin = '5px'; // Thêm khoảng cách giữa các ảnh
+                    imgElement.style.border = '1px solid #ddd'; // Thêm đường viền cho ảnh
+                    imgElement.style.position = 'relative'; // Để có thể định vị dấu "X"
+
+                    // Tạo dấu "X" để xóa ảnh
+                    const deleteBtn = document.createElement('span');
+                    deleteBtn.textContent = 'X';
+                    deleteBtn.style.position = 'absolute';
+                    deleteBtn.style.top = '0';
+                    deleteBtn.style.right = '0';
+                    deleteBtn.style.color = 'red';
+                    deleteBtn.style.cursor = 'pointer';
+                    deleteBtn.style.fontSize = '18px';
+                    deleteBtn.style.backgroundColor = 'white';
+                    deleteBtn.style.borderRadius = '50%';
+
+                    // Thêm sự kiện xóa ảnh khi bấm vào dấu "X"
+                    deleteBtn.addEventListener('click', function() {
+                        fileListContainer.removeChild(imgElement);
+                        fileListContainer.removeChild(deleteBtn); // Xóa dấu "X" khi xóa ảnh
+                    });
+
+                    // Thêm dấu "X" vào ảnh
+                    imgElement.appendChild(deleteBtn);
+
+                    // Thêm ảnh vào container
+                    fileListContainer.appendChild(imgElement);
+                };
+
+                reader.readAsDataURL(file);
             }
         });
+
+
     </script>
 </body>
 

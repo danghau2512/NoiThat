@@ -131,6 +131,9 @@
               </tr>
             </thead>
           <% List<ProductAdminCateDTO> listProductPage = (List<ProductAdminCateDTO>) request.getAttribute("listProductsPage");
+          if(listProductPage==null){
+            return;
+          }
             System.out.println(listProductPage);
           ProductAdminCateDTO pro= null;
           for (int i = 0; i< listProductPage.size(); i++){
