@@ -22,40 +22,96 @@ public class ProductDao implements DaoInterface<Product> {
             ).mapToBean(Product.class).list();
         });
     }
+    public List<Product> sort(String keyword, int idFilter, int numberProducts){
+        String orderBy = filterProd(idFilter);
+        return jdbi.withHandle(ha ->{
+            return ha.createQuery(
+                            "SELECT  productID,  name,  price,  discountDefault,  description, subCategoryID, quanlityStock,  quanlitySell,  thumbnail,  createAt\n" +
+                                    "FROM products\n" +
+                                    "WHERE NAME LIKE ? \n" +
+//                                    "order by productID, " +
+                                    " ? Limit ?"
+
+                    ).bind(0, "%"+ keyword +"%")
+                    .bind(1,orderBy ).bind(2, numberProducts)
+
+                    .mapToBean(Product.class).list();
+        });
+
+    }
+    public List<Product> listTopComboProd (){
+        return jdbi.withHandle(ha -> {
+            return ha.createQuery("SELECT  productID,  name,  price,  discountDefault,  description, subCategoryID, quanlityStock,  quanlitySell,  thumbnail,  createAt\n" +
+                    "FROM products\n" +
+                    "where name like '%Combo%' "+
+                    "LIMIT 10"
+            ).mapToBean(Product.class).list();
+        });
+    }
+    public List<String> searchRecom (String keyword){
+        return jdbi.withHandle(ha -> {
+            return ha.createQuery("\n" +
+                    "SELECT NAME\n" +
+                    "FROM products\n" +
+                    "WHERE NAME LIKE ?\n" +
+                    "LIMIT 5"
+            ).bind(0, keyword+"%").mapTo(String.class).list();
+        });
+    }
 
 
 
-    public String filterProduct(int id){
+    public String filterProd(int id){
         switch (id){
             case 10:
                 return "";
                 case 11:
-                    return " order by  price desc ";
+                    return "   price desc ";
                     case 12:
-                        return " order by  price asc ";
+                        return "  price asc ";
                         case 13:
-                            return " order by quanlitySell desc ";
+                            return " quanlitySell desc ";
                            case 14:
-                               return " order by  discountDefault desc ";
+                               return "  discountDefault desc ";
                          default:
                              return ""     ;
 
         }
 
     }
+    public String filterProduct(int id){
+        switch (id){
+            case 10:
+                return "";
+            case 11:
+                return "  , price desc ";
+            case 12:
+                return " , price asc ";
+            case 13:
+                return " , quanlitySell desc ";
+            case 14:
+                return " , discountDefault desc ";
+            default:
+                return ""     ;
+
+        }
+
+    }
 
     public List<Product> searchP(String keyword, int idFilter, int pageIndex){
-        String orderBy = filterProduct(idFilter);
+
+        String orderBy = filterProd(idFilter);
         return jdbi.withHandle(ha ->{
             return ha.createQuery(
                             "SELECT productID,  name,  price,  discountDefault,  description, subCategoryID, quanlityStock,  quanlitySell,  thumbnail,  createAt\n" +
                                     "FROM products\n" +
                                     "WHERE NAME LIKE ? \n" +
+                                    "order by  " +
                                     " ? " +
-                                    "LIMIT 20 OFFSET ?\n"
+                                    "LIMIT 20 OFFSET ? \n"
                     ).bind(0, "%"+ keyword +"%")
                     .bind(1,orderBy )
-                    .bind(2, pageIndex)
+                    .bind(2, pageIndex*20)
                     .mapToBean(Product.class).list();
         });
     }
@@ -124,6 +180,8 @@ public class ProductDao implements DaoInterface<Product> {
 
 
 
+
+
     @Override
     public int insert(Product product) {
         return 0;
@@ -150,12 +208,70 @@ public class ProductDao implements DaoInterface<Product> {
         });
     }
 
+    public List<Product> featuredFlashSales( int idFilter, int pageIndex ){
+        String orderBy = filterProd(idFilter);
+
+        return jdbi.withHandle(ha ->{
+            return ha.createQuery(
+                            "SELECT productID,  name,  price,  discountDefault,  description, subCategoryID, quanlityStock,  quanlitySell,  thumbnail,  createAt\n" +
+                                    "FROM products\n" +
+
+                                    "order by  ? , discountDefault desc " +
+
+                                    "LIMIT 20 OFFSET ? \n"
+                    )
+                    .bind(0,orderBy )
+                    .bind(1, pageIndex*20)
+                    .mapToBean(Product.class).list();
+        });
+
+    }
+    public List<Product> featuredTopSells( int idFilter, int pageIndex ){
+        String orderBy = filterProd(idFilter);
+
+        return jdbi.withHandle(ha ->{
+            return ha.createQuery(
+                            "SELECT productID,  name,  price,  discountDefault,  description, subCategoryID, quanlityStock,  quanlitySell,  thumbnail,  createAt\n" +
+                                    "FROM products\n" +
+
+                                    "order by  ? , quanlitySell desc " +
+
+                                    "LIMIT 20 OFFSET ? \n"
+                    )
+                    .bind(0,orderBy )
+                    .bind(1, pageIndex*20)
+                    .mapToBean(Product.class).list();
+        });
+
+    }
+    public List<Product> featuredFullCombo( int idFilter, int pageIndex ){
+        String orderBy = filterProd(idFilter);
+
+        return jdbi.withHandle(ha ->{
+            return ha.createQuery(
+                            "SELECT productID,  name,  price,  discountDefault,  description, subCategoryID, quanlityStock,  quanlitySell,  thumbnail,  createAt\n" +
+                                    "FROM products\n" +
+                                    "where name like ' %Combo%'"+
+                                    "order by  ?  " +
+
+                                    "LIMIT 20 OFFSET ? \n"
+                    )
+                    .bind(0,orderBy )
+                    .bind(1, pageIndex*20)
+                    .mapToBean(Product.class).list();
+        });
+
+    }
+
     public static void main(String[] args) {
         ProductDao dao = new ProductDao();
-        List<Product> products = dao.searchP("tu", 10, 0);
+        List<Product> products = dao.featuredFullCombo(10, 0);
+        System.out.println(products.size());
         for (Product product : products) {
             System.out.println(product);
         }
+
+
     }
 
 }

@@ -1,5 +1,8 @@
 package com.baya.baya_project.Controller;
 
+import com.google.gson.GsonBuilder;
+
+
 import com.baya.baya_project.Dao.ProductDao;
 import com.baya.baya_project.Model.Product;
 import com.google.gson.Gson;
@@ -8,9 +11,13 @@ import jakarta.servlet.*;
 import jakarta.servlet.http.*;
 import jakarta.servlet.annotation.*;
 import org.json.JSONObject;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 
 import java.io.IOException;
 import java.io.PrintWriter;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.List;
 
 @WebServlet(name = "SearchController", value = "/search")
@@ -21,14 +28,14 @@ public class SearchController extends HttpServlet {
 
         String keyword = request.getParameter("keySearch");
         int idFilter = Integer.parseInt(request.getParameter("f"));
-       System.out.println(keyword);
-        System.out.println(idFilter);
+
 
 
         int page = Integer.parseInt(request.getParameter("pi"));
-        System.out.println(page);
+        System.out.println("so page nhan dc"+page);
         if(page ==0){
-            List<Product> list = productDao.searchP("tu", 10, 0);
+
+            List<Product> list = productDao.searchP(keyword, 10, 0);
 
             request.setAttribute("keySearch", keyword);
             request.setAttribute("list", list);
@@ -40,16 +47,21 @@ public class SearchController extends HttpServlet {
         else{
 
 
+            System.out.println(page);
+            List<Product> list = productDao.searchP(keyword, 10, page);
 
-            List<Product> list = productDao.searchP("tu", 10, page);
-            Gson gson = new Gson();
-            String json = gson.toJson(list);
+            System.out.println(list.toString());
+            JSONObject jsonObject = new JSONObject();
+            jsonObject.put("list",list.toArray());
 
             response.setContentType("application/json");
             response.setCharacterEncoding("UTF-8");
-            PrintWriter out = response.getWriter();
-            out.print(json);  // Gửi JSON ra ngoài
-            out.flush();
+            response.getWriter().write(jsonObject.toString());
+            System.out.println(jsonObject.toString());
+
+
+
+
 
         }
 
