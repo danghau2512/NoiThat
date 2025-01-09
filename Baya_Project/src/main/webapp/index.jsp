@@ -351,7 +351,7 @@
         </div>
 
         <div class="view-more">
-          <a href="news.html">Xem thêm bài tin <i class="fa-solid fa-chevron-right"></i></a>
+          <a href="/news">Xem thêm bài tin <i class="fa-solid fa-chevron-right"></i></a>
         </div>
       </div>
 
