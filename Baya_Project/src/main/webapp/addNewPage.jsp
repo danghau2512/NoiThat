@@ -97,17 +97,17 @@ https://cdn.jsdelivr.net/npm/marked@15.0.6/lib/marked.umd.min.js
 
                         <div class="mb-1">
                             <label  class="form-label">Tiêu Đề bài viết</label>
-                            <input type="text" autocomplete="off" class="form-control color-input size_textarea" id="title" name="title"
+                            <input type="text"  class="form-control color-input size_textarea" autocomplete="off"  id="title" name="title"
                                 placeholder="Nhập tên tiêu đề" >
                         </div>
                         <div class="mb-1">
                             <label  class="form-label">Hình ảnh bài viết</label>
-                            <input type="text" autocomplete="off" class="form-control color-input size_textarea"
+                            <input autocomplete="off"  type="text" class="form-control color-input size_textarea"
                                    placeholder="Nhập tên tiêu đề"  name="thumbnail" id="thumbnail">
                         </div>
                         <div class="mb-1">
                             <label  class="form-label">Lựa chọn loại bài viết</label>
-                            <select class="form-select" autocomplete="off" aria-label="Default select example" name="newsTypeID" id="newsTypeID" >
+                            <select class="form-select"  aria-label="Default select example" name="newsTypeID" id="newsTypeID" >
                                 <option value="0" >Vui lòng chọn</option>
                                 <c:forEach items="${listType}" var="type">
 
@@ -225,7 +225,7 @@ https://cdn.jsdelivr.net/npm/marked@15.0.6/lib/marked.umd.min.js
 
         var  title = document.getElementById('title').value
         var thumbnail = document.getElementById('thumbnail').value
-        var content = document.getElementById('markdown-editor').value
+        var content = document.getElementById('ckeditor').value
 
         var typeId = document.getElementById('newsTypeID').value
         console.log(content)
@@ -241,7 +241,7 @@ https://cdn.jsdelivr.net/npm/marked@15.0.6/lib/marked.umd.min.js
         }
         else{
 
-            document.getElementById('content').value = content
+            // document.getElementById('content').value = content
 
             console.log( "value cua name content: " +document.getElementById('content').value)
             return true

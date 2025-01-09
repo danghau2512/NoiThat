@@ -13,6 +13,7 @@ import java.io.IOException;
 public class VoucherController extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+
         String code = request.getParameter("code");
         VoucherService voucherService = new VoucherService();
         HttpSession session = request.getSession(true);

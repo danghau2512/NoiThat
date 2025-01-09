@@ -8,7 +8,7 @@ import jakarta.servlet.annotation.*;
 
 import java.io.IOException;
 
-@WebServlet(name = "LoginFacebookHandle", value = "/loginFacebookHandler")
+@WebServlet(name = "LoginFacebookHandler", value = "/loginFacebookHandler")
 public class LoginFacebookHandler extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
