@@ -18,6 +18,8 @@ public class SignUp extends HttpServlet {
         String email = request.getParameter("email");
         String password = request.getParameter("password");
         int phoneNumber = Integer.parseInt(request.getParameter("phoneNumber"));
+
+
         User user = new User();
         user.setFullName(fullName);
         user.setEmail(email);

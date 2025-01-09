@@ -44,7 +44,7 @@
                 <li><a href="">Thông tin giao hàng </a></li>
             </ul>
         </div>
-        <div class=" ">
+        <div class="">
 
 
             <div class="row bg-while">
@@ -462,12 +462,14 @@
     function checkErrorAddress(){
         var address = document.getElementById("address");
         var err = document.getElementById("error_address");
-        if(address.value== ""){
-            err.innerHTML = `<p style="color:red;margin-top :0.5rem">  Vui lòng nhập địa chỉ </p>`;
+        var province = document.getElementById("province").value;
+        var district = document.getElementById("district").value;
+        var ward = document.getElementById("ward").value;
+
+        if(address.value== "" || province == '' || district == '' || ward == '' ){
+            err.innerHTML = `<p style="color:red;margin-top :0.5rem">  Vui lòng nhập đầy đủ địa chỉ </p>`;
             return false;
         }
-        alert('no emty')
-
         err.innerHTML = "";
         return true;
     }
@@ -599,11 +601,7 @@
                 return response.json();
             })
             .then(data => {
-
-
-
                 updateFeeInCart(data.data.total);
-
             })
             .catch(error => {
                 console.error('Error fetching shipping fee:', error);
@@ -641,6 +639,7 @@
     loadProvinces();
 
     function updateFeeInCart(fee){
+
 
         fetch('/Baya_Project/update-fee', {
             method: 'POST',
