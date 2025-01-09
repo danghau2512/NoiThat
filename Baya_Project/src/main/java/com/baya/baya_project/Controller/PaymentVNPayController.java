@@ -11,6 +11,7 @@ import javax.crypto.spec.SecretKeySpec;
 
 import java.io.*;
 
+import com.baya.baya_project.Model.Cart;
 import com.baya.baya_project.Model.ConfigVNPay;
 import com.google.gson.Gson;
 import com.google.gson.JsonObject;
@@ -28,14 +29,8 @@ public class PaymentVNPayController extends HttpServlet {
         message = "Hello World!";
     }
 
-    public void doGet(HttpServletRequest request, HttpServletResponse response) throws IOException {
-        response.setContentType("text/html");
-
-        // Hello
-        PrintWriter out = response.getWriter();
-        out.println("<html><body>");
-        out.println("<h1>" + message + "</h1>");
-        out.println("</body></html>");
+    public void doGet(HttpServletRequest request, HttpServletResponse response) throws IOException, ServletException {
+         doPost(request,response);
     }
 
     @Override
@@ -44,7 +39,8 @@ public class PaymentVNPayController extends HttpServlet {
         String vnp_Version = "2.1.0";
         String vnp_Command = "pay";
         String orderType = "other";
-        long amount = Integer.parseInt(req.getParameter("amount"))*100;
+        Cart cart = (Cart) req.getSession(true).getAttribute("cart");
+        long amount = cart.totalPriceCart()*100;
         String bankCode = req.getParameter("bankCode");
 
         String vnp_TxnRef = ConfigVNPay.getRandomNumber(8);

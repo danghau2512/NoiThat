@@ -40,14 +40,17 @@ public class MethodPaymentController extends HttpServlet {
 
         System.out.println(name + " " + email + " " + phone + " " + address + " " + note);
 
+        System.out.println(method);
 
+        if ("cod".equalsIgnoreCase(method)) {
             OrderService service = new OrderService();
-         Order order =service.insertOrder((User) session.getAttribute("user"), (Cart)session.getAttribute("cart"),name,email,phone,address,note,method);
-         if(order!=null){
-             response.sendRedirect("inforOrder.jsp");
-             MailService mailService = new MailService();
-             mailService.sendMailTo(email,"Thông tin đơn hàng",order);
-         }
+            Order order =service.insertOrder((User) session.getAttribute("user"), (Cart)session.getAttribute("cart"),name,email,phone,address,note,method);
+            response.sendRedirect("inforOrder.jsp");
+//            MailService mailService = new MailService();
+//            mailService.sendMailTo(email, "Thông tin đơn hàng", order);
+        } else  {
+            response.sendRedirect(request.getContextPath() + "/payment-vnpay");
+        }
 
 
     }
