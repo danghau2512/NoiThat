@@ -477,7 +477,6 @@
 
     function goToMethodPayment() {
         if (checkErrorEmail() && checkErrorPhone() && checkErrorAddress()) {
-            console.log("start")
             document.getElementById("form-infor").submit();
         }
     }

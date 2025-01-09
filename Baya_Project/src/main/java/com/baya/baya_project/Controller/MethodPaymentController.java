@@ -31,8 +31,6 @@ public class MethodPaymentController extends HttpServlet {
         SimpleDateFormat dateFormat = new SimpleDateFormat("dd/MM/yyyy HH:mm:ss");
 
         session.setAttribute("date", dateFormat.format(date));
-
-
         String name = session.getAttribute("name").toString();
         String email = session.getAttribute("email").toString();
         String phone = session.getAttribute("phone").toString();
@@ -43,7 +41,7 @@ public class MethodPaymentController extends HttpServlet {
         System.out.println(name + " " + email + " " + phone + " " + address + " " + note);
 
 
-        OrderService service = new OrderService();
+            OrderService service = new OrderService();
          Order order =service.insertOrder((User) session.getAttribute("user"), (Cart)session.getAttribute("cart"),name,email,phone,address,note,method);
          if(order!=null){
              response.sendRedirect("inforOrder.jsp");
