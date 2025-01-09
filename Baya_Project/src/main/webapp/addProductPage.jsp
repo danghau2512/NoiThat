@@ -54,7 +54,7 @@
                            <!-- Chọn Danh Mục Chính -->
                         <div class="mb-1">
                             <label for="category" class="form-label">Danh Mục Chính</label>
-                            <select class="form-select" id="category">
+                            <select class="form-select" id="category" name="catefather">
                                 <option value=""></option>
                                 <option value="1">Ghế</option>
                                 <option value="2">Bàn</option>
@@ -63,16 +63,16 @@
                             </select>
                         </div>
 
-                        <!-- Nhập Danh Mục Mới (Hiển thị khi chọn 'Khác') -->
-                        <div class="mb-1 new-category-input">
-                            <label for="newCategory" class="form-label color-input">Nhập Danh Mục Mới</label>
-                            <input type="text" class="form-control" id="newCategory" placeholder="Nhập danh mục mới">
-                        </div>
+<%--                        <!-- Nhập Danh Mục Mới (Hiển thị khi chọn 'Khác') -->--%>
+<%--                        <div class="mb-1 new-category-input">--%>
+<%--                            <label for="newCategory" class="form-label color-input">Nhập Danh Mục Mới</label>--%>
+<%--                            <input type="text" class="form-control" id="newCategory" placeholder="Nhập danh mục mới">--%>
+<%--                        </div>--%>
 
                         <!-- Chọn Danh Mục Con -->
                         <div class="mt-3 mb-1">
                             <label for="subCategory" class="form-label">Danh Mục Con</label>
-                            <select class="form-select" id="subCategory">
+                            <select class="form-select" id="subCategory" name="catebaby" >
                                 <option value=""></option>
                                 <option value="A">Ghế A</option>
                                 <option value="B">Ghế B</option>
@@ -81,10 +81,10 @@
                         </div>
 
                         <!-- Nhập Danh Mục Con Mới (Hiển thị khi chọn 'Khác') -->
-                        <div class="mb-1 new-subcategory-input">
-                            <label for="newSubCategory" class="form-label c">Nhập Danh Mục Con Mới</label>
-                            <input type="text" class="form-control color-input" id="newSubCategory" placeholder="Nhập danh mục con mới">
-                        </div>
+<%--                        <div class="mb-1 new-subcategory-input">--%>
+<%--                            <label for="newSubCategory" class="form-label c">Nhập Danh Mục Con Mới</label>--%>
+<%--                            <input type="text" class="form-control color-input" id="newSubCategory" placeholder="Nhập danh mục con mới">--%>
+<%--                        </div>--%>
 
                             <!-- Ảnh liên quan -->
                             <div class="mb-1">
