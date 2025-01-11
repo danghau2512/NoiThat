@@ -17,6 +17,52 @@ ProductAdminDao productAdminDao;
 public ProductAdminService(){
     productAdminDao = new ProductAdminDao();
 }
+
+    public static ProductListImg getProductById(String productID) {
+        return jdbi.withHandle(handle -> {
+            try {
+                // Truy vấn sản phẩm từ bảng products
+                String sqlProduct = "SELECT productID, name, price, discountDefault, description, subCategoryID, quanlityStock, quanlitySell, thumbnail, createAt " +
+                        "FROM products WHERE productID = :productID";
+                ProductListImg product = handle.createQuery(sqlProduct)
+                        .bind("productID", productID)
+                        .mapTo(ProductListImg.class)  // Chuyển kết quả thành đối tượng ProductListImg
+                        .findOnly();  // Lấy một kết quả duy nhất
+
+                if (product == null) {
+                    throw new RuntimeException("lỗi: " + productID);
+                }
+
+                // Truy vấn chi tiết sản phẩm từ bảng specifications
+                String sqlDetails = "SELECT specificationID, dimensions, material, original, standard, productID " +
+                        "FROM specifications WHERE productID = :productID";
+                Specification specification = handle.createQuery(sqlDetails)
+                        .bind("productID", productID)
+                        .mapTo(Specification.class)  // Chuyển kết quả thành đối tượng Specification
+                        .findOnly();
+
+                // Set chi tiết vào sản phẩm
+                product.setSpecification(specification);
+
+                // Truy vấn danh sách hình ảnh từ bảng subImages
+                String sqlImages = "SELECT  subImagesID, image, createdDate, productID " +
+                        "FROM subImages WHERE productID = :productID";
+                List<SubImage> images = handle.createQuery(sqlImages)
+                        .bind("productID", productID)
+                        .mapTo(SubImage.class)  // Chuyển kết quả thành đối tượng SubImage
+                        .list();
+
+                // Set danh sách hình ảnh vào sản phẩm
+                product.setSubImageList(images);
+
+                return product;
+
+            } catch (Exception e) {
+                throw new RuntimeException("Failed to get product with productID: " + productID, e);
+            }
+        });
+    }
+
     public List<ProductAdminCateDTO> selectTableListProducts() {
         return jdbi.withHandle(handle ->
                 handle.createQuery("SELECT " +
@@ -199,8 +245,10 @@ public static List<Category> getListCategory() {
 //
 //       List<SubCategory> s = productAdminService.getListSubCategory();
 //       s.forEach(subCategory -> System.out.println(subCategory));
-        List<Category> c = productAdminService.getListCategory();
-        c.forEach(Category -> System.out.println(Category));
+//        List<Category> c = productAdminService.getListCategory();
+//        c.forEach(Category -> System.out.println(Category));
+        ProductListImg pli =  getProductById("MFWRHB301V2.BSMH");
+        System.out.println(pli);
 
 //        products.forEach(product -> System.out.println(product));
 //

@@ -155,7 +155,7 @@
                 <td><%=pro.getProduct().getQuanlityStock()%></td>
                 <td>
                   <!-- <button class="btn btn-info btn-sm"><i class="fa-solid fa-circle-info"></i></button> -->
-                  <a href="editProductPage.jsp"><button class="btn btn-warning btn-sm"><i
+                  <a href="EditProduct?id=<%=pro.getProduct().getProductID()%>"><button class="btn btn-warning btn-sm"><i
                         class="fa-solid fa-pen-to-square"></i></button></a>
                   <button class="btn btn-danger btn-sm btn-delete"><i class="fa-solid fa-trash"></i></button>
                 </td>
