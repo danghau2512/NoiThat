@@ -21,21 +21,37 @@ public class ProductListImg {
     private LocalDateTime createAt;
     private List<SubImage> subImageList;
 
-    public ProductListImg(String productID, String name, int price, int discountDefault, String description, String subCategoryID, int quanlityStock, int quanlitySell, String thumbnail, double rating, LocalDateTime createAt, List<SubImage> subImageList) {
+    private Specification specification;
+
+
+    public ProductListImg(String productID, String name, int price, String description, String subCategoryID, int quanlityStock, int quanlitySell, String thumbnail, LocalDateTime createAt,  List<SubImage> subImageList, Specification specification) {
         this.productID = productID;
         this.name = name;
         this.price = price;
-        this.discountDefault = discountDefault;
+        this.discountDefault = 0;
         this.description = description;
         this.subCategoryID = subCategoryID;
         this.quanlityStock = quanlityStock;
         this.quanlitySell = quanlitySell;
         this.thumbnail = thumbnail;
-        this.rating = rating;
+        this.rating = 5;
         this.createAt = createAt;
         this.subImageList = subImageList;
+        this.specification = specification;
     }
-
+//    public ProductListImg(String productID, String name, int price, int discountDefault, String description, String subCategoryID, int quanlityStock, int quanlitySell, String thumbnail, double rating, LocalDateTime createAt,List<SubImage> subImageList) {
+//        this.productID = productID;
+//        this.name = name;
+//        this.price = price;
+//        this.discountDefault = discountDefault;
+//        this.description = description;
+//        this.subCategoryID = subCategoryID;
+//        this.quanlityStock = quanlityStock;
+//        this.quanlitySell = quanlitySell;
+//        this.thumbnail = thumbnail;
+//        this.rating = rating;
+//        this.createAt = createAt;
+//    }
     public ProductListImg() {
 
     }
@@ -151,6 +167,10 @@ public class ProductListImg {
     }
 
 
+    public void setSpecification(Specification specification) {
+        this.specification = specification;
+    }
+
     @Override
     public String toString() {
         return "Product{" +
@@ -165,5 +185,9 @@ public class ProductListImg {
                 ", thumbnail='" + thumbnail + '\'' +
                 ", createAt=" + createAt +
                 '}';
+    }
+
+    public Specification getSpecification() {
+        return specification;
     }
 }
