@@ -96,6 +96,18 @@
 <%--                                <input type="file" class="form-control" id="related-images" name="related_images[]" accept="image/*" multiple>--%>
 <%--                                <small id="image-help" class="form-text text-muted">thêm 3 ảnh.</small>--%>
 <%--                            </div>--%>
+                            <div class="wrap">
+                                <div class="dandev-reviews">
+                                    <div class="form__input form_upload">
+                                        <label class="dandev_insert_attach">Thêm hình ảnh liên quan</label>
+                                    </div>
+                                    <div class="list_attach">
+                                        <ul class="dandev_attach_view">
+                                        </ul>
+                                        <span class="dandev_insert_attach"><i class="dandev-plus">+</i></span>
+                                    </div>
+                                </div>
+                            </div>
                             <div id="related-images-preview" class="mt-2"></div>
                             <% String error = (String) request.getAttribute("Error");%>
                             <span id="insertTextHere" style="color: red; font-style: italic"><%= error != null ? error:""%></span>

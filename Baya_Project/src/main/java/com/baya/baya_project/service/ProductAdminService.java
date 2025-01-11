@@ -33,8 +33,8 @@ public ProductAdminService(){
                         "c.name AS categoryName " +
                         "FROM products p " +
                         "JOIN subcategory sc ON p.subCategoryID = sc.subcategoryID " +
-                        "JOIN category c ON sc.categoryID = c.categoryID "+
-                        "LIMIT 20;"
+                        "JOIN category c ON sc.categoryID = c.categoryID "
+
                 ).map((rs, ctx) -> {
                     // Tạo đối tượng Category
                     Category category = new Category();

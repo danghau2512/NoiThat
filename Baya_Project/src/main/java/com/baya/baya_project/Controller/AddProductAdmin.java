@@ -9,6 +9,7 @@ import jakarta.servlet.annotation.MultipartConfig;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.*;
 
+import java.io.File;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -56,12 +57,15 @@ public class AddProductAdmin extends HttpServlet {
            int douPrice  = Integer.parseInt(price);
            int quanlityInt  = Integer.parseInt(quanlity);
 
+
             //đường dẫn lưu trư thư mục hình ảnh
             String realPa = request.getServletContext().getRealPath("assets/images/product/" + id);
             System.out.println("Đường dẫn lưu ảnh1: " + realPa);
             List<SubImage> subImageList = new ArrayList<>();
+            String img = null;
             int i=1;
-            // đổi khóa chính thành varchar
+
+            //
             for (Part part:request.getParts()) {
                 if(part.getName().equalsIgnoreCase("upload")){
                     String filename = Path.of(part.getSubmittedFileName()).getFileName().toString();
@@ -70,17 +74,30 @@ public class AddProductAdmin extends HttpServlet {
                     }
                     String newImg = realPa + "/" + filename;
                     part.write(newImg);
-                    String idImg = "ASP"+id.substring(1)+"-"+(i);
-                    String img = "assets/images/product/" + id+"/" + filename;
-                    subImageList.add(new SubImage(idImg,img,null,id));
+                    String idImg = id;
+                    img = "assets/images/product/" + id+"/" + filename;
+                    subImageList.add(new SubImage(null,img,createAt,id));
                     i++;
+
+                    //check
+                    // Đường dẫn đầy đủ của ảnh
+                    // Kiểm tra xem ảnh đã được lưu chưa
+                    File imgFile = new File(newImg);
+                    if (imgFile.exists()) {
+                        System.out.println("Ảnh đã được lưu thành công: " + newImg);
+                    } else {
+                        System.out.println("Lỗi: Ảnh không tồn tại tại: " + newImg);
+                    }
+
                 }
                 }
+
+            String imageStatus = (img == null || img.isEmpty()) ? "Khong có ảnh" : img;
             ProductListImg productListImg = new ProductListImg(
                     id,name,douPrice,description,
                     subCategory,
                     quanlityInt,
-                    0,"Khong có ảnh",
+                    0,imageStatus,
                     createAt,subImageList,
                     new Specification(id,size,material,origin,"quốc tế"));
             ProductAdminService.addProduct(productListImg);
