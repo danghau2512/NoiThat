@@ -44,7 +44,7 @@ public class Cart {
     }
 
     public int totalPriceCartAddFee() {
-        return totalPriceCartItemInCart() + fee;
+        return totalPriceCartItemInCart() + getFee();
     }
 
     public int totalDiscountCart() {
@@ -82,7 +82,7 @@ public class Cart {
     public void setDiscount(Voucher voucher) {
         int rs = 0;
         if (voucher.getTypeID() == 1) {
-            rs = totalPriceCartItemInCart() - (totalPriceCartItemInCart() * voucher.getVoucherPercent() / 100);
+            rs =(totalPriceCartItemInCart() * voucher.getVoucherPercent() / 100);
             setDiscount(Math.min(rs, voucher.getMaximumValue()));
         } else {
             setDiscount(voucher.getVoucherCash());
@@ -90,10 +90,12 @@ public class Cart {
     }
 
     public int getFee() {
-        if (fee == 0) {
-            fee = new Random().nextInt(20000) + 15000;
-        }
+
         return fee;
+    }
+
+    public void setFee(int fee) {
+        this.fee = fee;
     }
 }
 
