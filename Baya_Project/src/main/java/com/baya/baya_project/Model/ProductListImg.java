@@ -24,7 +24,7 @@ public class ProductListImg {
     private Specification specification;
 
 
-    public ProductListImg(String productID, String name, int price, String description, String subCategoryID, int quanlityStock, int quanlitySell,  List<SubImage> subImageList, Specification specification) {
+    public ProductListImg(String productID, String name, int price, String description, String subCategoryID, int quanlityStock, int quanlitySell, String thumbnail, LocalDateTime createAt,  List<SubImage> subImageList, Specification specification) {
         this.productID = productID;
         this.name = name;
         this.price = price;
@@ -33,9 +33,9 @@ public class ProductListImg {
         this.subCategoryID = subCategoryID;
         this.quanlityStock = quanlityStock;
         this.quanlitySell = quanlitySell;
-        this.thumbnail = null;
+        this.thumbnail = thumbnail;
         this.rating = 5;
-        this.createAt = LocalDateTime.now();
+        this.createAt = createAt;
         this.subImageList = subImageList;
         this.specification = specification;
     }

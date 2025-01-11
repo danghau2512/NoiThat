@@ -1,3 +1,7 @@
+<%@ page import="com.baya.baya_project.Model.SubCategory" %>
+<%@ page import="java.util.List" %>
+<%@ page import="com.baya.baya_project.service.ProductAdminService" %>
+<%@ page import="com.baya.baya_project.Model.Category" %>
 <!DOCTYPE html>
 <html>
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
@@ -40,7 +44,7 @@
                 </div>
             </div>
             <div class="row main-addproduct mt-3">
-                <form action="" class="form-addproduct d-flex">
+                <form class="form-addproduct d-flex"  action="AddProduct"  method="POST" enctype="multipart/form-data">
                     <div class="col-12 col-md-6 addproduct-form-left">
                         <!-- Ảnh chính -->
                         <div class="mb-1">
@@ -55,11 +59,10 @@
                         <div class="mb-1">
                             <label for="category" class="form-label">Danh Mục Chính</label>
                             <select class="form-select" id="category" name="catefather">
-                                <option value=""></option>
-                                <option value="1">Ghế</option>
-                                <option value="2">Bàn</option>
-                                <option value="3">Tủ</option>
-                                <option value="other">Khác (Thêm mới)</option>
+                                <% List<Category> listCate = ProductAdminService.getListCategory();
+                                    for(Category c: listCate){%>
+                                <option value="<%=c.getCategoryID()%>"><%=c.getName()%></option>
+                                <%}%>
                             </select>
                         </div>
 
@@ -73,12 +76,13 @@
                         <div class="mt-3 mb-1">
                             <label for="subCategory" class="form-label">Danh Mục Con</label>
                             <select class="form-select" id="subCategory" name="catebaby" >
-                                <option value=""></option>
-                                <option value="A">Ghế A</option>
-                                <option value="B">Ghế B</option>
-                                <option value="C">Ghế C</option>
+                                <% List<SubCategory> listSub = ProductAdminService.getListSubCategory();
+                                    for(SubCategory s: listSub){%>
+                                <option value="<%=s.getSubCategoryID()%>"><%=s.getName()%></option>
+                                <%}%>
                             </select>
                         </div>
+
 
                         <!-- Nhập Danh Mục Con Mới (Hiển thị khi chọn 'Khác') -->
 <%--                        <div class="mb-1 new-subcategory-input">--%>
@@ -87,12 +91,14 @@
 <%--                        </div>--%>
 
                             <!-- Ảnh liên quan -->
-                            <div class="mb-1">
-                                <label for="related-images" class="form-label">Ảnh liên quan:</label>
-                                <input type="file" class="form-control" id="related-images" name="related_images[]" accept="image/*" multiple>
-                                <small id="image-help" class="form-text text-muted">thêm 3 ảnh.</small>
-                            </div>
+<%--                            <div class="mb-1">--%>
+<%--                                <label for="related-images" class="form-label">Ảnh liên quan:</label>--%>
+<%--                                <input type="file" class="form-control" id="related-images" name="related_images[]" accept="image/*" multiple>--%>
+<%--                                <small id="image-help" class="form-text text-muted">thêm 3 ảnh.</small>--%>
+<%--                            </div>--%>
                             <div id="related-images-preview" class="mt-2"></div>
+                            <% String error = (String) request.getAttribute("Error");%>
+                            <span id="insertTextHere" style="color: red; font-style: italic"><%= error != null ? error:""%></span>
 
                         </div>
                     </div>
@@ -105,50 +111,50 @@
                             </div>
                              <!-- Mã sản phẩm-->
                              <div class="mb-1">
-                                <label for="description-product" class="form-label ">Mã Sản Phẩm</label>
-                                <input type="text" class="form-control input-size-addproduct color-input" id="sizeproduct"
+                                <label  class="form-label ">Mã Sản Phẩm</label>
+                                <input type="text" class="form-control input-size-addproduct color-input" id="codeproduct"
                                   name="pcode"  placeholder="Nhập Mã Sản Phẩm" value="" required>
                             </div>
-    
-                            
+
+
                             <!-- Mô tả -->
                             <div class="mb-1">
                                 <label for="material" class="form-label ">Mô Tả Sản Phẩm</label>
-                                <textarea type="text" class="form-control input-size-addproduct color-input" id="sizeproduct" style="height: 200px;"
+                                <textarea type="text" class="form-control input-size-addproduct color-input" id="dproduct" style="height: 200px;"
                                           name="pdescription"   placeholder="Nhập Mô Tả Sản Phẩm" required></textarea>
                             </div>
-    
+
                             <!-- Chất liệu -->
                             <div class="mb-1">
-                                <label for="material-product" class="form-label ">Chất Liệu</label>
+                                <%--@declare id="materialproduct"--%><label for="materialproduct" class="form-label ">Chất Liệu</label>
                                 <input type="text" class="form-control input-size-addproduct color-input" id="material"
                                        name="pmaterial"  placeholder="Nhập chất liệu sản phẩm" required>
                             </div>
                             <!-- Chất liệu -->
                             <div class="mb-1">
-                                <label for="size-product" class="form-label ">Kích Thước</label>
+                                <label for="sizeproduct" class="form-label ">Kích Thước</label>
                                 <input type="text" class="form-control input-size-addproduct color-input" id="sizeproduct"
                                        name="psize" placeholder="Nhập kích thước sản phẩm" required>
                             </div>
-    
+
                             <!-- Xuất xứ -->
                             <div class="mb-1">
                                 <label for="origin" class="form-label">Xuất Xứ</label>
                                 <input type="text" class="form-control input-size-addproduct color-input" id="origin"
                                        name="porigin"  placeholder="Nhập xuất xứ sản phẩm" required>
                             </div>
-    
+
                             <!-- Số lượng -->
                             <div class="mb-1">
                                 <label for="quantity" class="form-label">Số Lượng Trong Kho</label>
-                                <input type="text" class="form-control input-size-addproduct color-input" id="quantity"
+                                <input type="number" class="form-control input-size-addproduct color-input" id="quantity"
                                        name="pquanlity"  placeholder="Nhập số lượng sản phẩm" required>
                             </div>
-    
+
                             <!-- Giá -->
                             <div class="mb-1">
                                 <label for="product-price" class="form-label">Giá</label>
-                                <input type="text" class="form-control input-size-addproduct color-input" id="product-price"
+                                <input type="number" class="form-control input-size-addproduct color-input" id="product-price"
                                        name="pprice"   placeholder="Nhập giá sản phẩm" required>
                             </div>
                               <!-- ngày tạo -->
@@ -156,7 +162,7 @@
                                 <label for="createDate" class="form-label">Ngày Tạo</label>
                                 <input type="date" class="form-control input-size-addproduct" name="pcreatedate" id="createDate" placeholder="Chọn ngày tạo">
                             </div>
-                        
+
                         <button type="submit" class="btn btn-primary btn-light " style="color: white;" id="btn-addproduct">Thêm Sản Phẩm</button>
                     </div>
                 </form>

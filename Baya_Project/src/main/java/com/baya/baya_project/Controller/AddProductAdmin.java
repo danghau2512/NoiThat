@@ -5,20 +5,26 @@ import com.baya.baya_project.Model.*;
 import com.baya.baya_project.service.ProductAdminService;
 import jakarta.servlet.RequestDispatcher;
 import jakarta.servlet.ServletException;
-import jakarta.servlet.http.HttpServlet;
-import jakarta.servlet.http.HttpServletRequest;
-import jakarta.servlet.http.HttpServletResponse;
-import jakarta.servlet.http.Part;
+import jakarta.servlet.annotation.MultipartConfig;
+import jakarta.servlet.annotation.WebServlet;
+import jakarta.servlet.http.*;
 
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
+import java.util.Enumeration;
 import java.util.List;
 import java.util.Locale;
-
+@MultipartConfig
+@WebServlet(name = "AddProduct", value = "/AddProduct")
 public class AddProductAdmin extends HttpServlet {
+    private static final long serialVersionUID = 1L;
+
+
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 
     }
@@ -26,28 +32,33 @@ public class AddProductAdmin extends HttpServlet {
     @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
         request.setCharacterEncoding("UTF-8");
-        response.setCharacterEncoding("UTF-8");
+        response.setContentType("text/html;charset=UTF-8");
         String name = request.getParameter("pname");
         String id = request.getParameter("pcode");
         String description = request.getParameter("pdescription");
         String material = request.getParameter("pmaterial");
         String size = request.getParameter("psize");
-        String category = request.getParameter("catefather");
+//        String category = request.getParameter("catefather");
         String subCategory = request.getParameter("catebaby");
         String origin = request.getParameter("porigin");
         String quanlity = request.getParameter("pquanlity");
-        String price = request.getParameter("price");
+        String price = request.getParameter("pprice");
         String createDate = request.getParameter("pcreatedate");
-        if(name.isEmpty() || price.isEmpty()|| id.isEmpty()|| description.isEmpty()|| material.isEmpty()
-                || size.isEmpty()|| origin.isEmpty()|| quanlity.isEmpty()){
+        System.out.println("Tên sản phẩm: " + name);
+
+        if(name.isEmpty() || price.isEmpty()|| id.isEmpty()){
             request.setAttribute("Error", "Vui lòng nhập đầy đủ thông tin.");
             request.getRequestDispatcher("addProductPage.jsp").forward(request,response);
         }else{
+            String dateTimeStr = createDate + "T00:00:00";
+            DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd'T'HH:mm:ss");
+            LocalDateTime createAt = LocalDateTime.parse(dateTimeStr, formatter);
            int douPrice  = Integer.parseInt(price);
            int quanlityInt  = Integer.parseInt(quanlity);
 
             //đường dẫn lưu trư thư mục hình ảnh
-            String realPa = request.getServletContext().getRealPath("img/product/" + id);
+            String realPa = request.getServletContext().getRealPath("assets/images/product/" + id);
+            System.out.println("Đường dẫn lưu ảnh1: " + realPa);
             List<SubImage> subImageList = new ArrayList<>();
             int i=1;
             // đổi khóa chính thành varchar
@@ -60,14 +71,26 @@ public class AddProductAdmin extends HttpServlet {
                     String newImg = realPa + "/" + filename;
                     part.write(newImg);
                     String idImg = "ASP"+id.substring(1)+"-"+(i);
-                    String img = "img/product/" + id+"/" + filename;
+                    String img = "assets/images/product/" + id+"/" + filename;
                     subImageList.add(new SubImage(idImg,img,null,id));
                     i++;
                 }
                 }
-            ProductListImg productListImg = new ProductListImg(id,name,douPrice,description,subCategory,quanlityInt,0,subImageList, new Specification(null,size,material,origin,"quốc tế"));
+            ProductListImg productListImg = new ProductListImg(
+                    id,name,douPrice,description,
+                    subCategory,
+                    quanlityInt,
+                    0,"Khong có ảnh",
+                    createAt,subImageList,
+                    new Specification(id,size,material,origin,"quốc tế"));
             ProductAdminService.addProduct(productListImg);
+
+            HttpSession session = request.getSession(true);
+            User user = (User) session.getAttribute("auth");
+            System.out.println("Đường dẫn lưu ảnh2: " + realPa);
+            response.sendRedirect("ListProductAdmin");
             }
+
 
 
         }

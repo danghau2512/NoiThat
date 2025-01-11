@@ -83,6 +83,32 @@ public ProductAdminService(){
         }
         return result;
     }
+    public static void addProductTest(Product product){
+        jdbi.useTransaction(handle -> {
+            try {
+                // Thêm sản phẩm vào bảng products
+                String sqlProduct = "INSERT INTO products (productID, name, price, discountDefault, description, subCategoryID, quanlityStock, quanlitySell, thumbnail, createAt) " +
+                        "VALUES (:productID, :name, :price, :discountDefault, :description, :subCategoryID, :quanlityStock, :quanlitySell, :thumbnail, :createAt)";
+                handle.createUpdate(sqlProduct)
+                        .bind("productID", product.getProductID())
+                        .bind("name", product.getName())
+                        .bind("price", product.getPrice())
+                        .bind("discountDefault", product.getDiscountDefault())
+                        .bind("description", product.getDescription())
+                        .bind("subCategoryID", product.getSubCategoryID())
+                        .bind("quanlityStock", product.getQuanlityStock())
+                        .bind("quanlitySell", product.getQuanlitySell())
+                        .bind("thumbnail", product.getThumbnail())
+                        .bind("createAt", product.getCreateAt())
+                        .execute();
+                System.out.println("thêm sản phẩm thành công");
+            } catch (Exception e) {
+            // Nếu có lỗi, rollback giao dịch
+            handle.rollback();
+            throw new RuntimeException("Failed to add product and related data: " + e.getMessage(), e);
+        }
+    });
+    }
     public static void addProduct(ProductListImg product) {
         // Sử dụng giao dịch để đảm bảo tính toàn vẹn của dữ liệu
         jdbi.useTransaction(handle -> {
@@ -142,48 +168,77 @@ public ProductAdminService(){
                     .execute();
         }
     }
+// danh muc con
 
-
+    public static List<SubCategory> getListSubCategory() {
+        try (Handle handle = jdbi.open()) {
+            // Thực thi truy vấn và ánh xạ kết quả sang các đối tượng TypeOfCake
+            return handle.createQuery("SELECT subcategoryID, name, thumbnail,categoryID FROM subcategory")
+                    .mapToBean(SubCategory.class)  // Tự động ánh xạ các cột vào lớp TypeOfCake
+                    .list(); // Trả về một danh sách các đối tượng TypeOfCake
+        } catch (Exception e) {
+            e.printStackTrace();
+            return new ArrayList<>(); // Trả về danh sách rỗng trong trường hợp có lỗi
+        }
+    }
+//danh muc cha
+public static List<Category> getListCategory() {
+    try (Handle handle = jdbi.open()) {
+        // Thực thi truy vấn và ánh xạ kết quả sang các đối tượng TypeOfCake
+        return handle.createQuery("SELECT categoryID, name FROM category")
+                .mapToBean(Category.class)  // Tự động ánh xạ các cột vào lớp TypeOfCake
+                .list(); // Trả về một danh sách các đối tượng TypeOfCake
+    } catch (Exception e) {
+        e.printStackTrace();
+        return new ArrayList<>(); // Trả về danh sách rỗng trong trường hợp có lỗi
+    }
+}
     public static void main(String[] args) {
         ProductAdminService productAdminService = new ProductAdminService();
         List<ProductAdminCateDTO> products = productAdminService.selectTableListProducts();
-        products.forEach(product -> System.out.println(product));
+//
+//       List<SubCategory> s = productAdminService.getListSubCategory();
+//       s.forEach(subCategory -> System.out.println(subCategory));
+        List<Category> c = productAdminService.getListCategory();
+        c.forEach(Category -> System.out.println(Category));
 
-        Specification specification = new Specification();
-        specification.setSpecificationID("abc");
-        specification.setDimensions("40x40x30");
-        specification.setMaterial("Wood");
-        specification.setOriginal("Vietnam");
-        specification.setStandard("ISO 9001");
-
-        // Tạo danh sách hình ảnh
-        SubImage subImage1 = new SubImage();
-        subImage1.setSubImagesID("IMG001");
-        subImage1.setImage("/images/img1.jpg");
-        subImage1.setCreateDate(LocalDateTime.now());
-
-        SubImage subImage2 = new SubImage();
-        subImage2.setSubImagesID("IMG002");
-        subImage2.setImage("/images/img2.jpg");
-        subImage2.setCreateDate(LocalDateTime.now());
-
-        // Tạo ProductListImg
-        ProductListImg product = new ProductListImg();
-        product.setProductID("P001");
-        product.setName("Bàn làm việc");
-        product.setPrice(5000000);
-        product.setDiscountDefault(10);
-        product.setDescription("Bàn làm việc gỗ tự nhiên");
-        product.setSubCategoryID("LV-GVP");
-        product.setQuanlityStock(100);
-        product.setQuanlitySell(0);
-        product.setThumbnail("/images/thumbnail.jpg");
-        product.setCreateAt(LocalDateTime.now());
-        product.setSpecification(specification);
-        product.setSubImageList(Arrays.asList(subImage1, subImage2));
+//        products.forEach(product -> System.out.println(product));
+//
+//        Specification specification = new Specification();
+//        specification.setSpecificationID("abc");
+//        specification.setDimensions("40x40x30");
+//        specification.setMaterial("Wood");
+//        specification.setOriginal("Vietnam");
+//        specification.setStandard("ISO 9001");
+//
+//        // Tạo danh sách hình ảnh
+//        SubImage subImage1 = new SubImage();
+//        subImage1.setSubImagesID("IMG001");
+//        subImage1.setImage("/images/img1.jpg");
+//        subImage1.setCreateDate(LocalDateTime.now());
+//
+//        SubImage subImage2 = new SubImage();
+//        subImage2.setSubImagesID("IMG002");
+//        subImage2.setImage("/images/img2.jpg");
+//        subImage2.setCreateDate(LocalDateTime.now());
+//
+//        // Tạo ProductListImg
+//        ProductListImg product = new ProductListImg();
+//        product.setProductID("P001");
+//        product.setName("Bàn làm việc");
+//        product.setPrice(5000000);
+//        product.setDiscountDefault(10);
+//        product.setDescription("Bàn làm việc gỗ tự nhiên");
+//        product.setSubCategoryID("LV-GVP");
+//        product.setQuanlityStock(100);
+//        product.setQuanlitySell(0);
+//        product.setThumbnail("/images/thumbnail.jpg");
+//        product.setCreateAt(LocalDateTime.now());
+//        product.setSpecification(specification);
+//        product.setSubImageList(Arrays.asList(subImage1, subImage2));
 
         // Gọi hàm addProduct
-        addProduct(product);
+//        addProduct(product);
         // Log kết
         System.out.println();
         System.out.println("Thêm sản phẩm thành công!");
