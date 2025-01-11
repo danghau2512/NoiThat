@@ -39,6 +39,7 @@ public class AddProductAdmin extends HttpServlet {
         String description = request.getParameter("pdescription");
         String material = request.getParameter("pmaterial");
         String size = request.getParameter("psize");
+        String tieuchuan = request.getParameter("ptieuchuan");
 //        String category = request.getParameter("catefather");
         String subCategory = request.getParameter("catebaby");
         String origin = request.getParameter("porigin");
@@ -92,16 +93,17 @@ public class AddProductAdmin extends HttpServlet {
                 }
                 }
 
-            String imageStatus = (img == null || img.isEmpty()) ? "Khong có ảnh" : img;
+//            String imageStatus = (img == null || img.isEmpty()) ? "Khong có ảnh" : img;
+            // lấy ảnh ở vị trí đầu list làm thumbnail
+            String thumbnailImage = (subImageList.isEmpty()) ? "Khong có ảnh" : subImageList.get(0).getImage();
             ProductListImg productListImg = new ProductListImg(
                     id,name,douPrice,description,
                     subCategory,
                     quanlityInt,
-                    0,imageStatus,
+                    0,thumbnailImage,
                     createAt,subImageList,
-                    new Specification(id,size,material,origin,"quốc tế"));
+                    new Specification(id,size,material,origin,tieuchuan));
             ProductAdminService.addProduct(productListImg);
-
             HttpSession session = request.getSession(true);
             User user = (User) session.getAttribute("auth");
             System.out.println("Đường dẫn lưu ảnh2: " + realPa);
