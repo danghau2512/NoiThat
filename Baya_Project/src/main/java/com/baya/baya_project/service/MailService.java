@@ -81,5 +81,11 @@ public class MailService {
             return body.toString();
         }
 
+    public static void main(String[] args) {
+
+    }
+
+
+
 
 }

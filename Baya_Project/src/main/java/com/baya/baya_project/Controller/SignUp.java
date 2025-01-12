@@ -2,7 +2,9 @@ package com.baya.baya_project.Controller;
 
 import com.baya.baya_project.Dao.UserDAO;
 import com.baya.baya_project.Model.HashPasswords;
+import com.baya.baya_project.Model.JavaMail;
 import com.baya.baya_project.Model.User;
+import com.baya.baya_project.service.CongratulationMail;
 import jakarta.servlet.*;
 import jakarta.servlet.http.*;
 import jakarta.servlet.annotation.*;
@@ -33,13 +35,15 @@ public class SignUp extends HttpServlet {
             User user = new User();
             user.setFullName(fullName);
             user.setEmail(email);
-
             user.setPassword(HashPasswords.hashPassword(password));
             user.setPhoneNumber(phoneNumber);
             user.setCreateAt(LocalDateTime.now());
             userDAO.insert(user);
             message = "Đăng kí thành công";
             url ="login.jsp";
+            new JavaMail().sendEmail(email, new CongratulationMail().getSubject(), new CongratulationMail().getContent());
+
+
         }
 
 
