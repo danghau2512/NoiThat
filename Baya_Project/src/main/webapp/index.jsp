@@ -796,8 +796,6 @@
         var url = "detailProduct?id="+id;
         window.location.href = url;
 
-
-
     }
 
     function AddCart(id,event){

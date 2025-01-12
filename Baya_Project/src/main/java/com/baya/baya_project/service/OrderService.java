@@ -32,7 +32,7 @@ public class OrderService {
         Date date = Date.from(LocalDate.now().atStartOfDay(ZoneId.systemDefault()).toInstant());
         order.setCreateAt(date);
         order.setOrderStatusID(1);
-        order.setOrderStatusName("Đang xác nhận");
+        order.setOrderStatusName("Đang xử lí");
         order.setPaymentName(method);
         order.setPaymentID(method.equals("cod")?1:2);
 
@@ -79,23 +79,32 @@ public class OrderService {
         int statusID = 0;
         if(status.equals("Đang xử lí")){
             statusID = 1;
-        }else if(status.equals("Đã hủy")){
+        }else if(status.equals("Đang vận chuyển")){
             statusID = 2;
         }else if(status.equals("Hoàn Thành")){
             statusID = 3;
+        }else{
+            statusID = 4;
         }
         return orderDao.selectByUserIdAndStatus(userID,statusID);
     }
 
     public static void main(String[] args) {
-        OrderService orderService = new OrderService();
-        List<Order> rs = orderService.getOrderByUserIDAndStatus(1,"Đang xử lí");
-        JSONObject jsonResponse = new JSONObject();
-
-        if(rs.size() != 0 && rs!=null) {
-            Gson gson = new Gson();
-            jsonResponse.put("data", gson.toJson(rs));
-            System.out.println(jsonResponse.get("data"));
-        }
+//        OrderService orderService = new OrderService();
+//        List<Order> rs = orderService.getOrderByUserIDAndStatus(1,"Đang xử lí");
+//        JSONObject jsonResponse = new JSONObject();
+//
+//        if(rs.size() != 0 && rs!=null) {
+//            Gson gson = new Gson();
+//            jsonResponse.put("data", gson.toJson(rs));
+//            System.out.println(jsonResponse.get("data"));
+//        }
+        System.out.println(new OrderService().getAllOrder().size());;
     }
+
+    public List<Order> getAllOrder() {
+        return orderDao.selectAll();
+    }
+
+
 }
