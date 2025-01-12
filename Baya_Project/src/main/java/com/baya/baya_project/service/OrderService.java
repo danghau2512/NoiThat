@@ -90,15 +90,7 @@ public class OrderService {
     }
 
     public static void main(String[] args) {
-//        OrderService orderService = new OrderService();
-//        List<Order> rs = orderService.getOrderByUserIDAndStatus(1,"Đang xử lí");
-//        JSONObject jsonResponse = new JSONObject();
-//
-//        if(rs.size() != 0 && rs!=null) {
-//            Gson gson = new Gson();
-//            jsonResponse.put("data", gson.toJson(rs));
-//            System.out.println(jsonResponse.get("data"));
-//        }
+
         System.out.println(new OrderService().getAllOrder().size());;
     }
 
@@ -107,4 +99,9 @@ public class OrderService {
     }
 
 
+    public boolean setStatusOrder(int id, int idStatus) {
+        if(idStatus<3)   idStatus++;
+
+        return orderDao.setStatusOrder(id,idStatus);
+    }
 }

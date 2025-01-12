@@ -269,6 +269,16 @@ public class OrderDao implements DaoInterface<Order> {
         System.out.println(new OrderDao().selectById(1));
     }
 
+    public boolean setStatusOrder(int id, int idStatus) {
+        int rs =  jdbi.withHandle(handle ->
+                handle.createUpdate("UPDATE orders SET orderStatusID = ? WHERE orderID = ?")
+                        .bind(0, idStatus)
+                        .bind(1, id)
+                        .execute()
+        );
+
+        return rs>0;
+    }
 }
 
 

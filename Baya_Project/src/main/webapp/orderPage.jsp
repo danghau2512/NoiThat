@@ -102,7 +102,7 @@
     <div class="modal-dialog">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title" id="confirmOrderModalLabel">Xác Nhận Đơn Hàng</h5>
+                <h5 class="modal-title"  id="confirmOrderModalLabel">Xác Nhận Đơn Hàng</h5>
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <div class="modal-body">Bạn có chắc chắn muốn xác nhận đơn hàng này không?</div>
@@ -120,10 +120,62 @@
 <script src="https://cdn.datatables.net/2.2.1/js/dataTables.js"></script>
 <script src="https://cdn.datatables.net/2.2.1/js/dataTables.bootstrap5.js"></script>
 
-<!-- DataTable Configuration -->
 <script>
 
-        $('#table-order').DataTable({
+    let selectedOrderId = null;
+
+
+    $(document).on('click', '.btn-confirm-status', function () {
+        const id = $(this).data('id');
+        const idstatus = $(this).data('id-status');
+
+        console.log(idstatus);
+
+
+
+
+        $('#confirmOrderModal').data('order-id', id);
+        $('#confirmOrderModal').data('order-idstatus', idstatus);
+
+        console.log($('#confirmOrderModal').data('order-idstatus')); // Đơn giản hơn
+
+
+
+    });
+
+    $('#confirmOrderBtn').on('click', function () {
+
+        var id = $('#confirmOrderModal').data('order-id');
+        var idstatus = $('#confirmOrderModal').data('order-idstatus');
+        console.log(idstatus);
+
+        fetch('/Baya_Project/order-handler-admin', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/x-www-form-urlencoded'},
+            body: 'id=' + id + '&idstatus=' + idstatus
+        })
+            .then(response => {
+                return response.json();
+            })
+            .then(data => {
+                if(data.success){
+
+                        console.log("Cập nhật trạng thái thành công!");
+                        $('#confirmOrderModal').modal('hide');
+                        const button = $(`.btn-confirm-status[data-id="${id}"]`);
+                        $('#table-order').DataTable().ajax.reload();
+
+
+
+
+            } })
+            .catch(error => console.error('Error:', error));
+
+
+    });
+
+
+    $('#table-order').DataTable({
             "ajax": "order-list-admin",
             "columns": [
                 { "data": "orderId" },
@@ -136,18 +188,25 @@
                 {
                     "data": "actions",
                     "orderable": false,
-                    "searchable": false,
-                    "render": function (data, type, row) {
-                        return `
-                                <button class="btn btn-success btn-sm"><i class="fa-solid fa-check"></i></button>
-                                <button class="btn btn-info btn-sm"><i class="fa-solid fa-circle-info"></i></button>
-                                <button class="btn btn-warning btn-sm"><i class="fa-solid fa-pen-to-square"></i></button>
-                                <button class="btn btn-danger btn-sm"><i class="fa-solid fa-trash"></i></button>
-                            `;
-                    }
+                    "searchable": false
                 }
             ]
         });
+
+        function getStatusIcon(status) {
+
+            switch (parseInt(status)) {
+                case 1:
+                    return "<i class='fa-solid fa-spinner' style='color: white;'></i>";
+                case 2:
+                    return "<i class='fa-solid fa-truck' style='color: white;'></i>";
+                case 3:
+                    return "<i class='fa-solid fa-check' style='color: white;'></i>";
+                case 4:
+                    return "<i class='fa-solid fa-ban' style='color: white;'></i>";
+
+            }
+        }
 
 </script>
 </body>

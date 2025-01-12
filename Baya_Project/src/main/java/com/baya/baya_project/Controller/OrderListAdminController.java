@@ -43,15 +43,29 @@ public class OrderListAdminController extends HttpServlet {
             json.addProperty("phoneNumber", order.getPhoneNumber());
 
 
-            String actions = "<button class='btn btn-success btn-sm' data-bs-toggle='modal' data-bs-target='#confirmOrderModal'>"
-                    + "<i class='fa-solid fa-check'></i></button> "
+            String iconStatus="";
+            String disabled="";
+
+            if(order.getOrderStatusID()==1){
+                iconStatus="<i class=\"fa-solid fa-spinner\" style=\"color: #ffffff;\"></i>";
+            }else if(order.getOrderStatusID()==2){
+                iconStatus = "<i class=\"fa-solid fa-truck\" style=\"color: #ffffff;\"></i>";
+            }else if(order.getOrderStatusID()==3){
+                disabled="disabled";
+                iconStatus = "<i class=\"fa-solid fa-check\" style=\"color: #ffffff;\"></i>";
+            }else{
+                disabled="disabled style='opacity:0.7'";
+                iconStatus = "<i class=\"fa-solid fa-ban\" style=\"color: #ffffff;\"></i>";
+            }
+            String buttonStatus= "<button class='btn btn-success btn-sm btn-confirm-status'  data-id='" + order.getOrderId() +  "' data-id-status ='" + order.getOrderStatusID()+ "' data-bs-toggle='modal' data-bs-target='#confirmOrderModal'" +disabled + " > "
+                    + iconStatus +"</button> ";
+            String actions =
+                    buttonStatus
                     + "<a href='detailOrderPage.html?id=" + order.getOrderId() + "'>"
                     + "<button class='btn btn-info btn-sm'><i class='fa-solid fa-circle-info'></i></button></a> "
                     + "<a href='editOrderPage.html?id=" + order.getOrderId() + "'>"
                     + "<button class='btn btn-warning btn-sm'><i class='fa-solid fa-pen-to-square'></i></button></a> "
-                    + "<button class='btn btn-danger btn-sm btn-delete' data-id='" + order.getOrderId() + "'>"
-                    + "<i class='fa-solid fa-trash'></i></button>";
-
+;
             json.addProperty("actions", actions);
             jsonList.add(json);
         }
