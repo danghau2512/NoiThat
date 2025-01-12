@@ -30,6 +30,7 @@ public class OrderListAdminController extends HttpServlet {
         List<JsonObject> jsonList = new ArrayList<>();
 
 
+
         for (Order order : list) {
             JsonObject json = new JsonObject();
             json.addProperty("orderId", order.getOrderId());
@@ -61,7 +62,7 @@ public class OrderListAdminController extends HttpServlet {
                     + iconStatus +"</button> ";
             String actions =
                     buttonStatus
-                    + "<a href='detailOrderPage.html?id=" + order.getOrderId() + "'>"
+                    + "<a href='order-detail-admin?id=" + order.getOrderId() + "'>"
                     + "<button class='btn btn-info btn-sm'><i class='fa-solid fa-circle-info'></i></button></a> "
                     + "<a href='editOrderPage.html?id=" + order.getOrderId() + "'>"
                     + "<button class='btn btn-warning btn-sm'><i class='fa-solid fa-pen-to-square'></i></button></a> "

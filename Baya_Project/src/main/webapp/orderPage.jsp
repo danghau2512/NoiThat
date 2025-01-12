@@ -137,7 +137,7 @@
         $('#confirmOrderModal').data('order-id', id);
         $('#confirmOrderModal').data('order-idstatus', idstatus);
 
-        console.log($('#confirmOrderModal').data('order-idstatus')); // Đơn giản hơn
+        console.log($('#confirmOrderModal').data('order-idstatus'));
 
 
 
