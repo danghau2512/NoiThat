@@ -1,4 +1,5 @@
 package com.baya.baya_project.Controller;
+import com.baya.baya_project.Dao.UserDAO;
 import com.baya.baya_project.Handle.AccountGoogle;
 import com.baya.baya_project.Handle.GoogleDTO;
 import jakarta.servlet.*;
@@ -22,7 +23,28 @@ public class LoginGoogleHandler extends HttpServlet {
         String tokens = googleDTO.getToken(code);
         System.out.println(tokens);
         AccountGoogle acc = googleDTO.getUserInfo(tokens);
-        System.out.println(acc);
+
+        if(acc == null || acc.getEmail() == null)
+        {
+            response.sendRedirect("error-404.jsp");
+            return;
+        }
+        UserDAO dao = new UserDAO();
+        String url=null;
+        if(dao.checkEmail(acc.getEmail())){
+            url = "/";
+        }
+        else{
+            request.setAttribute("acc", acc);
+            url = "FormLoginHandler.jsp";
+
+        }
+        RequestDispatcher rd = request.getRequestDispatcher(url);
+        rd.forward(request, response);
+
+
+
+
 
 
 //        RequestDispatcher rd = request.getRequestDispatcher("/index.jsp");
