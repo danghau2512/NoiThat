@@ -1,6 +1,7 @@
 package com.baya.baya_project.Controller;
 
 import com.baya.baya_project.Dao.UserDAO;
+import com.baya.baya_project.Model.HashPasswords;
 import com.baya.baya_project.Model.User;
 import jakarta.servlet.*;
 import jakarta.servlet.http.*;
@@ -17,18 +18,33 @@ public class SignUp extends HttpServlet {
         String fullName = request.getParameter("fullName");
         String email = request.getParameter("email");
         String password = request.getParameter("password");
+
+
         int phoneNumber = Integer.parseInt(request.getParameter("phoneNumber"));
-        User user = new User();
-        user.setFullName(fullName);
-        user.setEmail(email);
-        user.setPassword(password);
-        user.setPhoneNumber(phoneNumber);
-        user.setCreateAt(LocalDateTime.now());
+
         UserDAO userDAO = new UserDAO();
-        userDAO.insert(user);
-        HttpSession session = request.getSession();
-        session.setAttribute("user", user);
-        RequestDispatcher rd = request.getRequestDispatcher("/");
+        String url;
+        String message;
+
+        if(userDAO.checkEmail(email)) {
+            message = "Email đã tồn tại, vui lòng nhập email khác";
+            url ="signUp.jsp";
+        }else{
+            User user = new User();
+            user.setFullName(fullName);
+            user.setEmail(email);
+
+            user.setPassword(HashPasswords.hashPassword(password));
+            user.setPhoneNumber(phoneNumber);
+            user.setCreateAt(LocalDateTime.now());
+            userDAO.insert(user);
+            message = "Đăng kí thành công";
+            url ="login.jsp";
+        }
+
+
+        request.setAttribute("message", message);
+        RequestDispatcher rd = request.getRequestDispatcher(url);
         rd.forward(request, response);
 
 

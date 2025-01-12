@@ -1,3 +1,4 @@
+<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <%--
   Created by IntelliJ IDEA.
   User: PHAMTAI
@@ -116,9 +117,22 @@
       <!-- <p>hoặc</p> -->
       <hr>
     </div>
-    <div class="block_error" id="block_error">
-      <p id="error_text"></p>
-    </div>
+    <c:choose>
+
+
+    <c:when test="${message!= null}">
+
+      <div class="block_error" style="display: block !important;">
+        <p >${message}</p>
+      </div>
+    </c:when>
+      <c:otherwise>
+        <div class="block_error" id="block_error">
+          <p id="error_text"></p>
+        </div>
+      </c:otherwise>
+    </c:choose>
+
     <form class="block_main" action="/signUp" method="get" onsubmit="return checkForm()">
 
       <p>Họ và tên: *</p>
@@ -134,13 +148,17 @@
       <input type="password" class="bg_form-input" placeholder="Nhập lại mật khẩu" id="passwordC" name="passwordC">
 
 
+      <div class="form_links" style="text-align: right">
 
+        <p ><a href="login.html">Quên mật khẩu?</a></p>
+
+      </div>
 
 
       <button class="btn_submit-form" type="submit">Đăng kí</button>
       <div class="form_links">
 
-        <p>Bạn đã có tài khoản? <a href="login.html">Đăng nhập ngay</a></p>
+        <p style="margin-bottom: 20px">Bạn đã có tài khoản? <a href="login.html">Đăng nhập ngay</a></p>
 
       </div>
     </form>

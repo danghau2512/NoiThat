@@ -86,6 +86,15 @@ public class UserDAO implements DaoInterface<User> {
                 // Thực thi câu lệnh update
         );
     }
+    public boolean checkEmail(String email) {
+
+        User user =   JDBIConnector.jdbi.withHandle(ha -> {
+            return ha.createQuery("SELECT userID, fullName, email, password, phoneNumber, roleID, createAt " +
+                    "FROM users where email=?").bind(0,email).mapToBean(User.class).findFirst()   // Trả về Optional
+                    .orElse(null) ;
+        });
+        return user != null;
+    }
 
     public User findUser(String email, String password) {
         List<User> list = selectAll();
@@ -108,6 +117,28 @@ public class UserDAO implements DaoInterface<User> {
         }
         return 0;
     }
+//    public User findUserByEmail(String email) {
+//        return JDBIConnector.jdbi.withHandle(ha -> {
+//            return ha.createQuery("SELECT userID, fullName, email, password, phoneNumber, roleID, createAt " +
+//                            "FROM users where email=?").bind(0,email).mapToBean(User.class).findFirst()   // Trả về Optional
+//                    .orElse(null);
+//        });
+//
+//
+//    }
+    public int updatePassword(String email, String password) {
+        return idbi.withHandle(handle ->
+                        handle.createUpdate("UPDATE users\n" +
+                                        "SET PASSWORD = ? \n" +
+                                        "WHERE email = ?")
+                                .bind(0,  password)
+                                .bind(1, email)
+
+                                .execute()
+                // Thực thi câu lệnh update
+        );
+
+    }
 
     @Override
     public int delete(String id) {
@@ -117,21 +148,24 @@ public class UserDAO implements DaoInterface<User> {
 
     public static void main(String[] args) {
         User user = new User();
+        UserDAO dao = new UserDAO();
+
+        System.out.println(dao.updatePassword("1123@gmail.com","oiaiđi"));
 //        user.setUserID(1);
 //
 //
 //        UserDAO dao = new UserDAO();
 //        System.out.println( dao.update(user));
-UserDAO dao = new UserDAO();
-List<User> list = dao.selectAll();
-for (User user1 : list) {
-    System.out.println(user1);
-}
-
-
-
-
-
+//UserDAO dao = new UserDAO();
+//List<User> list = dao.selectAll();
+//for (User user1 : list) {
+//    System.out.println(user1);
+//}
+//
+//
+//
+//
+//
     }
 
 }
