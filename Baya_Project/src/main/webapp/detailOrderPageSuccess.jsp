@@ -1,3 +1,6 @@
+<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+<%@ taglib prefix="f" uri="http://java.sun.com/jsp/jstl/fmt" %>
+
 <!DOCTYPE html>
 <html>
 
@@ -37,78 +40,42 @@
                 <div class="col-12">
                     <div class="title-detailorder">
                         <p class="" style="font-weight: bold; font-size: 1.5rem; color: white;">Chi Tiết Hóa Đơn</p>
-                        <h4 class="id-detailorder">#HD001</h4>
+                        <h4 class="id-detailorder">Mã đơn hàng : ${requestScope.order.orderId}</h4>
                     </div>
                 </div>
             </div>
             <div class="row main-detailorder mt-3 d-flex">
-                <div class="col-12 col-md-6 detailorder-left">
+                <div class="col-12 col-md-8 detailorder-left">
                     <div class="list-detailorder col-12">
                         <div class="col-12 mt-3">
                             <h4 class="mt-3" style="font-weight: bold;">Danh Sách Đơn Hàng</h4>
                             <table class="table table-bordered table-striped">
                                 <thead class="table-dark">
                                     <tr>
-                                        <th scope="col">STT</th>
                                         <th scope="col"> Ảnh </th>
                                         <th scope="col">Tên Sản Phẩm</th>
-                                        <th scope="col">Ghi Chú</th>
                                         <th scope="col">Số Lượng</th>
                                         <th scope="col" style="width: 100px;">Đơn Giá</th>
                                         <th scope="col" style="width: 100px;">Tổng Tiền</th>
                                     </tr>
                                 </thead>
                                 <tbody>
-                                    <!-- Dòng 1 -->
-                                    <tr>
-                                        <td>1</td>
-                                        <td><img src="https://via.placeholder.com/50" alt="Sản phẩm 1"></td>
-                                        <td>Sản Phẩm A</td>
-                                        <td>Ghi chú sản phẩm A</td>
-                                        <td>2</td>
-                                        <td>100.000 đ</td>
-                                        <td>200.000 đ</td>
-                                    </tr>
-                                    <!-- Dòng 2 -->
-                                    <tr>
-                                        <td>2</td>
-                                        <td><img src="https://via.placeholder.com/50" alt="Sản phẩm 2"></td>
-                                        <td>Sản Phẩm B</td>
-                                        <td>Ghi chú sản phẩm B</td>
-                                        <td>5</td>
-                                        <td>50.000 đ</td>
-                                        <td>250.000 đ</td>
-                                    </tr>
-                                    <!-- Dòng 3 -->
-                                    <tr>
-                                        <td>3</td>
-                                        <td><img src="https://via.placeholder.com/50" alt="Sản phẩm 3"></td>
-                                        <td>Sản Phẩm C</td>
-                                        <td>Ghi chú sản phẩm C</td>
-                                        <td>3</td>
-                                        <td>75.000 đ</td>
-                                        <td>225.000 đ</td>
-                                    </tr>
-                                    <!-- Dòng 4 -->
-                                    <tr>
-                                        <td>4</td>
-                                        <td><img src="https://via.placeholder.com/50" alt="Sản phẩm 4"></td>
-                                        <td>Sản Phẩm D</td>
-                                        <td>Ghi chú sản phẩm D</td>
-                                        <td>1</td>
-                                        <td>200.000 đ</td>
-                                        <td>200.000 đ</td>
-                                    </tr>
-                                    <!-- Dòng 5 -->
-                                    <tr>
-                                        <td>5</td>
-                                        <td><img src="https://via.placeholder.com/50" alt="Sản phẩm 5"></td>
-                                        <td>Sản Phẩm E</td>
-                                        <td>Ghi chú sản phẩm E</td>
-                                        <td>4</td>
-                                        <td>120.000 đ</td>
-                                        <td>480.000 đ</td>
-                                    </tr>
+
+                                  <c:forEach var="o" items="${requestScope.order.items}">
+                                      <tr>
+                                          <td><img src="${o.thumbnail}"  style="width: 50px ; height: 50px" alt="Sản phẩm 1"></td>
+                                          <td>${o.name}</td>
+                                          <td>${o.quantity}</td>
+                                          <td>
+                                              <f:formatNumber
+                                                      value="${o.getPriceAfterDiscount()}"
+                                                      type="number" groupingUsed="true" maxFractionDigits="0"/> đ</td>
+                                          <td>
+                                              <f:formatNumber
+                                                      value="${o.totalPriceCartItem()}"
+                                                      type="number" groupingUsed="true" maxFractionDigits="0"/> đ</td>
+                                      </tr>
+                                  </c:forEach>
                                 </tbody>
                             </table>
                         </div>
@@ -117,59 +84,88 @@
                         <h4 class="mt-3 " style="font-weight: bold;">Thông Tin Khách Hàng</h4>
                         <div class="mb-3 d-flex">
                             <strong>Người nhận:</strong>
-                            <div class="padding-left">Nguyễn Văn A</div>
+                            <div class="padding-left">${requestScope.order.fullname}</div>
                         </div>
                         <div class="mb-3 d-flex">
                             <strong>SĐT người nhận:</strong>
-                            <div class="padding-left">0123456789 </div>
+                            <div class="padding-left">${requestScope.order.phoneNumber} </div>
                         </div>
                         <div class="mb-3 d-flex">
                             <strong>Email người nhận:</strong>
-                            <div class="padding-left">nguyen.nam@example.com</div>
+                            <div class="padding-left">${requestScope.order.email}</div>
                         </div>
 
                     </div>
                 </div>
-                <div class="col-12 col-md-6 detailorder-right">
+                <div class="col-12 col-md-4 detailorder-right">
                     <div class="col-12 infor-customer">
                         <h4 class="mt-3" style="font-weight: bold;">Tóm Tắt Đơn Hàng</h4>
                         <div class="mb-3 d-flex">
                             <strong>Ngày đặt hàng</strong>
-                            <div class="padding-left"> 28/11/2024 10:30</div>
+                            <div class="padding-left"> ${requestScope.order.getFormattedDate()}</div>
                         </div>
                         <div class="mb-3 d-flex">
                             <strong>Ngày giao hàng thành công</strong>
-                            <div class="padding-left"> 30/11/2024 10:30</div>
-                        </div>
-                        <div class="mb-3 d-flex">
-                            <strong>Ghi chú: </strong>
-                            <div class="padding-left">Giao hàng nhanh cho tôi</div>
-                        </div>
-                        <div class="mb-3 d-flex">
-                            <strong>Trạng Thái:</strong>
-                            <div class="padding-left"> Chờ giao hàng</div>
+                            <c:if test="${requestScope.order.deliveredDate == null}">
+                                <div class="padding-left"> Chưa có</div>
+
+                            </c:if>
+
+                            <c:if test="${requestScope.order.deliveredDate != null}">
+                                <div class="padding-left">${requestScope.order.deliveredDate()}</div>
+
+                            </c:if>
 
                         </div>
                         <div class="mb-3 d-flex">
+                            <strong>Ghi chú: </strong>
+                            <div class="padding-left">${requestScope.order.note}</div>
+                        </div>
+                        <div class="mb-3 d-flex">
+                            <strong>Trạng Thái:</strong>
+                            <div class="padding-left"> ${requestScope.order.orderStatusName}</div>
+                        </div>
+                        <div class="mb-3 d-flex">
                             <strong>Địa Chỉ Giao:</strong>
-                            <div class="padding-left">123 Đường ABC, Phường 5, Quận 3, TP.HCM</div>
+                            <div class="padding-left">${requestScope.order.address}</div>
                         </div>
 
 
                     </div>
                     <div class="col-12">
-                        <div class="mt-3 mb-3  d-flex totalprice-customer ">
+
+                        <div class="mt-3 mb-3   totalprice-customer " style="display: flex;justify-content: space-between">
+                            <strong style="font-size: 1.2rem;">Giảm giá</strong>
+                            <div class="padding-left " style="font-size: 1.5rem;  color: #FFA500; padding-right: 10px;">
+                                <f:formatNumber
+                                        value="${requestScope.order.fee}"
+                                        type="number" groupingUsed="true" maxFractionDigits="0"/>
+
+                                đ</div>
+                        </div>
+
+                        <div class="mt-3 mb-3   totalprice-customer"  style="display: flex;justify-content: space-between">
+                            <strong style="font-size: 1.2rem;">Phí vận chuyển :</strong>
+                            <div class="padding-left " style="font-size: 1.5rem;  color: #FFA500; padding-right: 10px;">
+
+                                <f:formatNumber
+                                        value="${requestScope.order.discount}"
+                                        type="number" groupingUsed="true" maxFractionDigits="0"/>
+
+                                đ</div>
+                        </div>
+
+                        <div class="mt-3 mb-3  totalprice-customer"  style="display: flex;justify-content: space-between">
                             <strong style="font-size: 1.2rem;">Thành Tiền:</strong>
-                            <div class="padding-left " style="font-size: 1.5rem;  color: #FFA500; padding-left: 50%;">
-                                2.500.000 đ</div>
+                            <div class="padding-left " style="font-size: 1.5rem;  color: #FFA500; padding-right: 10px;">
+                                <f:formatNumber
+                                        value="${requestScope.order.totalPriceAfterFeeAndDiscount()}"
+                                        type="number" groupingUsed="true" maxFractionDigits="0"/>
+                                đ</div>
                         </div>
                     </div>
 
-                    <div class="col-12 mb-3 mt-3 btn-print-ordercustomer ">
-                        <button type="button" class="btn btn-primary btn-light " id="addproduct-in-createorder"
-                            style=" color: white; ">IN HÓA ĐƠN</button>
 
-                    </div>
                 </div>
             </div>
             <div class="row footer-adduser">
@@ -202,6 +198,12 @@
     <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.6/dist/umd/popper.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
     <script src="assets/js/scriptAdmin.js"></script>
+<script>
+    function formatPrice(price) {
+        return price.toLocaleString('vi-VN');
+    }
+
+</script>
 </body>
 
 </html>
