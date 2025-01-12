@@ -60,4 +60,8 @@ public class SubImage {
                 ", productID='" + productID + '\'' +
                 '}';
     }
+
+    public String getImgPath() {
+        return null;
+    }
 }

@@ -1,6 +1,8 @@
 package com.baya.baya_project.Dao;
 
+import com.baya.baya_project.Model.Category;
 import com.baya.baya_project.Model.Product;
+import org.jdbi.v3.core.statement.Query;
 
 import java.util.List;
 
@@ -24,6 +26,12 @@ public class ProductAdminDao implements DaoInterface{
     public List<Product> selectTableProducts(){
 
         return null;
+    }
+    public static List<Category> getListType() {
+        return jdbi.withHandle(handle -> {
+            Query query = handle.createQuery("SELECT categoryID, name FROM category;");
+            return query.mapToBean(Category.class).list();
+        });
     }
 
     @Override
@@ -50,4 +58,11 @@ public class ProductAdminDao implements DaoInterface{
     public int delete(String id) {
         return 0;
     }
+
+    public static void main(String[] args) {
+        ProductAdminDao p = new ProductAdminDao();
+       List<Category> cate = p.getListType();
+       System.out.println(cate);
+    }
 }
+
