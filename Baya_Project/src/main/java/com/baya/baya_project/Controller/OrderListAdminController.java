@@ -64,7 +64,7 @@ public class OrderListAdminController extends HttpServlet {
                     buttonStatus
                     + "<a href='order-detail-admin?id=" + order.getOrderId() + "'>"
                     + "<button class='btn btn-info btn-sm'><i class='fa-solid fa-circle-info'></i></button></a> "
-                    + "<a href='editOrderPage.html?id=" + order.getOrderId() + "'>"
+                    + "<a href='edit-order-admin?id=" + order.getOrderId() + "'>"
                     + "<button class='btn btn-warning btn-sm'><i class='fa-solid fa-pen-to-square'></i></button></a> "
 ;
             json.addProperty("actions", actions);
