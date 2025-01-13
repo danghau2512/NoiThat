@@ -1,3 +1,4 @@
+<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <%--
   Created by IntelliJ IDEA.
   User: PHAMTAI
@@ -25,6 +26,23 @@
     <link rel="stylesheet" href="./assets/css/layout/footer.css">
     <link rel="shortcut icon" href="./assets/images/favicons/favicon_logo.png" type="image/x-icon">
 </head>
+
+<style>
+    .block_error {
+        display: none;
+        width: 100% !important;
+        height: 40px !important;
+
+        background-color: rgb(255, 206, 210) !important;
+        align-content: center !important;
+        justify-items: center !important;
+    }
+
+    .error_text {
+
+        color: #dd2f2c;
+    }
+</style>
 
 <body>
 
@@ -104,27 +122,71 @@
             <h1>Đăng nhập</h1>
         </div>
 
+         <div class="block_login">
+            <a href="https://accounts.google.com/o/oauth2/auth?scope=email profile openid
+
+&redirect_uri=http://localhost:8080/loginGoogleHandler
+
+&response_type=code
+
+&client_id=819070432768-gc11ucpgo2vd5lm4oe0loap8tsg4qlrq.apps.googleusercontent.com
+
+&approval_prompt=force" class="login-gg">
+                <img class="" src="./assets/images/logo/google-logo.png" alt="logo-google">
+                <p>Google</p>
+            </a>
+            <a href="https://www.facebook.com/v20.0/dialog/oauth?
+client_id=1107088940891688
+
+&redirect_uri=http://localhost:8080/loginFacebookHandler" class="login-fb">
+                <img class="" src="./assets/images/logo/facebook-logo.webp" alt="logo-google">
+                <p>Facebook</p>
+            </a>
+        </div>
         <div class="block_line-through">
 
+<%--            <p>hoặc</p>--%>
             <hr>
         </div>
+        <form class="block_main" action="login" method="get" onsubmit="return checkForm()">
+            <c:choose>
+                <c:when test="${message!=null}">
+                  <c:choose>
+                      <c:when test="${message eq 'Đăng kí thành công'}">
+                          <div class="block_error" id="block_error" style="display: block; background-color: rgb(42, 131, 233)">
+                              <p style="color: #fff">${message}</p>
+                          </div>
+                      </c:when>
+                     <c:otherwise>
+
+                     </c:otherwise>
+                  </c:choose>
+                    <div class="block_error" id="block_error" style="display: block">
+                        <p >${message}</p>
+                    </div>
+                </c:when>
+                <c:otherwise>
+                    <div class="block_error" id="block_error">
+                        <p id="error_text"  style="color: #dd2f2c"></p>
+                    </div>
+                </c:otherwise>
+            </c:choose>
 
 
-        <form class="block_main" action="login" method="get">
             <p>Email: </p>
-            <input type="email" class="bg_form-input" placeholder="Nhập email" name="email">
+            <input type="email" class="bg_form-input" placeholder="Nhập email" name="email" id="email">
 
             <p>Mật khẩu: </p>
 
-            <input type="password" class="bg_form-input" placeholder="Nhập mật khẩu" name="password">
+            <input type="password" class="bg_form-input" placeholder="Nhập mật khẩu" name="password" id="password">
             <a href="forgetPassword.html" class="forget-password">
                 <p>Quên mật khẩu?</p>
             </a>
-            <button class="btn_submit-form" type="submit">Đăng nhập</button>
+            <button class="btn_submit-form">Đăng nhập</button>
 
             <div class="form_links">
 
-                <p>Bạn chưa có tài khoản? <a href="signUp.html">Đăng ký ngay</a></p>
+                <p>Bạn chưa có tài khoản? <a href="signUp.jsp">Đăng ký ngay</a></p>
 
             </div>
         </form>
@@ -132,101 +194,41 @@
 
 
 </div>
-<div class="modal" id="modal">
-    <div class="modal_overlay" onclick="closeCategory()">
 
-    </div>
-    <div class="modal_body-category">
-        <div class="top_menu">
-            <ul>
-                <li>
-                    <div class="menu_category" data-category="phong-lam-viec">
-                        <p>Phòng làm việc</p>
-                        <i class="fa-solid fa-chevron-right"></i>
-                    </div>
-                </li>
-                <li>
-                    <div class="menu_category" data-category="phong-khach">
-                        <p>Phòng khách</p>
-                        <i class="fa-solid fa-chevron-right"></i>
-                    </div>
-                </li>
-                <li>
-                    <div class="menu_category" data-category="phong-ngu">
-                        <p>Phòng ngủ</p>
-                        <i class="fa-solid fa-chevron-right"></i>
-                    </div>
-                </li>
-                <li>
-                    <div class="menu_category" data-category="tu-bep">
-                        <p>Tủ bếp</p>
-                        <i class="fa-solid fa-chevron-right"></i>
-                    </div>
-                </li>
-                <li>
-                    <div class="menu_category" data-category="phong-an">
-                        <p>Phòng ăn</p>
-                        <i class="fa-solid fa-chevron-right"></i>
-                    </div>
-                </li>
+<script>
 
-            </ul>
-        </div>
+    function checkForm() {
 
-        <div class="sub_category_wrapper">
-            <div class="category_list" id="phong-lam-viec">
-                <a class="category-item" href="productSearch.html">
+        var password = document.getElementById('password').value;
 
-                    <img src="https://product.hstatic.net/200000065946/product/pro_nau_noi_that_moho_ghe_bdc5094c1d0a4520b209c54ea88e10ba_master.jpg"
-                         alt="img">
-                    <p>Bàn làm việc</p>
+        var email = document.getElementById('email').value;
 
-                </a>
-                <a class="category-item" href="productSearch.html">
+        if (!email.trim() || !password.trim() ) {
+            document.getElementById('block_error').style.display = 'flex'
+            document.getElementById('error_text').innerHTML = 'Các trường dữ liệu không được bỏ trống'
+            return false;
+        }
 
-                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQG-buIdH3shs3NaAiqPwff0BSvhRDRVGKfaA&s"
-                         alt="img">
-                    <p>Ghế văn phòng</p>
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!emailRegex.test(email)) {
+            document.getElementById('block_error').style.display = 'flex';
+            document.getElementById('error_text').innerHTML = 'Email không hợp lệ';
+            return false
+        }
 
-                </a>
-                <a class="category-item" href="productSearch.html">
+        else {
 
-                    <img src="https://product.hstatic.net/200000065946/product/pro_nau_noi_that_moho_ghe_bdc5094c1d0a4520b209c54ea88e10ba_master.jpg"
-                         alt="img">
-                    <p>Tủ-kệ</p>
-
-                </a>
+            return true;
+        }
 
 
-            </div>
-            <div class="category_list" id="phong-khach">
-                <a class="category-item" href="productSearch.html">
 
-                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQG-buIdH3shs3NaAiqPwff0BSvhRDRVGKfaA&s"
-                         alt="img">
-                    <p>Ghế Sofa</p>
 
-                </a>
-                <a class="category-item" href="productSearch.html">
 
-                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQG-buIdH3shs3NaAiqPwff0BSvhRDRVGKfaA&s"
-                         alt="img">
-                    <p>Bàn </p>
 
-                </a>
-            </div>
-            <div class="category_list" id="phong-ngu">
+    }
+</script>
 
-            </div>
-            <div class="category_list" id="tu-bep">
-
-            </div>
-            <div class="category_list" id="phong-an">
-
-            </div>
-        </div>
-    </div>
-</div>
 </body>
 <script src="./assets/js/modal.js"></script>
 

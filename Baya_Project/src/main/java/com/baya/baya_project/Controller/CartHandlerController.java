@@ -48,7 +48,6 @@ public class CartHandlerController extends HttpServlet {
 
             switch (action) {
                 case "add":
-                    System.out.println(1);
 
                     cart.addCartItem(p, quatity);
                     mess = "Thêm sản phẩm vào giỏ hàng thành công ";
@@ -65,7 +64,9 @@ public class CartHandlerController extends HttpServlet {
                     jsonResponse.put("totalPriceCartItem", cart.getCarts().get(id).totalPriceCartItem());
 
                     break;
+
             }
+
 
 
             jsonResponse.put("message", mess);

@@ -20,6 +20,13 @@ public class NewsDao implements DaoInterface<News>{
             ).mapToBean(News.class).list();
         });
     }
+    public List<News> selectTop4() {
+        return jdbi.withHandle(ha -> {
+            return ha.createQuery("SELECT newsID, title, content, createAt, thumbnail, newsTypeID\n" +
+                    "FROM news limit 4"
+            ).mapToBean(News.class).list();
+        });
+    }
 
 
     @Override
@@ -71,8 +78,10 @@ public class NewsDao implements DaoInterface<News>{
     public static void main(String[] args) {
         NewsDao dao = new NewsDao();
         News news = new News(7, "dâybsđá", "content", null,"thumbnail", 1 );
+        News newssss = dao.selectById(34);
+        System.out.println(newssss);
 
-        System.out.println(dao.update(news));
+
 //      News news = new News();
 //      news.setTitle("day la bai viet thu 2");
 //      news.setContent("jahfshedg");

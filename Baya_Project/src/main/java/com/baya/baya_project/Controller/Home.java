@@ -1,9 +1,11 @@
 package com.baya.baya_project.Controller;
 
 import com.baya.baya_project.Dao.CategoryDao;
+import com.baya.baya_project.Dao.NewsDao;
 import com.baya.baya_project.Dao.ProductDao;
 import com.baya.baya_project.Dao.SubCategoryDao;
 import com.baya.baya_project.Model.Category;
+import com.baya.baya_project.Model.News;
 import com.baya.baya_project.Model.Product;
 import com.baya.baya_project.Model.SubCategory;
 import jakarta.servlet.*;
@@ -27,6 +29,9 @@ public class Home extends HttpServlet {
         request.setAttribute("listCombo", listCombo);
 
         List<Category> categoryList = categoryDao.selectAll();
+        NewsDao newsDao = new NewsDao();
+        List<News> newsList = newsDao.selectTop4();
+        request.setAttribute("newsList", newsList);
 
         List<Product> listProductSale = productDao.selectTopLastDate();
         List<SubCategory> subCategoryList = subCategoryDao.selectTop15();
