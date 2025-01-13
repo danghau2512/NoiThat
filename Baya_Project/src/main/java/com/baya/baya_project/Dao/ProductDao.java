@@ -159,4 +159,30 @@ public class ProductDao implements DaoInterface<Product> {
         List<Product> products = dao.selectBySubCategory("LV-BLV", 3, 5, 0);
     }
 
+    public int getTotalProducts() {
+        return jdbi.withHandle(hanlder ->{
+            return hanlder.createQuery("SELECT COUNT(*) as total from products").mapTo(Integer.class).findOne().orElse(0);
+        });
+    }
+
+
+    public List<Product> getTop5Sellest() {
+
+        return jdbi.withHandle(handle ->{
+            return  handle.createQuery("SELECT \n" +
+                            "   p.*,SUM(oi.quantity) AS total_quantity\n" +
+                            "FROM order_detail oi \n" +
+                            "JOIN orders o ON oi.orderID = o.orderID\n" +
+                            "JOIN products p ON oi.productID = p.productID\n" +
+                            "WHERE MONTH(o.deliveredDate) = MONTH(CURRENT_DATE)\n" +
+                            "  AND YEAR(o.deliveredDate) = YEAR(CURRENT_DATE)\n" +
+                            "GROUP BY oi.productID\n" +
+                            "ORDER BY total_quantity DESC\n" +
+                            "LIMIT 10;\n")
+                    .mapToBean(Product.class)
+                    .list();
+        });
+
+    }
+
 }

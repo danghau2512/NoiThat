@@ -4,6 +4,7 @@ import com.baya.baya_project.Dao.mapper.OrderListRowMapper;
 import com.baya.baya_project.Dao.mapper.OrderRowMapper;
 import com.baya.baya_project.Model.Order;
 import com.baya.baya_project.Model.OrderDetail;
+import com.baya.baya_project.Model.Product;
 import org.jdbi.v3.core.Jdbi;
 
 import java.util.List;
@@ -302,6 +303,75 @@ public class OrderDao implements DaoInterface<Order> {
 
         return rs>0;
     }
+
+    public int getTurnOverToday() {
+        return jdbi.withHandle(hanlder ->{
+            return hanlder.createQuery(
+                    "select sum(o.totalPrice) as total from orders o where o.deliveredDate is not null and DATE(o.deliveredDate) = CURRENT_DATE").
+                    mapTo(Integer.class).findOne().orElse(0);
+        });
+    }
+
+    public int getTurnOverMonth() {
+        return jdbi.withHandle(hanlder ->{
+            return hanlder.createQuery(
+                    "select sum(o.totalPrice) as total from orders o where o.deliveredDate is not null and MONTH(o.deliveredDate)= MONTH(CURRENT_DATE) " +
+                    "and YEAR(o.deliveredDate)= YEAR(CURRENT_DATE)").
+                    mapTo(Integer.class)
+                    .findOne()
+                    .orElse(0);
+        });
+    }
+
+    public List<Order> getTop5rdersRecent() {
+
+        return jdbi.withHandle(handle -> {
+            return handle.createQuery("SELECT \n" +
+                            "    o.orderID,\n" +
+                            "    o.userID,\n" +
+                            "    o.fullname,\n" +
+                            "    o.email,\n" +
+                            "    o.phoneNumber,\n" +
+                            "    o.address,\n" +
+                            "    o.paymentID,\n" +
+                            "    pm.paymentName,\n" +
+                            "    os.orderStatusName,\n" +
+                            "    o.orderStatusID,\n" +
+                            "    o.totalPrice,\n" +
+                            "    o.createAt,\n" +
+                            "    o.deliveredDate,\n" +
+                            "    o.note,\n" +
+                            "    od.productID,\n" +
+                            "    p.name,\n" +
+                            "    p.price,\n" +
+                            "    p.discountDefault,\n" +
+                            "    p.thumbnail,\n" +
+                            "    od.quantity,\n" +
+                            "    o.fee,\n" +
+                            "    o.discount,\n" +
+                            "    od.totalPrice As totalPriceDetail\n" +
+                            "FROM \n" +
+                            "    orders o\n" +
+                            "LEFT JOIN \n" +
+                            "    order_detail od ON o.orderID = od.orderID\n" +
+                            "LEFT JOIN \n" +
+                            "    payment pm ON o.paymentID = pm.paymentID\n" +
+                            "LEFT JOIN \n" +
+                            "    order_status os ON o.orderStatusID = os.orderStatusID\n" +
+                            "LEFT JOIN \n" +
+                            "    products p ON p.productID = od.productID \n" +
+                            "    \n" +
+                            "Where o.deliveredDate is not null "+
+                            "ORDER BY \n" +
+                            "    o.deliveredDate  DESC" +
+                            " Limit 5;\n")
+                    .map(new OrderListRowMapper())
+                    .findOne().orElse(null);
+        });
+
+    }
+
+
 }
 
 

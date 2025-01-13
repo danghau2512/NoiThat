@@ -69,7 +69,8 @@ public class  EditOrderAdminController extends HttpServlet {
             }
 
 
-            if(order.getOrderStatusID()==1){
+            if(order.getOrderStatusID()==1 || order.getOrderStatusID()==0){
+                order.setOrderStatusID(1);
                 order.setOrderStatusName("Đang xử lí");
             }else if(order.getOrderStatusID()==2){
                 order.setOrderStatusName("Đang vận chuyển");

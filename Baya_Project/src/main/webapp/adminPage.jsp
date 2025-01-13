@@ -1,3 +1,4 @@
+<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <%--
   Created by IntelliJ IDEA.
   User: PHAMTAI
@@ -82,44 +83,7 @@
     </aside>
     <!-- Phần Tổng Quan -->
     <div class="container mt-4 main-content">
-        <div class="row row-search">
-            <div class="col-md-6">
-                <form action="searching" class="d-flex">
-                    <!-- me-2: Lớp me-2 (margin end) tạo một khoảng cách nhỏ bên phải ô tìm kiếm, giúp không bị dính sát vào nút tìm kiếm.
-        py-3: Tăng khoảng cách padding trên và dưới của ô nhập liệu. -->
-                    <input class="form-control me-2 " type="search" placeholder="Tìm kiếm" aria-label="Search">
-                    <button class="btn btn-primary btn-light " style="background-color: #e62727;" type="submit">
-                        <i class="fa-solid fa-magnifying-glass  " style="color: rgb(239, 232, 236);"></i>
-                    </button>
-                </form>
-            </div>
-            <div class="col-md-6 avatar-container ">
-                <div class="d-flex ">
-                    <div class="dropdown">
-                        <button class="btn btn-info " type="button" id="dropdownMenuButton" data-bs-toggle="dropdown"
-                                aria-expanded="false" style="width: 200px;">
-                            <div class="d-flex ">
-                                <div class="">Welcome,</div>
-                                <div class="name-user">Tấn Kiệt</div>
-                                <i class="fa-solid fa-angle-down mt-1  "></i>
-                            </div>
-                        </button>
-                        <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton">
-                            <li><a class="dropdown-item" href="profilePage.jsp">Hồ Sơ</a></li>
-                            <li><a class="dropdown-item" href="#">Đăng Xuất</a></li>
-                        </ul>
-                    </div>
-
-
-                    <div class="avatar align-items-end pl-6 justify-content-end">
-                        <a href="profilePage.jsp"><img src="../assets/images/admin/avatarchair.jpg" alt="Avatar"
-                                                        class="rounded-circle img-avatar" width="40" height="40"></a>
-                    </div>
-                </div>
-            </div>
-        </div>
         <div class="row mt-3 container-statisticalcard">
-            <!-- Card Tổng Doanh Thu Theo tháng -->
             <div class="col-md-3">
                 <div class="card text-white mb-4  " style="background-color: #003366">
                     <div class="card-header d-flex">
@@ -127,13 +91,12 @@
                         <h5 class="">Tổng Người Dùng</h5>
                     </div>
                     <div class="card-body">
-                        <h3>500</h3>
+                        <h3>${requestScope.totalUser}</h3>
                         <p>Người Dùng</p>
                     </div>
                 </div>
             </div>
 
-            <!-- sản phẩm còn trong kho -->
             <div class="col-md-3">
                 <div class="card text-white mb-4" style="background-color: #003366">
                     <div class="card-header d-flex pr-1">
@@ -141,7 +104,7 @@
                         <h5 class="">Tổng Sản Phẩm</h5>
                     </div>
                     <div class="card-body">
-                        <h3>450 </h3>
+                        <h3>${requestScope.totalProduct} </h3>
                         <p>Sản Phẩm Trong Kho</p>
                     </div>
                 </div>
@@ -155,7 +118,7 @@
                         <h5>Doanh Thu Hôm Nay</h5>
                     </div>
                     <div class="card-body">
-                        <h3>30000Đ</h3>
+                        <h3>${requestScope.overturnMonth} Đ</h3>
                         <p>Danh Thu Trong Ngày Hôm Nay</p>
                     </div>
                 </div>
@@ -163,287 +126,87 @@
 
             <!-- Card Số Đơn Hàng -->
             <div class="col-md-3">
-                <div class="card text-white mb-4 " style="background-color: #003366">
+                <div class="card text-white mb-4" style="background-color: #003366">
                     <div class="card-header d-flex">
-                        <i class="fa-solid fa-file-invoice fa-2x"></i>
-                        <h5>Đơn cần xác nhận</h5>
+                        <i class="fa-solid fa-chart-line fa-2x mr-1"></i>
+                        <h5>Doanh Thu Thang nay</h5>
                     </div>
                     <div class="card-body">
-                        <h3>350</h3>
-                        <p>trong hôm nay</p>
+                        <h3>${requestScope.overturnToday} Đ </h3>
                     </div>
                 </div>
-            </div>
-        </div>
-        <div class="row mb-4 detail-report-container ">
-            <div class="col-md-6">
-                <h2 style="font-weight: bold;">Báo Cáo Doanh Thu Chi Tiết</h2>
-                <a class="detail-report" href="detailReport.jsp" style="border: 2px solid black; padding-top: 12px;"><i
-                        class="fa-solid fa-chart-line fa-2x mr-1"></i></a>
             </div>
         </div>
 
         <!-- bảng đơn hàng gần đây -->
         <div class="row row-table-orderrecent">
-            <h2 class="mb-4 listorder " style="color: black;">Danh Sách Đơn Hàng</h2>
-            <div class="d-flex alldisplay">
-                <div class="col-md-6 recent" style="color: black;">Đơn Hàng Gần Đây</div>
-                <div class="col-md-6 align-items-end all" style=""><a href="orderPage.jsp"> Xem Tất Cả</a></div>
-            </div>
+            <h2 class="mb-4 listorder " style="color: black;"> Đơn Hàng Gần nhất</h2>
+
             <table class="table table-bordered table-striped">
                 <thead class="table-dark">
                 <tr>
-                    <th>STT</th>
+                    <th>Mã Đơn Hàng</th>
                     <th>Khách Hàng</th>
                     <th>Ngày Đặt</th>
+                    <th>Ngày Giao</th>
                     <th>Địa Chỉ Giao</th>
-                    <th>Ghi Chú</th>
-                    <th>Thành Tiền</th>
                     <th>Trạng Thái ĐH</th>
-                    <th>Tùy Chọn</th>
                 </tr>
                 </thead>
                 <tbody>
-                <tr>
-                    <td>1</td>
-                    <td>Nguyễn Văn A</td>
-                    <td>2024-11-25</td>
-                    <td>Hà Nội, Việt Nam</td>
-                    <td>Ghế sofa phòng khách</td>
-                    <td>5,000,000 VND</td>
-                    <td><span class="badge bg-secondary">Chờ xác nhận</span></td>
-                    <td>
-                        <button class="btn btn-success btn-sm" data-bs-toggle="modal"
-                                data-bs-target="#confirmOrderModal"><i
-                                class="fa-solid fa-check"></i></button>
-                        <a href="detailOrderPage.jsp">
-                            <button class="btn btn-info btn-sm"><i
-                                    class="fa-solid fa-circle-info"></i></button>
-                        </a>
-                        <a href="editOrderPage.jsp">
-                            <button class="btn btn-warning btn-sm"><i
-                                    class="fa-solid fa-pen-to-square"></i></button>
-                        </a>
-                        <button class="btn btn-danger btn-sm btn-delete"><i class="fa-solid fa-trash"></i></button>
-                    </td>
-                </tr>
-                <tr>
-                    <td>2</td>
-                    <td>Trần Thị B</td>
-                    <td>2024-11-24</td>
-                    <td>TP.HCM, Việt Nam</td>
-                    <td>Bàn ăn 6 ghế</td>
-                    <td>4,200,000 VND</td>
-                    <td><span class="badge bg-secondary">Chờ xác nhận</span></td>
-                    <td>
-                        <button class="btn btn-success btn-sm" data-bs-toggle="modal"
-                                data-bs-target="#confirmOrderModal"><i
-                                class="fa-solid fa-check"></i></button>
-                        <a href="detailOrderPage.jsp">
-                            <button class="btn btn-info btn-sm"><i
-                                    class="fa-solid fa-circle-info"></i></button>
-                        </a>
-                        <a href="editOrderPage.jsp">
-                            <button class="btn btn-warning btn-sm"><i
-                                    class="fa-solid fa-pen-to-square"></i></button>
-                        </a>
-                        <button class="btn btn-danger btn-sm btn-delete"><i class="fa-solid fa-trash"></i></button>
-                    </td>
-                </tr>
-                <tr>
-                    <td>3</td>
-                    <td>Phạm Minh C</td>
-                    <td>2024-11-23</td>
-                    <td>Đà Nẵng, Việt Nam</td>
-                    <td>Giường ngủ gỗ tự nhiên</td>
-                    <td>7,800,000 VND</td>
-                    <td><span class="badge" style="background-color: rgb(18, 245, 147);">Đã giao</span></td>
-                    <td>
-                        <a href="detailOrderPage.jsp">
-                            <button class="btn btn-info btn-sm"><i
-                                    class="fa-solid fa-circle-info"></i></button>
-                        </a>
-                    </td>
-                </tr>
-                <tr>
-                    <td>4</td>
-                    <td>Lê Thị D</td>
-                    <td>2024-11-22</td>
-                    <td>Cần Thơ, Việt Nam</td>
-                    <td>Tủ quần áo 4 cánh</td>
-                    <td>3,500,000 VND</td>
-                    <td><span class="badge" style="background-color: rgb(18, 245, 147);">Đã giao</span></td>
-                    <td>
-                        <a href="detailOrderPage.jsp">
-                            <button class="btn btn-info btn-sm"><i
-                                    class="fa-solid fa-circle-info"></i></button>
-                        </a>
-                    </td>
-                </tr>
-                <tr>
-                    <td>5</td>
-                    <td>Nguyễn Thị E</td>
-                    <td>2024-11-21</td>
-                    <td>Hà Nội, Việt Nam</td>
-                    <td>Kệ tivi phòng khách</td>
-                    <td>2,200,000 VND</td>
-                    <td><span class="badge bg-secondary">Chờ xác nhận</span></td>
-                    <td>
-                        <button class="btn btn-success btn-sm" data-bs-toggle="modal"
-                                data-bs-target="#confirmOrderModal"><i
-                                class="fa-solid fa-check"></i></button>
-                        <a href="detailOrderPage.jsp">
-                            <button class="btn btn-info btn-sm"><i
-                                    class="fa-solid fa-circle-info"></i></button>
-                        </a>
-                        <a href="editOrderPage.jsp">
-                            <button class="btn btn-warning btn-sm"><i
-                                    class="fa-solid fa-pen-to-square"></i></button>
-                        </a>
-                        <button class="btn btn-danger btn-sm btn-delete"><i class="fa-solid fa-trash"></i></button>
-                    </td>
-                </tr>
+
+               <c:forEach var="o" items="${requestScope.orderList}">
+                   <tr>
+                       <td>${o.orderId}</td>
+                       <td>${o.fullname}</td>
+                       <td>${o.getFormattedDateSimple()}</td>
+
+                       <td>${o.getFormattedDateSimple2()}</td>
+                       <td>${o.address}</td>
+
+
+                       <td><span class="badge bg-secondary">${o.orderStatusName}</span></td>
+
+                   </tr>
+               </c:forEach>
                 </tbody>
             </table>
         </div>
         <div class="row row-table-bestselling ">
             <h2 class="listorder " style="color: black;">Sản Phẩm Bán Chạy Trong Tháng</h2>
-            <div class="d-flex alldisplay">
-                <div class="col-md-6 recent" style="color: black;">Sản Phẩm Gần Đây</div>
-                <div class="col-md-6 align-items-end all" style=""><a href="productsPage.jsp">Xem Tất Cả</a></div>
-            </div>
+
             <table class="table table-bordered table-striped">
                 <thead class="table-dark">
                 <tr>
-                    <th>STT</th>
                     <th>Mã SP</th>
                     <th>Ảnh</th>
                     <th>Tên sản phẩm</th>
-                    <th>Danh Mục</th>
-                    <th>Danh Con</th>
+
                     <th>Giá</th>
-                    <th>Bình luận</th>
+
                     <th>Ngày Tạo</th>
                     <th>Đã bán</th>
-                    <th>Tùy chọn</th>
+                    <th>Còn lại</th>
+
                 </tr>
                 </thead>
                 <tbody>
-                <tr>
-                    <td>1</td>
-                    <td>SP001</td>
-                    <td><img src="../assets/images/admin/avatarchair.jpg" alt="Image"
-                             style="width: 50px; height: 50px;"></td>
-                    <!-- Thay # bằng ảnh -->
-                    <td>Bàn làm việc</td>
-                    <td>Bàn</td>
-                    <td>Bàn Nội thất văn phòng</td>
-                    <td>1,200,000</td>
-                    <td>20</td>
-                    <td>2023-01-10</td>
+               <c:forEach var="p" items="${requestScope.productList}">
+                   <tr>
+                       <td>${p.productID}</td>
+                       <td><img src="${p.thumbnail}" alt="Image"
+                                style="width: 50px; height: 50px;"></td>
+                       <td>${p.name}</td>
 
-                    <td>25</td>
-                    <td>
-                        <!-- <button class="btn btn-info btn-sm"><i class="fa-solid fa-circle-info"></i></button> -->
-                        <a href="editProductPage.jsp">
-                            <button class="btn btn-warning btn-sm"><i
-                                    class="fa-solid fa-pen-to-square"></i></button>
-                        </a>
-                        <button class="btn btn-danger btn-sm btn-delete"><i class="fa-solid fa-trash"></i></button>
-                    </td>
-                </tr>
-                <tr>
-                    <td>2</td>
-                    <td>SP002</td>
-                    <td><img src="../assets/images/admin/avatarchair.jpg" alt="Image"
-                             style="width: 50px; height: 50px;"></td>
-                    <!-- Thay # bằng ảnh -->
-                    <td>Ghế xoay văn phòng</td>
-                    <td>Ghế</td>
-                    <td>Ghế văn phòng</td>
-                    <td>1,000,000</td>
-                    <td>10</td>
+                       <td>${p.price}</td>
+                       <td>${p.createAt}</td>
 
-                    <td>2025-02-15</td>
-                    <td>40</td>
-                    <td>
-                        <!-- <button class="btn btn-info btn-sm"><i class="fa-solid fa-circle-info"></i></button> -->
-                        <a href="editProductPage.jsp">
-                            <button class="btn btn-warning btn-sm"><i
-                                    class="fa-solid fa-pen-to-square"></i></button>
-                        </a>
-                        <button class="btn btn-danger btn-sm btn-delete"><i class="fa-solid fa-trash"></i></button>
-                    </td>
-                </tr>
-                <tr>
-                    <td>3</td>
-                    <td>SP003</td>
-                    <td><img src="../assets/images/admin/avatarchair.jpg" alt="Image"
-                             style="width: 50px; height: 50px;"></td>
-                    <!-- Thay # bằng ảnh -->
-                    <td>Giường ngủ gỗ</td>
-                    <td>Giường</td>
-                    <td>Giường ngủ</td>
-                    <td>3,500,000</td>
-                    <td>7</td>
+                       <td>${p.quanlitySell}</td>
+                       <td>${p.quanlityStock}</td>
 
-                    <td>2026-03-05</td>
-                    <td>15</td>
-                    <td>
-                        <!-- <button class="btn btn-info btn-sm"><i class="fa-solid fa-circle-info"></i></button> -->
-                        <a href="editProductPage.jsp">
-                            <button class="btn btn-warning btn-sm"><i
-                                    class="fa-solid fa-pen-to-square"></i></button>
-                        </a>
-                        <button class="btn btn-danger btn-sm btn-delete"><i class="fa-solid fa-trash"></i></button>
-                    </td>
-                </tr>
-                <tr>
-                    <td>4</td>
-                    <td>SP004</td>
-                    <td><img src="../assets/images/admin/avatarchair.jpg" alt="Image"
-                             style="width: 50px; height: 50px;"></td>
-                    <!-- Thay # bằng ảnh -->
-                    <td>Tủ quần áo</td>
-                    <td>Tủ đồ</td>
-                    <td>Tủ đồ mini</td>
-                    <td>2,800,000</td>
-                    <td>53</td>
+                   </tr>
+               </c:forEach>
 
-                    <td>2025-01-20</td>
-                    <td>20</td>
-                    <td>
-                        <!-- <button class="btn btn-info btn-sm"><i class="fa-solid fa-circle-info"></i></button> -->
-                        <a href="editProductPage.jsp">
-                            <button class="btn btn-warning btn-sm"><i
-                                    class="fa-solid fa-pen-to-square"></i></button>
-                        </a>
-                        <button class="btn btn-danger btn-sm btn-delete "><i class="fa-solid fa-trash"></i></button>
-                    </td>
-                </tr>
-                <tr>
-                    <td>5</td>
-                    <td>SP005</td>
-                    <td><img src="../assets/images/admin/avatarchair.jpg" alt="Image"
-                             style="width: 50px; height: 50px;"></td>
-                    <!-- Thay # bằng ảnh -->
-                    <td>Bàn ăn</td>
-                    <td>Bàn</td>
-                    <td>Bàn phòng bếp</td>
-                    <td>1,500,000</td>
-                    <td>24</td>
-
-                    <td>2026-04-01</td>
-                    <td>30</td>
-                    <td>
-                        <!-- <button class="btn btn-info btn-sm"><i class="fa-solid fa-circle-info"></i></button> -->
-                        <a href="editProductPage.jsp">
-                            <button class="btn btn-warning btn-sm"><i
-                                    class="fa-solid fa-pen-to-square"></i></button>
-                        </a>
-                        <button class="btn btn-danger btn-sm btn-delete"><i class="fa-solid fa-trash"></i></button>
-                    </td>
-                </tr>
                 </tbody>
             </table>
         </div>

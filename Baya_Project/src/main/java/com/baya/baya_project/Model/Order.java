@@ -231,6 +231,13 @@ public class Order {
 
     }
 
+    public String getFormattedDateSimple2() {
+
+        SimpleDateFormat formatter = new SimpleDateFormat(" dd '/' MM '/' yyyy");
+        return formatter.format(deliveredDate);
+
+    }
+
 
 
     @Override

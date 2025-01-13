@@ -74,7 +74,7 @@
                 <div class="name-table">Danh Sách Đơn Hàng</div>
                 <div class="d-flex quantity-container">
                     <div style="font-size: 1.2rem; font-weight: bold;">Số Lượng:</div>
-                    <div class="quantity-item badge bg-success">100</div>
+                    <div  id="quantityitem" class="quantity-item badge bg-success" >100</div>
                     <div>Đơn Hàng</div>
                 </div>
             </div>
@@ -197,25 +197,32 @@
     });
 
 
-    $('#table-order').DataTable({
-            "ajax": "order-list-admin",
-            "columns": [
-                { "data": "orderId" },
-                { "data": "fullname" },
-                { "data": "createAt" },
-                { "data": "address" },
-                { "data": "totalPrice" },
-                { "data": "orderStatusName" },
-                { "data": "phoneNumber" },
-                {
-                    "data": "actions",
-                    "orderable": false,
-                    "searchable": false
-                }
-            ]
-        });
+    let table = $('#table-order').DataTable({
+        "ajax": "order-list-admin",
+        "columns": [
+            { "data": "orderId" },
+            { "data": "fullname" },
+            { "data": "createAt" },
+            { "data": "address" },
+            { "data": "totalPrice" },
+            { "data": "orderStatusName" },
+            { "data": "phoneNumber" },
+            {
+                "data": "actions",
+                "orderable": false,
+                "searchable": false
+            }
+        ],
+        "initComplete": function () {
+            // Tính tổng số dòng khi DataTable tải xong dữ liệu
+            let totalRowCount = table.rows().count();
+            document.getElementById("quantityitem").textContent = totalRowCount;
+        }
+    });
 
-        function getStatusIcon(status) {
+
+
+    function getStatusIcon(status) {
 
             switch (parseInt(status)) {
                 case 1:

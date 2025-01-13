@@ -84,4 +84,10 @@ public class UserDAO implements DaoInterface<User> {
 
     }
 
+    public int getTotalUsers() {
+
+        return idbi.withHandle(hanlder ->{
+            return hanlder.createQuery("SELECT COUNT(*) as total from users").mapTo(Integer.class).findOne().orElse(0);
+        });
+    }
 }
