@@ -20,9 +20,11 @@ public class ReviewProductService {
     }
 
     public List<ReviewProduct> getReviewProductByProductId(String productId) {
+
         if(dao.selectByProductId(productId)==null && dao.selectByProductId(productId).isEmpty()){
             return new ArrayList<ReviewProduct>();
         }
+
         return dao.selectByProductId(productId);
     }
 

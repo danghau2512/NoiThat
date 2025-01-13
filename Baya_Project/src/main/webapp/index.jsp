@@ -542,8 +542,10 @@
     window.location.href = url;
 
 
+    }
 
-  }
+
+
 
   function AddCart(id,event){
     event.stopPropagation();

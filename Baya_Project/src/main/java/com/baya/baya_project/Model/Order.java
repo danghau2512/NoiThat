@@ -1,5 +1,7 @@
 package com.baya.baya_project.Model;
 
+import java.text.DecimalFormat;
+import java.text.DecimalFormatSymbols;
 import java.text.SimpleDateFormat;
 import java.util.Date;
 import java.util.List;
@@ -211,6 +213,10 @@ public class Order {
         SimpleDateFormat formatter = new SimpleDateFormat("'Ngày' dd 'tháng' MM 'năm' yyyy");
         return formatter.format(createAt);
     }
+    public String getFormattedDateSimple() {
+        SimpleDateFormat formatter = new SimpleDateFormat(" dd '/' MM '/' yyyy");
+        return formatter.format(createAt);
+    }
 
 
 
@@ -235,6 +241,16 @@ public class Order {
                 ", fee=" + fee +
                 ", discount=" + discount +
                 '}';
+    }
+
+    public String formatPrice(int price) {
+        DecimalFormatSymbols dec = new DecimalFormatSymbols();
+        dec.setDecimalSeparator('.');
+
+        DecimalFormat decimalFormat = new DecimalFormat("#,###", dec);
+        return decimalFormat.format(price);
+
+
     }
 
     public int totalPriceAfterFeeAndDiscount(){

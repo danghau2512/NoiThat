@@ -1,6 +1,6 @@
 <%@ page import="java.util.List" %>
 <%@ page import="java.util.ArrayList" %>
-<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+<%@ page import="com.baya.baya_project.Model.ProductAdminCateDTO" %>
 <!DOCTYPE html>
 <html>
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
@@ -91,7 +91,7 @@
                   <%}%>
                 </ul>
               </div>
-
+<%--              abc--%>
             </div>
 
             <form class="d-flex search-container">
@@ -130,18 +130,29 @@
                 <th>Tùy chọn</th>
               </tr>
             </thead>
+          <% List<ProductAdminCateDTO> listProductPage = (List<ProductAdminCateDTO>) request.getAttribute("listProductsPage");
+          if(listProductPage==null){
+            return;
+          }
+            System.out.println(listProductPage);
+          ProductAdminCateDTO pro= null;
+          for (int i = 0; i< listProductPage.size(); i++){
+            pro = listProductPage.get(i);
+
+            int numberPage = (int) request.getAttribute("numberPage") - 1;
+
+          %>
             <tbody>
-            <c:forEach items="${ListProducts}" var="p">
               <tr>
-                <td>${p.getProduct().getProductID()}</td>
-                <td><img src="${p.getProduct().getThumbnail()}" alt="Image" style="width: 50px; height: 50px;">
+                <td><%=pro.getProduct().getProductID()%></td>
+                <td><img src="<%=pro.getProduct().getThumbnail()%>" alt="Image" style="width: 50px; height: 50px;">
                 </td> <!-- Thay # bằng ảnh -->
-                <td>${p.getProduct().getName()}</td>
-                <td>${p.getCategory().getName()}</td>
-                <td>${p.getSubCategory().getName()}</td>
-                <td>${p.getProduct().getPrice()}đ </td>
-                <td>${p.getProduct().getCreateAt()}</td>
-                <td>${p.getProduct().getQuanlityStock()}</td>
+                <td><%=pro.getProduct().getName()%></td>
+                <td><%=pro.getCategory().getName()%></td>
+                <td><%=pro.getSubCategory().getName()%></td>
+                <td><%=pro.getProduct().formatPrice(pro.getProduct().getPrice())%>đ </td>
+                <td><%=pro.getProduct().getCreateAt()%></td>
+                <td><%=pro.getProduct().getQuanlityStock()%></td>
                 <td>
                   <!-- <button class="btn btn-info btn-sm"><i class="fa-solid fa-circle-info"></i></button> -->
                   <a href="editProductPage.jsp"><button class="btn btn-warning btn-sm"><i
@@ -149,8 +160,9 @@
                   <button class="btn btn-danger btn-sm btn-delete"><i class="fa-solid fa-trash"></i></button>
                 </td>
               </tr>
-            </c:forEach>
+
             </tbody>
+            <%}  %>
           </table>
         </div>
       </div>

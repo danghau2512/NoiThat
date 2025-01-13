@@ -121,6 +121,7 @@
             <img src="./assets/images/logo/logo-baya.png" alt="img">
             <h1>Đăng nhập</h1>
         </div>
+
          <div class="block_login">
             <a href="https://accounts.google.com/o/oauth2/auth?scope=email profile openid
 
@@ -170,6 +171,7 @@ client_id=1107088940891688
                     </div>
                 </c:otherwise>
             </c:choose>
+
 
             <p>Email: </p>
             <input type="email" class="bg_form-input" placeholder="Nhập email" name="email" id="email">

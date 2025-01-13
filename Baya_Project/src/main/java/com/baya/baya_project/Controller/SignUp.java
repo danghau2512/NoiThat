@@ -24,6 +24,14 @@ public class SignUp extends HttpServlet {
 
         int phoneNumber = Integer.parseInt(request.getParameter("phoneNumber"));
 
+
+        User user = new User();
+        user.setFullName(fullName);
+        user.setEmail(email);
+        user.setPassword(password);
+        user.setPhoneNumber(phoneNumber);
+        user.setCreateAt(LocalDateTime.now());
+
         UserDAO userDAO = new UserDAO();
         String url;
         String message;
