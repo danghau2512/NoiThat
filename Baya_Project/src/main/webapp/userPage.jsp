@@ -1,3 +1,5 @@
+<%@ page import="java.util.List" %>
+<%@ page import="com.baya.baya_project.Model.User" %>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <!DOCTYPE html>
 <html>
@@ -126,8 +128,20 @@
 <%--        </div>--%>
 <%--      </div>--%>
       <!-- Hai nút thêm và xem sản phẩm đã xóa -->
+            <div class="row header-list">
+              <div class="col-md-4 left-header">
+                <div class="col-12">
+                  <div class="name-table">Danh Sách Người Dùng</div>
+                  <div class="d-flex quantity-container">
+                    <div class="" style="font-size: 1.2rem; font-weight: bold;">Số Lượng:</div>
+                    <%List<User> userList = (List<User>) request.getAttribute("listUser");%>
 
-
+                    <div class="quantity-item badge bg-success"><%=userList.size()%></div>
+                    <div>Người dùng</div>
+                  </div>
+                </div>
+              </div>
+            </div>
       <!-- phần danh sách sản phẩm -->
       <div class="row table-container ">
         <div class="col-12">
@@ -164,9 +178,27 @@
 
                   <a href="editUser?userID=${user.userID}"><button class="btn btn-warning btn-sm"><i
                           class="fa-solid fa-pen-to-square"></i></button></a>
-                  <button class="btn btn-danger btn-sm btn-delete"><i class="fa-solid fa-trash"></i></button>
+                  <button class="btn btn-danger btn-sm btn-delete"data-bs-toggle="modal" data-bs-target="#userModal"><i class="fa-solid fa-trash"></i></button>
                 </td>
               </tr>
+              <!-- Modal -->
+              <div class="modal fade" id="userModal" tabindex="-1" aria-labelledby="deleteModalLabel" aria-hidden="true">
+                <div class="modal-dialog">
+                  <div class="modal-content">
+                    <div class="modal-header">
+                      <h5 class="modal-title" style="color: #2b2b2b" id="deleteModalLabell">Xác Nhận Xóa</h5>
+                      <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body" style="color: #2b2b2b">
+                      Bạn có chắc chắn muốn xóa người dùng này không?
+                    </div>
+                    <div class="modal-footer">
+                      <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Không</button>
+                      <a href="deleteUser?userID=${user.userID}" style="color: white">  <button type="button" class="btn btn-danger" id="DeleteBtn"> Đồng ý</button></a>
+                    </div>
+                  </div>
+                </div>
+              </div>
             </c:forEach>
 
 
@@ -240,7 +272,7 @@
   </div> -->
 
   <!-- Modal xác nhận xóa -->
-  <div class="modal fade " id="deleteModal" tabindex="-1" aria-labelledby="deleteModalLabel" aria-hidden="true">
+  <div class="modal fade " id="userModal" tabindex="-1" aria-labelledby="deleteModalLabel" aria-hidden="true">
     <div class="modal-dialog">
       <div class="modal-content">
         <div class="modal-header">

@@ -79,37 +79,38 @@
                 <div class="tab-content" id="myTabContent">
                     <div class="tab-pane fade show active" id="home" role="tabpanel" aria-labelledby="home-tab">
                         <h4 class="mb-3 mt-3 bold-text">Thông Tin Của Người Dùng</h4>
-                        <form action="" class="form-edituser">
+                        <form action="editUser"  method="POST" class="form-edituser">
                             <div class="col-12 col-md-6 edituser-form-right">
+                                <input type="hidden" id="roleId" value="<%=user.getUserID()%>" name="uid">
                                 <!-- Tên người dùng -->
                                 <div class="mb-3">
                                     <label for="user-name" class="form-label">Tên Người Dùng</label>
                                     <input type="text" class="form-control input-size-edituser" id="user-name"
-                                        placeholder="Chỉnh sửa tên người dùng" value="<%=user.getFullName()%>" required>
+                                        placeholder="Chỉnh sửa tên người dùng" value="<%=user.getFullName()%>" name="uname" >
                                 </div>
                                 <!-- Email -->
                                 <div class="mb-3">
                                     <label for="user-email" class="form-label">Email</label>
                                     <input type="email" class="form-control input-size-edituser" id="user-email"
-                                           placeholder="Chỉnh sửa email người dùng" value="<%=user.getEmail()%>" required>
+                                           name="uemail"   placeholder="Chỉnh sửa email người dùng" value="<%=user.getEmail()%>" required>
                                 </div>
                                 <!-- Mật khẩu (tùy chọn) -->
                                 <div class="mb-3">
                                     <label for="user-password" class="form-label">Mật khẩu</label>
                                     <input type="password" class="form-control input-size-edituser" id="user-password"
-                                           placeholder="Nhập mật khẩu mới " value="<%=user.getPassword()%>">
+                                           name="upassword"     placeholder="Nhập mật khẩu mới " value="<%=user.getPassword()%>">
                                 </div>
 
                                 <!-- Số điện thoại -->
                                 <div class="mb-3">
                                     <label for="user-phone" class="form-label">Số Điện Thoại</label>
-                                    <input type="text" class="form-control input-size-edituser" id="user-phone"
-                                        placeholder="Chỉnh sửa số điện thoại người dùng" value="<%=user.getPhoneNumber()%>" required>
+                                    <input type="number" class="form-control input-size-edituser" id="user-phone"
+                                           name="uphone"  placeholder="Chỉnh sửa số điện thoại người dùng" value="<%=user.getPhoneNumber()%>" required>
                                 </div>
                                 <!-- Vai trò -->
                                 <div class="mb-3">
                                     <label for="user-role" class="form-label">Quyền</label>
-                                    <select class="form-select input-size-edituser" id="user-role" required>
+                                    <select class="form-select input-size-edituser" id="user-role" name="urole"  required>
                                         <%
                                             List<Role> listRoles = (List<Role>) request.getAttribute("role");
 
@@ -122,10 +123,12 @@
                                         <% } } %>
                                     </select>
                                 </div>
+                                <% String error = (String) request.getAttribute("Error");%>
+                                <span id="insertTextHere" style="color: red; font-style: italic"><%= error != null ? error:""%></span>
 
 
-                                <button type="submit" class="btn btn-primary btn-light" data-bs-toggle="modal"
-                                    data-bs-target="#editModal" style="color: white;" id="btn-edituser">Lưu Thay Đổi</button>
+                                <button type="submit" class="btn btn-primary btn-light" data-bs-toggle=""
+                                    data-bs-target="" style="color: white;" id="btn-edituser">Lưu Thay Đổi</button>
                             </div>
                         </form>
                     </div>

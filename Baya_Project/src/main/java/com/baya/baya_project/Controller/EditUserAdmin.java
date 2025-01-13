@@ -10,6 +10,8 @@ import jakarta.servlet.http.*;
 import jakarta.servlet.annotation.*;
 
 import java.io.IOException;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.List;
 
 @WebServlet(name = "EditUser", value = "/editUser")
@@ -33,6 +35,31 @@ public class EditUserAdmin extends HttpServlet {
 
     @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+        request.setCharacterEncoding("UTF-8");
+        response.setContentType("text/html;charset=UTF-8");
+        String id = request.getParameter("uid");
+        int userID = Integer.parseInt(id);
+        String name = request.getParameter("uname");
+        String email = request.getParameter("uemail");
+        String pass = request.getParameter("upassword");
+        String phone = request.getParameter("uphone");
+        int phoneNumber = Integer.parseInt(phone);
+        String urole = request.getParameter("urole");
+        int roleID = Integer.parseInt(urole);
 
-    }
-}
+
+
+        if (name.equals("") ||name.trim().isEmpty()|| name==null ) {
+            request.setAttribute("Error", "Vui lòng nhập đầy đủ thông tin.");
+            request.getRequestDispatcher("editUserPage.jsp").forward(request, response);
+            return; // Dừng thực thi nếu có trường bị thiếu
+        }else{
+            User user = new User(userID,name,email,pass,phoneNumber,roleID, LocalDateTime.now());
+            UserAdminService.updateUser(user);
+            System.out.println("Tên sản phẩm: " + user);
+            response.sendRedirect("userPage");
+
+
+
+        }
+}}
