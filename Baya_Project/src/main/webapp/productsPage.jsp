@@ -175,7 +175,7 @@
                   </div>
                   <div class="modal-footer">
                     <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Không</button>
-                    <button type="button" class="btn btn-danger" id="confirmDeleteBtn"><a href="deleteProduct?productID=<%=pro.getProduct().getProductID()%>">Đồng ý</a></button>
+                    <button type="button" class="btn btn-danger" id="confirmDeleteBtn"><a style="color: black;"href="deleteProduct?productID=<%=pro.getProduct().getProductID()%>">Đồng ý</a></button>
                   </div>
                 </div>
               </div>

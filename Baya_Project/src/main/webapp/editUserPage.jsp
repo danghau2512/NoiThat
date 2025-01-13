@@ -1,3 +1,7 @@
+<%@ page import="com.baya.baya_project.Model.User" %>
+<%@ page import="java.util.List" %>
+<%@ page import="com.baya.baya_project.service.UserAdminService" %>
+<%@ page import="com.baya.baya_project.Model.Role" %>
 <!DOCTYPE html>
 <html>
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
@@ -16,6 +20,7 @@
 </head>
 
 <body>
+
     <div class="wrapper">
         <jsp:include page="SharedViews/SideBarAdmin.jsp" />
 
@@ -42,13 +47,14 @@
             <div class="row name-edituser-container mt-3">
                 <div class="col-12">
                     <div class="">
+                        <% User user = (User) request.getAttribute("user");%>
                         <div class=" d-flex">
                             <span>ID:</span>
-                            <p class="id-edituser padding-left ">KH001</p>
+                            <p class="id-edituser padding-left "><%=user.getUserID()%></p>
                         </div>
                         <div class="d-flex">
                             <span class="">Tên Người Dùng:</span>
-                            <p class="name-edituser padding-left">Nguyễn Văn A</p>
+                            <p class="name-edituser padding-left"><%=user.getFullName()%></p>
                         </div>
 
                     </div>
@@ -79,53 +85,47 @@
                                 <div class="mb-3">
                                     <label for="user-name" class="form-label">Tên Người Dùng</label>
                                     <input type="text" class="form-control input-size-edituser" id="user-name"
-                                        placeholder="Chỉnh sửa tên người dùng" value="Nguyễn Văn A" required>
+                                        placeholder="Chỉnh sửa tên người dùng" value="<%=user.getFullName()%>" required>
                                 </div>
-
                                 <!-- Email -->
                                 <div class="mb-3">
                                     <label for="user-email" class="form-label">Email</label>
                                     <input type="email" class="form-control input-size-edituser" id="user-email"
-                                        placeholder="Chỉnh sửa email người dùng" value="johndoe@example.com" required>
+                                           placeholder="Chỉnh sửa email người dùng" value="<%=user.getEmail()%>" required>
+                                </div>
+                                <!-- Mật khẩu (tùy chọn) -->
+                                <div class="mb-3">
+                                    <label for="user-password" class="form-label">Mật khẩu</label>
+                                    <input type="password" class="form-control input-size-edituser" id="user-password"
+                                           placeholder="Nhập mật khẩu mới " value="<%=user.getPassword()%>">
                                 </div>
 
                                 <!-- Số điện thoại -->
                                 <div class="mb-3">
                                     <label for="user-phone" class="form-label">Số Điện Thoại</label>
                                     <input type="text" class="form-control input-size-edituser" id="user-phone"
-                                        placeholder="Chỉnh sửa số điện thoại người dùng" value="0123456789" required>
+                                        placeholder="Chỉnh sửa số điện thoại người dùng" value="<%=user.getPhoneNumber()%>" required>
                                 </div>
-
-                                <!-- Tài Khoản -->
-                                <div class="mb-3">
-                                    <label for="user-username" class="form-label">Tài Khoản</label>
-                                    <input type="text" class="form-control input-size-edituser" id="user-username"
-                                        placeholder="Chỉnh sửa tài khoản người dùng" value="johndoe123" required>
-                                </div>
-
-                                <!-- Mật khẩu (tùy chọn) -->
-                                <div class="mb-3">
-                                    <label for="user-password" class="form-label">Mật khẩu</label>
-                                    <input type="password" class="form-control input-size-edituser" id="user-password"
-                                        placeholder="Nhập mật khẩu mới " value="johndoe123">
-                                </div>
-
                                 <!-- Vai trò -->
                                 <div class="mb-3">
                                     <label for="user-role" class="form-label">Quyền</label>
                                     <select class="form-select input-size-edituser" id="user-role" required>
-                                        <option value="admin" selected>Admin</option>
-                                        <option value="staff">Urser</option>
+                                        <%
+                                            List<Role> listRoles = (List<Role>) request.getAttribute("role");
 
+                                            if (listRoles == null || listRoles.isEmpty()) {
+                                                System.out.println("Không có vai trò.");
+                                            } else {
+                                                for (Role s : listRoles) {
+                                        %>
+                                        <option value="<%= s.getRoleID() %>"><%= s.getName() %></option>
+                                        <% } } %>
                                     </select>
                                 </div>
 
 
-
-
                                 <button type="submit" class="btn btn-primary btn-light" data-bs-toggle="modal"
-                                    data-bs-target="#editModal" style="color: white;" id="btn-edituser">Lưu Thay
-                                    Đổi</button>
+                                    data-bs-target="#editModal" style="color: white;" id="btn-edituser">Lưu Thay Đổi</button>
                             </div>
                         </form>
                     </div>
