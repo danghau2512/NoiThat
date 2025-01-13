@@ -70,7 +70,7 @@
   }
 
   .recom_item {
-    padding: 20px 20px;
+    padding: 15px 20px;
     display: flex;
 
     height: 20%;
@@ -92,11 +92,11 @@
   /*  margin: auto 0;*/
   /*}*/
 
-  /*.recom_item:hover {*/
-  /*  cursor: pointer;*/
-  /*  background-color: rgb(239, 239, 239);*/
-  /*  color: var(--main_bg);*/
-  /*}*/
+  .recom_item:hover {
+    cursor: pointer;
+    background-color: rgb(239, 239, 239);
+    color: var(--main_bg);
+  }
 
 </style>
 </head>
@@ -338,33 +338,20 @@
         </div>
 
         <div class="news-cards">
-          <a class="news-card" href="article.html">
-            <img src="https://i1-vnexpress.vnecdn.net/2024/11/13/z6027309623229-89967ba825da89e0e968b735ff875218-1731487237.jpg?w=500&h=300&q=100&dpr=1&fit=crop&s=vJZRx86-UU9Sk-ll5iF-tA"
-                 alt="Promo 1">
-            <p>Những Xu Hướng Thiết Kế Nội Thất Đáng Chú Ý Năm 2025</p>
-          </a>
-          <a class="news-card" href="article.html">
-            <img src="https://theme.hstatic.net/200000796751/1001266995/14/homebanner_1_img.jpg?v=52"
-                 alt="Promo 2">
-            <p>Ngủ ngon say giấc cùng BAYA cùng chương trình khuyến mại đầu năm 2025</p>
-          </a>
+          <c:forEach var="item" items="${newsList}">
+            <a class="news-card" href="/articleDetail?id=${item.newsID}">
+              <img src="${item.thumbnail}">
+              <p>${item.title}</p>
+            </a>
+          </c:forEach>
 
-          <a class="news-card" href="article.html">
-            <img src="https://i1-vnexpress.vnecdn.net/2024/11/13/z6027309623229-89967ba825da89e0e968b735ff875218-1731487237.jpg?w=500&h=300&q=100&dpr=1&fit=crop&s=vJZRx86-UU9Sk-ll5iF-tA"
-                 alt="Promo 1">
-            <p>Những Xu Hướng Thiết Kế Nội Thất Đáng Chú Ý Năm 2025</p>
-          </a>
-          <a class="news-card" href="article.html">
-            <img src="https://theme.hstatic.net/200000796751/1001266995/14/homebanner_1_img.jpg?v=52"
-                 alt="Promo 2">
-            <p>Ngủ ngon say giấc cùng BAYA cùng chương trình khuyến mại đầu năm 2025</p>
-          </a>
+
 
 
         </div>
 
         <div class="view-more">
-          <a href="news.html">Xem thêm bài tin <i class="fa-solid fa-chevron-right"></i></a>
+          <a href="/news">Xem thêm bài tin <i class="fa-solid fa-chevron-right"></i></a>
         </div>
       </div>
 

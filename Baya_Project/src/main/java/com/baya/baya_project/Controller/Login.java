@@ -1,6 +1,7 @@
 package com.baya.baya_project.Controller;
 
 import com.baya.baya_project.Dao.UserDAO;
+import com.baya.baya_project.Model.HashPasswords;
 import com.baya.baya_project.Model.User;
 import jakarta.servlet.RequestDispatcher;
 import jakarta.servlet.ServletException;
@@ -25,37 +26,40 @@ public class Login extends HttpServlet {
         HttpSession session = request.getSession();
         if(session.getAttribute("user") != null) {
                response.sendRedirect("profile");
-                return;
+               return;
         }
+
+
 
         String email = request.getParameter("email");
         String password = request.getParameter("password");
-        if(email == null && password == null) {
-            RequestDispatcher rd = request.getRequestDispatcher("login.jsp");
-            rd.forward(request, response);
+        if(email == null || password == null) {
+            response.sendRedirect("login.jsp");
             return;
         }
 
         UserDAO userDAO = new UserDAO();
         String url = null;
-        String error = null;
-        User user = userDAO.findUser(email, password);
+        String message = null;
+       User user = userDAO.findUserByEmail(email);
+       HashPasswords hashPasswords = new HashPasswords();
+       if(hashPasswords.checkPassword(password, user.getPassword())) {
+           session.setAttribute("user", user);
+           if (user.getRoleID() == 1) {
+               url = "/";
+           } else {
+               response.sendRedirect("adminPage.jsp");
+               return;
 
-        if (user != null) {
-            session.setAttribute("user", user);
-            if (user.getRoleID() == 1) {
-                url = "home";
-            } else {
-                response.sendRedirect("adminPage.jsp");
-                return;
+           }
 
-            }
-        } else {
-            error = "Tên đăng nhập hoặc mật khẩu không hợp lệ";
 
-            session.setAttribute("error", error);
-        }
+       }else{
+           message= "Tên đăng nhập hoặc mật khẩu không hợp lệ";
+           request.setAttribute("message", message);
+           url = "login.jsp";
 
+       }
         RequestDispatcher rd = request.getRequestDispatcher(url);
         rd.forward(request, response);
     }
