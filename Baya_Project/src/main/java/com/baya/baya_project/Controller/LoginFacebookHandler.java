@@ -3,6 +3,7 @@ package com.baya.baya_project.Controller;
 import com.baya.baya_project.Dao.UserDAO;
 import com.baya.baya_project.Handle.AccountFB;
 import com.baya.baya_project.Handle.FacebookDTO;
+import com.baya.baya_project.Model.User;
 import jakarta.servlet.*;
 import jakarta.servlet.http.*;
 import jakarta.servlet.annotation.*;
@@ -21,23 +22,25 @@ public class LoginFacebookHandler extends HttpServlet {
         System.out.println(tokens);
         AccountFB acc = dto.getUserInfo(tokens);
         System.out.println(acc);
-
+        UserDAO dao = new UserDAO();
         if(acc == null )
         {
             response.sendRedirect("error-404.jsp");
             return;
         }
-        if(acc.getEmail() ==null){
-            
-        }
-        UserDAO dao = new UserDAO();
         String url=null;
-        if(dao.checkEmail(acc.getEmail())){
-            url = "/";
+        if(acc.getEmail() !=null){
+          if(dao.checkEmail(acc.getEmail())) {
+              User user = dao.findUserByEmail(acc.getEmail());
+              session.setAttribute("user", user);
+              url = "/";
+
+          }
         }
+
         else{
-            session.setAttribute("acc", acc);
-            url = "FormLoginHandler.jsp";
+            request.setAttribute("acc", acc);
+            url = "FormLoginFBHandler.jsp";
 
         }
         RequestDispatcher rd = request.getRequestDispatcher(url);

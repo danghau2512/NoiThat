@@ -2,6 +2,7 @@ package com.baya.baya_project.Controller;
 import com.baya.baya_project.Dao.UserDAO;
 import com.baya.baya_project.Handle.AccountGoogle;
 import com.baya.baya_project.Handle.GoogleDTO;
+import com.baya.baya_project.Model.User;
 import jakarta.servlet.*;
 import jakarta.servlet.http.*;
 import jakarta.servlet.annotation.*;
@@ -32,6 +33,8 @@ public class LoginGoogleHandler extends HttpServlet {
         UserDAO dao = new UserDAO();
         String url=null;
         if(dao.checkEmail(acc.getEmail())){
+            User user = dao.findUserByEmail(acc.getEmail());
+            session.setAttribute("user", user);
             url = "/";
         }
         else{

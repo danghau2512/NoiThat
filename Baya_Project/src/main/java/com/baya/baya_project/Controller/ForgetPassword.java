@@ -7,17 +7,27 @@ import jakarta.servlet.annotation.*;
 
 import java.io.IOException;
 
-@WebServlet(name = "ForgetPassword", value = "/ForgetPassword")
+@WebServlet(name = "ForgetPassword", value = "/forgetPassword")
 public class ForgetPassword extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-
+        HttpSession session = request.getSession();
         String email = request.getParameter("email");
         UserDAO dao = new UserDAO();
+        String url;
+        String message;
         if(dao.checkEmail(email)) {
-
+            session.setAttribute("email", email);
+            url = "";
 
         }
+        else{
+            message = "Không tìm thấy email";
+            url ="ForgetPassword.jsp";
+
+        }
+        RequestDispatcher rd = request.getRequestDispatcher(url);
+        rd.forward(request, response);
     }
 
     @Override

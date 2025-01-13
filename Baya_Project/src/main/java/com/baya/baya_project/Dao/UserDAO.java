@@ -117,15 +117,15 @@ public class UserDAO implements DaoInterface<User> {
         }
         return 0;
     }
-//    public User findUserByEmail(String email) {
-//        return JDBIConnector.jdbi.withHandle(ha -> {
-//            return ha.createQuery("SELECT userID, fullName, email, password, phoneNumber, roleID, createAt " +
-//                            "FROM users where email=?").bind(0,email).mapToBean(User.class).findFirst()   // Trả về Optional
-//                    .orElse(null);
-//        });
-//
-//
-//    }
+    public User findUserByEmail(String email) {
+        return JDBIConnector.jdbi.withHandle(ha -> {
+            return ha.createQuery("SELECT userID, fullName, email, password, phoneNumber, roleID, createAt " +
+                            "FROM users where email=?").bind(0,email).mapToBean(User.class).findFirst()   // Trả về Optional
+                    .orElse(null);
+        });
+
+
+    }
     public int updatePassword(String email, String password) {
         return idbi.withHandle(handle ->
                         handle.createUpdate("UPDATE users\n" +

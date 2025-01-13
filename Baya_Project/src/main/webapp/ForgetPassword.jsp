@@ -29,6 +29,23 @@
     <link rel="shortcut icon" href="./assets/images/favicons/favicon_logo.png" type="image/x-icon">
 </head>
 
+<style>
+    .block_error {
+        display: none;
+        width: 100% !important;
+        height: 40px !important;
+
+        background-color: rgb(255, 206, 210) !important;
+        align-content: center !important;
+        justify-items: center !important;
+    }
+
+    .error_text {
+
+        color: #dd2f2c;
+    }
+</style>
+
 <body>
 
 
@@ -111,17 +128,20 @@
         <div class="restore_text">
             <p>Hãy nhập số điện thoại/email của bạn để bắt đầu quá trình khôi phục mật khẩu</p>
         </div>
-        <form action=""></form>
-        <div class="block_main">
+        <div class="block_error" id="block_error" >
+            <p id="error_text"></p>
+        </div>
+
+        <form class="block_main" method="get" action="forgetPassword" onsubmit="return checkForm()">
 
             <p>SĐT/Email: </p>
 
-            <input type="text" class="bg_form-input" placeholder="Nhập số điện thoại hoặc Email">
+            <input type="text" class="bg_form-input" placeholder="Nhập Email" name="email" id="email">
 
 
-            <button class="btn_submit-form" onclick="goToForgetPasswordContinue()">Tiếp tục</button>
+            <button class="btn_submit-form" >Tiếp tục</button>
 
-        </div>
+        </form>
     </div>
 
 
@@ -223,7 +243,36 @@
         </div>
     </div>
 </div>
+<script>
 
+    function checkForm() {
+
+
+
+
+        var email = document.getElementById('email').value;
+
+        if ( !email.trim() ) {
+            document.getElementById('block_error').style.display = 'flex'
+            document.getElementById('error_text').innerHTML = 'Vui lòng nhập email'
+            return false;
+        }
+
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!emailRegex.test(email)) {
+            document.getElementById('block_error').style.display = 'flex';
+            document.getElementById('error_text').innerHTML = 'Email không hợp lệ';
+            return false
+        }
+
+        else {
+
+            return true;
+        }
+
+
+    }
+</script>
 
 <script>
     function goToForgetPasswordContinue() {
