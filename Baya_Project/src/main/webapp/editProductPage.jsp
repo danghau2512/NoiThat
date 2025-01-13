@@ -1,6 +1,7 @@
 <%@ page import="java.util.List" %>
 <%@ page import="com.baya.baya_project.service.ProductAdminService" %>
 <%@ page import="com.baya.baya_project.Model.*" %>
+<%@ page import="java.util.ArrayList" %>
 <!DOCTYPE html>
 <html>
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
@@ -25,6 +26,7 @@
 <% Product product = (Product) request.getAttribute("product");
     Specification specification = (Specification) request.getAttribute("specification");
     List<SubImage> subImageList = (List<SubImage>) request.getAttribute("subImageList");
+
 %>
 <div class="wrapper">
     <jsp:include page="SharedViews/SideBarAdmin.jsp" />
@@ -49,15 +51,15 @@
             </div>
         </div>
         <div class="row main-addproduct mt-3">
-            <form class="form-addproduct d-flex"  action="AddProduct"  method="POST" enctype="multipart/form-data">
+            <form class="form-addproduct d-flex"  action="EditProduct"  method="POST" enctype="multipart/form-data">
                 <div class="col-12 col-md-6 addproduct-form-left">
                     <!-- Ảnh chính -->
                     <div class="mb-1">
                         <div class="form-img-left">
                             <label for="form-img-upload" style="display: block;">Thumbnail </label>
                             <input id="form-img-upload" onchange="chooseFile1(this)" name="upload" type="file"
-                                   accept=".png, .jpg, .jpeg" required="">
-                            <img id="form-img-left " style="display: block;" src="<%=subImageList.get(0).getImage()%>" alt="">
+                                   accept=".png, .jpg, .jpeg" required="Vui lòng thêm ảnh">
+                            <img id="img-up" style="display: block;" src="<%=subImageList.get(0).getImage()==null ? "Defaut.jpg":subImageList.get(0).getImage()%>" alt="">
                         </div>
                         <!-- Nút thêm -->
                         <!-- Chọn Danh Mục Chính -->
@@ -128,12 +130,14 @@
                         <label for="product-name" class="form-label ">Tên Sản Phẩm</label>
                         <input type="text" class="form-control input-size-addproduct color-input" id="product-name"
                                name="pname"  placeholder="Nhập tên sản phẩm" value="<%=product.getName()%>" required>
+                        <span class="insertText" style="color: red; font-style: italic"><%= error != null ? error:""%></span>
+                        <div id="product-name-error" style="color: red; display: none;">Vui lòng nhập tên sản phẩm.</div>
                     </div>
                     <!-- Mã sản phẩm-->
                     <div class="mb-1">
-                        <label  class="form-label ">Mã Sản Phẩm</label>
-                        <input type="text" class="form-control input-size-addproduct color-input" id="codeproduct"
-                               name="pcode"  placeholder="Nhập Mã Sản Phẩm" value="<%=product.getProductID()%>" required>
+                        <label  class="form-label">Mã Sản Phẩm</label>
+                        <input type="text" class="form-control input-size-addproduct color-input" style="background-color: dimgray; "id="codeproduct"
+                               name="pcode"  placeholder="Nhập Mã Sản Phẩm" value="<%=product.getProductID()%>" required readonly>
                     </div>
 
 
@@ -225,23 +229,39 @@
 <script src="assets/js/scriptAdmin.js"></script>
 <script>
     // Hiển thị ảnh thumbnail khi chọn file
+    // function chooseFile1(input) {
+    //     const file = input.files[0];
+    //     const imgPreview = document.getElementById('form-img-left');
+    //     const label = document.getElementById('thumbnail-label');
+    //
+    //     if (file) {
+    //         const reader = new FileReader();
+    //
+    //         reader.onload = function(e) {
+    //             imgPreview.src = e.target.result;
+    //             imgPreview.style.display = 'block';
+    //             label.style.display = 'none';// Hiển thị ảnh sau khi chọn
+    //         };
+    //
+    //         reader.readAsDataURL(file);
+    //     }
+    // }
     function chooseFile1(input) {
-        const file = input.files[0];
-        const imgPreview = document.getElementById('form-img-left');
-        const label = document.getElementById('thumbnail-label');
-
+        var file = input.files[0]; // Lấy tệp người dùng chọn
         if (file) {
-            const reader = new FileReader();
+            var reader = new FileReader();
 
             reader.onload = function(e) {
-                imgPreview.src = e.target.result;
-                imgPreview.style.display = 'block';
-                label.style.display = 'none';// Hiển thị ảnh sau khi chọn
+                console.log(e.target.result); // Kiểm tra dữ liệu ảnh
+                var imgElement = document.getElementById('img-up');
+                imgElement.src = e.target.result; // Cập nhật ảnh
             };
 
-            reader.readAsDataURL(file);
+            reader.readAsDataURL(file); // Đọc ảnh dưới dạng DataURL
         }
     }
+
+
 
     /*==============================
     hiển thị file
@@ -355,9 +375,21 @@
             reader.readAsDataURL(fileInput.files[0]);
         }
     }
+    function validateForm() {
+        let isValid = true;
 
-    function changeHref(link) {
-        location.href = link;
+        // Kiểm tra Tên sản phẩm
+        let productName = document.getElementById('product-name').value;
+        if (!productName) {
+            document.getElementById('product-name-error').style.display = 'block';
+            isValid = false;
+        } else {
+            document.getElementById('product-name-error').style.display = 'none';
+        }
+
+        function changeHref(link) {
+            location.href = link;
+        }
     }
 </script>
 </body>

@@ -49,92 +49,104 @@ public class EditProductAdmin extends HttpServlet {
 //        request.setAttribute("subImage", subImage);
         request.getRequestDispatcher("editProductPage.jsp").forward(request, response);
     }
-}
-//
-//    @Override
-//    protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-//        request.setCharacterEncoding("UTF-8");
-//        response.setContentType("text/html;charset=UTF-8");
-//        String name = request.getParameter("pname");
-//        String id = request.getParameter("pcode");
-//        String description = request.getParameter("pdescription");
-//        String material = request.getParameter("pmaterial");
-//        String size = request.getParameter("psize");
-//        String tieuchuan = request.getParameter("ptieuchuan");
-////        String category = request.getParameter("catefather");
-//        String subCategory = request.getParameter("catebaby");
-//        String origin = request.getParameter("porigin");
-//        String quanlity = request.getParameter("pquanlity");
-//        String price = request.getParameter("pprice");
-//        String createDate = request.getParameter("pcreatedate");
-//        System.out.println("Tên sản phẩm: " + name);
-//
-//        if(name.isEmpty() || price.isEmpty()|| id.isEmpty()){
-//            request.setAttribute("Error", "Vui lòng nhập đầy đủ thông tin.");
-//            request.getRequestDispatcher("editProductPage.jsp").forward(request,response);
-//        }else{
-//            String dateTimeStr = createDate + "T00:00:00";
-//            DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd'T'HH:mm:ss");
+
+
+    @Override
+    protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+        request.setCharacterEncoding("UTF-8");
+        response.setContentType("text/html;charset=UTF-8");
+        String name = request.getParameter("pname");
+        String id = request.getParameter("pcode");
+        String description = request.getParameter("pdescription");
+        String material = request.getParameter("pmaterial");
+        String size = request.getParameter("psize");
+        String tieuchuan = request.getParameter("ptieuchuan");
+        String category = request.getParameter("catefather");
+        String subCategory = request.getParameter("catebaby");
+        String origin = request.getParameter("porigin");
+        String quanlity = request.getParameter("pquanlity");
+        String price = request.getParameter("pprice");
+        String createDate = request.getParameter("pcreatedate");
+        System.out.println("Tên sản phẩm: " + name);
+
+        if (name == null || name.trim().isEmpty()) {
+            request.setAttribute("Error", "Tên sản phẩm không được để trống.");
+            request.getRequestDispatcher("editProductPage.jsp").forward(request, response);
+            return; // Dừng thực thi nếu có lỗi
+        }
+
+        if(category==null){
+            request.setAttribute("Error", "Sản phẩm này chưa có danh mục");
+            request.getRequestDispatcher("editProductPage.jsp").forward(request,response);
+        }
+        if (name.equals("") || name.isEmpty() || id == null || id.isEmpty() || price == null || price.isEmpty()) {
+            request.setAttribute("Error", "Vui lòng nhập đầy đủ thông tin.");
+            request.getRequestDispatcher("editProductPage.jsp").forward(request, response);
+            return; // Dừng thực thi nếu có trường bị thiếu
+        }else{
+            String dateTimeStr = createDate + "T00:00:00";
+            DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd'T'HH:mm:ss");
 //            LocalDateTime createAt = LocalDateTime.parse(dateTimeStr, formatter);
-//            int douPrice  = Integer.parseInt(price);
-//            int quanlityInt  = Integer.parseInt(quanlity);
-//
-//
-//            //đường dẫn lưu trư thư mục hình ảnh
-//            String realPa = request.getServletContext().getRealPath("assets/images/product/" + id);
-//            System.out.println("Đường dẫn lưu ảnh1: " + realPa);
-//            List<SubImage> subImageList = new ArrayList<>();
-//            String img = null;
-//            int i=1;
-//
-//            //
-//            for (Part part:request.getParts()) {
-//                if(part.getName().equalsIgnoreCase("upload")){
-//                    String filename = Path.of(part.getSubmittedFileName()).getFileName().toString();
-//                    if(!Files.exists(Path.of(realPa))){
-//                        Files.createDirectories(Path.of(realPa));
-//                    }
-//                    String newImg = realPa + "/" + filename;
-//                    part.write(newImg);
-//                    String idImg = id;
-//                    img = "assets/images/product/" + id+"/" + filename;
-//                    subImageList.add(new SubImage(null,img,createAt,id));
-//                    i++;
-//
-//                    //check
-//                    // Đường dẫn đầy đủ của ảnh
-//                    // Kiểm tra xem ảnh đã được lưu chưa
-//                    File imgFile = new File(newImg);
-//                    if (imgFile.exists()) {
-//                        System.out.println("Ảnh đã được lưu thành công: " + newImg);
-//                    } else {
-//                        System.out.println("Lỗi: Ảnh không tồn tại tại: " + newImg);
-//                    }
-//
-//                }
-//            }
-//
-////            String imageStatus = (img == null || img.isEmpty()) ? "Khong có ảnh" : img;
-//            // lấy ảnh ở vị trí đầu list làm thumbnail
-//            String thumbnailImage = (subImageList.isEmpty()) ? "Khong có ảnh" : subImageList.get(0).getImage();
-//            ProductListImg productListImg = new ProductListImg(
-//                    id,name,douPrice,description,
-//                    subCategory,
-//                    quanlityInt,
-//                    0,thumbnailImage,
-//                    createAt,subImageList,
-//                    new Specification(id,size,material,origin,tieuchuan));
-//            ProductAdminService.addProduct(productListImg);
-//            HttpSession session = request.getSession(true);
-//            User user = (User) session.getAttribute("auth");
-//            System.out.println("Đường dẫn lưu ảnh2: " + realPa);
-//            response.sendRedirect("ListProductAdmin");
-//        }
-//
-//
-//
-//    }
-//
-//}
-//
-//
+            LocalDateTime createAt = LocalDateTime.now();
+            int douPrice  = Integer.parseInt(price);
+            int quanlityInt  = Integer.parseInt(quanlity);
+
+
+            //đường dẫn lưu trư thư mục hình ảnh
+            String realPa = request.getServletContext().getRealPath("assets/images/product/" + id);
+            System.out.println("Đường dẫn lưu ảnh1: " + realPa);
+            List<SubImage> subImageList = new ArrayList<>();
+            String img = null;
+            int i=1;
+
+            //
+            for (Part part:request.getParts()) {
+                if(part.getName().equalsIgnoreCase("upload")){
+                    String filename = Path.of(part.getSubmittedFileName()).getFileName().toString();
+                    if(!Files.exists(Path.of(realPa))){
+                        Files.createDirectories(Path.of(realPa));
+                    }
+                    String newImg = realPa + "/" + filename;
+                    part.write(newImg);
+                    String idImg = id;
+                    img = "assets/images/product/" + id+"/" + filename;
+                    subImageList.add(new SubImage(null,img,createAt,id));
+                    i++;
+
+                    //check
+                    // Đường dẫn đầy đủ của ảnh
+                    // Kiểm tra xem ảnh đã được lưu chưa
+                    File imgFile = new File(newImg);
+                    if (imgFile.exists()) {
+                        System.out.println("Ảnh đã được lưu thành công: " + newImg);
+                    } else {
+                        System.out.println("Lỗi: Ảnh không tồn tại tại: " + newImg);
+                    }
+
+                }
+            }
+
+//            String imageStatus = (img == null || img.isEmpty()) ? "Khong có ảnh" : img;
+            // lấy ảnh ở vị trí đầu list làm thumbnail
+            String thumbnailImage = (subImageList.isEmpty()) ? "Khong có ảnh" : subImageList.get(0).getImage();
+            ProductListImg productListImg = new ProductListImg(
+                    id,name,douPrice,description,
+                    subCategory,
+                    quanlityInt,
+                    0,thumbnailImage,
+                    createAt,subImageList,
+                    new Specification(id,size,material,origin,tieuchuan));
+            ProductAdminService.updateProduct(productListImg);
+            HttpSession session = request.getSession(true);
+            User user = (User) session.getAttribute("auth");
+            System.out.println("Đường dẫn lưu ảnh2: " + realPa);
+            response.sendRedirect("ListProductAdmin");
+        }
+
+
+
+    }
+
+}
+
+
