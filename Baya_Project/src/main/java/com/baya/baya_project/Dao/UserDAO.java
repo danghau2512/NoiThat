@@ -150,7 +150,7 @@ public class UserDAO implements DaoInterface<User> {
         User user = new User();
         UserDAO dao = new UserDAO();
 
-        System.out.println(dao.updatePassword("1123@gmail.com","oiaiđi"));
+        System.out.println(dao.findUserByEmail("tranthib@gmail.com"));
 //        user.setUserID(1);
 //
 //

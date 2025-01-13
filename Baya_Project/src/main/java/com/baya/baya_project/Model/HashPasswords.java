@@ -18,7 +18,7 @@ public class HashPasswords {
         System.out.println("truoc 2: " + hashedPassword);
 
         // Verifying the password
-        boolean isPasswordCorrect = BCrypt.checkpw(password, hashedPassword);
+        boolean isPasswordCorrect = BCrypt.checkpw(password, hashedPassword_2);
         System.out.println("sau: " + isPasswordCorrect);
     }
 

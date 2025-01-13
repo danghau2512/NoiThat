@@ -38,10 +38,18 @@ public class SignUp extends HttpServlet {
             user.setPassword(HashPasswords.hashPassword(password));
             user.setPhoneNumber(phoneNumber);
             user.setCreateAt(LocalDateTime.now());
-            userDAO.insert(user);
-            message = "Đăng kí thành công";
-            url ="login.jsp";
-            new JavaMail().sendEmail(email, new CongratulationMail().getSubject(), new CongratulationMail().getContent());
+
+            if(  userDAO.insert(user) >=1){
+                message = "Đăng kí thành công";
+                url ="login.jsp";
+                new JavaMail().sendEmail(email, new CongratulationMail().getSubject(), new CongratulationMail().getContent());
+
+            }
+            else{
+                message = "Đã xảy ra lỗi, vui lòng thử lại";
+                url = "signUp.jsp";
+
+            }
 
 
         }

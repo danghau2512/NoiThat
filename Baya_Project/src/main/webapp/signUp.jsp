@@ -150,7 +150,7 @@
 
       <div class="form_links" style="text-align: right">
 
-        <p ><a href="login.html">Quên mật khẩu?</a></p>
+        <p ><a href="ForgetPassword.jsp">Quên mật khẩu?</a></p>
 
       </div>
 
@@ -158,7 +158,7 @@
       <button class="btn_submit-form" type="submit">Đăng kí</button>
       <div class="form_links">
 
-        <p style="margin-bottom: 20px">Bạn đã có tài khoản? <a href="login.html">Đăng nhập ngay</a></p>
+        <p style="margin-bottom: 20px">Bạn đã có tài khoản? <a href="/login">Đăng nhập ngay</a></p>
 
       </div>
     </form>

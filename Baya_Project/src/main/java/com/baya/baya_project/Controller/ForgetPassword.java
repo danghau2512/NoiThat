@@ -18,7 +18,7 @@ public class ForgetPassword extends HttpServlet {
         String message;
         if(dao.checkEmail(email)) {
             session.setAttribute("email", email);
-            url = "";
+            url = "ForgetPasswordC.jsp";
 
         }
         else{
