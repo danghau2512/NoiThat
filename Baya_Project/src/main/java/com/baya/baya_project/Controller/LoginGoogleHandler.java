@@ -23,7 +23,7 @@ public class LoginGoogleHandler extends HttpServlet {
         String tokens = googleDTO.getToken(code);
         System.out.println(tokens);
         AccountGoogle acc = googleDTO.getUserInfo(tokens);
-
+        HttpSession session = request.getSession();
         if(acc == null || acc.getEmail() == null)
         {
             response.sendRedirect("error-404.jsp");
@@ -35,7 +35,7 @@ public class LoginGoogleHandler extends HttpServlet {
             url = "/";
         }
         else{
-            request.setAttribute("acc", acc);
+            session.setAttribute("acc", acc);
             url = "FormLoginHandler.jsp";
 
         }

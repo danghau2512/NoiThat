@@ -1,3 +1,4 @@
+<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <%--
   Created by IntelliJ IDEA.
   User: PHAMTAI
@@ -25,6 +26,23 @@
     <link rel="stylesheet" href="./assets/css/layout/footer.css">
     <link rel="shortcut icon" href="./assets/images/favicons/favicon_logo.png" type="image/x-icon">
 </head>
+
+<style>
+    .block_error {
+        display: none;
+        width: 100% !important;
+        height: 40px !important;
+
+        background-color: rgb(255, 206, 210) !important;
+        align-content: center !important;
+        justify-items: center !important;
+    }
+
+    .error_text {
+
+        color: #dd2f2c;
+    }
+</style>
 
 <body>
 
@@ -130,6 +148,17 @@ client_id=1107088940891688
 <%--            <hr>--%>
         </div>
         <form class="block_main" action="login" method="get">
+            <c:choose>
+                <c:when test="${message!=null}">
+                    <div class="block_error" id="block_error" style="display: block">
+                        <p id="error_text"></p>
+                    </div>
+                </c:when>
+                <c:otherwise>
+
+                </c:otherwise>
+            </c:choose>
+
             <p>Email: </p>
             <input type="email" class="bg_form-input" placeholder="Nhập email" name="email">
 

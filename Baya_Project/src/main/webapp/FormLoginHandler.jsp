@@ -69,15 +69,17 @@
     <div class="block_error" id="block_error">
       <p id="error_text"></p>
     </div>
-    <form class="block_main">
-
+    <form class="block_main" action="handlerGGForm" method="post" onsubmit="return checkForm()">
+      <input type="hidden" name="acc" value="${acc}">
+      <p>Họ và tên: *</p>
+      <input type="text" class="bg_form-input" placeholder="Nhập họ và tên" id="fullName" name="fullName">
 
       <p>Số điện thoại:</p>
-      <input type="number" autocomplete="off" class="bg_form-input" placeholder="Nhập số điện thoại"
+      <input type="number" autocomplete="off" name="phoneNumber" class="bg_form-input" placeholder="Nhập số điện thoại"
              id="phoneNumber">
 
       <p>Mật khẩu:</p>
-      <input type="password" autocomplete="off" class="bg_form-input" placeholder="Nhập mật khẩu"
+      <input type="password" autocomplete="off" class="bg_form-input" placeholder="Nhập mật khẩu" name="password"
              id="password">
       <p>Nhập lại mật khẩu:</p>
       <input type="password" autocomplete="off" class="bg_form-input" placeholder="Nhập lại mật khẩu"
@@ -87,7 +89,7 @@
 
 
 
-      <div class="btn_submit-form" onclick="checkForm()">Đăng kí</div>
+      <button class="btn_submit-form" >Đăng kí</button>
 
     </form>
   </div>
@@ -99,14 +101,14 @@
 
   function checkForm() {
     console.log("da chay vao function");
-
+    var fullName = document.getElementById('fullName').value;
     var password = document.getElementById('password').value;
     var passwordContinue = document.getElementById('passwordC').value;
 
     var phoneNumber = document.getElementById('phoneNumber').value;
 
 
-    if (!phoneNumber.trim() || !password.trim() || !passwordContinue.trim()) {
+    if ( !fullName.trim() || !phoneNumber.trim() || !password.trim() || !passwordContinue.trim()) {
       document.getElementById('block_error').style.display = 'flex'
       document.getElementById('error_text').innerHTML = 'Các trường dữ liệu không được bỏ trống'
       return false;
