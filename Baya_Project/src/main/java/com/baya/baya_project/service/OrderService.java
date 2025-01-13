@@ -89,10 +89,6 @@ public class OrderService {
         return orderDao.selectByUserIdAndStatus(userID,statusID);
     }
 
-    public static void main(String[] args) {
-
-        System.out.println(new OrderService().getAllOrder().size());;
-    }
 
     public List<Order> getAllOrder() {
         return orderDao.selectAll();
@@ -103,5 +99,13 @@ public class OrderService {
         if(idStatus<3)   idStatus++;
 
         return orderDao.setStatusOrder(id,idStatus);
+    }
+
+    public int updateOrder(Order order) {
+        return orderDao.update(order);
+    }
+
+    public static void main(String[] args) {
+        System.out.println(new OrderService().updateOrder(new Order(50+"","A","tai@gmail.com",04230044+"","Soc Trang","cod","Đang xử lí","cap nhat ne")));
     }
 }

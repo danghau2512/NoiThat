@@ -1,6 +1,7 @@
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <%@ taglib prefix="f" uri="http://java.sun.com/jsp/jstl/fmt" %>
 
+
 <!DOCTYPE html>
 <html>
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
@@ -15,11 +16,31 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/js/fontawesome.min.js">
     <script src="https://kit.fontawesome.com/68512d5542.js" crossorigin="anonymous"></script>
-
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/notyf@3/notyf.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/notyf@3/notyf.min.js"></script>
     <link rel="stylesheet" href="assets/css/layout/styleAdmin.css">
 </head>
 
 <body>
+
+
+
+
+<c:if test="${requestScope.success != null}">
+    <script>
+
+        function notifyUpdate(success){
+            const notyf = new Notyf();
+            if(success){
+                notyf.success(`Cập nhật đơn hàng thành công`);
+            }else{
+                notyf.fail(`Cập nhật đơn hàng thất bại`);
+            }
+        }
+
+        notifyUpdate(${requestScope.success});
+    </script>
+</c:if>
     <div class="wrapper">
         <aside id="sidebar">
             <div class="d-flex">
@@ -99,7 +120,7 @@
                 </div>
             </div>
             <div class="row main-editorder ">
-                <form action="" method="get" class="d-flex">
+                <form  id="form-update" action="edit-order-admin?id=${requestScope.order.orderId}" method="post" class="d-flex">
                     <div class=" editorder-left col-12">
                         <div class="mb-2">
                             <h4 class="form-title">Thông Tin Khách Hàng</h4>
@@ -119,9 +140,9 @@
                                 name="mailRE" value="${requestScope.order.email}" placeholder="Email người nhận">
                         </div>
                         <div class="mb-2">
-                            <label for="phoneRE" class="form-label">Phương thức thanh toán</label>
-                            <input type="text" class="form-control input-size-createorder color-input" id="phoneRE"
-                                name="phoneRE" value="${requestScope.order.paymentName}" required maxlength="10" placeholder="Phương thức thanh toán">
+                            <label for="paymentName" class="form-label">Phương thức thanh toán</label>
+                            <input type="text" class="form-control input-size-createorder color-input" id="paymentName"
+                                name="paymentName" value="${requestScope.order.paymentName}" required maxlength="10" placeholder="Phương thức thanh toán">
                         </div>
                         <div class="mb-3">
                             <label for="note" class="form-label">Ghi Chú Đơn Hàng</label>
@@ -144,10 +165,11 @@
                             <label for="status" class="form-label">Trạng Thái Đơn Hàng</label>
                             <select class="form-control input-size-createorder color-input" id="status" name="status"
                                 required>
-                                <option value="0">Đang xử lý</option>
-                                <option value="0">Đang vận chuyển</option>
-                                <option value="1">Hoàn thành</option>
-                                <option value="2">Đã hủy</option>
+                                <option value="0">${requestScope.order.orderStatusName}</option>
+                                <option value="1">Đang xử lí</option>
+                                <option value="2">Đang vận chuyển</option>
+                                <option value="3">Hoàn thành</option>
+                                <option value="4">Đã hủy</option>
                             </select>
                         </div>
                     </div>
@@ -235,7 +257,7 @@
             </div>
             <div class="row button-createorder-container mt-4 mb-4">
                 <div class="col-12 mt-3 mb-3">
-                    <button type="submit" class="btn btn-success btn-light " style="color: white;"
+                    <button type="submit" class="btn btn-success btn-light " style="color: white;" onclick="saveUpdate()"
                         id="btn-createorder">Lưu Đơn Hàng</button>
                 </div>
             </div>
@@ -252,6 +274,13 @@
     <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.6/dist/umd/popper.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
     <script src="assets/js/scriptAdmin.js"></script>
+<script>
+    function saveUpdate(){
+        document.getElementById("form-update").submit();
+    }
+
+
+</script>
 </body>
 
 </html>

@@ -2,22 +2,44 @@
 <html>
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
 <head>
+
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ADMIN</title>
 
+    <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+    <%@ taglib prefix="f" uri="http://java.sun.com/jsp/jstl/fmt" %>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdn.datatables.net/2.2.1/css/dataTables.bootstrap5.css" rel="stylesheet">
-
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
           integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A=="
           crossorigin="anonymous" referrerpolicy="no-referrer"/>
-
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/notyf@3/notyf.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/notyf@3/notyf.min.js"></script>
     <link rel="stylesheet" href="assets/css/layout/styleAdmin.css">
 </head>
 
 <body>
+
+<h1> ${requestScope.success}</h1>
+<c:if test="${requestScope.success != null}">
+    <script>
+
+        function notifyUpdate(success){
+            const notyf = new Notyf();
+            if(success){
+                notyf.success(`Cập nhật đơn hàng thành công`);
+            }else{
+                notyf.fail(`Cập nhật đơn hàng thất bại`);
+            }
+        }
+
+        notifyUpdate(${requestScope.success});
+    </script>
+</c:if>
+
+
 <div class="wrapper">
     <!-- Sidebar -->
     <aside id="sidebar">

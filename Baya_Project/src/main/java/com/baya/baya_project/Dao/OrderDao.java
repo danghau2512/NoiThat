@@ -202,8 +202,31 @@ public class OrderDao implements DaoInterface<Order> {
     }
 
     @Override
-    public int update(Order orderDao) {
-        return 0;
+    public int update(Order order) {
+
+       int rs =  jdbi.withHandle(handle -> {
+           return handle.createUpdate(
+                           "UPDATE orders \n" +
+                                   "            SET fullname = ?,\n" +
+                                   "                phoneNumber = ?,\n" +
+                                   "                email = ?,\n" +
+                                   "                address = ?,\n" +
+                                   "                Note = ?,\n" +
+                                   "                paymentID = ?,\n" +
+                                   "                orderStatusID = ?\n" +
+                                   "            WHERE orderId = ?")
+                   .bind(0, order.getFullname())
+                   .bind(1, order.getPhoneNumber())
+                   .bind(2, order.getEmail())
+                   .bind(3, order.getAddress())
+                   .bind(4, order.getNote())
+                   .bind(5, order.getPaymentID())
+                   .bind(6, order.getOrderStatusID())
+                   .bind(7, order.getOrderId())
+                   .execute();
+       });
+
+       return rs;
     }
 
     @Override
