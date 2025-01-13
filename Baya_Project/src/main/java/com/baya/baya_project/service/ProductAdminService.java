@@ -17,6 +17,52 @@ ProductAdminDao productAdminDao;
 public ProductAdminService(){
     productAdminDao = new ProductAdminDao();
 }
+
+    public static ProductListImg getProductById(String productID) {
+        return jdbi.withHandle(handle -> {
+            try {
+                // Truy vấn sản phẩm từ bảng products
+                String sqlProduct = "SELECT productID, name, price, discountDefault, description, subCategoryID, quanlityStock, quanlitySell, thumbnail, createAt " +
+                        "FROM products WHERE productID = :productID";
+                ProductListImg product = handle.createQuery(sqlProduct)
+                        .bind("productID", productID)
+                        .mapTo(ProductListImg.class)  // Chuyển kết quả thành đối tượng ProductListImg
+                        .findOnly();  // Lấy một kết quả duy nhất
+
+                if (product == null) {
+                    throw new RuntimeException("lỗi: " + productID);
+                }
+
+                // Truy vấn chi tiết sản phẩm từ bảng specifications
+                String sqlDetails = "SELECT specificationID, dimensions, material, original, standard, productID " +
+                        "FROM specifications WHERE productID = :productID";
+                Specification specification = handle.createQuery(sqlDetails)
+                        .bind("productID", productID)
+                        .mapTo(Specification.class)  // Chuyển kết quả thành đối tượng Specification
+                        .findOnly();
+
+                // Set chi tiết vào sản phẩm
+                product.setSpecification(specification);
+
+                // Truy vấn danh sách hình ảnh từ bảng subImages
+                String sqlImages = "SELECT  subImagesID, image, createdDate, productID " +
+                        "FROM subImages WHERE productID = :productID";
+                List<SubImage> images = handle.createQuery(sqlImages)
+                        .bind("productID", productID)
+                        .mapTo(SubImage.class)  // Chuyển kết quả thành đối tượng SubImage
+                        .list();
+
+                // Set danh sách hình ảnh vào sản phẩm
+                product.setSubImageList(images);
+
+                return product;
+
+            } catch (Exception e) {
+                throw new RuntimeException("Failed to get product with productID: " + productID, e);
+            }
+        });
+    }
+
     public List<ProductAdminCateDTO> selectTableListProducts() {
         return jdbi.withHandle(handle ->
                 handle.createQuery("SELECT " +
@@ -168,7 +214,73 @@ public ProductAdminService(){
                     .execute();
         }
     }
-// danh muc con
+// update product
+public static void updateProduct(ProductListImg product) {
+    // Sử dụng giao dịch để đảm bảo tính toàn vẹn của dữ liệu
+    jdbi.useTransaction(handle -> {
+        try {
+            // Cập nhật sản phẩm vào bảng products
+            String sqlProduct = "UPDATE products SET name = :name, price = :price, discountDefault = :discountDefault, description = :description, " +
+                    "subCategoryID = :subCategoryID, quanlityStock = :quanlityStock, quanlitySell = :quanlitySell, " +
+                    "thumbnail = :thumbnail, createAt = :createAt WHERE productID = :productID";
+            handle.createUpdate(sqlProduct)
+                    .bind("productID", product.getProductID())
+                    .bind("name", product.getName())
+                    .bind("price", product.getPrice())
+                    .bind("discountDefault", product.getDiscountDefault())
+                    .bind("description", product.getDescription())
+                    .bind("subCategoryID", product.getSubCategoryID())
+                    .bind("quanlityStock", product.getQuanlityStock())
+                    .bind("quanlitySell", product.getQuanlitySell())
+                    .bind("thumbnail", product.getThumbnail())
+                    .bind("createAt", product.getCreateAt())
+                    .execute();
+
+            // Cập nhật chi tiết sản phẩm vào bảng specifications
+            String sqlDetails = "UPDATE specifications SET dimensions = :dimensions, material = :material, original = :original, " +
+                    "standard = :standard WHERE productID = :productID";
+            handle.createUpdate(sqlDetails)
+                    .bind("productID", product.getProductID())
+                    .bind("dimensions", product.getSpecification().getDimensions())
+                    .bind("material", product.getSpecification().getMaterial())
+                    .bind("original", product.getSpecification().getOriginal())
+                    .bind("standard", product.getSpecification().getStandard())
+                    .execute();
+
+            // Cập nhật hình ảnh trong bảng subImages (nếu có thay đổi)
+            updateImages(handle, product);
+
+            // Nếu không có lỗi, commit giao dịch
+            handle.commit();
+
+        } catch (Exception e) {
+            // Nếu có lỗi, rollback giao dịch
+            handle.rollback();
+            throw new RuntimeException("Failed to update product and related data: " + e.getMessage(), e);
+        }
+    });
+}
+
+    private static void updateImages(Handle handle, ProductListImg product) {
+        // Trước tiên xóa tất cả các hình ảnh cũ
+        String deleteImages = "DELETE FROM subImages WHERE productID = :productID";
+        handle.createUpdate(deleteImages)
+                .bind("productID", product.getProductID())
+                .execute();
+
+        // Sau đó thêm các hình ảnh mới vào bảng subImages
+        String sqlImages = "INSERT INTO subImages (subImagesID, image, createDate, productID) " +
+                "VALUES (:subImagesID, :image, :createDate, :productID)";
+        for (SubImage subImage : product.getSubImageList()) {
+            handle.createUpdate(sqlImages)
+                    .bind("subImagesID", subImage.getSubImagesID())
+                    .bind("image", subImage.getImage())
+                    .bind("createDate", subImage.getCreateDate())
+                    .bind("productID", product.getProductID())
+                    .execute();
+        }
+    }
+
 
     public static List<SubCategory> getListSubCategory() {
         try (Handle handle = jdbi.open()) {
@@ -193,14 +305,50 @@ public static List<Category> getListCategory() {
         return new ArrayList<>(); // Trả về danh sách rỗng trong trường hợp có lỗi
     }
 }
+// xóa sản phẩm bao gồm đặc tả kỹ thuật,thông tin, ảnh
+public static void deleteProduct(String productID) {
+    // Sử dụng giao dịch để đảm bảo tính toàn vẹn của dữ liệu
+    jdbi.useTransaction(handle -> {
+        try {
+            // Xóa các hình ảnh liên quan đến sản phẩm trong bảng subImages
+            String sqlImages = "DELETE FROM subImages WHERE productID = :productID";
+            handle.createUpdate(sqlImages)
+                    .bind("productID", productID)
+                    .execute();
+
+            // Xóa chi tiết sản phẩm trong bảng specifications
+            String sqlDetails = "DELETE FROM specifications WHERE productID = :productID";
+            handle.createUpdate(sqlDetails)
+                    .bind("productID", productID)
+                    .execute();
+
+            // Xóa sản phẩm trong bảng products
+            String sqlProduct = "DELETE FROM products WHERE productID = :productID";
+            handle.createUpdate(sqlProduct)
+                    .bind("productID", productID)
+                    .execute();
+
+            // Nếu không có lỗi, commit giao dịch
+            handle.commit();
+
+        } catch (Exception e) {
+            // Nếu có lỗi, rollback giao dịch
+            handle.rollback();
+            throw new RuntimeException("xóa fail: " + e.getMessage(), e);
+        }
+    });
+}
+
     public static void main(String[] args) {
         ProductAdminService productAdminService = new ProductAdminService();
         List<ProductAdminCateDTO> products = productAdminService.selectTableListProducts();
 //
 //       List<SubCategory> s = productAdminService.getListSubCategory();
 //       s.forEach(subCategory -> System.out.println(subCategory));
-        List<Category> c = productAdminService.getListCategory();
-        c.forEach(Category -> System.out.println(Category));
+//        List<Category> c = productAdminService.getListCategory();
+//        c.forEach(Category -> System.out.println(Category));
+        ProductListImg pli =  getProductById("MFWRHB301V2.BSMH");
+        System.out.println(pli);
 
 //        products.forEach(product -> System.out.println(product));
 //

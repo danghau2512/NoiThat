@@ -180,11 +180,11 @@
                                 <input type="number" class="form-control input-size-addproduct color-input" id="product-price"
                                        name="pprice"   placeholder="Nhập giá sản phẩm" required>
                             </div>
-                              <!-- ngày tạo -->
-                              <div class="mb-1 new-date-input">
-                                <label for="createDate" class="form-label">Ngày Tạo</label>
-                                <input type="date" class="form-control input-size-addproduct" name="pcreatedate" id="createDate" placeholder="Chọn ngày tạo">
-                            </div>
+<%--                              <!-- ngày tạo -->--%>
+<%--                              <div class="mb-1 new-date-input">--%>
+<%--                                <label for="createDate" class="form-label">Ngày Tạo</label>--%>
+<%--                                <input type="date" class="form-control input-size-addproduct" name="pcreatedate" id="createDate" placeholder="Chọn ngày tạo">--%>
+<%--                            </div>--%>
 
                         <button type="submit" class="btn btn-primary btn-light " style="color: white;" id="btn-addproduct">Thêm Sản Phẩm</button>
                     </div>

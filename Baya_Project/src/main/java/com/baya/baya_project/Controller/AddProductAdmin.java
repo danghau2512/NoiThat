@@ -45,16 +45,17 @@ public class AddProductAdmin extends HttpServlet {
         String origin = request.getParameter("porigin");
         String quanlity = request.getParameter("pquanlity");
         String price = request.getParameter("pprice");
-        String createDate = request.getParameter("pcreatedate");
+//        String createDate = request.getParameter("pcreatedate");
         System.out.println("Tên sản phẩm: " + name);
 
         if(name.isEmpty() || price.isEmpty()|| id.isEmpty()){
             request.setAttribute("Error", "Vui lòng nhập đầy đủ thông tin.");
             request.getRequestDispatcher("addProductPage.jsp").forward(request,response);
         }else{
-            String dateTimeStr = createDate + "T00:00:00";
-            DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd'T'HH:mm:ss");
-            LocalDateTime createAt = LocalDateTime.parse(dateTimeStr, formatter);
+//            String dateTimeStr = createDate + "T00:00:00";
+//            DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd'T'HH:mm:ss");
+//            LocalDateTime createAt = LocalDateTime.parse(dateTimeStr, formatter);
+            LocalDateTime createAuto = LocalDateTime.now();
            int douPrice  = Integer.parseInt(price);
            int quanlityInt  = Integer.parseInt(quanlity);
 
@@ -77,7 +78,7 @@ public class AddProductAdmin extends HttpServlet {
                     part.write(newImg);
                     String idImg = id;
                     img = "assets/images/product/" + id+"/" + filename;
-                    subImageList.add(new SubImage(null,img,createAt,id));
+                    subImageList.add(new SubImage(null,img,createAuto,id));
                     i++;
 
                     //check
@@ -101,7 +102,7 @@ public class AddProductAdmin extends HttpServlet {
                     subCategory,
                     quanlityInt,
                     0,thumbnailImage,
-                    createAt,subImageList,
+                    createAuto,subImageList,
                     new Specification(id,size,material,origin,tieuchuan));
             ProductAdminService.addProduct(productListImg);
             HttpSession session = request.getSession(true);

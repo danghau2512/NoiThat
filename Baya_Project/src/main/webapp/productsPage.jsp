@@ -144,7 +144,7 @@
           %>
             <tbody>
               <tr>
-                <td><%=pro.getProduct().getProductID()%></td>
+                <td name="pcode"><%=pro.getProduct().getProductID()%></td>
                 <td><img src="<%=pro.getProduct().getThumbnail()%>" alt="Image" style="width: 50px; height: 50px;">
                 </td> <!-- Thay # bằng ảnh -->
                 <td><%=pro.getProduct().getName()%></td>
@@ -155,13 +155,31 @@
                 <td><%=pro.getProduct().getQuanlityStock()%></td>
                 <td>
                   <!-- <button class="btn btn-info btn-sm"><i class="fa-solid fa-circle-info"></i></button> -->
-                  <a href="editProductPage.jsp"><button class="btn btn-warning btn-sm"><i
+                  <a href="EditProduct?id=<%=pro.getProduct().getProductID()%>"><button class="btn btn-warning btn-sm"><i
                         class="fa-solid fa-pen-to-square"></i></button></a>
                   <button class="btn btn-danger btn-sm btn-delete"><i class="fa-solid fa-trash"></i></button>
                 </td>
               </tr>
-
             </tbody>
+            <!-- Phần modal popup thông báo xác nhận xóa -->
+            <!-- Modal xác nhận xóa -->
+            <div class="modal fade" id="deleteModal" tabindex="-1" aria-labelledby="deleteModalLabel" aria-hidden="true">
+              <div class="modal-dialog">
+                <div class="modal-content">
+                  <div class="modal-header">
+                    <h5 class="modal-title" id="deleteModalLabel" style="color: #2b2b2b">Xác Nhận Xóa</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                  </div>
+                  <div class="modal-body" style="color: #2b2b2b">
+                    Bạn có chắc chắn muốn xóa sản phẩm này không?
+                  </div>
+                  <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Không</button>
+                    <button type="button" class="btn btn-danger" id="confirmDeleteBtn"><a href="deleteProduct?productID=<%=pro.getProduct().getProductID()%>">Đồng ý</a></button>
+                  </div>
+                </div>
+              </div>
+            </div>
             <%}  %>
           </table>
         </div>
@@ -200,25 +218,7 @@
   </div>
 
 
-  <!-- Phần modal popup thông báo xác nhận xóa -->
-  <!-- Modal xác nhận xóa -->
-  <div class="modal fade" id="deleteModal" tabindex="-1" aria-labelledby="deleteModalLabel" aria-hidden="true">
-    <div class="modal-dialog">
-      <div class="modal-content">
-        <div class="modal-header">
-          <h5 class="modal-title" id="deleteModalLabel">Xác Nhận Xóa</h5>
-          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-        </div>
-        <div class="modal-body">
-          Bạn có chắc chắn muốn xóa sản phẩm này không?
-        </div>
-        <div class="modal-footer">
-          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Không</button>
-          <button type="button" class="btn btn-danger" id="confirmDeleteBtn">Đồng Ý</button>
-        </div>
-      </div>
-    </div>
-  </div>
+
   <!-- Thêm Popper.js và Bootstrap JS Bundle cho các tính năng JavaScript của Bootstrap -->
   <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.6/dist/umd/popper.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
