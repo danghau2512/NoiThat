@@ -172,7 +172,7 @@
 
 
     </div>
-    <div class="modal" id="modal">
+    <div class="modal" id="modal" style="display: none">
         <div class="modal_overlay" onclick="closeCategory()">
 
         </div>

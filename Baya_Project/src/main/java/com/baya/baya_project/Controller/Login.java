@@ -25,7 +25,7 @@ public class Login extends HttpServlet {
 
         HttpSession session = request.getSession();
         if(session.getAttribute("user") != null) {
-               response.sendRedirect("profile");
+               response.sendRedirect("/profile");
                return;
         }
 
@@ -34,7 +34,7 @@ public class Login extends HttpServlet {
         String email = request.getParameter("email");
         String password = request.getParameter("password");
         if(email == null || password == null) {
-            response.sendRedirect("login.jsp");
+            response.sendRedirect("/login.jsp");
             return;
         }
 
@@ -48,16 +48,15 @@ public class Login extends HttpServlet {
            if (user.getRoleID() == 1) {
                url = "/";
            } else {
-               response.sendRedirect("adminPage.jsp");
+               response.sendRedirect("/adminPage.jsp");
                return;
-
            }
 
 
        }else{
            message= "Tên đăng nhập hoặc mật khẩu không hợp lệ";
            request.setAttribute("message", message);
-           url = "login.jsp";
+           url = "/login.jsp";
 
        }
         RequestDispatcher rd = request.getRequestDispatcher(url);
