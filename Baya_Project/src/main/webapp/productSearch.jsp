@@ -39,6 +39,7 @@
         /* Màu xanh khi button được chọn */
         color: white;
     }
+    <jsp:include page="SharedViews/Recom_Header.jsp" />
 </style>
 
 <body>
@@ -105,7 +106,9 @@
                                        <h4>${itemProduct.name}</h4>
                                    </div>
 
-                                   <p class="card_price-show">${itemProduct.getFinalPrice()} đ</p>
+                                   <p class="card_price-show">
+                                           ${itemProduct.formatPrice(itemProduct.getPriceAfterDiscount())}
+                                         đ</p>
 
                                    <div class="card_price-discount">
                                        <p class="card_price-through">${itemProduct.formatPrice(itemProduct.price)} đ</p>
@@ -388,7 +391,7 @@
                 data.list.forEach(function(product) {
 
                     var productHTML =
-                        '<div class="product_card" onchange=" goToProDetail(\'' + product.productID + '\')">' +
+                        '<div class="product_card" onclick=" goToProDetail(\'' + product.productID + '\')">' +
                         '<div class="card_image">' +
                         '<img src="' + product.thumbnail + '" alt="product">' +
                         '</div>' +
@@ -462,7 +465,7 @@ console.log('/search?keySearch=' + keySearch + '&o=0&f='+filter+'&pi=' + pageNum
                 console.log('Dữ liệu nhận được:', data);
                 data.list.forEach(function(product) {
                     var productHTML =
-                        '<div class="product_card" onchange=" goToProDetail(\'' + product.productID + '\')">' +
+                        '<div class="product_card" onclick=" goToProDetail(\'' + product.productID + '\')">' +
                         '<div class="card_image">' +
                         '<img src="' + product.thumbnail + '" alt="product">' +
                         '</div>' +

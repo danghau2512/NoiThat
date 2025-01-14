@@ -22,7 +22,11 @@ https://cdn.jsdelivr.net/npm/marked@15.0.6/lib/marked.umd.min.js
 "></script>
 
     <script src="assets/ckeditor/ckeditor.js"></script>
-    <jsp:include page="SharedViews/block_error.jsp" />
+    <style>
+
+        <jsp:include page="SharedViews/block_error.jsp" />
+
+    </style>
 </head>
 
 <body>
@@ -41,7 +45,7 @@ https://cdn.jsdelivr.net/npm/marked@15.0.6/lib/marked.umd.min.js
                 </div>
             </div>
             <div class="row  main-addnew mt-3">
-                <form action="/addCategory" method="get" class="form-addnew d-flex" onsubmit="return checkAdd()">
+                <form action="/addCategory" method="post" class="form-addnew d-flex" onsubmit="return checkAdd()">
 
                     <div class="col-12 form_right " >
                         <c:choose>
@@ -70,7 +74,7 @@ https://cdn.jsdelivr.net/npm/marked@15.0.6/lib/marked.umd.min.js
                         <div class="mb-1">
                             <label  class="form-label">Tên Danh Mục</label>
                             <input autocomplete="off"  type="text" class="form-control color-input size_textarea"
-                                   placeholder="Nhập tên tiêu đề"  name="name" id="name">
+                                   placeholder="Nhập tên"  name="name" id="name">
                         </div>
 
 
@@ -83,7 +87,7 @@ https://cdn.jsdelivr.net/npm/marked@15.0.6/lib/marked.umd.min.js
 <%--                                placeholder="Chọn ngày tạo">--%>
 <%--                        </div>--%>
                         <button  class="btn btn-primary btn-light " style="color: white;"
-                            id="btn-addnew" >Thêm Danh mục</button>
+                            id="btn-addnew" >Hoàn tất</button>
                     </div>
                 </form>
             </div>

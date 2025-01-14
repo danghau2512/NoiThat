@@ -22,7 +22,11 @@ https://cdn.jsdelivr.net/npm/marked@15.0.6/lib/marked.umd.min.js
 "></script>
 
     <script src="assets/ckeditor/ckeditor.js"></script>
-    <jsp:include page="SharedViews/block_error.jsp" />
+    <style>
+
+        <jsp:include page="SharedViews/block_error.jsp" />
+
+    </style>
 </head>
 
 <body>
@@ -41,7 +45,7 @@ https://cdn.jsdelivr.net/npm/marked@15.0.6/lib/marked.umd.min.js
                 </div>
             </div>
             <div class="row  main-addnew mt-3">
-                <form action="/addCategory" method="get" class="form-addnew d-flex" onsubmit="return checkAdd()">
+                <form action="/addCategory" method="post" class="form-addnew d-flex" onsubmit="return checkAdd()">
 
                     <div class="col-12 form_right " >
                         <c:choose>

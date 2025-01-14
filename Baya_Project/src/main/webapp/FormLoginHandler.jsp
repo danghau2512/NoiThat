@@ -25,7 +25,11 @@
   <link rel="stylesheet" href="./assets/css/layout/footer.css">
   <link rel="shortcut icon" href="./assets/images/favicons/favicon_logo.png" type="image/x-icon">
 </head>
-<jsp:include page="SharedViews/block_error.jsp" />
+<style>
+
+  <jsp:include page="SharedViews/block_error.jsp" />
+
+</style>
 
 <body>
 

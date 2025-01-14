@@ -24,7 +24,11 @@
 
 
     <link rel="stylesheet" href="assets/css/layout/styleAdmin.css">
+    <style>
+
     <jsp:include page="SharedViews/block_error.jsp" />
+
+    </style>
 </head>
 
 <body>
@@ -159,8 +163,8 @@
 
                                     <a href="article?id=${items.newsID}"><button class="btn btn-warning btn-sm"><i
                                                 class="fa-solid fa-pen-to-square"></i></button></a>
-                                    <button class="btn btn-danger btn-sm btn-delete"><i
-                                            class="fa-solid fa-trash"></i></button>
+                                  <a href="/removeArticle?id=${items.newsID}">  <button class="btn btn-danger btn-sm btn-delete"><i
+                                            class="fa-solid fa-trash"></i></button> </a>
                                 </td>
                             </tr>
                             </c:forEach>

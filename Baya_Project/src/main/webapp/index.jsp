@@ -30,73 +30,63 @@
   <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
 
 <style>
-  .body_home{
-    position: relative;
-  }
+  <jsp:include page="SharedViews/Recom_Header.jsp" />
 
-  /*.header_item {*/
-  /*  display: flex;*/
-  /*  width: 85px;*/
-  /*  justify-content: center;*/
-  /*  align-items: center;*/
+/*  .input_recom-wrap {*/
 
+/*    position: relative;*/
+/*    flex: 1;*/
+/*    width: 415px;*/
+/*    margin: 0 25px;*/
 
-  /*}*/
-  .input_recom-wrap {
-
-    position: relative;
-    flex: 1;
-    width: 415px;
-    margin: 0 25px;
-
-  }
+/*  }*/
 
 
 
-  .search_recom {
+/*  .search_recom {*/
 
-    z-index: 1000;
-    top: 140%;
-    left: 0;
-    width: 100%;
-    height: fit-content;
-    position: absolute;
-    background-color: #246fdf;
-    display: none;
-  }
+/*    z-index: 1000;*/
+/*    top: 140%;*/
+/*    left: 0;*/
+/*    width: 100%;*/
+/*    height: fit-content;*/
+/*    position: absolute;*/
+/*    background-color: #246fdf;*/
+/*    display: none;*/
+/*  }*/
 
-  .header_search:focus-within .search_recom {
-    display: block;
-  }
+/*  .header_search:focus-within .search_recom {*/
+/*    display: block;*/
+/*  }*/
 
-  .recom_item {
-    padding: 15px 20px;
-    display: flex;
+/*  .recom_item {*/
+/*    padding: 15px 20px;*/
+/*    display: flex;*/
 
-    height: 20%;
-    background-color: #fff;
-    color: #0e2238;
+/*    height: 20%;*/
+/*    background-color: #fff;*/
+/*    color: #0e2238;*/
 
-  }
-  .recom_item p{
-    color: #0e2238 !important;
-  }
-.header_search{
-  width: 100%  !important;
-  height: 100%  !important;
-  margin-left: 0 !important;
-  margin-right: 0 !important;
-}
-  /*.recom_item p {*/
-  /*  color: var(--color-black);*/
-  /*  margin: auto 0;*/
-  /*}*/
+/*  }*/
+/*  .recom_item p{*/
+/*    color: #0e2238 !important;*/
+/*  }*/
+/*.header_search{*/
+/*  width: 100%  !important;*/
+/*  height: 100%  !important;*/
+/*  margin-left: 0 !important;*/
+/*  margin-right: 0 !important;*/
+/*}*/
+/*  !*.recom_item p {*!*/
+/*  !*  color: var(--color-black);*!*/
+/*  !*  margin: auto 0;*!*/
+/*  !*}*!*/
 
-  .recom_item:hover {
-    cursor: pointer;
-    background-color: rgb(239, 239, 239);
-    color: var(--main_bg);
-  }
+/*  .recom_item:hover {*/
+/*    cursor: pointer;*/
+/*    background-color: rgb(239, 239, 239);*/
+/*    color: var(--main_bg);*/
+/*  }*/
 
 </style>
 </head>
@@ -137,33 +127,33 @@
         </div>
 
       </div>
-      <div class="block_category bg-while">
-        <div class="category_img img_top_left">
-          <img src="https://cdnv2.tgdd.vn/webmwg/2024/ContentMwg/images/noel/2024/dmx/icon-promo-l.png"
-               alt="">
-        </div>
+<%--      <div class="block_category bg-while">--%>
+<%--        <div class="category_img img_top_left">--%>
+<%--          <img src="https://cdnv2.tgdd.vn/webmwg/2024/ContentMwg/images/noel/2024/dmx/icon-promo-l.png"--%>
+<%--               alt="">--%>
+<%--        </div>--%>
 
-        <c:forEach var="subList" items="${subCategoryList}">
-
-
-          <a class="category_item" href="productSearch.html">
-            <img src="${subList.thumbnail}" alt="">
-            <p>${subList.name}</p>
-          </a>
-
-        </c:forEach>
-        <a class="category_item" href="productSearch.html">
-          <img src="./assets/images/category/banlamviec.png" alt="">
-          <p>Tất cả sản phẩm</p>
-        </a>
-
-        <div class="category_img img_right_bottom">
-          <img src="https://cdnv2.tgdd.vn/webmwg/2024/ContentMwg/images/noel/2024/dmx/icon-promo-r.png"
-               alt="">
-        </div>
+<%--        <c:forEach var="subList" items="${subCategoryList}">--%>
 
 
-      </div>
+<%--          <a class="category_item" href="productSearch.html">--%>
+<%--            <img src="${subList.thumbnail}" alt="">--%>
+<%--            <p>${subList.name}</p>--%>
+<%--          </a>--%>
+
+<%--        </c:forEach>--%>
+<%--        <a class="category_item" href="productSearch.html">--%>
+<%--          <img src="./assets/images/category/banlamviec.png" alt="">--%>
+<%--          <p>Tất cả sản phẩm</p>--%>
+<%--        </a>--%>
+
+<%--        <div class="category_img img_right_bottom">--%>
+<%--          <img src="https://cdnv2.tgdd.vn/webmwg/2024/ContentMwg/images/noel/2024/dmx/icon-promo-r.png"--%>
+<%--               alt="">--%>
+<%--        </div>--%>
+
+
+<%--      </div>--%>
 
       <div class="block_sale">
         <div class="sale_title">

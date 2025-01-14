@@ -6,7 +6,7 @@
   To change this template use File | Settings | File Templates.
 --%>
 
-<style>
+
     .block_error {
         display: none;
         width: 100% !important;
@@ -21,4 +21,4 @@
 
         color: #dd2f2c;
     }
-</style>
+

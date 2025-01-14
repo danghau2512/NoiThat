@@ -16,7 +16,7 @@
         <div class="header_logo">
             <a href="/home"><img src="./assets/images/logo/logo-final (3) (1).png" alt="logo"> </a>
         </div>
-        <div href="" class="header_item item_category " onclick="openCategory()">
+        <div href="" class="header_item item_category " onclick="openCategory()" style="opacity: 0">
 
             <div class="item_box ">
                 <i class="fa-solid fa-bars"></i>

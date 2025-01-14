@@ -12,6 +12,7 @@ import java.io.IOException;
 public class AddArticleAdmin extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+
         String title = request.getParameter("title");
         String content = request.getParameter("content");
 
@@ -24,9 +25,9 @@ public class AddArticleAdmin extends HttpServlet {
         news.setThumbnail(thumbnail);
         news.setNewsTypeID(typeID);
         NewsDao newsDao = new NewsDao();
-      int insert =  newsDao.insert(news);
-      String message;
-      String url;
+        int insert =  newsDao.insert(news);
+        String message;
+        String url;
         if(insert>=1){
             message = "Đã thêm bài viết thành công";
             url = "/newsPage";
@@ -39,11 +40,10 @@ public class AddArticleAdmin extends HttpServlet {
         dispatcher.forward(request, response);
 
 
-
     }
 
     @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-
+       doGet(request, response);
     }
 }

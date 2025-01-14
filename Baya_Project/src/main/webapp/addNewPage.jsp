@@ -22,7 +22,11 @@ https://cdn.jsdelivr.net/npm/marked@15.0.6/lib/marked.umd.min.js
 "></script>
 
     <script src="assets/ckeditor/ckeditor.js"></script>
-    <jsp:include page="SharedViews/block_error.jsp" />
+    <style>
+
+        <jsp:include page="SharedViews/block_error.jsp" />
+
+    </style>
 </head>
 
 <body>

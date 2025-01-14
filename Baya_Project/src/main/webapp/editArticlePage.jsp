@@ -17,11 +17,15 @@
     <script src="https://cdn.jsdelivr.net/simplemde/latest/simplemde.min.js"></script>
 
     <link rel="stylesheet" href="assets/css/layout/styleAdmin.css">
-    <jsp:include page="SharedViews/block_error.jsp" />
+    <style>
+
+        <jsp:include page="SharedViews/block_error.jsp" />
+
+    </style>
 
 
     <script src="assets/ckeditor/ckeditor.js"></script>
-    <jsp:include page="SharedViews/block_error.jsp" />
+
 </head>
 
 <body>

@@ -26,7 +26,11 @@
   <link rel="stylesheet" href="assets/css/layout/footer.css">
   <link rel="shortcut icon" href="assets/images/favicons/favicon_logo.png" type="image/x-icon">
 </head>
-<jsp:include page="SharedViews/block_error.jsp" />
+<style>
+  <jsp:include page="SharedViews/block_error.jsp" />
+</style>
+
+
 
 <body>
 <jsp:include page="SharedViews/header.jsp" />
@@ -67,7 +71,7 @@
       </c:otherwise>
     </c:choose>
 
-    <form class="block_main" action="/signUp" method="get" onsubmit="return checkForm()">
+    <form class="block_main" action="/signUp" method="post" onsubmit="return checkForm()">
 
       <p>Họ và tên: *</p>
       <input type="text" class="bg_form-input" placeholder="Nhập họ và tên" id="fullName" name="fullName">

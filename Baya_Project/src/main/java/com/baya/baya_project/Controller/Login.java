@@ -22,11 +22,10 @@ public class Login extends HttpServlet {
     }
 
     public void doGet(HttpServletRequest request, HttpServletResponse response) throws IOException, ServletException {
-
         HttpSession session = request.getSession();
         if(session.getAttribute("user") != null) {
-               response.sendRedirect("profile");
-               return;
+            response.sendRedirect("profile");
+            return;
         }
 
 
@@ -41,37 +40,42 @@ public class Login extends HttpServlet {
         UserDAO userDAO = new UserDAO();
         String url = null;
         String message = null;
-       User user = userDAO.findUserByEmail(email);
-       if(user != null) {
-           HashPasswords hashPasswords = new HashPasswords();
+        User user = userDAO.findUserByEmail(email);
+        if(user != null) {
+            HashPasswords hashPasswords = new HashPasswords();
 
-           if(hashPasswords.checkPassword(password, user.getPassword())) {
-               session.setAttribute("user", user);
-               if (user.getRoleID() == 1) {
-                   url = "/";
-               } else {
-                   response.sendRedirect("adminPage.jsp");
+            if(hashPasswords.checkPassword(password, user.getPassword())) {
+                session.setAttribute("user", user);
+                if (user.getRoleID() == 1) {
+                    response.sendRedirect("/");
+                    return;
+                } else {
+                    response.sendRedirect("adminPage.jsp");
                     return;
 
-               }
+                }
 
 
-           }
-           else{
-               message= "Tên đăng nhập hoặc mật khẩu sai";
-               url = "login.jsp";
-           }
+            }
+            else{
+                message= "Tên đăng nhập hoặc mật khẩu sai";
+                url = "login.jsp";
+            }
 
 
-       }
-       else{
-           message= "Không tìm thấy người dùng";
+        }
+        else{
+            message= "Không tìm thấy người dùng";
 
-           url = "login.jsp";
-       }
+            url = "login.jsp";
+        }
         request.setAttribute("message", message);
         RequestDispatcher rd = request.getRequestDispatcher(url);
         rd.forward(request, response);
+
+    }
+    protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+        doGet(request, response);
     }
 
 }

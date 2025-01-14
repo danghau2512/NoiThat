@@ -1,6 +1,7 @@
 package com.baya.baya_project.Controller;
 
 import com.baya.baya_project.Dao.CategoryDao;
+import com.baya.baya_project.Model.Category;
 import jakarta.servlet.*;
 import jakarta.servlet.http.*;
 import jakarta.servlet.annotation.*;
@@ -15,12 +16,16 @@ String id = request.getParameter("id");
 
 CategoryDao categoryDao = new CategoryDao();
 
-if(id == null || id.isEmpty() || categoryDao.checkID(id)){
+if(id == null ||  !categoryDao.checkID(id)){
     response.sendRedirect("error-404.jsp");
     return;
 }
+Category category = categoryDao.selectById(id);
+request.setAttribute("category", category);
 
-RequestDispatcher rd = request.getRequestDispatcher("editCategory.jsp");
+
+RequestDispatcher rd = request.getRequestDispatcher("editDetailCategory.jsp");
+rd.forward(request, response);
 
 
 

@@ -29,8 +29,10 @@ public class CategoryDao implements DaoInterface<Category> {
         return jdbi.withHandle(ha ->{
             return ha.createQuery("\n" +
                     "select categoryID,  NAME\n" +
-                    "FROM category"
-            ).mapToBean(Category.class).findFirst().orElse(null);
+                    "FROM category " +
+                            "where categoryID = ? "
+            )
+                    .bind(0, id).mapToBean(Category.class).findFirst().orElse(null);
         });
     }
 
@@ -55,8 +57,8 @@ public class CategoryDao implements DaoInterface<Category> {
     public int update(Category category) {
         return jdbi.withHandle(handle ->
                 handle.createUpdate("\n" +
-                                "Update Categorry" +
-                                "Set categoryID =? , name =? " +
+                                "Update Category " +
+                                "Set categoryID =? , name =?  " +
                                 "where categoryID =?")  // Câu truy vấn với dấu ?
                         .bind(0, category.getCategoryID())   // Gắn tham số name vào vị trí 0
                         .bind(1, category.getName())
@@ -68,7 +70,13 @@ public class CategoryDao implements DaoInterface<Category> {
 
     @Override
     public int delete(String id) {
-        return 0;
+        return jdbi.withHandle(handle ->
+                handle.createUpdate("DELETE FROM Category WHERE categoryID = ?")
+                        .bind(0, id)
+                        .execute() // Thực thi câu lệnh DELETE
+        );
+
+
     }
     public boolean checkID(String id) {
         return jdbi.withHandle(ha ->{
@@ -92,7 +100,7 @@ public class CategoryDao implements DaoInterface<Category> {
     public static void main(String[] args) {
         CategoryDao dao = new CategoryDao();
         Category category = new Category("B", "okê");
-       int check=   dao.insert(category);
+       int check=   dao.update(category);
         System.out.println(check);
     }
 }

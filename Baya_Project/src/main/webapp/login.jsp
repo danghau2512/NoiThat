@@ -25,7 +25,12 @@
     <link rel="stylesheet" href="./assets/css/pages/login.css">
     <link rel="stylesheet" href="./assets/css/layout/footer.css">
     <link rel="shortcut icon" href="./assets/images/favicons/favicon_logo.png" type="image/x-icon">
+
+    <style>
+
     <jsp:include page="SharedViews/block_error.jsp" />
+
+    </style>
 </head>
 
 <body>
@@ -64,7 +69,7 @@ client_id=1107088940891688
 <%--            <p>hoặc</p>--%>
             <hr>
         </div>
-        <form class="block_main" action="login" method="get" onsubmit="return checkForm()">
+        <form class="block_main" action="login" method="post" onsubmit="return checkForm()">
             <c:choose>
                 <c:when test="${message!=null}">
                   <c:choose>
@@ -94,7 +99,7 @@ client_id=1107088940891688
             <p>Mật khẩu: </p>
 
             <input type="password" class="bg_form-input" placeholder="Nhập mật khẩu" name="password" id="password">
-            <a href="forgetPassword.html" class="forget-password">
+            <a href="/forgetPassword" class="forget-password">
                 <p>Quên mật khẩu?</p>
             </a>
             <button class="btn_submit-form">Đăng nhập</button>

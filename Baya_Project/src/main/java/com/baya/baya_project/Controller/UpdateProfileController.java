@@ -13,16 +13,21 @@ public class UpdateProfileController extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 
+
+    }
+
+    @Override
+    protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
         HttpSession session = request.getSession();
         User user = (User) session.getAttribute("user");
         if (user == null) {
-        response.sendRedirect("error-404.jsp");
-        return;
+            response.sendRedirect("error-404.jsp");
+            return;
         }
         String fullName = request.getParameter("name");
         int phone;
         try{
-             phone = Integer.parseInt(request.getParameter("phoneNumber"));
+            phone = Integer.parseInt(request.getParameter("phoneNumber"));
             user.setFullName(fullName);
             user.setPhoneNumber(phone);
             String message;
@@ -39,13 +44,5 @@ public class UpdateProfileController extends HttpServlet {
         }catch (Exception e){
             response.sendRedirect("error-404.jsp");
         }
-
-
-
-    }
-
-    @Override
-    protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-
     }
 }

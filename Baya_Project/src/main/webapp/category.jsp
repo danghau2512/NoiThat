@@ -24,7 +24,11 @@
 
 
     <link rel="stylesheet" href="assets/css/layout/styleAdmin.css">
-    <jsp:include page="SharedViews/block_error.jsp" />
+    <style>
+
+        <jsp:include page="SharedViews/block_error.jsp" />
+
+    </style>
 </head>
 
 <body>
@@ -144,10 +148,10 @@
 
                                 <td>
 
-                                    <a href="/${items.categoryID}"><button class="btn btn-warning btn-sm"><i
+                                    <a href="/editCategory?id=${items.categoryID}"><button class="btn btn-warning btn-sm"><i
                                                 class="fa-solid fa-pen-to-square"></i></button></a>
-                                    <button class="btn btn-danger btn-sm btn-delete"><i
-                                            class="fa-solid fa-trash"></i></button>
+                                   <a href="/removeCategory?id=${items.categoryID}"> <button class="btn btn-danger btn-sm btn-delete"><i
+                                            class="fa-solid fa-trash"></i></button> </a>
                                 </td>
                             </tr>
                             </c:forEach>
@@ -184,43 +188,7 @@
 
     <!-- Phần modal popup thông báo xác nhận xóa -->
     <!-- Modal xác nhận xóa -->
-    <div class="modal fade" id="deleteModal" tabindex="-1" aria-labelledby="deleteModalLabel" aria-hidden="true">
-        <div class="modal-dialog">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title" id="deleteModalLabel">Xác Nhận Xóa</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                </div>
-                <div class="modal-body">
-                    Bạn có chắc chắn muốn xóa đơn hàng này không?
-                </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Không</button>
-                    <button type="button" class="btn btn-danger" id="confirmDeleteBtn">Đồng Ý</button>
-                </div>
-            </div>
-        </div>
-    </div>
-    <!-- Phần modal popup thông báo xác nhận đơn hàng -->
-    <!-- Modal xác nhận đơn hàng -->
-    <div class="modal fade" id="confirmOrderModal" tabindex="-1" aria-labelledby="confirmOrderModalLabel"
-        aria-hidden="true">
-        <div class="modal-dialog">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title" id="confirmOrderModalLabel">Xác Nhận Đơn Hàng</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                </div>
-                <div class="modal-body">
-                    Bạn có chắc chắn muốn xác nhận đơn hàng này không?
-                </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Hủy</button>
-                    <button type="button" class="btn btn-success" id="confirmOrderBtn">Xác Nhận</button>
-                </div>
-            </div>
-        </div>
-    </div>
+
     <!-- Thêm Popper.js và Bootstrap JS Bundle cho các tính năng JavaScript của Bootstrap -->
     <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.6/dist/umd/popper.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>

@@ -30,7 +30,7 @@ public class SpecificationDao implements DaoInterface<Specification> {
             return ha.createQuery("SELECT specificationID,  dimensions,  material,  original,  standard\n" +
                     "FROM specifications\n" +
                     "WHERE specificationID = ?"
-            ).bind(0, id).mapToBean(Specification.class).one();
+            ).bind(0, id).mapToBean(Specification.class).findFirst().orElse(null);
         });
     }
 

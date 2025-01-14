@@ -27,7 +27,11 @@
     <link rel="stylesheet" href="./assets/css/layout/header.css">
     <link rel="stylesheet" href="./assets/css/layout/footer.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <style>
+
     <jsp:include page="SharedViews/block_error.jsp" />
+
+    </style>
 
 
 </head>
@@ -45,11 +49,19 @@
                     Lịch sử đơn hàng</a>
                 <p class="infor-account"><i class="fa-solid fa-address-card icon" style="color: #74C0FC;"></i>
                     Thông tin tài khoản</p>
-                <div style="margin-bottom: 30px; border-radius: 10px; height: 40px; width: 100%; text-align: center; align-content: center; border:2px solid #ffced2; right: 0; top: 0 ">
-                    <a type="submit"   href="ForgetPasswordC.jsp" >Quên mật khẩu</a>
+                <c:choose>
+                    <c:when test="${user != null}">
+                        <div style="margin-bottom: 30px; border-radius: 10px; height: 40px; width: 100%; text-align: center; align-content: center; border:2px solid #ffced2; right: 0; top: 0 ">
+                            <a type="submit"   href="ForgetPasswordC.jsp" >Quên mật khẩu</a>
 
 
-                </div>
+                        </div>
+                    </c:when>
+                    <c:otherwise>
+
+                    </c:otherwise>
+                </c:choose>
+
                 <a href="/logout">
 
                 <button class="btn-default signout" >Đăng Xuất</button></a>
@@ -71,7 +83,7 @@
 
                         </c:otherwise>
                     </c:choose>
-                    <form class="" action="updateProfile" method="get">
+                    <form class="" action="updateProfile" method="post">
 
                         <div class="row">
 
