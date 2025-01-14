@@ -531,13 +531,15 @@
     window.location.href = url;
 
 
+    }
 
-  }
+
+
 
   function AddCart(id,event){
     event.stopPropagation();
 
-    fetch('/Baya_Project/cart-handler', {
+    fetch('/cart-handler', {
       method: 'POST',
       headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
       body: 'action=add&quatity=1&productId='+id

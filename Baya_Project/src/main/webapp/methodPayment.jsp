@@ -167,7 +167,8 @@
 <script>
   function goToPayment(){
     var url="method-payment";
-   if($('#vnpay').checked){
+
+   if($('#vnpay').prop('checked')){
       url+="?method=vnpay"
    }else{
      url+="?method=cod"

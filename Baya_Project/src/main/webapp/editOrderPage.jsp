@@ -1,3 +1,7 @@
+<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+<%@ taglib prefix="f" uri="http://java.sun.com/jsp/jstl/fmt" %>
+
+
 <!DOCTYPE html>
 <html>
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
@@ -12,14 +16,36 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/js/fontawesome.min.js">
     <script src="https://kit.fontawesome.com/68512d5542.js" crossorigin="anonymous"></script>
-
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/notyf@3/notyf.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/notyf@3/notyf.min.js"></script>
     <link rel="stylesheet" href="assets/css/layout/styleAdmin.css">
 </head>
 
 <body>
+
+
+
+
+<c:if test="${requestScope.success != null}">
+    <script>
+
+        function notifyUpdate(success){
+            const notyf = new Notyf();
+            if(success){
+                notyf.success(`Cập nhật đơn hàng thành công`);
+            }else{
+                notyf.fail(`Cập nhật đơn hàng thất bại`);
+            }
+        }
+
+        notifyUpdate(${requestScope.success});
+    </script>
+</c:if>
     <div class="wrapper">
+
         <jsp:include page="SharedViews/SideBarAdmin.jsp" />
         <!-- phần main -->
+
         <div class="container editorder-container">
             <div class="row">
                 <nav aria-label="breadcrumb">
@@ -36,66 +62,61 @@
                 <div class="col-12">
                     <div class="title-createorder">
                         Chỉnh Sửa Đơn Hàng
-                        <h4 class="id-detailorder">#HD001</h4>
-
+                        <h4 class="id-detailorder">${requestScope.order.orderId}</h4>
                     </div>
                 </div>
             </div>
             <div class="row main-editorder ">
-                <form action="" method="" class="d-flex">
+                <form  id="form-update" action="edit-order-admin?id=${requestScope.order.orderId}" method="post" class="d-flex">
                     <div class=" editorder-left col-12">
                         <div class="mb-2">
                             <h4 class="form-title">Thông Tin Khách Hàng</h4>
                             <label for="usernameRE" class="form-label">Người Nhận</label>
                             <input type="text" class="form-control input-size-createorder color-input" id="usernameRE"
-                                value="Nguyễn Văn A" name="usernameRE" required placeholder="Tên người nhận">
+                                value="${requestScope.order.fullname}" name="usernameRE" required placeholder="Tên người nhận">
                         </div>
                         <div class="mb-2">
                             <label for="phoneRE" class="form-label">SĐT Người Nhận</label>
                             <input type="text" class="form-control input-size-createorder color-input" id="phoneRE"
-                                name="phoneRE" value="12345678" required maxlength="10"
+                                name="phoneRE" value="${requestScope.order.phoneNumber}" required maxlength="10"
                                 placeholder="Số điện thoại người nhận">
                         </div>
                         <div class="mb-2">
                             <label for="mailRE" class="form-label">Email Người Nhận</label>
                             <input type="email" class="form-control input-size-createorder color-input" id="mailRE"
-                                name="mailRE" value="abc@gmail.com" placeholder="Email người nhận">
+                                name="mailRE" value="${requestScope.order.email}" placeholder="Email người nhận">
                         </div>
                         <div class="mb-2">
-                            <label for="phoneRE" class="form-label">Phương thức thanh toán</label>
-                            <input type="text" class="form-control input-size-createorder color-input" id="phoneRE"
-                                name="phoneRE" value="COD" required maxlength="10" placeholder="Phương thức thanh toán">
+                            <label for="paymentName" class="form-label">Phương thức thanh toán</label>
+                            <input type="text" class="form-control input-size-createorder color-input" id="paymentName"
+                                name="paymentName" value="${requestScope.order.paymentName}" required maxlength="10" placeholder="Phương thức thanh toán">
                         </div>
                         <div class="mb-3">
                             <label for="note" class="form-label">Ghi Chú Đơn Hàng</label>
                             <input type="text" class="form-control input-size-createorder color-input" style=" width: 50%; height: 100px; /* Đặt độ rộng là 100% */
                             padding: 10px; /* Thêm padding nếu cần */
                             font-size: 16px; " id="note" name="note" placeholder="Lời nhắn, yêu cầu đặc biệt"
-                                value="giao sớm giúp tôi">
+                                value="${requestScope.order.note}">
                         </div>
 
                     </div>
                     <div class=" editorder-right col-12">
-                        <div class="mb-2">
-                            <h4 class="form-title">Thông Tin Giao Hàng</h4>
-                            <label for="dayE" class="form-label">Ngày tạo</label>
-                            <input type="datetime-local" class="form-control input-size-createorder color-input"
-                                id="dayE" name="dayE" value="2024-11-30T10:00" required>
-                        </div>
 
                         <div class="mb-2">
                             <label for="address" class="form-label">Địa Chỉ Giao</label>
                             <input type="text" class="form-control input-size-createorder color-input" id="address"
                                 name="address" required placeholder="Địa chỉ giao hàng"
-                                value="Đông Hòa,Dĩ An, Bình Dương">
+                                value="${requestScope.order.address}">
                         </div>
                         <div class="mb-2">
                             <label for="status" class="form-label">Trạng Thái Đơn Hàng</label>
                             <select class="form-control input-size-createorder color-input" id="status" name="status"
                                 required>
-                                <option value="0">Chờ Xử Lý</option>
-                                <option value="1">Đang Giao</option>
-                                <option value="2">Đã Giao</option>
+                                <option value="0">${requestScope.order.orderStatusName}</option>
+                                <option value="1">Đang xử lí</option>
+                                <option value="2">Đang vận chuyển</option>
+                                <option value="3">Hoàn thành</option>
+                                <option value="4">Đã hủy</option>
                             </select>
                         </div>
                     </div>
@@ -152,91 +173,39 @@
                 <div class="col-12">
                     <table class="table table-bordered table-striped">
                         <thead class="table-dark">
-                            <tr>
-                                <th>STT</th>
-                                <th>Mã SP</th>
-                                <th>Ảnh </th>
-                                <th>Tên sản phẩm</th>
-                                <th>Đơn Giá </th>
-                                <th>Số Lượng</th>
-                                <th>Thành Tiền</th>
-                                <th>Tùy chọn</th>
-                            </tr>
+                        <tr>
+                            <th style="width: 7%; text-align: center;">Hình ảnh</th>
+                            <th style="width: 35%; text-align: left;">Tên sản phẩm</th>
+                            <th style="width: 8%; text-align: center;">Số lượng</th>
+                            <th style="width: 15%; text-align: left;">Giá sau giảm</th>
+                            <th style="width: 15%; text-align: left;">Tổng giá</th>
+                        </tr>
                         </thead>
                         <tbody>
-                            <!-- Sản phẩm 1 -->
+
+                        <c:forEach var="o" items="${requestScope.order.items}">
                             <tr>
-                                <td>1</td>
-                                <td>SP001</td>
-                                <td><img src="path/to/image1.jpg" alt="Ảnh sản phẩm 1" width="50" height="50"></td>
-                                <td>Bàn ăn gỗ</td>
-                                <td>3,000,000 VND</td>
-                                <td><input type="number" value="1" min="1" max="10" class="form-control"
-                                        style="width: 80px;"></td>
-                                <td>3,000,000 VND</td>
-                                <td><button class="btn btn-danger btn-sm btn-delete"><i
-                                            class="fa-solid fa-trash"></i></button></td>
+                                <td><img src="${o.thumbnail}"  style="width: 50px ; height: 50px" alt="Sản phẩm 1"></td>
+                                <td>${o.name}</td>
+                                <td>${o.quantity}</td>
+                                <td>
+                                    <f:formatNumber
+                                            value="${o.getPriceAfterDiscount()}"
+                                            type="number" groupingUsed="true" maxFractionDigits="0"/> đ</td>
+                                <td>
+                                    <f:formatNumber
+                                            value="${o.totalPriceCartItem()}"
+                                            type="number" groupingUsed="true" maxFractionDigits="0"/> đ</td>
                             </tr>
-                            <!-- Sản phẩm 2 -->
-                            <tr>
-                                <td>2</td>
-                                <td>SP002</td>
-                                <td><img src="path/to/image2.jpg" alt="Ảnh sản phẩm 2" width="50" height="50"></td>
-                                <td>Ghế sofa da</td>
-                                <td>8,500,000 VND</td>
-                                <td><input type="number" value="2" min="1" max="10" class="form-control"
-                                        style="width: 80px;"></td>
-                                <td>17,000,000 VND</td>
-                                <td><button class="btn btn-danger btn-sm btn-delete"><i
-                                            class="fa-solid fa-trash"></i></button></td>
-                            </tr>
-                            <!-- Sản phẩm 3 -->
-                            <tr>
-                                <td>3</td>
-                                <td>SP003</td>
-                                <td><img src="path/to/image3.jpg" alt="Ảnh sản phẩm 3" width="50" height="50"></td>
-                                <td>Tủ quần áo 4 cánh</td>
-                                <td>6,500,000 VND</td>
-                                <td><input type="number" value="1" min="1" max="10" class="form-control"
-                                        style="width: 80px;"></td>
-                                <td>6,500,000 VND</td>
-                                <td><button class="btn btn-danger btn-sm btn-delete"><i
-                                            class="fa-solid fa-trash"></i></button></td>
-                            </tr>
-                            <!-- Sản phẩm 4 -->
-                            <tr>
-                                <td>4</td>
-                                <td>SP004</td>
-                                <td><img src="path/to/image4.jpg" alt="Ảnh sản phẩm 4" width="50" height="50"></td>
-                                <td>Đèn chùm</td>
-                                <td>1,200,000 VND</td>
-                                <td><input type="number" value="3" min="1" max="10" class="form-control"
-                                        style="width: 80px;"></td>
-                                <td>3,600,000 VND</td>
-                                <td><button class="btn btn-danger btn-sm btn-delete"><i
-                                            class="fa-solid fa-trash"></i></button></td>
-                            </tr>
-                            <!-- Sản phẩm 5 -->
-                            <tr>
-                                <td>5</td>
-                                <td>SP005</td>
-                                <td><img src="path/to/image5.jpg" alt="Ảnh sản phẩm 5" width="50" height="50"></td>
-                                <td>Giường ngủ gỗ</td>
-                                <td>5,000,000 VND</td>
-                                <td><input type="number" value="1" min="1" max="10" class="form-control"
-                                        style="width: 80px;"></td>
-                                <td>5,000,000 VND</td>
-                                <td><button class="btn btn-danger btn-sm btn-delete"><i
-                                            class="fa-solid fa-trash"></i></button></td>
-                            </tr>
+                        </c:forEach>
                         </tbody>
                     </table>
                 </div>
             </div>
             <div class="row button-createorder-container mt-4 mb-4">
                 <div class="col-12 mt-3 mb-3">
-                    <button type="submit" class="btn btn-success btn-light " style="color: white;"
-                        id="btn-createorder">Tạo Đơn Hàng</button>
+                    <button type="submit" class="btn btn-success btn-light " style="color: white;" onclick="saveUpdate()"
+                        id="btn-createorder">Lưu Đơn Hàng</button>
                 </div>
             </div>
 
@@ -249,26 +218,16 @@
 
     <!-- Phần modal popup thông báo xác nhận xóa -->
     <!-- Modal xác nhận xóa -->
-    <div class="modal fade" id="deleteModal" tabindex="-1" aria-labelledby="deleteModalLabel" aria-hidden="true">
-        <div class="modal-dialog">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title" id="deleteModalLabel">Xác Nhận Xóa</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                </div>
-                <div class="modal-body">
-                    Bạn có chắc chắn muốn xóa đơn hàng này không?
-                </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Không</button>
-                    <button type="button" class="btn btn-danger" id="confirmDeleteBtn">Đồng Ý</button>
-                </div>
-            </div>
-        </div>
-    </div>
     <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.6/dist/umd/popper.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
     <script src="assets/js/scriptAdmin.js"></script>
+<script>
+    function saveUpdate(){
+        document.getElementById("form-update").submit();
+    }
+
+
+</script>
 </body>
 
 </html>

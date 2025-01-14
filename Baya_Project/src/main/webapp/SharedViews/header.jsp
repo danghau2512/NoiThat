@@ -26,9 +26,11 @@
             </div>
 
         </div>
-        <div class="input_recom-wrap" id="input_recom-wrap">
-        <form class="header_search"method="get" action="/search" >
-            <button   class="search_box search_box_color" id="searchButton">
+
+        <div class="input_recom-wrap" style="width: 35%;" id="input_recom-wrap">
+        <form class="header_search"method="get" action="/search">
+            <button type="submit"  class="search_box search_box_color" id="searchButton">
+
                 <i class="fa-solid fa-magnifying-glass" ></i>
 
             </button>

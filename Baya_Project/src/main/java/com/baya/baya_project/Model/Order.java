@@ -1,5 +1,7 @@
 package com.baya.baya_project.Model;
 
+import java.text.DecimalFormat;
+import java.text.DecimalFormatSymbols;
 import java.text.SimpleDateFormat;
 import java.util.Date;
 import java.util.List;
@@ -66,9 +68,20 @@ public class Order {
         this.discount = discount;
     }
 
-    public Order() {
+    public Order() {}
 
+    public Order(String orderId, String fullname, String email, String phoneNumber, String address, String paymentMethod, String status, String note) {
+        this.orderId = Integer.parseInt(orderId);
+        this.fullname = fullname;
+        this.email = email;
+        this.phoneNumber = Integer.parseInt(phoneNumber);
+        this.address = address;
+        this.paymentName = paymentMethod;
+        this.orderStatusID = Integer.parseInt(status);
+        this.note = note;
     }
+
+
 
     public int getOrderId() {
         return orderId;
@@ -211,6 +224,19 @@ public class Order {
         SimpleDateFormat formatter = new SimpleDateFormat("'Ngày' dd 'tháng' MM 'năm' yyyy");
         return formatter.format(createAt);
     }
+    public String getFormattedDateSimple() {
+
+        SimpleDateFormat formatter = new SimpleDateFormat(" dd '/' MM '/' yyyy");
+        return formatter.format(createAt);
+
+    }
+
+    public String getFormattedDateSimple2() {
+
+        SimpleDateFormat formatter = new SimpleDateFormat(" dd '/' MM '/' yyyy");
+        return formatter.format(deliveredDate);
+
+    }
 
 
 
@@ -235,6 +261,16 @@ public class Order {
                 ", fee=" + fee +
                 ", discount=" + discount +
                 '}';
+    }
+
+    public String formatPrice(int price) {
+        DecimalFormatSymbols dec = new DecimalFormatSymbols();
+        dec.setDecimalSeparator('.');
+
+        DecimalFormat decimalFormat = new DecimalFormat("#,###", dec);
+        return decimalFormat.format(price);
+
+
     }
 
     public int totalPriceAfterFeeAndDiscount(){

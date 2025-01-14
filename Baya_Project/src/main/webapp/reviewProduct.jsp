@@ -27,8 +27,8 @@
     <link rel="stylesheet" href="./assets/css/layout/breadcrumb.css">
     <link rel="stylesheet" href="./assets/css/styles.css">
     <script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
-
-
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/notyf@3/notyf.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/notyf@3/notyf.min.js"></script>
 
 
     <link rel="shortcut icon" href="./assets/images/favicons/favicon_logo.png" type="image/x-icon">
@@ -219,14 +219,15 @@
 <script>
 
     function comment(id){
+        var notyf= new Notyf();
         var rating = document.querySelector('input[name="rating"]:checked');
         var cmt =$('#review-text').val();
       if(rating== null){
-          alert('Vui long danh gia sao')
+          notyf.error('Vui long danh gia sao')
           return;
       }
       if(cmt.length==0){
-          alert('Vui nhap noi dung')
+          notyf.error('Vui nhap noi dung')
           return;
       }
 
@@ -236,7 +237,7 @@
 
 
        // window.location.href='write-review-product?'+'content='+cmt+'&rating='+rating+'&id='+'MFBNCB801.B16'
-        fetch('/Baya_Project/write-review-product', {
+        fetch('/write-review-product', {
             method: 'POST',
             headers: {'Content-Type': 'application/x-www-form-urlencoded'},
             body: 'content='+cmt+'&rating='+rating+'&id='+ id
@@ -244,7 +245,7 @@
             .then(response => response.json())
             .then(data => {
                 if(!data.islogin){
-                    alert(data.message)
+                    notyf.error(data.message)
                 }
 
                 if(data.success) {
@@ -260,7 +261,7 @@
                             stars += '☆';
                         }
                     }
-w
+
                     const newReview =
                         '<div class="review">' +
                         '<h3>' + data.fullName + '</h3>' +
@@ -291,7 +292,7 @@ w
     }
 
     function filterByStar(rating,id,btn) {
-        fetch('/Baya_Project/filter-review-product?' + 'rating=' + rating + '&id=' + id, {
+        fetch('/filter-review-product?' + 'rating=' + rating + '&id=' + id, {
             method: 'GET',
             headers: {'Content-Type': 'application/x-www-form-urlencoded'},
         })

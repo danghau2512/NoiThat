@@ -32,7 +32,7 @@ public class OrderService {
         Date date = Date.from(LocalDate.now().atStartOfDay(ZoneId.systemDefault()).toInstant());
         order.setCreateAt(date);
         order.setOrderStatusID(1);
-        order.setOrderStatusName("Đang xác nhận");
+        order.setOrderStatusName("Đang xử lí");
         order.setPaymentName(method);
         order.setPaymentID(method.equals("cod")?1:2);
 
@@ -76,26 +76,39 @@ public class OrderService {
     }
 
     public List<Order> getOrderByUserIDAndStatus(int userID, String status) {
+        if(status.equalsIgnoreCase("all")) return orderDao.selectByUserId(userID);
         int statusID = 0;
         if(status.equals("Đang xử lí")){
             statusID = 1;
-        }else if(status.equals("Đã hủy")){
+        }else if(status.equals("Đang vận chuyển")){
             statusID = 2;
-        }else if(status.equals("Hoàn Thành")){
+        }else if(status.equalsIgnoreCase("Hoàn Thành")){
             statusID = 3;
+        }else if(status.equalsIgnoreCase("Đã hủy")){
+            statusID = 4;
         }
         return orderDao.selectByUserIdAndStatus(userID,statusID);
     }
 
-    public static void main(String[] args) {
-        OrderService orderService = new OrderService();
-        List<Order> rs = orderService.getOrderByUserIDAndStatus(1,"Đang xử lí");
-        JSONObject jsonResponse = new JSONObject();
 
-        if(rs.size() != 0 && rs!=null) {
-            Gson gson = new Gson();
-            jsonResponse.put("data", gson.toJson(rs));
-            System.out.println(jsonResponse.get("data"));
-        }
+    public List<Order> getAllOrder() {
+        return orderDao.selectAll();
+    }
+
+
+    public boolean setStatusOrder(int id, int idStatus) {
+        if(idStatus<3)   idStatus++;
+
+
+
+        return orderDao.setStatusOrder(id,idStatus);
+    }
+
+    public int updateOrder(Order order) {
+        return orderDao.update(order);
+    }
+
+    public static void main(String[] args) {
+        System.out.println(new OrderService().updateOrder(new Order(50+"","A","tai@gmail.com",04230044+"","Soc Trang","cod","Đang xử lí","cap nhat ne")));
     }
 }

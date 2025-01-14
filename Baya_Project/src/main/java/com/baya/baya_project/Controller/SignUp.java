@@ -32,6 +32,14 @@ public class SignUp extends HttpServlet {
 
         int phoneNumber = Integer.parseInt(request.getParameter("phoneNumber"));
 
+
+        User user = new User();
+        user.setFullName(fullName);
+        user.setEmail(email);
+        user.setPassword(password);
+        user.setPhoneNumber(phoneNumber);
+        user.setCreateAt(LocalDateTime.now());
+
         UserDAO userDAO = new UserDAO();
         String url;
         String message;
@@ -40,7 +48,7 @@ public class SignUp extends HttpServlet {
             message = "Email đã tồn tại, vui lòng nhập email khác";
             url ="signUp.jsp";
         }else{
-            User user = new User();
+//            User user = new User();
             user.setFullName(fullName);
             user.setEmail(email);
             user.setPassword(HashPasswords.hashPassword(password));
