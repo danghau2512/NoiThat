@@ -41,9 +41,6 @@ public class EditArticlePage extends HttpServlet {
         RequestDispatcher dispatcher = request.getRequestDispatcher(url);
         dispatcher.forward(request, response);
 
-
-
-
     }
 
     @Override
