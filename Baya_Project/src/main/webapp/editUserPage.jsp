@@ -63,15 +63,15 @@
                             <button class="nav-link active" id="home-tab" data-bs-toggle="tab" data-bs-target="#home"
                                 type="button" role="tab" aria-controls="home" aria-selected="true">Thông Tin</button>
                         </li>
-                        <li class="nav-item" role="presentation">
-                            <button class="nav-link" id="profile-tab" data-bs-toggle="tab" data-bs-target="#order-tab"
-                                type="button" role="tab" aria-controls="profile" aria-selected="false">Đơn Hàng</button>
-                        </li>
-                        <li class="nav-item" role="presentation">
-                            <button class="nav-link" id="contact-tab" data-bs-toggle="tab" data-bs-target="#comment-tab"
-                                type="button" role="tab" aria-controls="contact" aria-selected="false">Bình
-                                Luận</button>
-                        </li>
+<%--                        <li class="nav-item" role="presentation">--%>
+<%--                            <button class="nav-link" id="profile-tab" data-bs-toggle="tab" data-bs-target="#order-tab"--%>
+<%--                                type="button" role="tab" aria-controls="profile" aria-selected="false">Đơn Hàng</button>--%>
+<%--                        </li>--%>
+<%--                        <li class="nav-item" role="presentation">--%>
+<%--                            <button class="nav-link" id="contact-tab" data-bs-toggle="tab" data-bs-target="#comment-tab"--%>
+<%--                                type="button" role="tab" aria-controls="contact" aria-selected="false">Bình--%>
+<%--                                Luận</button>--%>
+<%--                        </li>--%>
                     </ul>
                 </div>
             </div>
@@ -86,7 +86,7 @@
                                 <div class="mb-3">
                                     <label for="user-name" class="form-label">Tên Người Dùng</label>
                                     <input type="text" class="form-control input-size-edituser" id="user-name"
-                                        placeholder="Chỉnh sửa tên người dùng" value="<%=user.getFullName()%>" name="uname" >
+                                        placeholder="Chỉnh sửa tên người dùng" value="<%=user.getFullName()%>" name="uname" required >
                                 </div>
                                 <!-- Email -->
                                 <div class="mb-3">
@@ -118,9 +118,20 @@
                                                 System.out.println("Không có vai trò.");
                                             } else {
                                                 for (Role s : listRoles) {
+                                                    String roleName = "";
+                                                    if (s.getRoleID() == 0) {
+                                                        roleName = "Quản trị viên";
+                                                    } else if (s.getRoleID() == 1) {
+                                                        roleName = "Người dùng";
+                                                    } else {
+                                                        roleName = s.getName(); // Nếu không phải ID 0 hoặc 1, hiển thị tên mặc định
+                                                    }
                                         %>
-                                        <option value="<%= s.getRoleID() %>"><%= s.getName() %></option>
-                                        <% } } %>
+                                        <option value="<%= s.getRoleID() %>"><%= roleName %></option>
+                                        <%
+                                                }
+                                            }
+                                        %>
                                     </select>
                                 </div>
                                 <% String error = (String) request.getAttribute("Error");%>

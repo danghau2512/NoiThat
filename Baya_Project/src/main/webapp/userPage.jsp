@@ -46,13 +46,13 @@
           </a>
         </li>
         <li class="sidebar-item">
-          <a href="userPage.jsp" class="sidebar-link d-flex gap-3">
+          <a href="userPage" class="sidebar-link d-flex gap-3">
             <i class="fa-solid fa-person"></i>
             <div>Danh Sách Người Dùng</div>
           </a>
         </li>
         <li class="sidebar-item">
-          <a href="productsPage.jsp" class="sidebar-link d-flex gap-3">
+          <a href="ListProductAdmin" class="sidebar-link d-flex gap-3">
             <i class="fa-solid fa-chair"></i>
             <div>Danh Sách Sản Phẩm</div>
           </a>
@@ -86,7 +86,13 @@
     <!-- phần main -->
     <div class="container users-container">
       <div class="row">
+        <nav aria-label="breadcrumb" class="productspage-breadcrumb">
+          <ul class="breadcrumb">
+            <li class="breadcrumb-item"><a href="adminPage.jsp"><i class="fa-solid fa-house " style="margin:2px ;"></i>Tổng Quan</a></li>
 
+            <li class="breadcrumb-item active" aria-current="page"><i class="fa-solid fa-user"  style="margin:2px ;"></i>Danh Sách Người Dùng</li>
+          </ul>
+        </nav>
       </div>
       <!-- phần header -->
 <%--      <div class="row header-list">--%>
