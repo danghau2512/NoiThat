@@ -108,8 +108,12 @@ public class User implements Serializable {
     }
 
     public static void main(String[] args) {
+        LocalDateTime before = LocalDateTime.of(2020, 1, 1, 0, 0);
         LocalDateTime time = LocalDateTime.now();
-        System.out.println(time);
+
+
+        System.out.println(time.compareTo(before));
+
     }
 
 

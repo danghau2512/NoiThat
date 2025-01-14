@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html>
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
-
+<%@ taglib prefix = "c" uri = "http://java.sun.com/jsp/jstl/core" %>
 <head>
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
@@ -17,72 +17,41 @@
     <script src="https://cdn.jsdelivr.net/simplemde/latest/simplemde.min.js"></script>
     <link rel="stylesheet" href="https://cdn.ckeditor.com/ckeditor5/43.3.1/ckeditor5.css">
     <link rel="stylesheet" href="assets/css/layout/styleAdmin.css">
+    <script src="
+https://cdn.jsdelivr.net/npm/marked@15.0.6/lib/marked.umd.min.js
+"></script>
+
+    <script src="assets/ckeditor/ckeditor.js"></script>
+
+    <style>
+        .block_error{
+            display: none;
+        }
+        .block_error-message{
+            display: flex;
+        }
+        .block_error {
+
+
+            align-items: center;
+            border-radius: 5px;
+            justify-content: center;
+            height: 40px;
+            width: 100%;
+            background-color: #ffced2;
+        }
+
+        .block_error p {
+            color: #dd2f2c;
+
+
+        }
+    </style>
 </head>
 
 <body>
     <div class="wrapper">
-        <aside id="sidebar">
-            <div class="d-flex">
-                <button class="toggle-btn" type="button">
-                    <i class="fa-solid fa-border-all fa-lg"></i>
-                </button>
-                <div class="sidebar-logo">
-                    <a href="adminPage.jsp">Admin </a>
-                </div>
-            </div>
-            <ul class="sidebar-nav">
-                <li class="sidebar-item ">
-                    <a href="adminPage.jsp" class="sidebar-link d-flex gap-3">
-                        <i class="fa-solid fa-house"></i>
-                        <div>Tổng Quan</div>
-                    </a>
-                </li>
-                <li class="sidebar-item ">
-                    <a href="userPage.jsp" class="sidebar-link d-flex gap-3">
-                        <i class="fa-solid fa-person"></i>
-                        <div>Danh Sách Người Dùng</div>
-                    </a>
-                </li>
-                <li class="sidebar-item">
-                    <a href="productsPage.jsp" class="sidebar-link d-flex gap-3 ">
-                        <i class="fa-solid fa-chair"></i>
-                        <div>Danh Sách Sản Phẩm </div>
-                    </a>
-                </li>
-                <li class="sidebar-item">
-                    <a href="orderPage.jsp" class="sidebar-link d-flex gap-3">
-                        <i class="fa-solid fa-file-invoice-dollar"></i>
-                        <div>Danh Sách Đơn Hàng</div>
-                    </a>
-                </li>
-
-                <!-- databstoggle: collapse như bảng điều khiển để chỉ định mở/đóng phần tử khác
-                    collapsed: ẩn menu con
-                    collapse: đặt ở menu con để ẩn nó, khi ấp vào lớp này sẽ xóa để hiển thị ra
-                    data-bs-parent="#sidebar": nó quy định chỉ có 1 menu được mở ở trong sidebar nếu mở 1 cái all cái đóng lại.
-                    
-                    -->
-                </li>
-                <li class="sidebar-item">
-                    <a href="promotionPage.jsp" class="sidebar-link d-flex gap-3">
-                        <i class="fa-solid fa-gift"></i>
-                        <div>Danh Sách Khuyến Mãi</div>
-                    </a>
-                </li>
-                <li class="sidebar-item">
-                    <a href="newsPage.jsp" class="sidebar-link d-flex gap-3" id="btn-logout">
-                        <i class="fa-solid fa-newspaper"></i>
-                        <div>Danh Sách Tin Tức</div>
-                    </a>
-                </li>
-                <li class="sidebar-item">
-                    <a href="#####" class="sidebar-link d-flex gap-3" id="btn-logout">
-                        <i class="fa-solid fa-right-from-bracket"></i>
-                        <div>Đăng Xuất</div>
-                    </a>
-                </li>
-            </ul>
-        </aside>
+        <jsp:include page="SharedViews/SideBarAdmin.jsp" />
         <!-- phần main -->
         <div class="container addnew-container">
             <div class="row">
@@ -104,35 +73,71 @@
                 </div>
             </div>
             <div class="row  main-addnew mt-3">
-                <form action="" class="form-addnew d-flex">
+                <form action="/addArticle" method="get" class="form-addnew d-flex" onsubmit="return checkAddArticle()">
 
-                    <div class="col-12 form_right">
-                        <!-- Tên tin tức -->
-                        <div class="mb-1">
-                            <label for="product-name" class="form-label">Tiêu Đề Tin Tức</label>
-                            <input type="text" class="form-control color-input size_textarea" id="product-name"
-                                placeholder="Nhập tên tiêu đề" required>
+                    <div class="col-12 form_right " >
+                        <c:choose>
+                            <c:when test="${message!=null}">
+
+
+                        <div class="block_error " >
+                            <p  >${message}</p>
+
                         </div>
+                            </c:when>
 
+                            <c:otherwise>
+                                <div class="block_error " id="block_error">
+                                    <p  id="error_text"></p>
+
+                                </div>
+                            </c:otherwise>
+                        </c:choose>
+                        <!-- Tên tin tức -->
+
+                        <div class="mb-1">
+                            <label  class="form-label">Tiêu Đề bài viết</label>
+                            <input type="text"  class="form-control color-input size_textarea" autocomplete="off"  id="title" name="title"
+                                placeholder="Nhập tên tiêu đề" >
+                        </div>
+                        <div class="mb-1">
+                            <label  class="form-label">Hình ảnh bài viết</label>
+                            <input autocomplete="off"  type="text" class="form-control color-input size_textarea"
+                                   placeholder="Nhập tên tiêu đề"  name="thumbnail" id="thumbnail">
+                        </div>
+                        <div class="mb-1">
+                            <label  class="form-label">Lựa chọn loại bài viết</label>
+                            <select class="form-select"  aria-label="Default select example" name="newsTypeID" id="newsTypeID" >
+                                <option value="0" >Vui lòng chọn</option>
+                                <c:forEach items="${listType}" var="type">
+
+
+                                <option value="${type.newsTypeID}">${type.name}</option>
+                                </c:forEach>
+
+                            </select>
+                        </div>
 
                         <!-- Nội dung -->
                         <div class="mb-1">
-                            <label for="material" class="form-label ">Nội Dung Tin Tức</label>
+                            <label class="form-label ">Nội Dung Tin Tức</label>
                             <!-- <textarea type="text" class="form-control size_textarea color-input ckeditor_height "
                                 id="material" style="height: 200px;" placeholder="Nhập Nội Dung Tin Tức"
                                 required></textarea> -->
-                            <textarea name="" id="markdown-editor"
+                            <textarea name="content" id="ckeditor"
+
                                 class="form-control size_textarea color-input ckeditor_height "
                                 style="height: 400px;"></textarea>
+<%--                            <input type="hidden" name="content" id="content">--%>
                         </div>
                         <!-- ngày tạo -->
-                        <div class="mb-1 new-date-input">
-                            <label for="createDate" class="form-label">Ngày Tạo</label>
-                            <input type="date" class="form-control size_textarea" id="createDate"
-                                placeholder="Chọn ngày tạo">
-                        </div>
-                        <button type="submit" class="btn btn-primary btn-light " style="color: white;"
-                            id="btn-addnew">Thêm Tin Tức</button>
+<%--                        <div class="mb-1 new-date-input">--%>
+<%--                            <label for="createDate" class="form-label">Ngày Tạo</label>--%>
+<%--                            <input type="date" class="form-control size_textarea" id="createDate"--%>
+<%--                                placeholder="Chọn ngày tạo">--%>
+<%--                        </div>--%>
+                        <button  class="btn btn-primary btn-light " style="color: white;"
+                            id="btn-addnew" >Thêm Tin Tức</button>
                     </div>
                 </form>
             </div>
@@ -161,21 +166,90 @@
                 </div>
             </div>
         </div>
+        <div id="hienthi"></div>
     </div>
     <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.6/dist/umd/popper.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
     <script src="assets/js/scriptAdmin.js"></script>
+<%--    <script>--%>
+
+<%--        var simplemde = new SimpleMDE({ element: document.getElementById("markdown-editor") });--%>
+
+<%--        // Lắng nghe sự thay đổi trong trình soạn thảo và cập nhật nội dung--%>
+<%--                simplemde.codemirror.on('change', function () {--%>
+<%--            var content = simplemde.options.previewRender(simplemdeValue);--%>
+
+<%--            // // Sử dụng marked.js để chuyển Markdown thành HTML (nếu cần)--%>
+<%--            // // const html = marked(simplemdeValue);--%>
+<%--            //     var    htmlContent = marked.parse(content.value);--%>
+<%--            //--%>
+<%--            // // Cập nhật nội dung HTML vào phần tử với ID 'content'--%>
+<%--            // // document.getElementById('content').innerHTML = html;--%>
+<%--            //         document.getElementById('content').value = DOMPurify.sanitize(htmlContent,--%>
+<%--            //             {USE_PROFILES: {html: true}});--%>
+<%--            //--%>
+<%--            // // Log nội dung HTML đã render--%>
+<%--            // console.log(htmlContent);--%>
+<%--                    var markdownContent = simplemde.value(); // Lấy nội dung Markdown từ trình soạn thảo--%>
+
+<%--                    // Chuyển đổi Markdown thành HTML bằng marked.js--%>
+<%--                    var htmlContent = marked(markdownContent);--%>
+
+<%--                    // Dùng DOMPurify để tránh XSS--%>
+<%--                    var sanitizedContent = DOMPurify.sanitize(htmlContent, { USE_PROFILES: { html: true } });--%>
+
+<%--                    // Cập nhật nội dung HTML vào input hidden--%>
+<%--                    document.getElementById('content').value = sanitizedContent;--%>
+
+<%--                    // Debug: Kiểm tra nội dung đã render--%>
+<%--                    console.log("HTML đã render:", sanitizedContent);--%>
+
+<%--        });--%>
+<%--    </script>--%>
     <script>
+        var editor = CKEDITOR.replace('ckeditor');
+        var htmlContent;
+        // editor.on('change', function() {
+            htmlContent = editor.getData();
 
-        var simplemde = new SimpleMDE({ element: document.getElementById("markdown-editor") });
+            var decodedContent = $('<div/>').html(htmlContent).text();
+            document.getElementById('content').value =decodedContent
 
-        // Lắng nghe sự thay đổi trong trình soạn thảo và cập nhật nội dung
-        simplemde.codemirror.on('change', function () {
-            var simplemdeValue = simplemde.value();
-            var content = simplemde.options.previewRender(simplemdeValue);
-            document.getElementById('content').innerHTML = content;
-        });
+            // Cập nhật giá trị HTML mới từ CKEditor
+            console.log(htmlContent);  // In ra giá trị HTML trong console (hoặc bạn có thể xử lý theo cách khác)
+        // });
+
     </script>
+<script>
+    function checkAddArticle(){
+
+        var  title = document.getElementById('title').value
+        var thumbnail = document.getElementById('thumbnail').value
+        var content = document.getElementById('ckeditor').value
+
+        var typeId = document.getElementById('newsTypeID').value
+        console.log(content)
+        if(typeId == 0 ){
+            document.getElementById('error_text').innerHTML = 'Vui lòng lựa chọn loại bài viết'
+            document.getElementById('block_error').style.display = 'flex'
+            return false
+        }
+        if(title.length ==0 || thumbnail.length ==0|| content.length == 0){
+            document.getElementById('error_text').innerHTML = 'Các trường dữ liệu không được bỏ trống'
+            document.getElementById('block_error').style.display = 'flex'
+            return false
+        }
+        else{
+
+            // document.getElementById('content').value = content
+
+            console.log( "value cua name content: " +document.getElementById('content').value)
+            return true
+        }
+
+
+    }
+</script>
 </body>
 
 </html>

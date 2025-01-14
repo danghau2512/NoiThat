@@ -1,3 +1,7 @@
+<%@ page import="com.baya.baya_project.Model.User" %>
+<%@ page import="java.util.List" %>
+<%@ page import="com.baya.baya_project.service.UserAdminService" %>
+<%@ page import="com.baya.baya_project.Model.Role" %>
 <!DOCTYPE html>
 <html>
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
@@ -14,63 +18,34 @@
 
     <link rel="stylesheet" href="assets/css/layout/styleAdmin.css">
 </head>
+<style>
+    .block_error{
+        display: none;
+    }
+    .block_error-message{
+        display: flex;
+    }
+    .block_error {
 
+
+        align-items: center;
+        border-radius: 5px;
+        justify-content: center;
+        height: 40px;
+        width: 100%;
+        background-color: #ffced2;
+    }
+
+    .block_error p {
+        color: #dd2f2c;
+
+
+    }
+</style>
 <body>
+
     <div class="wrapper">
-        <aside id="sidebar">
-            <div class="d-flex">
-                <button class="toggle-btn" type="button">
-                    <i class="fa-solid fa-border-all fa-lg"></i>
-                </button>
-                <div class="sidebar-logo">
-                    <a href="adminPage.jsp">Admin </a>
-                </div>
-            </div>
-            <ul class="sidebar-nav">
-                <li class="sidebar-item">
-                    <a href="adminPage.jsp" class="sidebar-link d-flex gap-3">
-                        <i class="fa-solid fa-house"></i>
-                        <div>Tổng Quan</div>
-                    </a>
-                </li>
-                <li class="sidebar-item">
-                    <a href="userPage.jsp" class="sidebar-link d-flex gap-3">
-                        <i class="fa-solid fa-person"></i>
-                        <div>Danh Sách Người Dùng</div>
-                    </a>
-                </li>
-                <li class="sidebar-item">
-                    <a href="productsPage.jsp" class="sidebar-link d-flex gap-3 ">
-                        <i class="fa-solid fa-chair"></i>
-                        <div>Danh Sách Sản Phẩm </div>
-                    </a>
-                </li>
-                <li class="sidebar-item">
-                    <a href="orderPage.jsp" class="sidebar-link d-flex gap-3">
-                        <i class="fa-solid fa-file-invoice-dollar"></i>
-                        <div>Danh Sách Đơn Hàng</div>
-                    </a>
-                </li>
-                <li class="sidebar-item">
-                    <a href="promotionPage.jsp" class="sidebar-link d-flex gap-3">
-                        <i class="fa-solid fa-gift"></i>
-                        <div>Danh Sách Khuyến Mãi</div>
-                    </a>
-                </li>
-                <li class="sidebar-item">
-                    <a href="newsPage.jsp" class="sidebar-link d-flex gap-3" id="btn-logout">
-                        <i class="fa-solid fa-newspaper"></i>
-                        <div>Danh Sách Tin Tức</div>
-                    </a>
-                </li>
-                <li class="sidebar-item">
-                    <a href="#####" class="sidebar-link d-flex gap-3" id="btn-logout">
-                        <i class="fa-solid fa-right-from-bracket"></i>
-                        <div>Đăng Xuất</div>
-                    </a>
-                </li>
-            </ul>
-        </aside>
+        <jsp:include page="SharedViews/SideBarAdmin.jsp" />
 
         <!-- phần main -->
         <div class="container edituser-container mb-3">
@@ -95,13 +70,14 @@
             <div class="row name-edituser-container mt-3">
                 <div class="col-12">
                     <div class="">
+                        <% User user = (User) request.getAttribute("user");%>
                         <div class=" d-flex">
                             <span>ID:</span>
-                            <p class="id-edituser padding-left ">KH001</p>
+                            <p class="id-edituser padding-left "><%=user.getUserID()%></p>
                         </div>
                         <div class="d-flex">
                             <span class="">Tên Người Dùng:</span>
-                            <p class="name-edituser padding-left">Nguyễn Văn A</p>
+                            <p class="name-edituser padding-left"><%=user.getFullName()%></p>
                         </div>
 
                     </div>
@@ -110,15 +86,15 @@
                             <button class="nav-link active" id="home-tab" data-bs-toggle="tab" data-bs-target="#home"
                                 type="button" role="tab" aria-controls="home" aria-selected="true">Thông Tin</button>
                         </li>
-                        <li class="nav-item" role="presentation">
-                            <button class="nav-link" id="profile-tab" data-bs-toggle="tab" data-bs-target="#order-tab"
-                                type="button" role="tab" aria-controls="profile" aria-selected="false">Đơn Hàng</button>
-                        </li>
-                        <li class="nav-item" role="presentation">
-                            <button class="nav-link" id="contact-tab" data-bs-toggle="tab" data-bs-target="#comment-tab"
-                                type="button" role="tab" aria-controls="contact" aria-selected="false">Bình
-                                Luận</button>
-                        </li>
+<%--                        <li class="nav-item" role="presentation">--%>
+<%--                            <button class="nav-link" id="profile-tab" data-bs-toggle="tab" data-bs-target="#order-tab"--%>
+<%--                                type="button" role="tab" aria-controls="profile" aria-selected="false">Đơn Hàng</button>--%>
+<%--                        </li>--%>
+<%--                        <li class="nav-item" role="presentation">--%>
+<%--                            <button class="nav-link" id="contact-tab" data-bs-toggle="tab" data-bs-target="#comment-tab"--%>
+<%--                                type="button" role="tab" aria-controls="contact" aria-selected="false">Bình--%>
+<%--                                Luận</button>--%>
+<%--                        </li>--%>
                     </ul>
                 </div>
             </div>
@@ -126,59 +102,79 @@
                 <div class="tab-content" id="myTabContent">
                     <div class="tab-pane fade show active" id="home" role="tabpanel" aria-labelledby="home-tab">
                         <h4 class="mb-3 mt-3 bold-text">Thông Tin Của Người Dùng</h4>
-                        <form action="" class="form-edituser">
+                        <form action="editUser"  method="POST" class="form-edituser" onsubmit="return checkForm()">
                             <div class="col-12 col-md-6 edituser-form-right">
+                                <input type="hidden" id="roleId" value="<%=user.getUserID()%>" name="uid">
                                 <!-- Tên người dùng -->
                                 <div class="mb-3">
                                     <label for="user-name" class="form-label">Tên Người Dùng</label>
                                     <input type="text" class="form-control input-size-edituser" id="user-name"
-                                        placeholder="Chỉnh sửa tên người dùng" value="Nguyễn Văn A" required>
+                                        placeholder="Chỉnh sửa tên người dùng" value="<%=user.getFullName()%>" name="uname">
                                 </div>
-
                                 <!-- Email -->
                                 <div class="mb-3">
                                     <label for="user-email" class="form-label">Email</label>
                                     <input type="email" class="form-control input-size-edituser" id="user-email"
-                                        placeholder="Chỉnh sửa email người dùng" value="johndoe@example.com" required>
+                                           name="uemail"   placeholder="Chỉnh sửa email người dùng" value="<%=user.getEmail()%>" >
+                                </div>
+                                <!-- Mật khẩu (tùy chọn) -->
+                                <div class="mb-3">
+                                    <label for="user-password" class="form-label">Mật khẩu</label>
+                                    <input type="password" class="form-control input-size-edituser" id="user-password"
+                                           name="upassword"     placeholder="Nhập mật khẩu mới " value="<%=user.getPassword()%>">
                                 </div>
 
                                 <!-- Số điện thoại -->
                                 <div class="mb-3">
                                     <label for="user-phone" class="form-label">Số Điện Thoại</label>
-                                    <input type="text" class="form-control input-size-edituser" id="user-phone"
-                                        placeholder="Chỉnh sửa số điện thoại người dùng" value="0123456789" required>
+                                    <input type="number" class="form-control input-size-edituser" id="user-phone"
+                                           name="uphone"  placeholder="Chỉnh sửa số điện thoại người dùng" value="<%=user.getPhoneNumber()%>" >
                                 </div>
-
-                                <!-- Tài Khoản -->
-                                <div class="mb-3">
-                                    <label for="user-username" class="form-label">Tài Khoản</label>
-                                    <input type="text" class="form-control input-size-edituser" id="user-username"
-                                        placeholder="Chỉnh sửa tài khoản người dùng" value="johndoe123" required>
-                                </div>
-
-                                <!-- Mật khẩu (tùy chọn) -->
-                                <div class="mb-3">
-                                    <label for="user-password" class="form-label">Mật khẩu</label>
-                                    <input type="password" class="form-control input-size-edituser" id="user-password"
-                                        placeholder="Nhập mật khẩu mới " value="johndoe123">
-                                </div>
-
                                 <!-- Vai trò -->
                                 <div class="mb-3">
                                     <label for="user-role" class="form-label">Quyền</label>
-                                    <select class="form-select input-size-edituser" id="user-role" required>
-                                        <option value="admin" selected>Admin</option>
-                                        <option value="staff">Urser</option>
+                                    <select class="form-select input-size-edituser" id="user-role" name="urole"  required>
+                                        <%
+                                            List<Role> listRoles = (List<Role>) request.getAttribute("role");
 
+                                            if (listRoles == null || listRoles.isEmpty()) {
+                                                System.out.println("Không có vai trò.");
+                                            } else {
+                                                for (Role s : listRoles) {
+                                                    String roleName = "";
+                                                    if (s.getRoleID() == 0) {
+                                                        roleName = "Quản trị viên";
+                                                    } else if (s.getRoleID() == 1) {
+                                                        roleName = "Người dùng";
+                                                    } else {
+                                                        roleName = s.getName(); // Nếu không phải ID 0 hoặc 1, hiển thị tên mặc định
+                                                    }
+                                        %>
+                                        <option value="<%= s.getRoleID() %>"><%= roleName %></option>
+                                        <%
+                                                }
+                                            }
+                                        %>
                                     </select>
                                 </div>
+                                <%
+                                    String error = (String) request.getAttribute("Error");
+                                    String message = error != null ? error : "";
+                                %>
+
+                                <% if (message != null && !message.isEmpty()) { %>
+                                <div class="block_error" style="display: block !important;">
+                                    <p><%= message %></p>
+                                </div>
+                                <% } else { %>
+                                <div class="block_error" id="block_error">
+                                    <p id="error_text"></p>
+                                </div>
+                                <% } %>
 
 
-
-
-                                <button type="submit" class="btn btn-primary btn-light" data-bs-toggle="modal"
-                                    data-bs-target="#editModal" style="color: white;" id="btn-edituser">Lưu Thay
-                                    Đổi</button>
+                                <button type="submit" class="btn btn-primary btn-light" data-bs-toggle=""
+                                    data-bs-target="" style="color: white;" id="btn-edituser">Lưu Thay Đổi</button>
                             </div>
                         </form>
                     </div>
@@ -388,5 +384,23 @@
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
     <script src="assets/js/scriptAdmin.js"></script>
 </body>
+<script>
+    function checkForm() {
 
+        var name = document.getElementById('user-name').value;
+        var code = document.getElementById('user-email').value;
+        var description = document.getElementById('user-password').value;
+        var standard = document.getElementById('user-phone').value;
+
+
+        if (!name.trim() || !code.trim() || !description.trim() || !standard.trim() )  {
+            document.getElementById('block_error').style.display = 'flex'
+            document.getElementById('error_text').innerHTML = 'Các trường dữ liệu không được bỏ trống, vui lòng nhập đủ thông tin'
+            return false;
+        }
+        else {
+
+            return true;
+        }}
+</script>
 </html>

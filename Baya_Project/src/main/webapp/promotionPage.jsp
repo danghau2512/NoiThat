@@ -13,6 +13,7 @@
         <script src="https://kit.fontawesome.com/68512d5542.js" crossorigin="anonymous"></script>
         <link rel="stylesheet" href="assets/css/layout/styleAdmin.css">
 
+
         <!-- Thêm Datatable-->
         <link rel="stylesheet" href="https://cdn.datatables.net/2.1.8/css/dataTables.dataTables.css">
         <link rel="stylesheet" href="https://cdn.datatables.net/responsive/3.0.3/css/responsive.dataTables.css">
@@ -44,65 +45,13 @@
 
         <!--Notyf-->
         <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/notyf@3/notyf.min.css">
+
     </head>
     
 
 <body>
     <div class="wrapper">
-        <aside id="sidebar">
-            <div class="d-flex">
-                <button class="toggle-btn" type="button">
-                    <i class="fa-solid fa-border-all fa-lg"></i>
-                </button>
-                <div class="sidebar-logo">
-                    <a href="adminPage.jsp">Admin</a>
-                </div>
-            </div>
-            <ul class="sidebar-nav">
-                <li class="sidebar-item">
-                    <a href="adminPage.jsp" class="sidebar-link d-flex gap-3">
-                        <i class="fa-solid fa-house"></i>
-                        <div>Tổng Quan</div>
-                    </a>
-                </li>
-                <li class="sidebar-item">
-                    <a href="userPage.jsp" class="sidebar-link d-flex gap-3">
-                        <i class="fa-solid fa-person"></i>
-                        <div>Danh Sách Người Dùng</div>
-                    </a>
-                </li>
-                <li class="sidebar-item">
-                    <a href="productsPage.jsp" class="sidebar-link d-flex gap-3">
-                        <i class="fa-solid fa-chair"></i>
-                        <div>Danh Sách Sản Phẩm</div>
-                    </a>
-                </li>
-                <li class="sidebar-item">
-                    <a href="orderPage.jsp" class="sidebar-link d-flex gap-3">
-                        <i class="fa-solid fa-file-invoice-dollar"></i>
-                        <div>Danh Sách Đơn Hàng</div>
-                    </a>
-                </li>
-                <li class="sidebar-item">
-                    <a href="promotionPage.jsp" class="sidebar-link d-flex gap-3">
-                        <i class="fa-solid fa-gift"></i>
-                        <div>Danh Sách Khuyến Mãi</div>
-                    </a>
-                </li>
-                <li class="sidebar-item">
-                    <a href="newsPage.jsp" class="sidebar-link d-flex gap-3" id="btn-logout">
-                        <i class="fa-solid fa-newspaper"></i>
-                        <div>Danh Sách Tin Tức</div>
-                    </a>
-                </li>
-                <li class="sidebar-item">
-                    <a href="#####" class="sidebar-link d-flex gap-3" id="btn-logout">
-                        <i class="fa-solid fa-right-from-bracket"></i>
-                        <div>Đăng Xuất</div>
-                    </a>
-                </li>
-            </ul>
-        </aside>
+        <jsp:include page="SharedViews/SideBarAdmin.jsp" />
 
         <!-- Phần chính -->
         <div class="container promotions-container">
@@ -116,40 +65,7 @@
             </div>
 
             <!-- Header -->
-            <div class="row header-list">
-                <div class="col-md-4 left-header">
-                    <div class="col-12">
-                        <div class="name-table">Danh Sách Khuyến Mãi</div>
-                        <div class="d-flex quantity-container">
-                            <div class="" style="font-size: 1.2rem; font-weight: bold;">Số Lượng:</div>
-                            <div class="quantity-item badge bg-success">100</div>
-                            <div>Khuyến mãi</div>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-md-8 right-header">
-                    <div class="d-flex">
-                        <div class="dropdown sort-container justify-content-between align-items-center">
-                            <div class="d-flex">
-                                <div class="pt-1">Sắp Xếp Theo:</div>
-                                <button class="btn btn-sortlist" type="button" id="dropdownMenuButton" data-bs-toggle="dropdown" aria-expanded="false">
-                                    <i class="fa-solid fa-sort"></i>
-                                </button>
-                                <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton">
-                                    <li><a class="dropdown-item" href="#" data-sort="asc">Mặc định</a></li>
-                                    <li><a class="dropdown-item" href="#" data-sort="desc">Theo tên</a></li>
-                                    <li><a class="dropdown-item" href="#" data-sort="asc">Theo ngày bắt đầu</a></li>
-                                </ul>
-                            </div>
-                        </div>
 
-                        <form class="d-flex search-container">
-                            <input class="form-control custom-search me-2" type="search" placeholder="Tìm kiếm..." aria-label="Search">
-                            <button class="btn btn-search" type="submit"><i class="fa-solid fa-magnifying-glass"></i></button>
-                        </form>
-                    </div>
-                </div>
-            </div>
 
             <!-- Nút thêm và xem khuyến mãi đã xóa -->
             <div class="row button-center-container">
@@ -161,6 +77,7 @@
             <!-- Bảng danh sách khuyến mãi -->
             <div class="row table-container">
                 <div class="col-12">
+
 <%--                    <table class="table table-bordered table-striped">--%>
 <%--                        <thead class="table-dark">--%>
 <%--                            <tr>--%>
@@ -185,35 +102,24 @@
                             <th>Ngày Bắt Đầu</th>
                             <th>Ngày Kết Thúc</th>
                         </tr>
+
+                    
                         </thead>
                     </table>
                 </div>
             </div>
-            <div class="row pagination-container">
-                <div class="col-md-6 pagination-left">
-    
-                </div>
-                <div class="col-md-6 pagination-right d-flex justify-content-end">
-                    <table>
-                        <tr>
-                          <td colspan="10">
-                            <nav aria-label="Page navigation">
-                              <ul class="pagination justify-content-end pagination-menu">
-                                <li class="page-item"><a class="page-link" href="#">Trước</a></li>
-                                <li class="page-item"><a class="page-link" href="#">1</a></li>
-                                <li class="page-item"><a class="page-link" href="#">2</a></li>
-                                <li class="page-item"><a class="page-link" href="#">3</a></li>
-                                <li class="page-item"><a class="page-link" href="#">Sau</a></li>
-                              </ul>
-                            </nav>
-                          </td>
-                        </tr>
-                </table>
-                </div>
-              </div>      
+
         </div>
     </div>
+
     <script src="https://cdn.jsdelivr.net/npm/notyf@3/notyf.min.js"></script>
+
+    <script>
+        $(document).ready(function () {
+            $('#list').DataTable();
+        });
+    </script>
+
 <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.6/dist/umd/popper.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 <script src="assets/js/scriptAdmin.js"></script>

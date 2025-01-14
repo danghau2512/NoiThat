@@ -1,7 +1,10 @@
 package com.baya.baya_project.Controller;
 
 import com.baya.baya_project.Dao.UserDAO;
+import com.baya.baya_project.Model.HashPasswords;
+import com.baya.baya_project.Model.JavaMail;
 import com.baya.baya_project.Model.User;
+import com.baya.baya_project.service.CongratulationMail;
 import jakarta.servlet.*;
 import jakarta.servlet.http.*;
 import jakarta.servlet.annotation.*;
@@ -17,6 +20,8 @@ public class SignUp extends HttpServlet {
         String fullName = request.getParameter("fullName");
         String email = request.getParameter("email");
         String password = request.getParameter("password");
+
+
         int phoneNumber = Integer.parseInt(request.getParameter("phoneNumber"));
 
 
@@ -26,11 +31,40 @@ public class SignUp extends HttpServlet {
         user.setPassword(password);
         user.setPhoneNumber(phoneNumber);
         user.setCreateAt(LocalDateTime.now());
+
         UserDAO userDAO = new UserDAO();
-        userDAO.insert(user);
-        HttpSession session = request.getSession();
-        session.setAttribute("user", user);
-        RequestDispatcher rd = request.getRequestDispatcher("/");
+        String url;
+        String message;
+
+        if(userDAO.checkEmail(email)) {
+            message = "Email đã tồn tại, vui lòng nhập email khác";
+            url ="signUp.jsp";
+        }else{
+//            User user = new User();
+            user.setFullName(fullName);
+            user.setEmail(email);
+            user.setPassword(HashPasswords.hashPassword(password));
+            user.setPhoneNumber(phoneNumber);
+            user.setCreateAt(LocalDateTime.now());
+
+            if(  userDAO.insert(user) >=1){
+                message = "Đăng kí thành công";
+                url ="login.jsp";
+                new JavaMail().sendEmail(email, new CongratulationMail().getSubject(), new CongratulationMail().getContent());
+
+            }
+            else{
+                message = "Đã xảy ra lỗi, vui lòng thử lại";
+                url = "signUp.jsp";
+
+            }
+
+
+        }
+
+
+        request.setAttribute("message", message);
+        RequestDispatcher rd = request.getRequestDispatcher(url);
         rd.forward(request, response);
 
 

@@ -55,6 +55,46 @@ public class UserDAO implements DaoInterface<User> {
                 // Thực thi câu lệnh update
         );
     }
+    public int updateProfile(User user) {
+
+        return 1;
+
+    }
+    public int  updateNameUser (User user){
+        String name = user.getFullName();
+        return idbi.withHandle(handle ->
+                        handle.createUpdate("UPDATE USERs\n" +
+                                        "SET fullName = ? \n" +
+                                        "WHERE userID = ?")
+                                .bind(0,  name)
+                                .bind(1, user.getUserID())
+
+                                .execute()
+                // Thực thi câu lệnh update
+        );
+       
+    }
+    public int updatePhoneNumber(User user){
+        return idbi.withHandle(handle ->
+                        handle.createUpdate("UPDATE USERs\n" +
+                                        "SET phoneNumber = ? \n" +
+                                        "WHERE userID = ?")
+                                .bind(0,  user.getPhoneNumber())
+                                .bind(1, user.getUserID())
+
+                                .execute()
+                // Thực thi câu lệnh update
+        );
+    }
+    public boolean checkEmail(String email) {
+
+        User user =   JDBIConnector.jdbi.withHandle(ha -> {
+            return ha.createQuery("SELECT userID, fullName, email, password, phoneNumber, roleID, createAt " +
+                    "FROM users where email=?").bind(0,email).mapToBean(User.class).findFirst()   // Trả về Optional
+                    .orElse(null) ;
+        });
+        return user != null;
+    }
 
     public User findUser(String email, String password) {
         List<User> list = selectAll();
@@ -66,11 +106,38 @@ public class UserDAO implements DaoInterface<User> {
         return null;
     }
 
-    ;
+
+
 
     @Override
     public int update(User user) {
-      return 1;
+
+        if(updatePhoneNumber(user)>=1 && updateNameUser(user)>=1){
+            return 1;
+        }
+        return 0;
+    }
+    public User findUserByEmail(String email) {
+        return JDBIConnector.jdbi.withHandle(ha -> {
+            return ha.createQuery("SELECT userID, fullName, email, password, phoneNumber, roleID, createAt " +
+                            "FROM users where email=?").bind(0,email).mapToBean(User.class).findFirst()   // Trả về Optional
+                    .orElse(null);
+        });
+
+
+    }
+    public int updatePassword(String email, String password) {
+        return idbi.withHandle(handle ->
+                        handle.createUpdate("UPDATE users\n" +
+                                        "SET PASSWORD = ? \n" +
+                                        "WHERE email = ?")
+                                .bind(0,  password)
+                                .bind(1, email)
+
+                                .execute()
+                // Thực thi câu lệnh update
+        );
+
     }
 
     @Override
@@ -80,8 +147,25 @@ public class UserDAO implements DaoInterface<User> {
 
 
     public static void main(String[] args) {
+        User user = new User();
+        UserDAO dao = new UserDAO();
 
-
+        System.out.println(dao.findUserByEmail("tranthib@gmail.com"));
+//        user.setUserID(1);
+//
+//
+//        UserDAO dao = new UserDAO();
+//        System.out.println( dao.update(user));
+//UserDAO dao = new UserDAO();
+//List<User> list = dao.selectAll();
+//for (User user1 : list) {
+//    System.out.println(user1);
+//}
+//
+//
+//
+//
+//
     }
 
     public int getTotalUsers() {

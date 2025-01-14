@@ -1,5 +1,7 @@
 package com.baya.baya_project.Model;
 
+import com.baya.baya_project.service.CongratulationMail;
+
 import javax.mail.*;
 import javax.mail.internet.InternetAddress;
 import javax.mail.internet.MimeMessage;
@@ -45,6 +47,14 @@ public class JavaMail {
             e.printStackTrace();
             System.out.println("Gửi email thất bại!");
         }
+    }
+
+    public static void main(String[] args) {
+        for(int i =0; i<10; i++){
+            new JavaMail().sendEmail("22130217@st.hcmuaf.edu.vn",new CongratulationMail().getSubject(), new CongratulationMail().getContent() );
+
+        }
+
     }
 
 }

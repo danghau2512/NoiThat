@@ -1,6 +1,6 @@
 <%@ page import="java.util.List" %>
 <%@ page import="java.util.ArrayList" %>
-<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+<%@ page import="com.baya.baya_project.Model.ProductAdminCateDTO" %>
 <!DOCTYPE html>
 <html>
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
@@ -23,66 +23,13 @@
 
 <body>
   <div class="wrapper">
-    <aside id="sidebar">
-      <div class="d-flex">
-        <button class="toggle-btn" type="button">
-          <i class="fa-solid fa-border-all fa-lg"></i>
-        </button>
-        <div class="sidebar-logo">
-          <a href="adminPage.jsp">Admin </a>
-        </div>
-      </div>
-      <ul class="sidebar-nav">
-        <li class="sidebar-item ">
-          <a href="adminPage.jsp" class="sidebar-link d-flex gap-3">
-            <i class="fa-solid fa-house"></i>
-            <div>Tổng Quan</div>
-          </a>
-        </li>
-        <li class="sidebar-item ">
-          <a href="userPage.jsp" class="sidebar-link d-flex gap-3">
-            <i class="fa-solid fa-person"></i>
-            <div>Danh Sách Người Dùng</div>
-          </a>
-        </li>
-        <li class="sidebar-item">
-          <a href="./ListProductAdmin" class="sidebar-link d-flex gap-3 ">
-            <i class="fa-solid fa-chair"></i>
-            <div>Danh Sách Sản Phẩm </div>
-          </a>
-        </li>
-        <li class="sidebar-item">
-          <a href="orderPage.jsp" class="sidebar-link d-flex gap-3">
-            <i class="fa-solid fa-file-invoice-dollar"></i>
-            <div>Danh Sách Đơn Hàng</div>
-          </a>
-        </li>
-        <li class="sidebar-item">
-          <a href="promotionPage.jsp" class="sidebar-link d-flex gap-3">
-            <i class="fa-solid fa-gift"></i>
-            <div>Danh Sách Khuyến Mãi</div>
-          </a>
-        </li>
-        <li class="sidebar-item">
-          <a href="newsPage.jsp" class="sidebar-link d-flex gap-3" id="btn-logout">
-            <i class="fa-solid fa-newspaper"></i>
-            <div>Danh Sách Tin Tức</div>
-          </a>
-        </li>
-        <li class="sidebar-item">
-          <a href="#####" class="sidebar-link d-flex gap-3" id="btn-logout">
-            <i class="fa-solid fa-right-from-bracket"></i>
-            <div>Đăng Xuất</div>
-          </a>
-        </li>
-      </ul>
-    </aside>
+    <jsp:include page="SharedViews/SideBarAdmin.jsp" />
     <!-- phần main -->
     <div class="container products-container">
       <div class="row">
         <nav aria-label="breadcrumb" class="productspage-breadcrumb">
           <ul class="breadcrumb">
-            <li class="breadcrumb-item"><a href="adminPage.html"><i class="fa-solid fa-house "
+            <li class="breadcrumb-item"><a href="adminPage.jsp"><i class="fa-solid fa-house "
                   style="margin:2px ;"></i>Tổng Quan</a></li>
 
             <li class="breadcrumb-item active" aria-current="page"><i class="fa-solid fa-chair"
@@ -144,12 +91,12 @@
                   <%}%>
                 </ul>
               </div>
-
+<%--              abc--%>
             </div>
 
-            <form class="d-flex search-container">
+            <form action="SearchProductAdmin" method="" class="d-flex search-container">
               <input class="form-control custom-search me-2" type="search" placeholder="Tìm kiếm..."
-                aria-label="Search">
+                aria-label="Search" value="">
               <button class="btn btn-search" type="submit"><i class="fa-solid fa-magnifying-glass"></i></button>
             </form>
           </div>
@@ -183,27 +130,57 @@
                 <th>Tùy chọn</th>
               </tr>
             </thead>
+          <% List<ProductAdminCateDTO> listProductPage = (List<ProductAdminCateDTO>) request.getAttribute("listProductsPage");
+          if(listProductPage==null){
+            return;
+          }
+            System.out.println(listProductPage);
+          ProductAdminCateDTO pro= null;
+          for (int i = 0; i< listProductPage.size(); i++){
+            pro = listProductPage.get(i);
+
+            int numberPage = (int) request.getAttribute("numberPage") - 1;
+
+          %>
             <tbody>
-            <c:forEach items="${ListProducts}" var="p">
               <tr>
-                <td>${p.getProduct().getProductID()}</td>
-                <td><img src="${p.getProduct().getThumbnail()}" alt="Image" style="width: 50px; height: 50px;">
+                <td name="pcode"><%=pro.getProduct().getProductID()%></td>
+                <td><img src="<%=pro.getProduct().getThumbnail()%>" alt="Image" style="width: 50px; height: 50px;">
                 </td> <!-- Thay # bằng ảnh -->
-                <td>${p.getProduct().getName()}</td>
-                <td>${p.getCategory().getName()}</td>
-                <td>${p.getSubCategory().getName()}</td>
-                <td>${p.getProduct().getPrice()}đ </td>
-                <td>${p.getProduct().getCreateAt()}</td>
-                <td>${p.getProduct().getQuanlityStock()}</td>
+                <td><%=pro.getProduct().getName()%></td>
+                <td><%=pro.getCategory().getName()%></td>
+                <td><%=pro.getSubCategory().getName()%></td>
+                <td><%=pro.getProduct().formatPrice(pro.getProduct().getPrice())%>đ </td>
+                <td><%=pro.getProduct().getCreateAt()%></td>
+                <td><%=pro.getProduct().getQuanlityStock()%></td>
                 <td>
                   <!-- <button class="btn btn-info btn-sm"><i class="fa-solid fa-circle-info"></i></button> -->
-                  <a href="editProductPage.jsp"><button class="btn btn-warning btn-sm"><i
+                  <a href="EditProduct?id=<%=pro.getProduct().getProductID()%>"><button class="btn btn-warning btn-sm"><i
                         class="fa-solid fa-pen-to-square"></i></button></a>
                   <button class="btn btn-danger btn-sm btn-delete"><i class="fa-solid fa-trash"></i></button>
                 </td>
               </tr>
-            </c:forEach>
             </tbody>
+            <!-- Phần modal popup thông báo xác nhận xóa -->
+            <!-- Modal xác nhận xóa -->
+            <div class="modal fade" id="deleteModal" tabindex="-1" aria-labelledby="deleteModalLabel" aria-hidden="true">
+              <div class="modal-dialog">
+                <div class="modal-content">
+                  <div class="modal-header">
+                    <h5 class="modal-title" id="deleteModalLabel" style="color: #2b2b2b">Xác Nhận Xóa</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                  </div>
+                  <div class="modal-body" style="color: #2b2b2b">
+                    Bạn có chắc chắn muốn xóa sản phẩm này không?
+                  </div>
+                  <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Không</button>
+                    <button type="button" class="btn btn-danger" id="confirmDeleteBtn"><a style="color: black;"href="deleteProduct?productID=<%=pro.getProduct().getProductID()%>">Đồng ý</a></button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <%}  %>
           </table>
         </div>
       </div>
@@ -241,25 +218,7 @@
   </div>
 
 
-  <!-- Phần modal popup thông báo xác nhận xóa -->
-  <!-- Modal xác nhận xóa -->
-  <div class="modal fade" id="deleteModal" tabindex="-1" aria-labelledby="deleteModalLabel" aria-hidden="true">
-    <div class="modal-dialog">
-      <div class="modal-content">
-        <div class="modal-header">
-          <h5 class="modal-title" id="deleteModalLabel">Xác Nhận Xóa</h5>
-          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-        </div>
-        <div class="modal-body">
-          Bạn có chắc chắn muốn xóa sản phẩm này không?
-        </div>
-        <div class="modal-footer">
-          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Không</button>
-          <button type="button" class="btn btn-danger" id="confirmDeleteBtn">Đồng Ý</button>
-        </div>
-      </div>
-    </div>
-  </div>
+
   <!-- Thêm Popper.js và Bootstrap JS Bundle cho các tính năng JavaScript của Bootstrap -->
   <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.6/dist/umd/popper.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>

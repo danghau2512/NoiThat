@@ -88,8 +88,21 @@
 
 }
 
+.block_error-profile {
+
+    align-items: center;
+    border-radius: 5px;
+    justify-content: center;
+    height: 40px;
+    width: 100%;
+    background-color: #ffced2;
+}
 .block_main {
     margin-top: 25px;
+}
+.block_error-profile p {
+    color: #dd2f2c;
+
 }
 
 .block_main button {

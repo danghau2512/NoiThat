@@ -1,13 +1,13 @@
 package com.baya.baya_project.service;
 
 import com.baya.baya_project.Dao.ProductAdminDao;
-import com.baya.baya_project.Model.Category;
-import com.baya.baya_project.Model.Product;
-import com.baya.baya_project.Model.ProductAdminCateDTO;
-import com.baya.baya_project.Model.SubCategory;
+import com.baya.baya_project.Model.*;
+import org.jdbi.v3.core.Handle;
 
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 
 import static com.baya.baya_project.Dao.JDBIConnector.jdbi;
@@ -17,6 +17,52 @@ ProductAdminDao productAdminDao;
 public ProductAdminService(){
     productAdminDao = new ProductAdminDao();
 }
+
+    public static ProductListImg getProductById(String productID) {
+        return jdbi.withHandle(handle -> {
+            try {
+                // Truy vấn sản phẩm từ bảng products
+                String sqlProduct = "SELECT productID, name, price, discountDefault, description, subCategoryID, quanlityStock, quanlitySell, thumbnail, createAt " +
+                        "FROM products WHERE productID = :productID";
+                ProductListImg product = handle.createQuery(sqlProduct)
+                        .bind("productID", productID)
+                        .mapTo(ProductListImg.class)  // Chuyển kết quả thành đối tượng ProductListImg
+                        .findOnly();  // Lấy một kết quả duy nhất
+
+                if (product == null) {
+                    throw new RuntimeException("lỗi: " + productID);
+                }
+
+                // Truy vấn chi tiết sản phẩm từ bảng specifications
+                String sqlDetails = "SELECT specificationID, dimensions, material, original, standard, productID " +
+                        "FROM specifications WHERE productID = :productID";
+                Specification specification = handle.createQuery(sqlDetails)
+                        .bind("productID", productID)
+                        .mapTo(Specification.class)  // Chuyển kết quả thành đối tượng Specification
+                        .findOnly();
+
+                // Set chi tiết vào sản phẩm
+                product.setSpecification(specification);
+
+                // Truy vấn danh sách hình ảnh từ bảng subImages
+                String sqlImages = "SELECT  subImagesID, image, createdDate, productID " +
+                        "FROM subImages WHERE productID = :productID";
+                List<SubImage> images = handle.createQuery(sqlImages)
+                        .bind("productID", productID)
+                        .mapTo(SubImage.class)  // Chuyển kết quả thành đối tượng SubImage
+                        .list();
+
+                // Set danh sách hình ảnh vào sản phẩm
+                product.setSubImageList(images);
+
+                return product;
+
+            } catch (Exception e) {
+                throw new RuntimeException("Failed to get product with productID: " + productID, e);
+            }
+        });
+    }
+
     public List<ProductAdminCateDTO> selectTableListProducts() {
         return jdbi.withHandle(handle ->
                 handle.createQuery("SELECT " +
@@ -33,8 +79,8 @@ public ProductAdminService(){
                         "c.name AS categoryName " +
                         "FROM products p " +
                         "JOIN subcategory sc ON p.subCategoryID = sc.subcategoryID " +
-                        "JOIN category c ON sc.categoryID = c.categoryID "+
-                        "LIMIT 20;"
+                        "JOIN category c ON sc.categoryID = c.categoryID "
+
                 ).map((rs, ctx) -> {
                     // Tạo đối tượng Category
                     Category category = new Category();
@@ -83,10 +129,269 @@ public ProductAdminService(){
         }
         return result;
     }
+    public static void addProductTest(Product product){
+        jdbi.useTransaction(handle -> {
+            try {
+                // Thêm sản phẩm vào bảng products
+                String sqlProduct = "INSERT INTO products (productID, name, price, discountDefault, description, subCategoryID, quanlityStock, quanlitySell, thumbnail, createAt) " +
+                        "VALUES (:productID, :name, :price, :discountDefault, :description, :subCategoryID, :quanlityStock, :quanlitySell, :thumbnail, :createAt)";
+                handle.createUpdate(sqlProduct)
+                        .bind("productID", product.getProductID())
+                        .bind("name", product.getName())
+                        .bind("price", product.getPrice())
+                        .bind("discountDefault", product.getDiscountDefault())
+                        .bind("description", product.getDescription())
+                        .bind("subCategoryID", product.getSubCategoryID())
+                        .bind("quanlityStock", product.getQuanlityStock())
+                        .bind("quanlitySell", product.getQuanlitySell())
+                        .bind("thumbnail", product.getThumbnail())
+                        .bind("createAt", product.getCreateAt())
+                        .execute();
+                System.out.println("thêm sản phẩm thành công");
+            } catch (Exception e) {
+            // Nếu có lỗi, rollback giao dịch
+            handle.rollback();
+            throw new RuntimeException("Failed to add product and related data: " + e.getMessage(), e);
+        }
+    });
+    }
+    public static void addProduct(ProductListImg product) {
+        // Sử dụng giao dịch để đảm bảo tính toàn vẹn của dữ liệu
+        jdbi.useTransaction(handle -> {
+            try {
+                // Thêm sản phẩm vào bảng products
+                String sqlProduct = "INSERT INTO products (productID, name, price, discountDefault, description, subCategoryID, quanlityStock, quanlitySell, thumbnail, createAt) " +
+                        "VALUES (:productID, :name, :price, :discountDefault, :description, :subCategoryID, :quanlityStock, :quanlitySell, :thumbnail, :createAt)";
+                handle.createUpdate(sqlProduct)
+                        .bind("productID", product.getProductID())
+                        .bind("name", product.getName())
+                        .bind("price", product.getPrice())
+                        .bind("discountDefault", product.getDiscountDefault())
+                        .bind("description", product.getDescription())
+                        .bind("subCategoryID", product.getSubCategoryID())
+                        .bind("quanlityStock", product.getQuanlityStock())
+                        .bind("quanlitySell", product.getQuanlitySell())
+                        .bind("thumbnail", product.getThumbnail())
+                        .bind("createAt", product.getCreateAt())
+                        .execute();
+
+                // Thêm chi tiết sản phẩm vào bảng specifications
+                String sqlDetails = "INSERT INTO specifications (specificationID, dimensions, material, original, standard, productID) " +
+                        "VALUES (:productID, :dimensions, :material, :original, :standard, :productID)";
+                handle.createUpdate(sqlDetails)
+                        .bind("productID", product.getProductID())  // Chắc chắn rằng productID được sử dụng ở đây
+                        .bind("dimensions", product.getSpecification().getDimensions())
+                        .bind("material", product.getSpecification().getMaterial())
+                        .bind("original", product.getSpecification().getOriginal())
+                        .bind("standard", product.getSpecification().getStandard())
+                        .bind("productID", product.getProductID())  // Cung cấp productID cho khóa ngoại
+                        .execute();
+
+                // Thêm danh sách hình ảnh vào bảng subImages
+                addImages(handle, product);
+
+                // Nếu không có lỗi, commit giao dịch
+                handle.commit();
+
+            } catch (Exception e) {
+                // Nếu có lỗi, rollback giao dịch
+                handle.rollback();
+                throw new RuntimeException("Failed to add product and related data: " + e.getMessage(), e);
+            }
+        });
+    }
+
+    private static void addImages(Handle handle, ProductListImg product) {
+        String sqlImages = "INSERT INTO subImages (subImagesID, image, createDate, productID) " +
+                "VALUES (:subImagesID, :image, :createDate, :productID)";
+        for (SubImage subImage : product.getSubImageList()) {
+            handle.createUpdate(sqlImages)
+                    .bind("subImagesID", subImage.getSubImagesID())
+                    .bind("image", subImage.getImage())
+                    .bind("createDate", subImage.getCreateDate())
+                    .bind("productID", product.getProductID())
+
+                    .execute();
+        }
+    }
+// update product
+public static void updateProduct(ProductListImg product) {
+    // Sử dụng giao dịch để đảm bảo tính toàn vẹn của dữ liệu
+    jdbi.useTransaction(handle -> {
+        try {
+            // Cập nhật sản phẩm vào bảng products
+            String sqlProduct = "UPDATE products SET name = :name, price = :price, discountDefault = :discountDefault, description = :description, " +
+                    "subCategoryID = :subCategoryID, quanlityStock = :quanlityStock, quanlitySell = :quanlitySell, " +
+                    "thumbnail = :thumbnail, createAt = :createAt WHERE productID = :productID";
+            handle.createUpdate(sqlProduct)
+                    .bind("productID", product.getProductID())
+                    .bind("name", product.getName())
+                    .bind("price", product.getPrice())
+                    .bind("discountDefault", product.getDiscountDefault())
+                    .bind("description", product.getDescription())
+                    .bind("subCategoryID", product.getSubCategoryID())
+                    .bind("quanlityStock", product.getQuanlityStock())
+                    .bind("quanlitySell", product.getQuanlitySell())
+                    .bind("thumbnail", product.getThumbnail())
+                    .bind("createAt", product.getCreateAt())
+                    .execute();
+
+            // Cập nhật chi tiết sản phẩm vào bảng specifications
+            String sqlDetails = "UPDATE specifications SET dimensions = :dimensions, material = :material, original = :original, " +
+                    "standard = :standard WHERE productID = :productID";
+            handle.createUpdate(sqlDetails)
+                    .bind("productID", product.getProductID())
+                    .bind("dimensions", product.getSpecification().getDimensions())
+                    .bind("material", product.getSpecification().getMaterial())
+                    .bind("original", product.getSpecification().getOriginal())
+                    .bind("standard", product.getSpecification().getStandard())
+                    .execute();
+
+            // Cập nhật hình ảnh trong bảng subImages (nếu có thay đổi)
+            updateImages(handle, product);
+
+            // Nếu không có lỗi, commit giao dịch
+            handle.commit();
+
+        } catch (Exception e) {
+            // Nếu có lỗi, rollback giao dịch
+            handle.rollback();
+            throw new RuntimeException("Failed to update product and related data: " + e.getMessage(), e);
+        }
+    });
+}
+
+    private static void updateImages(Handle handle, ProductListImg product) {
+        // Trước tiên xóa tất cả các hình ảnh cũ
+        String deleteImages = "DELETE FROM subImages WHERE productID = :productID";
+        handle.createUpdate(deleteImages)
+                .bind("productID", product.getProductID())
+                .execute();
+
+        // Sau đó thêm các hình ảnh mới vào bảng subImages
+        String sqlImages = "INSERT INTO subImages (subImagesID, image, createDate, productID) " +
+                "VALUES (:subImagesID, :image, :createDate, :productID)";
+        for (SubImage subImage : product.getSubImageList()) {
+            handle.createUpdate(sqlImages)
+                    .bind("subImagesID", subImage.getSubImagesID())
+                    .bind("image", subImage.getImage())
+                    .bind("createDate", subImage.getCreateDate())
+                    .bind("productID", product.getProductID())
+                    .execute();
+        }
+    }
+
+
+    public static List<SubCategory> getListSubCategory() {
+        try (Handle handle = jdbi.open()) {
+            // Thực thi truy vấn và ánh xạ kết quả sang các đối tượng TypeOfCake
+            return handle.createQuery("SELECT subcategoryID, name, thumbnail,categoryID FROM subcategory")
+                    .mapToBean(SubCategory.class)  // Tự động ánh xạ các cột vào lớp TypeOfCake
+                    .list(); // Trả về một danh sách các đối tượng TypeOfCake
+        } catch (Exception e) {
+            e.printStackTrace();
+            return new ArrayList<>(); // Trả về danh sách rỗng trong trường hợp có lỗi
+        }
+    }
+//danh muc cha
+public static List<Category> getListCategory() {
+    try (Handle handle = jdbi.open()) {
+        // Thực thi truy vấn và ánh xạ kết quả sang các đối tượng TypeOfCake
+        return handle.createQuery("SELECT categoryID, name FROM category")
+                .mapToBean(Category.class)  // Tự động ánh xạ các cột vào lớp TypeOfCake
+                .list(); // Trả về một danh sách các đối tượng TypeOfCake
+    } catch (Exception e) {
+        e.printStackTrace();
+        return new ArrayList<>(); // Trả về danh sách rỗng trong trường hợp có lỗi
+    }
+}
+// xóa sản phẩm bao gồm đặc tả kỹ thuật,thông tin, ảnh
+public static void deleteProduct(String productID) {
+    // Sử dụng giao dịch để đảm bảo tính toàn vẹn của dữ liệu
+    jdbi.useTransaction(handle -> {
+        try {
+            // Xóa các hình ảnh liên quan đến sản phẩm trong bảng subImages
+            String sqlImages = "DELETE FROM subImages WHERE productID = :productID";
+            handle.createUpdate(sqlImages)
+                    .bind("productID", productID)
+                    .execute();
+
+            // Xóa chi tiết sản phẩm trong bảng specifications
+            String sqlDetails = "DELETE FROM specifications WHERE productID = :productID";
+            handle.createUpdate(sqlDetails)
+                    .bind("productID", productID)
+                    .execute();
+
+            // Xóa sản phẩm trong bảng products
+            String sqlProduct = "DELETE FROM products WHERE productID = :productID";
+            handle.createUpdate(sqlProduct)
+                    .bind("productID", productID)
+                    .execute();
+
+            // Nếu không có lỗi, commit giao dịch
+            handle.commit();
+
+        } catch (Exception e) {
+            // Nếu có lỗi, rollback giao dịch
+            handle.rollback();
+            throw new RuntimeException("xóa fail: " + e.getMessage(), e);
+        }
+    });
+}
 
     public static void main(String[] args) {
         ProductAdminService productAdminService = new ProductAdminService();
         List<ProductAdminCateDTO> products = productAdminService.selectTableListProducts();
-        products.forEach(product -> System.out.println(product));
+//
+//       List<SubCategory> s = productAdminService.getListSubCategory();
+//       s.forEach(subCategory -> System.out.println(subCategory));
+//        List<Category> c = productAdminService.getListCategory();
+//        c.forEach(Category -> System.out.println(Category));
+        ProductListImg pli =  getProductById("MFWRHB301V2.BSMH");
+        System.out.println(pli);
+
+//        products.forEach(product -> System.out.println(product));
+//
+//        Specification specification = new Specification();
+//        specification.setSpecificationID("abc");
+//        specification.setDimensions("40x40x30");
+//        specification.setMaterial("Wood");
+//        specification.setOriginal("Vietnam");
+//        specification.setStandard("ISO 9001");
+//
+//        // Tạo danh sách hình ảnh
+//        SubImage subImage1 = new SubImage();
+//        subImage1.setSubImagesID("IMG001");
+//        subImage1.setImage("/images/img1.jpg");
+//        subImage1.setCreateDate(LocalDateTime.now());
+//
+//        SubImage subImage2 = new SubImage();
+//        subImage2.setSubImagesID("IMG002");
+//        subImage2.setImage("/images/img2.jpg");
+//        subImage2.setCreateDate(LocalDateTime.now());
+//
+//        // Tạo ProductListImg
+//        ProductListImg product = new ProductListImg();
+//        product.setProductID("P001");
+//        product.setName("Bàn làm việc");
+//        product.setPrice(5000000);
+//        product.setDiscountDefault(10);
+//        product.setDescription("Bàn làm việc gỗ tự nhiên");
+//        product.setSubCategoryID("LV-GVP");
+//        product.setQuanlityStock(100);
+//        product.setQuanlitySell(0);
+//        product.setThumbnail("/images/thumbnail.jpg");
+//        product.setCreateAt(LocalDateTime.now());
+//        product.setSpecification(specification);
+//        product.setSubImageList(Arrays.asList(subImage1, subImage2));
+
+        // Gọi hàm addProduct
+//        addProduct(product);
+        // Log kết
+        System.out.println();
+        System.out.println("Thêm sản phẩm thành công!");
     }
-}
+
+
+    }
+
