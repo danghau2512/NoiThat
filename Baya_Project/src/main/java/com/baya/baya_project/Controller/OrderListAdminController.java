@@ -46,6 +46,7 @@ public class OrderListAdminController extends HttpServlet {
 
             String iconStatus="";
             String disabled="";
+            String linkDisabled="";
 
             if(order.getOrderStatusID()==1){
                 iconStatus="<i class=\"fa-solid fa-spinner\" style=\"color: #ffffff;\"></i>";
@@ -53,8 +54,12 @@ public class OrderListAdminController extends HttpServlet {
                 iconStatus = "<i class=\"fa-solid fa-truck\" style=\"color: #ffffff;\"></i>";
             }else if(order.getOrderStatusID()==3){
                 disabled="disabled";
+                linkDisabled = "style='pointer-events: none; opacity: 0.7;'"; // Liên kết bị vô hiệu hóa
+
                 iconStatus = "<i class=\"fa-solid fa-check\" style=\"color: #ffffff;\"></i>";
             }else{
+                linkDisabled = "style='pointer-events: none; opacity: 0.7;'"; // Liên kết bị vô hiệu hóa
+
                 disabled="disabled style='opacity:0.7'";
                 iconStatus = "<i class=\"fa-solid fa-ban\" style=\"color: #ffffff;\"></i>";
             }
@@ -64,7 +69,7 @@ public class OrderListAdminController extends HttpServlet {
                     buttonStatus
                     + "<a href='order-detail-admin?id=" + order.getOrderId() + "'>"
                     + "<button class='btn btn-info btn-sm'><i class='fa-solid fa-circle-info'></i></button></a> "
-                    + "<a href='editOrderPage.html?id=" + order.getOrderId() + "'>"
+                    + "<a href='edit-order-admin?id="+ order.getOrderId()+ "' " + linkDisabled + ">"
                     + "<button class='btn btn-warning btn-sm'><i class='fa-solid fa-pen-to-square'></i></button></a> "
 ;
             json.addProperty("actions", actions);

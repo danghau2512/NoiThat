@@ -32,7 +32,7 @@
                 </div>
             </div>
             <div class="row  main-createpromotion ">
-                <form action="#" method="POST">
+                <form action="setVoucher" method="POST">
                     <div class="container-formcreateorder">
                         <!-- Tên Khuyến Mãi -->
                         <div class="mb-3 row">
@@ -49,9 +49,9 @@
                         </div>
                         <!-- mô tả -->
                         <div class="mb-3 row ">
-                            <label for="promo-code" class="form-label bold-text">Mô Tả Khuyến Mãi</label>
+                            <label for="promo-des" class="form-label bold-text">Mô Tả Khuyến Mãi</label>
                             <textarea type="text" class="form-control input-size-promotion color-input"
-                                style="height: 100px;" id="promo-code" name="promo-code" required
+                                style="height: 100px;" id="promo-des" name="promo-des" required
                                 placeholder="Nhập Mô Tả khuyến mãi"></textarea>
                         </div>
                         <div class="horizontal-line"></div>
@@ -72,101 +72,28 @@
                             </div>
                         </div>
                         <div class="mb-3 row ">
-                            <label for="promo-name" class="form-label bold-text">Giá Trị</label>
-                            <input type="text" class="form-control input-size-promotion color-input " id="promo-name"
-                                name="promo-name" required placeholder=" Nhập mã giá trị khuyến mãi % hoặc tiền mặt"
+                            <label for="promo-val" class="form-label bold-text">Giá Trị</label>
+                            <input type="text" class="form-control input-size-promotion color-input " id="promo-val"
+                                name="promo-val" required placeholder=" Nhập mã giá trị khuyến mãi % hoặc tiền mặt"
                                 style=" ">
                         </div>
-                        <!-- Áp dụng cho -->
-                        <div class="mb-3 row">
-                            <label class="form-label bold-text">Áp dụng cho</label>
-                            <div class="radio-group">
-                                <div class="form-check">
-                                    <input class="form-check-input" type="radio" name="apply-to" id="all-products"
-                                        value="all-products">
-                                    <label class="form-check-label" for="all-products">Tất cả sản phẩm</label>
-                                </div>
-                                <div class="form-check">
-                                    <input class="form-check-input" type="radio" name="apply-to" id="category"
-                                        value="category">
-                                    <label class="form-check-label" for="category">Danh mục</label>
-                                </div>
-                                <div class="form-check">
-                                    <input class="form-check-input" type="radio" name="apply-to" id="product"
-                                        value="product">
-                                    <label class="form-check-label" for="product">Sản phẩm</label>
-                                </div>
-                            </div>
+
+                        <div class="mb-3 row ">
+                            <label for="promo-min" class="form-label bold-text">Áp dụng tối thiểu</label>
+                            <input type="text" class="form-control input-size-promotion color-input " id="promo-min"
+                                   name="promo-min" required
+                                   style=" ">
                         </div>
+
+                        <div class="mb-3 row ">
+                            <label for="promo-max" class="form-label bold-text">Áp dụng tối đa</label>
+                            <input type="text" class="form-control input-size-promotion color-input " id="promo-max"
+                                   name="promo-max" required
+                                   style=" ">
+                        </div>
+
                         <div class="horizontal-line"></div>
-                        <!-- Chọn Danh Mục hoặc Sản Phẩm -->
-                        <div class="mb-3 row">
-                            <div class="col-md-6">
-                                <label for="category-select" class="form-label bold-text">Chọn Danh Mục</label>
-                                <select class="form-select input-size-promotion" id="category-select"
-                                    name="category-select">
-                                    <option value="">Rèm</option>
-                                    <option value="category1">Ghế</option>
-                                    <option value="category2">Bàn</option>
-                                    <option value="category3">Đèn</option>
-                                </select>
-                            </div>
-                            <div class="col-md-6 ">
-                                <div class="custom-dropdown-editorder"
-                                    style="width: 400px; height: 25px; margin-top: 20px;">
-                                    <button id="dropdownMenuButton" class="btn btn-outline-primary bg-primary btn-sm ">
-                                        Chọn sản phẩm <i class="fa-solid fa-angle-down"></i>
-                                    </button>
-                                    <div class="dropdown-menu-editorder" id="dropdownMenu">
-                                        <label class="dropdown-item-editorder">
-                                            <input type="checkbox" id="product1-checkbox">
-                                            <img src="https://via.placeholder.com/50" alt="Sản phẩm 1"
-                                                class="product-img-editorder">
-                                            <div class="product-info-editorder">
-                                                <h5>Ghế sắt</h5>
-                                                <span class="quantity">Số lượng: 10</span>
-                                            </div>
-                                        </label>
-                                        <label class="dropdown-item-editorder">
-                                            <input type="checkbox" id="product2-checkbox">
-                                            <img src="https://via.placeholder.com/50" alt="Sản phẩm 2"
-                                                class="product-img-editorder">
-                                            <div class="product-info-editorder">
-                                                <h5>Bàn</h5>
-                                                <span class="quantity">Số lượng: 15</span>
-                                            </div>
-                                        </label>
-                                        <label class="dropdown-item-editorder">
-                                            <input type="checkbox" id="product3-checkbox">
-                                            <img src="https://via.placeholder.com/50" alt="Sản phẩm 3"
-                                                class="product-img-editorder">
-                                            <div class="product-info-editorder">
-                                                <h5>Đèn Ngủ</h5>
-                                                <span class="quantity">Số lượng: 8</span>
-                                            </div>
-                                        </label>
-                                        <label class="dropdown-item-editorder">
-                                            <input type="checkbox" id="product4-checkbox">
-                                            <img src="https://via.placeholder.com/50" alt="Sản phẩm 4"
-                                                class="product-img-editorder">
-                                            <div class="product-info-editorder">
-                                                <h5>Đèn treo tường</h5>
-                                                <span class="quantity">Số lượng: 20</span>
-                                            </div>
-                                        </label>
-                                        <label class="dropdown-item-editorder">
-                                            <input type="checkbox" id="product5-checkbox">
-                                            <img src="https://via.placeholder.com/50" alt="Sản phẩm 5"
-                                                class="product-img-editorder">
-                                            <div class="product-info-editorder">
-                                                <h5>Thảm nhựa</h5>
-                                                <span class="quantity">Số lượng: 5</span>
-                                            </div>
-                                        </label>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
+
 
                         <!-- Thời gian bắt đầu và kết thúc -->
                         <div class="mb-3 row">
@@ -236,6 +163,7 @@
                 </div>
             </div>
         </div>
+    </div>
         <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.6/dist/umd/popper.min.js"></script>
         <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
         <script src="assets/js/scriptAdmin.js"></script>

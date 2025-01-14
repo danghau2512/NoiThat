@@ -4,6 +4,7 @@ import com.baya.baya_project.Dao.mapper.OrderListRowMapper;
 import com.baya.baya_project.Dao.mapper.OrderRowMapper;
 import com.baya.baya_project.Model.Order;
 import com.baya.baya_project.Model.OrderDetail;
+import com.baya.baya_project.Model.Product;
 import org.jdbi.v3.core.Jdbi;
 
 import java.util.List;
@@ -202,8 +203,31 @@ public class OrderDao implements DaoInterface<Order> {
     }
 
     @Override
-    public int update(Order orderDao) {
-        return 0;
+    public int update(Order order) {
+
+       int rs =  jdbi.withHandle(handle -> {
+           return handle.createUpdate(
+                           "UPDATE orders \n" +
+                                   "            SET fullname = ?,\n" +
+                                   "                phoneNumber = ?,\n" +
+                                   "                email = ?,\n" +
+                                   "                address = ?,\n" +
+                                   "                Note = ?,\n" +
+                                   "                paymentID = ?,\n" +
+                                   "                orderStatusID = ?\n" +
+                                   "            WHERE orderId = ?")
+                   .bind(0, order.getFullname())
+                   .bind(1, order.getPhoneNumber())
+                   .bind(2, order.getEmail())
+                   .bind(3, order.getAddress())
+                   .bind(4, order.getNote())
+                   .bind(5, order.getPaymentID())
+                   .bind(6, order.getOrderStatusID())
+                   .bind(7, order.getOrderId())
+                   .execute();
+       });
+
+       return rs;
     }
 
     @Override
@@ -270,6 +294,11 @@ public class OrderDao implements DaoInterface<Order> {
     }
 
     public boolean setStatusOrder(int id, int idStatus) {
+        if(idStatus==3){
+            boolean check = updateProductQuantities(id);
+            if(!check) return false;
+        }
+
         int rs =  jdbi.withHandle(handle ->
                 handle.createUpdate("UPDATE orders SET orderStatusID = ? WHERE orderID = ?")
                         .bind(0, idStatus)
@@ -277,8 +306,122 @@ public class OrderDao implements DaoInterface<Order> {
                         .execute()
         );
 
+
+
         return rs>0;
     }
+
+    public int getTurnOverToday() {
+        return jdbi.withHandle(hanlder ->{
+            return hanlder.createQuery(
+                    "select sum(o.totalPrice) as total from orders o where o.deliveredDate is not null and DATE(o.deliveredDate) = CURRENT_DATE").
+                    mapTo(Integer.class).findOne().orElse(0);
+        });
+    }
+
+    public int getTurnOverMonth() {
+        return jdbi.withHandle(hanlder ->{
+            return hanlder.createQuery(
+                    "select sum(o.totalPrice) as total from orders o where o.deliveredDate is not null and MONTH(o.deliveredDate)= MONTH(CURRENT_DATE) " +
+                    "and YEAR(o.deliveredDate)= YEAR(CURRENT_DATE)").
+                    mapTo(Integer.class)
+                    .findOne()
+                    .orElse(0);
+        });
+    }
+
+    public List<Order> getTop5rdersRecent() {
+
+        return jdbi.withHandle(handle -> {
+            return handle.createQuery("SELECT \n" +
+                            "    o.orderID,\n" +
+                            "    o.userID,\n" +
+                            "    o.fullname,\n" +
+                            "    o.email,\n" +
+                            "    o.phoneNumber,\n" +
+                            "    o.address,\n" +
+                            "    o.paymentID,\n" +
+                            "    pm.paymentName,\n" +
+                            "    os.orderStatusName,\n" +
+                            "    o.orderStatusID,\n" +
+                            "    o.totalPrice,\n" +
+                            "    o.createAt,\n" +
+                            "    o.deliveredDate,\n" +
+                            "    o.note,\n" +
+                            "    od.productID,\n" +
+                            "    p.name,\n" +
+                            "    p.price,\n" +
+                            "    p.discountDefault,\n" +
+                            "    p.thumbnail,\n" +
+                            "    od.quantity,\n" +
+                            "    o.fee,\n" +
+                            "    o.discount,\n" +
+                            "    od.totalPrice As totalPriceDetail\n" +
+                            "FROM \n" +
+                            "    orders o\n" +
+                            "LEFT JOIN \n" +
+                            "    order_detail od ON o.orderID = od.orderID\n" +
+                            "LEFT JOIN \n" +
+                            "    payment pm ON o.paymentID = pm.paymentID\n" +
+                            "LEFT JOIN \n" +
+                            "    order_status os ON o.orderStatusID = os.orderStatusID\n" +
+                            "LEFT JOIN \n" +
+                            "    products p ON p.productID = od.productID \n" +
+                            "    \n" +
+                            "Where o.deliveredDate is not null "+
+                            "ORDER BY \n" +
+                            "    o.deliveredDate  DESC" +
+                            " Limit 5;\n")
+                    .map(new OrderListRowMapper())
+                    .findOne().orElse(null);
+        });
+
+    }
+
+    private boolean updateProductQuantities(int orderId) {
+
+        Order order = selectById(orderId);
+
+        for (OrderDetail orderDetail : order.getItems()) {
+            int quantity = orderDetail.getQuantity();
+            String productId = orderDetail.getProductID();
+
+
+            Integer currentStock = jdbi.withHandle(handle -> {
+                return handle.createQuery(
+                                "SELECT QuanlityStock FROM products WHERE productID = ?")
+                        .bind(0, productId)
+                        .mapTo(Integer.class)
+                        .findOne()
+                        .orElse(0);
+            });
+
+            if (currentStock < quantity) {
+
+                return false;
+            }
+
+        }
+
+        for (OrderDetail orderDetail : order.getItems()) {
+            int quantity = orderDetail.getQuantity();
+            String productId = orderDetail.getProductID();
+
+                jdbi.withHandle(handle -> {
+                    return handle.createUpdate(
+                                    "UPDATE products SET QuanlityStock = QuanlityStock - ?, QuanlitySell = QuanlitySell + ? WHERE productID = ?")
+                            .bind(0, quantity)
+                            .bind(1, quantity)
+                            .bind(2, productId)
+                            .execute();
+                });
+        }
+
+
+        return true;
+
+    }
+
 }
 
 

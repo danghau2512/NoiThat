@@ -112,7 +112,7 @@
                             </c:if>
 
                             <c:if test="${requestScope.order.deliveredDate != null}">
-                                <div class="padding-left">${requestScope.order.deliveredDate()}</div>
+                                <div class="padding-left">${requestScope.order.getFormattedDateSimple2()}</div>
 
                             </c:if>
 

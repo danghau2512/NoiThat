@@ -68,9 +68,20 @@ public class Order {
         this.discount = discount;
     }
 
-    public Order() {
+    public Order() {}
 
+    public Order(String orderId, String fullname, String email, String phoneNumber, String address, String paymentMethod, String status, String note) {
+        this.orderId = Integer.parseInt(orderId);
+        this.fullname = fullname;
+        this.email = email;
+        this.phoneNumber = Integer.parseInt(phoneNumber);
+        this.address = address;
+        this.paymentName = paymentMethod;
+        this.orderStatusID = Integer.parseInt(status);
+        this.note = note;
     }
+
+
 
     public int getOrderId() {
         return orderId;
@@ -214,8 +225,17 @@ public class Order {
         return formatter.format(createAt);
     }
     public String getFormattedDateSimple() {
+
         SimpleDateFormat formatter = new SimpleDateFormat(" dd '/' MM '/' yyyy");
         return formatter.format(createAt);
+
+    }
+
+    public String getFormattedDateSimple2() {
+
+        SimpleDateFormat formatter = new SimpleDateFormat(" dd '/' MM '/' yyyy");
+        return formatter.format(deliveredDate);
+
     }
 
 
