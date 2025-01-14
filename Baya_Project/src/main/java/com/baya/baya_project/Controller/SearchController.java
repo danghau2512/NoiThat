@@ -27,28 +27,31 @@ public class SearchController extends HttpServlet {
         ProductDao productDao = new ProductDao();
 
         String keyword = request.getParameter("keySearch");
+        System.out.println(keyword);
+
         int idFilter = Integer.parseInt(request.getParameter("f"));
-
-
 
         int page = Integer.parseInt(request.getParameter("pi"));
         System.out.println("so page nhan dc"+page);
         if(page ==0){
+            if(keyword.length()>0){
+                List<Product> list = productDao.searchP(keyword, 10, 0);
 
-            List<Product> list = productDao.searchP(keyword, 10, 0);
+                request.setAttribute("keySearch", keyword);
+                request.setAttribute("list", list);
 
-            request.setAttribute("keySearch", keyword);
-            request.setAttribute("list", list);
+            }
+            else{
+                request.setAttribute("message", "Vui lòng nhập từ khoá tìm kiếm");
+            }
 
             RequestDispatcher dispatcher = request.getRequestDispatcher("productSearch.jsp");
             dispatcher.forward(request, response);
             return;
         }
         else{
-
-
             System.out.println(page);
-            List<Product> list = productDao.searchP(keyword, 10, page);
+            List<Product> list = productDao.searchP(keyword, idFilter, page);
 
             System.out.println(list.toString());
             JSONObject jsonObject = new JSONObject();

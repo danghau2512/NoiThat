@@ -24,26 +24,7 @@
 
 
     <link rel="stylesheet" href="assets/css/layout/styleAdmin.css">
-    <style>
-        .block_error {
-            display: flex;
-
-            align-items: center;
-            border-radius: 5px;
-            justify-content: center;
-            height: 40px;
-            width: 100%;
-            background-color: #04aa6d;
-        }
-
-        .block_error p {
-            font-size: 18px;
-            font-weight: bold;
-            color: #ffffff;
-
-
-        }
-    </style>
+    <jsp:include page="SharedViews/block_error.jsp" />
 </head>
 
 <body>
@@ -147,7 +128,6 @@
                                 <th>Ảnh</th>
                                 <th>Thể loại</th>
                                 <th>Ngày tạo</th>
-
                                 <th>Tùy Chọn</th>
                             </tr>
                         </thead>

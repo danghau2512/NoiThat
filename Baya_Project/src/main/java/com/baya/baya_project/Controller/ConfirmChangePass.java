@@ -15,6 +15,7 @@ public class ConfirmChangePass extends HttpServlet {
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
         HttpSession session = request.getSession();
 
+
         String email = session.getAttribute("email").toString();
 
         String password = request.getParameter("password");

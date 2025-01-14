@@ -27,94 +27,11 @@
     <link rel="stylesheet" href="./assets/css/pages/fogetPassword.css">
     <link rel="shortcut icon" href="./assets/images/favicons/favicon_logo.png" type="image/x-icon">
 </head>
-
-<style>
-    .block_error {
-        display: none;
-        width: 100% !important;
-        height: 40px !important;
-
-        background-color: rgb(255, 206, 210) !important;
-        align-content: center !important;
-        justify-items: center !important;
-    }
-
-    .error_text {
-
-        color: #dd2f2c;
-    }
-</style>
+<jsp:include page="SharedViews/block_error.jsp" />
 
 <body>
 
-<div class="header">
-    <div class="header_main">
-
-
-        <div class="header_logo">
-            <a href="index.html"><img src="./assets/images/logo/logo-final (3) (1).png" alt="logo"> </a>
-        </div>
-        <div href="" class="header_item item_category " onclick="openCategory()">
-
-            <div class="item_box ">
-                <i class="fa-solid fa-bars"></i>
-            </div>
-            <div class="item_content">
-                <p>Danh mục</p>
-            </div>
-
-        </div>
-
-        <div class="header_search">
-            <button type="submit" class="search_box search_box_color">
-                <i class="fa-solid fa-magnifying-glass"></i>
-
-            </button>
-
-            <input type="text" class="search_input " placeholder="Bạn tìm gì...">
-
-
-        </div>
-
-        <!-- item header -->
-
-        <a href="cart.html" target="_blank" class="header_item">
-            <div class="item_box ">
-                <i class="fa-solid fa-cart-shopping"></i>
-            </div>
-            <div class="item_content">
-                <p>Giỏ hàng</p>
-            </div>
-        </a>
-
-        <a href="login.html" target="_blank" class="header_item">
-
-            <div class="item_box ">
-                <i class="fa-regular fa-user color-while"></i>
-            </div>
-            <div class="item_content">
-                <p>Đăng nhập</p>
-            </div>
-
-        </a>
-        <a href="storeAddress.html" target="_blank" class="header_address ">
-            <div class="address_alpha">
-                <div class="item_box ">
-                    <i class="fa-solid fa-location-dot"></i>
-                </div>
-                <div class="item_content">
-                    <p>Tp. Hồ Chí Minh</p>
-                </div>
-            </div>
-
-            <div class="item_box address_beta ">
-                <i class="fa-solid fa-angle-right"></i>
-            </div>
-        </a>
-
-
-    </div>
-</div>
+<jsp:include page="SharedViews/header.jsp"/>
 
 <div class="body_home">
     <div class="form">

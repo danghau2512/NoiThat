@@ -15,29 +15,13 @@
     <script src="https://kit.fontawesome.com/68512d5542.js" crossorigin="anonymous"></script>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/simplemde/latest/simplemde.min.css">
     <script src="https://cdn.jsdelivr.net/simplemde/latest/simplemde.min.js"></script>
-    <link rel="stylesheet" href="https://cdn.ckeditor.com/ckeditor5/43.3.1/ckeditor5.css">
+
     <link rel="stylesheet" href="assets/css/layout/styleAdmin.css">
-
-    <style>
-
-        .block_error {
-            display: none   ;
-
-            align-items: center;
-            border-radius: 5px;
-            justify-content: center;
-            height: 40px;
-            width: 100%;
-            background-color: #ffced2;
-        }
-
-        .block_error p {
-            font-weight: bold;
-            color: #dd2f2c;
+    <jsp:include page="SharedViews/block_error.jsp" />
 
 
-        }
-    </style>
+    <script src="assets/ckeditor/ckeditor.js"></script>
+    <jsp:include page="SharedViews/block_error.jsp" />
 </head>
 
 <body>
@@ -104,10 +88,11 @@
                         <!-- <textarea type="text" class="form-control size_textarea color-input ckeditor_height "
                             id="material" style="height: 200px;" placeholder="Nhập Nội Dung Tin Tức"
                             required></textarea> -->
-                        <textarea  name="" id="markdown-editor"
+                        <textarea name="content" id="ckeditor"
+                        ${news.content}
                                   class="form-control size_textarea color-input ckeditor_height "
-                                  style="height: 400px;"></textarea >
-                        <input type="hidden" name="content" id="content">
+                                  style="height: 800px;"></textarea>
+
 
                     </div>
                     <!-- ngày tạo -->
@@ -150,17 +135,7 @@
 <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.6/dist/umd/popper.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 <script src="assets/js/scriptAdmin.js"></script>
-<script>
 
-    var simplemde = new SimpleMDE({ element: document.getElementById("markdown-editor") });
-
-    // Lắng nghe sự thay đổi trong trình soạn thảo và cập nhật nội dung
-    simplemde.codemirror.on('change', function () {
-        var simplemdeValue = simplemde.value();
-        var content = simplemde.options.previewRender(simplemdeValue);
-        document.getElementById('content').innerHTML = content;
-    });
-</script>
 <script>
     function checkAddArticle(){
 
@@ -191,6 +166,22 @@
 
     }
 </script>
+<script>
+
+    var editor = CKEDITOR.replace('ckeditor');
+    var htmlContent;
+    // editor.on('change', function() {
+    htmlContent = editor.getData();
+
+    var decodedContent = $('<div/>').html(htmlContent).text();
+    document.getElementById('content').value =decodedContent
+
+    // Cập nhật giá trị HTML mới từ CKEditor
+    console.log(htmlContent);  // In ra giá trị HTML trong console (hoặc bạn có thể xử lý theo cách khác)
+    // });
+
+</script>
+
 </body>
 
 </html>

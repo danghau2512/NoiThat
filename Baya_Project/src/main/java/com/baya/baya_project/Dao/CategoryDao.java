@@ -26,7 +26,12 @@ public class CategoryDao implements DaoInterface<Category> {
 
     @Override
     public Category selectById(String id) {
-        return null;
+        return jdbi.withHandle(ha ->{
+            return ha.createQuery("\n" +
+                    "select categoryID,  NAME\n" +
+                    "FROM category"
+            ).mapToBean(Category.class).findFirst().orElse(null);
+        });
     }
 
     @Override
@@ -36,22 +41,58 @@ public class CategoryDao implements DaoInterface<Category> {
 
     @Override
     public int insert(Category category) {
-        return 0;
+        return jdbi.withHandle(handle ->
+                handle.createUpdate("\n" +
+                                "INSERT INTO category VALUE (?, ?)")  // Câu truy vấn với dấu ?
+                        .bind(0, category.getCategoryID())   // Gắn tham số name vào vị trí 0
+                        .bind(1, category.getName())  // Gắn tham số email vào vị trí 1
+
+                        .execute()      // Thực thi câu lệnh update
+        );
     }
 
     @Override
     public int update(Category category) {
-        return 0;
+        return jdbi.withHandle(handle ->
+                handle.createUpdate("\n" +
+                                "Update Categorry" +
+                                "Set categoryID =? , name =? " +
+                                "where categoryID =?")  // Câu truy vấn với dấu ?
+                        .bind(0, category.getCategoryID())   // Gắn tham số name vào vị trí 0
+                        .bind(1, category.getName())
+                        .bind(2,  category.getCategoryID())// Gắn tham số email vào vị trí 1
+
+                        .execute()       // Thực thi câu lệnh update
+        );
     }
 
     @Override
     public int delete(String id) {
         return 0;
     }
+    public boolean checkID(String id) {
+        return jdbi.withHandle(ha ->{
+            return ha.createQuery("\n" +
+                    "select categoryID,  NAME\n FROM category " +
+                    "where categoryID = ?"
+            )
+                    .bind(0, id).mapToBean(Category.class).findFirst().orElse(null);
+        })!= null;
+    }
+    public boolean checkName(String name) {
+        return jdbi.withHandle(ha ->{
+            return ha.createQuery("\n" +
+                            "select categoryID,  NAME\n FROM category " +
+                            "where name = ?"
+                    )
+                    .bind(0, name).mapToBean(Category.class).findFirst().orElse(null);
+        })!= null;
+    }
 
     public static void main(String[] args) {
         CategoryDao dao = new CategoryDao();
-        List<Category> categories = dao.selectAll();
-        System.out.println(categories);
+        Category category = new Category("B", "okê");
+       int check=   dao.insert(category);
+        System.out.println(check);
     }
 }

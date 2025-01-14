@@ -15,25 +15,31 @@ public class UpdateProfileController extends HttpServlet {
 
         HttpSession session = request.getSession();
         User user = (User) session.getAttribute("user");
-    if (user == null) {
+        if (user == null) {
         response.sendRedirect("error-404.jsp");
         return;
-    }
-        String fullName = request.getParameter("name");
-        int phone = Integer.parseInt(request.getParameter("phoneNumber"));
-        user.setFullName(fullName);
-        user.setPhoneNumber(phone);
-        String message;
-        UserDAO dao = new UserDAO();
-        if(dao.update(user) ==1 ){
-            message = "Cập nhập thông tin thành công";
-
-        }else{
-            message = "Đã xảy ra lỗi";
         }
-        request.setAttribute("message", message);
-        RequestDispatcher rd = request.getRequestDispatcher("login");
-        rd.forward(request, response);
+        String fullName = request.getParameter("name");
+        int phone;
+        try{
+             phone = Integer.parseInt(request.getParameter("phoneNumber"));
+            user.setFullName(fullName);
+            user.setPhoneNumber(phone);
+            String message;
+            UserDAO dao = new UserDAO();
+            if(dao.update(user) >=1 ){
+                message = "Cập nhập thông tin thành công";
+
+            }else{
+                message = "Đã xảy ra lỗi";
+            }
+            request.setAttribute("message", message);
+            RequestDispatcher rd = request.getRequestDispatcher("profile.jsp");
+            rd.forward(request, response);
+        }catch (Exception e){
+            response.sendRedirect("error-404.jsp");
+        }
+
 
 
     }

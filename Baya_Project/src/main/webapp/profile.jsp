@@ -27,24 +27,7 @@
     <link rel="stylesheet" href="./assets/css/layout/header.css">
     <link rel="stylesheet" href="./assets/css/layout/footer.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
-
-<style>
-    .block_error-profile {
-        display: flex;
-        align-items: center;
-        border-radius: 5px;
-        justify-content: center;
-        height: 40px;
-        width: 100%;
-        background-color: #ffced2;
-    }
-
-    .block_error-profile p {
-        color: #dd2f2c;
-
-
-    }
-</style>
+    <jsp:include page="SharedViews/block_error.jsp" />
 
 
 </head>
@@ -62,41 +45,36 @@
                     Lịch sử đơn hàng</a>
                 <p class="infor-account"><i class="fa-solid fa-address-card icon" style="color: #74C0FC;"></i>
                     Thông tin tài khoản</p>
-                <a href="/logout">
-                <button class="btn-default signout" >Đăng Xuất</button></a>
-                <div class="points-section">
-                    <p>Tải app để trải nghiệm </p>
-                    <img src="https://via.placeholder.com/100x100.png?text=QR+Code" alt="QR Code">
-                    <div class="mt-3">
-                        <a href="#"><img src="https://via.placeholder.com/100x40.png?text=App+Store"
-                                         alt="App Store"></a>
-                        <a href="#"><img src="https://via.placeholder.com/100x40.png?text=Google+Play"
-                                         alt="Google Play"></a>
-                    </div>
+                <div style="margin-bottom: 30px; border-radius: 10px; height: 40px; width: 100%; text-align: center; align-content: center; border:2px solid #ffced2; right: 0; top: 0 ">
+                    <a type="submit"   href="ForgetPasswordC.jsp" >Quên mật khẩu</a>
+
+
                 </div>
+                <a href="/logout">
+
+                <button class="btn-default signout" >Đăng Xuất</button></a>
+
             </div>
 
             <!-- Content -->
-            <c:choose>
-                <c:when test="${message== null}">
 
-                </c:when>
-                <c:otherwise>
-                    <div class="block_error-profile" id="block_error-profile">
-                        <p id="error_text">${message}</p>
-
-                    </div>
-                </c:otherwise>
-
-            </c:choose>
             <div class="col-md-9 content">
 
                 <h3>Thông tin tài khoản</h3>
-                <div class="profile-info">
+                <div class="profile-info" style="display: block">
                     <h5 class="bold">THÔNG TIN CÁ NHÂN</h5>
+                    <c:choose>
+                        <c:when test="${message!= null}">
+                            <p style="color: #1dc071; display: block; margin-bottom: 10px">Đã cập nhập thông tin thành công</p>
+                        </c:when>
+                        <c:otherwise>
+
+                        </c:otherwise>
+                    </c:choose>
                     <form class="" action="updateProfile" method="get">
 
                         <div class="row">
+
                             <div class="col-md-6">
                                 <label for="name" class="form-label-profile">Họ & Tên</label>
                                 <input type="text" class="form-input-profile" name="name" id="name" value="${user.fullName}"
@@ -115,42 +93,10 @@
 
                         </div>
                     </form>
-                </div>
-                <div class="form-section">
-                    <h5 class="bold">ĐỊA CHỈ NHẬN HÀNG</h5>
-                    <form class="row ">
-                        <div class="col-md-4">
-                            <label for="city" class="form-label">Tỉnh/Thành phố</label>
-                            <select id="city" class="form-select-option">
-                                <option selected>Chọn Tỉnh/Thành phố</option>
-                                <option value="1">Hà Nội</option>
-                                <option value="2">Hồ Chí Minh</option>
-                            </select>
-                        </div>
-                        <div class="col-md-4">
-                            <label for="district" class="form-label">Quận/Huyện</label>
-                            <select id="district" class="form-select-option">
-                                <option selected>Chọn Quận/Huyện</option>
-                            </select>
-                        </div>
-                        <div class="col-md-4">
-                            <label for="ward" class="form-label">Phường/Xã</label>
-                            <select id="ward" class="form-select-option">
-                                <option selected>Chọn Phường/Xã</option>
-                            </select>
-                        </div>
-                        <div class="col-md-8 infor-address-more">
-                            <label for="address" class="form-label-profile">Số Nhà, Tên Đường</label>
-                            <input type="text" class="form-input-profile" id="address"
-                                   placeholder="Số Nhà, Tên Đường">
-                        </div>
 
-                        <div class="btn-address">
-                            <button type="submit" class="btn-default update">CẬP NHẬT</button>
-                        </div>
 
-                    </form>
                 </div>
+
 
             </div>
             <!-- footer  -->

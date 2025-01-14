@@ -9,7 +9,7 @@
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
 <!DOCTYPE html>
 <html lang="en">
-
+<jsp:include page="SharedViews/block_error.jsp" />
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -25,96 +25,13 @@
     <link rel="stylesheet" href="./assets/css/pages/login.css">
     <link rel="stylesheet" href="./assets/css/layout/footer.css">
     <link rel="shortcut icon" href="./assets/images/favicons/favicon_logo.png" type="image/x-icon">
+    <jsp:include page="SharedViews/block_error.jsp" />
 </head>
-
-<style>
-    .block_error {
-        display: none;
-        width: 100% !important;
-        height: 40px !important;
-
-        background-color: rgb(255, 206, 210) !important;
-        align-content: center !important;
-        justify-items: center !important;
-    }
-
-    .error_text {
-
-        color: #dd2f2c;
-    }
-</style>
 
 <body>
 
 
-<div class="header">
-    <div class="header_main">
-
-
-        <div class="header_logo">
-            <a href="index.html"><img src="./assets/images/logo/logo-final (3) (1).png" alt="logo"> </a>
-        </div>
-        <div href="" class="header_item item_category " onclick="openCategory()">
-
-            <div class="item_box ">
-                <i class="fa-solid fa-bars"></i>
-            </div>
-            <div class="item_content">
-                <p>Danh mục</p>
-            </div>
-
-        </div>
-
-        <div class="header_search">
-            <button type="submit" class="search_box search_box_color">
-                <i class="fa-solid fa-magnifying-glass"></i>
-
-            </button>
-
-            <input type="text" class="search_input " placeholder="Bạn tìm gì...">
-
-
-        </div>
-
-        <!-- item header -->
-
-        <a href="cart.html" class="header_item">
-            <div class="item_box ">
-                <i class="fa-solid fa-cart-shopping"></i>
-            </div>
-            <div class="item_content">
-                <p>Giỏ hàng</p>
-            </div>
-        </a>
-
-        <a href="login.html" class="header_item">
-
-            <div class="item_box ">
-                <i class="fa-regular fa-user color-while"></i>
-            </div>
-            <div class="item_content">
-                <p>Đăng nhập</p>
-            </div>
-
-        </a>
-        <a href="storeAddress.html" class="header_address ">
-            <div class="address_alpha">
-                <div class="item_box ">
-                    <i class="fa-solid fa-location-dot"></i>
-                </div>
-                <div class="item_content">
-                    <p>Tp. Hồ Chí Minh</p>
-                </div>
-            </div>
-
-            <div class="item_box address_beta ">
-                <i class="fa-solid fa-angle-right"></i>
-            </div>
-        </a>
-
-
-    </div>
-</div>
+<jsp:include page="SharedViews/header.jsp" />
 <div class="body_home">
     <div class="form">
         <div class="block_img">
@@ -152,17 +69,17 @@ client_id=1107088940891688
                 <c:when test="${message!=null}">
                   <c:choose>
                       <c:when test="${message eq 'Đăng kí thành công'}">
-                          <div class="block_error" id="block_error" style="display: block; background-color: rgb(42, 131, 233)">
+                          <div class="block_error" id="block_error" style="display: block; background-color: rgb(66, 186, 150) !important;">
                               <p style="color: #fff">${message}</p>
                           </div>
                       </c:when>
                      <c:otherwise>
-
+                         <div class="block_error" id="block_error" style="display: block">
+                             <p >${message}</p>
+                         </div>
                      </c:otherwise>
                   </c:choose>
-                    <div class="block_error" id="block_error" style="display: block">
-                        <p >${message}</p>
-                    </div>
+
                 </c:when>
                 <c:otherwise>
                     <div class="block_error" id="block_error">

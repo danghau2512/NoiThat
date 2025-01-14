@@ -2,7 +2,7 @@
 <%--<%@taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>--%>
 <%@ taglib prefix = "c" uri = "http://java.sun.com/jsp/jstl/core" %>
 <%@ taglib prefix = "f" uri = "http://java.sun.com/jsp/jstl/fmt" %>
-
+<fmt:setLocale value="vi_VN"/>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/notyf@3/notyf.min.css">
 <script src="https://cdn.jsdelivr.net/npm/notyf@3/notyf.min.js"></script>
 
@@ -189,10 +189,14 @@
                 <h4>${itemProduct.name}</h4>
               </div>
 
-              <p class="card_price-show">${itemProduct.formatPrice(itemProduct.price)} đ</p>
+              <p class="card_price-show">
+
+                  ${itemProduct.formatPrice(itemProduct.getPriceAfterDiscount())}  đ</p>
 
               <div class="card_price-discount">
-                <p class="card_price-through">${itemProduct.formatPrice(itemProduct.price)} đ</p>
+                <p class="card_price-through">
+                    ${itemProduct.formatPrice(itemProduct.price)} đ</p>
+                   </p>
                 <b>-${itemProduct.discountDefault}%</b>
               </div>
 
@@ -200,9 +204,8 @@
               <div class="card_bottom">
                 <div class="card_vote">
                   <i class="fa-solid fa-star"></i>
-                  <p class="magin-right">4.2</p>
-                  <p>(
-                  <p>187</p>)</p>
+                  <p class="magin-right">(${itemProduct.quanlitySell})</p>
+
 
                 </div>
                 <div class="card_add-cart" onclick="AddCart('${itemProduct.productID}',event)">
@@ -224,9 +227,9 @@
 
 
         </div>
-        <div class="view-more">
-          <a href="productDetail.html">Xem tất cả sản phẩm <i class="fa-solid fa-chevron-right"></i></a>
-        </div>
+<%--        <div class="view-more">--%>
+<%--          <a href="productDetail.html">Xem tất cả sản phẩm <i class="fa-solid fa-chevron-right"></i></a>--%>
+<%--        </div>--%>
       </div>
 
       <div class="block_product bg-while">
@@ -246,7 +249,9 @@
                 <h4>${productSell.name}</h4>
               </div>
 
-              <p class="card_price-show">${productSell.formatPrice(productSell.price)} đ</p>
+              <p class="card_price-show">
+
+                  ${productSell.formatPrice(productSell.getPriceAfterDiscount())} đ</p>
 
               <div class="card_price-discount">
                 <p class="card_price-through">${productSell.formatPrice(productSell.price)} đ</p>
@@ -257,9 +262,7 @@
               <div class="card_bottom">
                 <div class="card_vote">
                   <i class="fa-solid fa-star"></i>
-                  <p class="magin-right">4.2</p>
-                  <p>(
-                  <p>187</p>)</p>
+                  <p class="magin-right">(${productSell.quanlitySell})</p>
 
                 </div>
                 <div class="card_add-cart">
@@ -275,9 +278,7 @@
           </c:forEach>
 
         </div>
-        <div class="view-more">
-          <a href="productSearch.html">Xem tất cả sản phẩm <i class="fa-solid fa-chevron-right"></i></a>
-        </div>
+
       </div>
       <div class="block_product bg-while">
         <div class="product_list_title">
@@ -296,7 +297,9 @@
                 <h4>${product.name}</h4>
               </div>
 
-              <p class="card_price-show">${product.formatPrice(product.price)} đ</p>
+              <p class="card_price-show">
+
+                  ${product.formatPrice(product.getPriceAfterDiscount())} đ</p>
 
               <div class="card_price-discount">
                 <p class="card_price-through">${product.formatPrice(product.price)} đ</p>
@@ -307,9 +310,7 @@
               <div class="card_bottom">
                 <div class="card_vote">
                   <i class="fa-solid fa-star"></i>
-                  <p class="magin-right">4.2</p>
-                  <p>(
-                  <p>187</p>)</p>
+                  <p class="magin-right">(${product.quanlitySell})</p>
 
                 </div>
                 <div class="card_add-cart">
@@ -326,9 +327,7 @@
 
 
         </div>
-        <div class="view-more">
-          <a href="productDetail.html">Xem tất cả sản phẩm <i class="fa-solid fa-chevron-right"></i></a>
-        </div>
+
       </div>
       <!-- blog new  -->
       <div class="news-section">

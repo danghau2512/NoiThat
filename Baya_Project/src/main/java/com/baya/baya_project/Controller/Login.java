@@ -42,24 +42,34 @@ public class Login extends HttpServlet {
         String url = null;
         String message = null;
        User user = userDAO.findUserByEmail(email);
-       HashPasswords hashPasswords = new HashPasswords();
-       if(hashPasswords.checkPassword(password, user.getPassword())) {
-           session.setAttribute("user", user);
-           if (user.getRoleID() == 1) {
-               url = "/";
-           } else {
-               response.sendRedirect("adminPage.jsp");
-               return;
+       if(user != null) {
+           HashPasswords hashPasswords = new HashPasswords();
 
+           if(hashPasswords.checkPassword(password, user.getPassword())) {
+               session.setAttribute("user", user);
+               if (user.getRoleID() == 1) {
+                   url = "/";
+               } else {
+                   response.sendRedirect("adminPage.jsp");
+                    return;
+
+               }
+
+
+           }
+           else{
+               message= "Tên đăng nhập hoặc mật khẩu sai";
+               url = "login.jsp";
            }
 
 
-       }else{
-           message= "Tên đăng nhập hoặc mật khẩu không hợp lệ";
-           request.setAttribute("message", message);
-           url = "login.jsp";
-
        }
+       else{
+           message= "Không tìm thấy người dùng";
+
+           url = "login.jsp";
+       }
+        request.setAttribute("message", message);
         RequestDispatcher rd = request.getRequestDispatcher(url);
         rd.forward(request, response);
     }

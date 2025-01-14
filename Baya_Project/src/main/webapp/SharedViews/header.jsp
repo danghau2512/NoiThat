@@ -21,14 +21,14 @@
             <div class="item_box ">
                 <i class="fa-solid fa-bars"></i>
             </div>
-            <div class="item_content">
+            <div class="item_content " style="align-content: center">
                 <p>Danh mục</p>
             </div>
 
         </div>
         <div class="input_recom-wrap" id="input_recom-wrap">
-        <form class="header_search"method="get" action="/search">
-            <button type="submit"  class="search_box search_box_color" id="searchButton">
+        <form class="header_search"method="get" action="/search" >
+            <button   class="search_box search_box_color" id="searchButton">
                 <i class="fa-solid fa-magnifying-glass" ></i>
 
             </button>
@@ -80,7 +80,7 @@
                                 console.log('hien thi item ' + item);
 
                                 // Sử dụng chuỗi thông thường để nối
-                                var html = '<a class="recom_item" href="https://www.youtube.com/watch?v=5SdRX36FECY">' +
+                                var html = '<a class="recom_item" href="/search?keySearch='+item+'&o=0&f=10&pi=0">' +
                                     '<p>' + item + '</p>' +
                                     '</a>';
                                 console.log(html);
@@ -107,16 +107,13 @@
 
         </div>
 
-
-
-
         <!-- item header -->
 
         <a href="cart" class="header_item">
             <div class="item_box ">
                 <i class="fa-solid fa-cart-shopping"></i>
             </div>
-            <div class="item_content">
+            <div class="item_content" style="align-content: center">
                 <p>Giỏ hàng</p>
             </div>
         </a>
@@ -130,7 +127,7 @@
                 <i class="fa-regular fa-user color-while"></i>
             </div>
 
-            <div class="item_content">
+            <div class="item_content" style="align-content: center">
                 <p><%= user.getFullName()%>
                 </p>
             </div>
@@ -148,7 +145,7 @@
                 <i class="fa-regular fa-user color-while"></i>
             </div>
 
-            <div class="item_content">
+            <div class="item_content" style="align-content: center">
                 <p>Đăng nhập</p>
             </div>
 

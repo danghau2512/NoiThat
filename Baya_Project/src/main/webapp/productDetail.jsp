@@ -27,6 +27,7 @@
     <link rel="stylesheet" href="assets/css/layout/breadcrumb.css">
     <link rel="shortcut icon" href="assets/images/favicons/favicon_logo.png" type="image/x-icon">
     <title>Chi tiết sản phẩm</title>
+    <jsp:include page="SharedViews/block_error.jsp" />
 </head>
 
 <body>
