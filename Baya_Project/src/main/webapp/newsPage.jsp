@@ -25,24 +25,9 @@
 
     <link rel="stylesheet" href="assets/css/layout/styleAdmin.css">
     <style>
-        .block_error {
-            display: flex;
 
-            align-items: center;
-            border-radius: 5px;
-            justify-content: center;
-            height: 40px;
-            width: 100%;
-            background-color: #04aa6d;
-        }
+    <jsp:include page="SharedViews/block_error.jsp" />
 
-        .block_error p {
-            font-size: 18px;
-            font-weight: bold;
-            color: #ffffff;
-
-
-        }
     </style>
 </head>
 
@@ -147,7 +132,6 @@
                                 <th>Ảnh</th>
                                 <th>Thể loại</th>
                                 <th>Ngày tạo</th>
-
                                 <th>Tùy Chọn</th>
                             </tr>
                         </thead>
@@ -179,8 +163,8 @@
 
                                     <a href="article?id=${items.newsID}"><button class="btn btn-warning btn-sm"><i
                                                 class="fa-solid fa-pen-to-square"></i></button></a>
-                                    <button class="btn btn-danger btn-sm btn-delete"><i
-                                            class="fa-solid fa-trash"></i></button>
+                                  <a href="/removeArticle?id=${items.newsID}">  <button class="btn btn-danger btn-sm btn-delete"><i
+                                            class="fa-solid fa-trash"></i></button> </a>
                                 </td>
                             </tr>
                             </c:forEach>

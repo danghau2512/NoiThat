@@ -21,12 +21,13 @@ public class Detail extends HttpServlet {
 
         ProductDao productDao = new ProductDao();
 
-//        SpecificationDao specificationDao = new SpecificationDao();
-//        Specification specification = specificationDao.selectById(idProduct);
 
-//        request.setAttribute("specification", specification);
         String url;
         if (productDao.findByID(idProduct)) {
+            SpecificationDao specificationDao = new SpecificationDao();
+            Specification specification = specificationDao.selectById(idProduct);
+
+            request.setAttribute("specification", specification);
             SubImageDao subImageDao = new SubImageDao();
 
             Product product = productDao.selectByID(idProduct);

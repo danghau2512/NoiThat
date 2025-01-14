@@ -4,6 +4,9 @@ package com.baya.baya_project.Model;
 import org.mindrot.jbcrypt.BCrypt;
 
 public class HashPasswords {
+    public HashPasswords() {
+
+    }
     public static String hashPassword(String pass){
         return BCrypt.hashpw(pass, BCrypt.gensalt());
     }
@@ -18,7 +21,7 @@ public class HashPasswords {
         System.out.println("truoc 2: " + hashedPassword);
 
         // Verifying the password
-        boolean isPasswordCorrect = BCrypt.checkpw(password, hashedPassword_2);
+        boolean isPasswordCorrect = BCrypt.checkpw("1234566", hashedPassword_2);
         System.out.println("sau: " + isPasswordCorrect);
     }
 
