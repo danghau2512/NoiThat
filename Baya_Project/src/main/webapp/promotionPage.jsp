@@ -12,6 +12,38 @@
        
         <script src="https://kit.fontawesome.com/68512d5542.js" crossorigin="anonymous"></script>
         <link rel="stylesheet" href="assets/css/layout/styleAdmin.css">
+
+        <!-- Thêm Datatable-->
+        <link rel="stylesheet" href="https://cdn.datatables.net/2.1.8/css/dataTables.dataTables.css">
+        <link rel="stylesheet" href="https://cdn.datatables.net/responsive/3.0.3/css/responsive.dataTables.css">
+        <link rel="stylesheet" href="https://cdn.datatables.net/fixedheader/4.0.1/css/fixedHeader.dataTables.css">
+        <link rel="stylesheet" href="https://cdn.datatables.net/buttons/3.2.0/css/buttons.dataTables.css">
+        <link rel="stylesheet" href="https://cdn.datatables.net/select/2.1.0/css/select.dataTables.css">
+
+        <script src="https://code.jquery.com/jquery-3.7.1.js"></script>
+        <script src="https://cdn.datatables.net/2.1.8/js/dataTables.js"></script>
+        <script src="https://cdn.datatables.net/responsive/3.0.3/js/dataTables.responsive.js"></script>
+        <script src="https://cdn.datatables.net/responsive/3.0.3/js/responsive.dataTables.js"></script>
+        <script src="https://cdn.datatables.net/fixedheader/4.0.1/js/dataTables.fixedHeader.js"></script>
+        <script src="https://cdn.datatables.net/fixedheader/4.0.1/js/fixedHeader.dataTables.js"></script>
+        <script src="https://cdn.datatables.net/buttons/3.2.0/js/dataTables.buttons.js"></script>
+        <script src="https://cdn.datatables.net/buttons/3.2.0/js/buttons.dataTables.js"></script>
+        <script src="https://cdn.datatables.net/buttons/3.2.0/js/buttons.colVis.min.js"></script>
+        <script src="https://cdn.datatables.net/select/2.1.0/js/dataTables.select.js"></script>
+        <script src="https://cdn.datatables.net/select/2.1.0/js/select.dataTables.js"></script>
+
+        <!-- Jquery UI-->
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/jqueryui/1.14.1/jquery-ui.min.js" integrity="sha512-MSOo1aY+3pXCOCdGAYoBZ6YGI0aragoQsg1mKKBHXCYPIWxamwOE7Drh+N5CPgGI5SA9IEKJiPjdfqWFWmZtRA==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/jqueryui/1.14.1/themes/base/jquery-ui.min.css" integrity="sha512-TFee0335YRJoyiqz8hA8KV3P0tXa5CpRBSoM0Wnkn7JoJx1kaq1yXL/rb8YFpWXkMOjRcv5txv+C6UluttluCQ==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/jqueryui/1.14.1/themes/base/theme.min.css" integrity="sha512-lfR3NT1DltR5o7HyoeYWngQbo6Ec4ITaZuIw6oAxIiCNYu22U5kpwHy9wAaN0vvBj3U6Uy2NNtAfiaKcDxfhTg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+
+        <!--Micromodal.js-->
+        <script src="https://cdn.jsdelivr.net/npm/micromodal/dist/micromodal.min.js"></script>
+        <link rel="stylesheet" href="/assets/css/micromodal.css">
+
+        <!--Notyf-->
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/notyf@3/notyf.min.css">
     </head>
     
 
@@ -129,154 +161,32 @@
             <!-- Bảng danh sách khuyến mãi -->
             <div class="row table-container">
                 <div class="col-12">
-                    <table class="table table-bordered table-striped">
-                        <thead class="table-dark">
-                            <tr>
-                                <th>STT</th>
-                                <th>Mã Khuyến Mãi</th>
-                                <th>Tên Khuyến Mãi</th>
-                                <th>Mô Tả</th> <!-- Thêm cột Mô Tả -->
-                                <th>Ngày Bắt Đầu</th>
-                                <th>Ngày Kết Thúc</th>
-                                <th>Giảm Giá</th>
-                                <th>Tùy Chọn</th>
-                            </tr>
+<%--                    <table class="table table-bordered table-striped">--%>
+<%--                        <thead class="table-dark">--%>
+<%--                            <tr>--%>
+
+<%--                                <th>Mã Khuyến Mãi</th>--%>
+<%--                                <th>Tên Khuyến Mãi</th>--%>
+<%--                                <th>Mô Tả</th> <!-- Thêm cột Mô Tả -->--%>
+<%--                                <th>Ngày Bắt Đầu</th>--%>
+<%--                                <th>Ngày Kết Thúc</th>--%>
+<%--                                <th>Giảm Giá</th>--%>
+<%--                            </tr>--%>
+<%--                        </thead>--%>
+<%--                    </table>--%>
+                    <table id="voucher" class="display compact" style="width:100%">
+                        <thead>
+                        <tr>
+                            <th>Mã Khuyến Mãi</th>
+                            <th>Tên Khuyến Mãi</th>
+                            <th>Mô Tả</th>
+                            <th> Phần trăm giảm giá</th>
+                            <th>Giảm trực tiếp</th>
+                            <th>Ngày Bắt Đầu</th>
+                            <th>Ngày Kết Thúc</th>
+                        </tr>
                         </thead>
-                        <tbody>
-                            <!-- 10 Khuyến mãi với mã khuyến mãi ảo -->
-                            <tr>
-                                <td>1</td>
-                                <td>KM001</td>
-                                <td>Giảm Giá Mùa Hè</td>
-                                <td>Khuyến mãi đặc biệt cho mùa hè, giảm giá các sản phẩm mùa hè.</td> <!-- Mô tả -->
-                                <td>01/06/2024</td>
-                                <td>30/06/2024</td>
-                                <td>7.000.000</td>
-                                <td>
-                                    <a href="editPromotionPage.jsp"><button class="btn btn-warning btn-sm"><i class="fa-solid fa-pen-to-square"></i></button></a>
-                                    <button class="btn btn-danger btn-sm btn-delete"><i class="fa-solid fa-trash"></i></button>
-                                </td>
-                            </tr>
-                            <tr>
-                                <td>2</td>
-                                <td>KM002</td>
-                                <td>Khuyến Mãi Tết Nguyên Đán</td>
-                                <td>Giảm giá đặc biệt nhân dịp Tết Nguyên Đán, áp dụng cho tất cả sản phẩm.</td> <!-- Mô tả -->
-                                <td>01/01/2024</td>
-                                <td>31/01/2024</td>
-                                <td>15%</td>
-                                <td>
-                                    <a href="editPromotionPage.jsp"><button class="btn btn-warning btn-sm"><i class="fa-solid fa-pen-to-square"></i></button></a>
-                                    <button class="btn btn-danger btn-sm btn-delete"><i class="fa-solid fa-trash"></i></button>
-                                </td>
-                            </tr>
-                            <tr>
-                                <td>3</td>
-                                <td>KM003</td>
-                                <td>Giảm Giá Sinh Nhật</td>
-                                <td>Giảm giá nhân dịp sinh nhật, áp dụng cho các sản phẩm nổi bật.</td> <!-- Mô tả -->
-                                <td>01/03/2024</td>
-                                <td>31/03/2024</td>
-                                <td>25%</td>
-                                <td>
-                                    <a href="editPromotionPage.jsp"><button class="btn btn-warning btn-sm"><i class="fa-solid fa-pen-to-square"></i></button></a>
-                                    <button class="btn btn-danger btn-sm btn-delete"><i class="fa-solid fa-trash"></i></button>
-                                </td>
-                            </tr>
-                            <tr>
-                                <td>4</td>
-                                <td>KM004</td>
-                                <td>Giảm Giá Sinh Viên</td>
-                                <td>Khuyến mãi đặc biệt dành cho sinh viên, giảm giá cho các mặt hàng học tập.</td> <!-- Mô tả -->
-                                <td>01/05/2024</td>
-                                <td>31/05/2024</td>
-                                <td>10%</td>
-                                <td>
-                                    <a href="editPromotionPage.jsp"><button class="btn btn-warning btn-sm"><i class="fa-solid fa-pen-to-square"></i></button></a>
-                                    <button class="btn btn-danger btn-sm btn-delete"><i class="fa-solid fa-trash"></i></button>
-                                </td>
-                            </tr>
-                            <tr>
-                                <td>5</td>
-                                <td>KM005</td>
-                                <td>Khuyến Mãi Đầu Năm</td>
-                                <td>Giảm giá đặc biệt đầu năm, áp dụng cho tất cả các sản phẩm trong cửa hàng.</td> <!-- Mô tả -->
-                                <td>01/01/2024</td>
-                                <td>15/01/2024</td>
-                                <td>30%</td>
-                                <td>
-                                    <a href="editPromotionPage.jsp"><button class="btn btn-warning btn-sm"><i class="fa-solid fa-pen-to-square"></i></button></a>
-                                    <button class="btn btn-danger btn-sm btn-delete"><i class="fa-solid fa-trash"></i></button>
-                                </td>
-                            </tr>
-                            <tr>
-                                <td>6</td>
-                                <td>KM006</td>
-                                <td>Giảm Giá Giáng Sinh</td>
-                                <td>Khuyến mãi dịp Giáng Sinh, giảm giá lên đến 50% cho các sản phẩm mùa lễ hội.</td> <!-- Mô tả -->
-                                <td>01/12/2024</td>
-                                <td>31/12/2024</td>
-                                <td>50%</td>
-                                <td>
-                                    <a href="editPromotionPage.jsp"><button class="btn btn-warning btn-sm"><i class="fa-solid fa-pen-to-square"></i></button></a>
-                                    <button class="btn btn-danger btn-sm btn-delete"><i class="fa-solid fa-trash"></i></button>
-                                </td>
-                            </tr>
-                            <tr>
-                                <td>7</td>
-                                <td>KM007</td>
-                                <td>Giảm Giá Tết Trung Thu</td>
-                                <td>Giảm giá sản phẩm đặc biệt cho Tết Trung Thu, áp dụng cho các mặt hàng bánh trung thu.</td> <!-- Mô tả -->
-                                <td>01/09/2024</td>
-                                <td>30/09/2024</td>
-                                <td>10%</td>
-                                <td>
-                                    <a href="editPromotionPage.jsp"><button class="btn btn-warning btn-sm"><i class="fa-solid fa-pen-to-square"></i></button></a>
-                                    <button class="btn btn-danger btn-sm btn-delete"><i class="fa-solid fa-trash"></i></button>
-                                </td>
-                            </tr>
-                            <tr>
-                                <td>8</td>
-                                <td>KM008</td>
-                                <td>Khuyến Mãi Black Friday</td>
-                                <td>Giảm giá cực lớn nhân dịp Black Friday, lên đến 40% cho các mặt hàng công nghệ.</td> <!-- Mô tả -->
-                                <td>01/11/2024</td>
-                                <td>30/11/2024</td>
-                                <td>40%</td>
-                                <td>
-                                    <a href="editPromotionPage.jsp"><button class="btn btn-warning btn-sm"><i class="fa-solid fa-pen-to-square"></i></button></a>
-                                    <button class="btn btn-danger btn-sm btn-delete"><i class="fa-solid fa-trash"></i></button>
-                                </td>
-                            </tr>
-                            <tr>
-                                <td>9</td>
-                                <td>KM009</td>
-                                <td>Giảm Giá Lễ Quốc Khánh</td>
-                                <td>Khuyến mãi đặc biệt trong dịp lễ Quốc Khánh, giảm giá cho các sản phẩm quà tặng.</td> <!-- Mô tả -->
-                                <td>01/09/2024</td>
-                                <td>03/09/2024</td>
-                                <td>5%</td>
-                                <td>
-                                    <a href="editPromotionPage.jsp"><button class="btn btn-warning btn-sm"><i class="fa-solid fa-pen-to-square"></i></button></a>
-                                    <button class="btn btn-danger btn-sm btn-delete"><i class="fa-solid fa-trash"></i></button>
-                                </td>
-                            </tr>
-                            <tr>
-                                <td>10</td>
-                                <td>KM010</td>
-                                <td>Giảm Giá Mua 1 Tặng 1</td>
-                                <td>Khuyến mãi Mua 1 Tặng 1, áp dụng cho tất cả sản phẩm trong cửa hàng.</td> <!-- Mô tả -->
-                                <td>01/06/2024</td>
-                                <td>30/06/2024</td>
-                                <td>100%</td>
-                                <td>
-                                    <a href="editPromotionPage.jsp"><button class="btn btn-warning btn-sm"><i class="fa-solid fa-pen-to-square"></i></button></a>
-                                    <button class="btn btn-danger btn-sm btn-delete"><i class="fa-solid fa-trash"></i></button>
-                                </td>
-                            </tr>
-                        </tbody>
                     </table>
-                    
                 </div>
             </div>
             <div class="row pagination-container">
@@ -303,9 +213,98 @@
               </div>      
         </div>
     </div>
+    <script src="https://cdn.jsdelivr.net/npm/notyf@3/notyf.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.6/dist/umd/popper.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 <script src="assets/js/scriptAdmin.js"></script>
+<script>
+    var table = new DataTable('#voucher', {
+        ajax: {
+            url: '/Baya_Project/getSetVoucher',
+            dataSrc: 'voucher'
+        },
+        fixedHeader: true,
+        layout: {
+            topStart: {
+                buttons: [
+                    'colvis',
+                ]
+            },
+        },
+        select: true,
+        columnDefs: [
+            {
+                targets: 0, // Cột hình ảnh
+                data: 'code',
+                className: 'dt-center'
+            },
+            {
+                targets: 1,
+                data: 'name',
+                className: 'dt-center'
+            },
+            {
+                targets: 2, // Cột giá
+                data: 'description',
+                className: 'dt-center  dt-nowrap'
+            },
+            {
+                targets: 3, // Cột số lượng
+                data: 'voucherPercent',
+                render: function (data) {
+                    const realData = data === 0 ? "__" : data;
+                    return realData;
+                },
+                className: 'dt-center'
+            },
+            {
+                targets: 4,
+                data: 'voucherCash',
+                render: function (data) {
+                    const realData = data === 0 ? "__" : data;
+                    return realData;
+                },
+                className: 'dt-center'
+            },
+            {
+                target: 5,
+                data: 'startDate',
+                className: 'dt-center'
+            },
+            {
+                target: 6,
+                data: 'endDate',
+                className: 'dt-center'
+            },
+
+        ],
+        'autoWidth': false,
+        language: {
+            lengthMenu: "Hiển thị _MENU_ mục mỗi trang",
+            zeroRecords: "Không tìm thấy kết quả",
+            info: "Hiển thị trang _PAGE_ của _PAGES_",
+            infoEmpty: "Không có dữ liệu",
+            infoFiltered: "(lọc từ _MAX_ tổng mục)"
+        },
+
+        createdRow: function (row, data, dataIndex) {
+            // Thêm lớp CSS để căn giữa các ô
+            $('td', row).css({
+                'text-align': 'center',
+                'vertical-align': 'middle'
+            });
+        }
+    });
+
+
+    $('table th').resizable({
+        handles: 'e',
+        stop: function(e, ui) {
+            $(this).width(ui.size.width);
+        }
+    });
+
+</script>
 </body>
 
 </html>
