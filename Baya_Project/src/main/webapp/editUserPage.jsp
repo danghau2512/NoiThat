@@ -18,7 +18,30 @@
 
     <link rel="stylesheet" href="assets/css/layout/styleAdmin.css">
 </head>
+<style>
+    .block_error{
+        display: none;
+    }
+    .block_error-message{
+        display: flex;
+    }
+    .block_error {
 
+
+        align-items: center;
+        border-radius: 5px;
+        justify-content: center;
+        height: 40px;
+        width: 100%;
+        background-color: #ffced2;
+    }
+
+    .block_error p {
+        color: #dd2f2c;
+
+
+    }
+</style>
 <body>
 
     <div class="wrapper">
@@ -79,20 +102,20 @@
                 <div class="tab-content" id="myTabContent">
                     <div class="tab-pane fade show active" id="home" role="tabpanel" aria-labelledby="home-tab">
                         <h4 class="mb-3 mt-3 bold-text">Thông Tin Của Người Dùng</h4>
-                        <form action="editUser"  method="POST" class="form-edituser">
+                        <form action="editUser"  method="POST" class="form-edituser" onsubmit="return checkForm()">
                             <div class="col-12 col-md-6 edituser-form-right">
                                 <input type="hidden" id="roleId" value="<%=user.getUserID()%>" name="uid">
                                 <!-- Tên người dùng -->
                                 <div class="mb-3">
                                     <label for="user-name" class="form-label">Tên Người Dùng</label>
                                     <input type="text" class="form-control input-size-edituser" id="user-name"
-                                        placeholder="Chỉnh sửa tên người dùng" value="<%=user.getFullName()%>" name="uname" required >
+                                        placeholder="Chỉnh sửa tên người dùng" value="<%=user.getFullName()%>" name="uname">
                                 </div>
                                 <!-- Email -->
                                 <div class="mb-3">
                                     <label for="user-email" class="form-label">Email</label>
                                     <input type="email" class="form-control input-size-edituser" id="user-email"
-                                           name="uemail"   placeholder="Chỉnh sửa email người dùng" value="<%=user.getEmail()%>" required>
+                                           name="uemail"   placeholder="Chỉnh sửa email người dùng" value="<%=user.getEmail()%>" >
                                 </div>
                                 <!-- Mật khẩu (tùy chọn) -->
                                 <div class="mb-3">
@@ -105,7 +128,7 @@
                                 <div class="mb-3">
                                     <label for="user-phone" class="form-label">Số Điện Thoại</label>
                                     <input type="number" class="form-control input-size-edituser" id="user-phone"
-                                           name="uphone"  placeholder="Chỉnh sửa số điện thoại người dùng" value="<%=user.getPhoneNumber()%>" required>
+                                           name="uphone"  placeholder="Chỉnh sửa số điện thoại người dùng" value="<%=user.getPhoneNumber()%>" >
                                 </div>
                                 <!-- Vai trò -->
                                 <div class="mb-3">
@@ -134,8 +157,20 @@
                                         %>
                                     </select>
                                 </div>
-                                <% String error = (String) request.getAttribute("Error");%>
-                                <span id="insertTextHere" style="color: red; font-style: italic"><%= error != null ? error:""%></span>
+                                <%
+                                    String error = (String) request.getAttribute("Error");
+                                    String message = error != null ? error : "";
+                                %>
+
+                                <% if (message != null && !message.isEmpty()) { %>
+                                <div class="block_error" style="display: block !important;">
+                                    <p><%= message %></p>
+                                </div>
+                                <% } else { %>
+                                <div class="block_error" id="block_error">
+                                    <p id="error_text"></p>
+                                </div>
+                                <% } %>
 
 
                                 <button type="submit" class="btn btn-primary btn-light" data-bs-toggle=""
@@ -349,5 +384,23 @@
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
     <script src="assets/js/scriptAdmin.js"></script>
 </body>
+<script>
+    function checkForm() {
 
+        var name = document.getElementById('user-name').value;
+        var code = document.getElementById('user-email').value;
+        var description = document.getElementById('user-password').value;
+        var standard = document.getElementById('user-phone').value;
+
+
+        if (!name.trim() || !code.trim() || !description.trim() || !standard.trim() )  {
+            document.getElementById('block_error').style.display = 'flex'
+            document.getElementById('error_text').innerHTML = 'Các trường dữ liệu không được bỏ trống, vui lòng nhập đủ thông tin'
+            return false;
+        }
+        else {
+
+            return true;
+        }}
+</script>
 </html>
