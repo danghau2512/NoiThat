@@ -29,7 +29,7 @@
       <div class="row">
         <nav aria-label="breadcrumb" class="productspage-breadcrumb">
           <ul class="breadcrumb">
-            <li class="breadcrumb-item"><a href="adminPage.html"><i class="fa-solid fa-house "
+            <li class="breadcrumb-item"><a href="adminPage.jsp"><i class="fa-solid fa-house "
                   style="margin:2px ;"></i>Tổng Quan</a></li>
 
             <li class="breadcrumb-item active" aria-current="page"><i class="fa-solid fa-chair"
@@ -94,9 +94,9 @@
 <%--              abc--%>
             </div>
 
-            <form class="d-flex search-container">
+            <form action="SearchProductAdmin" method="" class="d-flex search-container">
               <input class="form-control custom-search me-2" type="search" placeholder="Tìm kiếm..."
-                aria-label="Search">
+                aria-label="Search" value="">
               <button class="btn btn-search" type="submit"><i class="fa-solid fa-magnifying-glass"></i></button>
             </form>
           </div>
@@ -175,7 +175,7 @@
                   </div>
                   <div class="modal-footer">
                     <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Không</button>
-                    <button type="button" class="btn btn-danger" id="confirmDeleteBtn"><a href="deleteProduct?productID=<%=pro.getProduct().getProductID()%>">Đồng ý</a></button>
+                    <button type="button" class="btn btn-danger" id="confirmDeleteBtn"><a style="color: black;"href="deleteProduct?productID=<%=pro.getProduct().getProductID()%>">Đồng ý</a></button>
                   </div>
                 </div>
               </div>

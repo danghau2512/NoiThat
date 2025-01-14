@@ -40,7 +40,7 @@ public class SignUp extends HttpServlet {
             message = "Email đã tồn tại, vui lòng nhập email khác";
             url ="signUp.jsp";
         }else{
-            User user = new User();
+//            User user = new User();
             user.setFullName(fullName);
             user.setEmail(email);
             user.setPassword(HashPasswords.hashPassword(password));

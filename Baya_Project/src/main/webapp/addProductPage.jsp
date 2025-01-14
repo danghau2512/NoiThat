@@ -21,7 +21,30 @@
 
     <link rel="stylesheet" href="assets/css/layout/styleAdmin.css">
 </head>
+<style>
+    .block_error{
+        display: none;
+    }
+    .block_error-message{
+        display: flex;
+    }
+    .block_error {
 
+
+        align-items: center;
+        border-radius: 5px;
+        justify-content: center;
+        height: 40px;
+        width: 100%;
+        background-color: #ffced2;
+    }
+
+    .block_error p {
+        color: #dd2f2c;
+
+
+    }
+</style>
 <body>
     <div class="wrapper">
         <jsp:include page="SharedViews/SideBarAdmin.jsp" />
@@ -46,14 +69,17 @@
                 </div>
             </div>
             <div class="row main-addproduct mt-3">
-                <form class="form-addproduct d-flex"  action="AddProduct"  method="POST" enctype="multipart/form-data">
+
+                <form class="form-addproduct d-flex"  action="AddProduct"  method="POST" enctype="multipart/form-data" onsubmit="return checkForm()">
                     <div class="col-12 col-md-6 addproduct-form-left">
+
+
                         <!-- Ảnh chính -->
                         <div class="mb-1">
                             <div class="form-img-left">
                                 <label for="form-img-upload" style="display: block;">Thumbnail </label>
                                 <input id="form-img-upload" onchange="chooseFile1(this)" name="upload" type="file"
-                                    accept=".png, .jpg, .jpeg" required="">
+                                    accept=".png, .jpg, .jpeg" >
                                 <img id="form-img-left" src="" alt="">
                             </div>
                             <!-- Nút thêm -->
@@ -113,8 +139,20 @@
                                 </div>
                             </div>
                             <div id="related-images-preview" class="mt-2"></div>
-                            <% String error = (String) request.getAttribute("Error");%>
-                            <span id="insertTextHere" style="color: red; font-style: italic"><%= error != null ? error:""%></span>
+                            <%
+                                String error = (String) request.getAttribute("Error");
+                                String message = error != null ? error : "";
+                            %>
+
+                            <% if (message != null && !message.isEmpty()) { %>
+                            <div class="block_error" style="display: block !important;">
+                                <p><%= message %></p>
+                            </div>
+                            <% } else { %>
+                            <div class="block_error" id="block_error">
+                                <p id="error_text"></p>
+                            </div>
+                            <% } %>
 
                         </div>
                     </div>
@@ -123,62 +161,62 @@
                               <div class="mb-1">
                                 <label for="product-name" class="form-label ">Tên Sản Phẩm</label>
                                 <input type="text" class="form-control input-size-addproduct color-input" id="product-name"
-                                 name="pname"   placeholder="Nhập tên sản phẩm" value="" required>
+                                 name="pname"   placeholder="Nhập tên sản phẩm" value="" >
                             </div>
                              <!-- Mã sản phẩm-->
                              <div class="mb-1">
                                 <label  class="form-label ">Mã Sản Phẩm</label>
-                                <input type="text" class="form-control input-size-addproduct color-input" id="codeproduct"
-                                  name="pcode"  placeholder="Nhập Mã Sản Phẩm" value="" required>
+                                <input type="text" class="form-control input-size-addproduct color-input" id="product-code"
+                                  name="pcode"  placeholder="Nhập Mã Sản Phẩm" value="" >
                             </div>
 
 
                             <!-- Mô tả -->
                             <div class="mb-1">
                                 <label for="material" class="form-label ">Mô Tả Sản Phẩm</label>
-                                <textarea type="text" class="form-control input-size-addproduct color-input" id="dproduct" style="height: 200px;"
-                                          name="pdescription"   placeholder="Nhập Mô Tả Sản Phẩm" required></textarea>
+                                <textarea type="text" class="form-control input-size-addproduct color-input" id="product-description" style="height: 200px;"
+                                          name="pdescription"   placeholder="Nhập Mô Tả Sản Phẩm" ></textarea>
                             </div>
                         <!-- Tiêu chuẩn-->
                         <div class="mb-1">
                             <label for="material" class="form-label ">Tiêu Chuẩn</label>
-                            <input type="text" class="form-control input-size-addproduct color-input" id="dproduct"
-                                      name="ptieuchuan"  placeholder="Nhập Mô Tả Sản Phẩm" required></input>
+                            <input type="text" class="form-control input-size-addproduct color-input" id="product-standard"
+                                   name="ptieuchuan"  placeholder="Nhập Mô Tả Sản Phẩm" ></input>
                         </div>
 
 
-                            <!-- Chất liệu -->
+                        <!-- Chất liệu -->
                             <div class="mb-1">
                                 <%--@declare id="materialproduct"--%><label for="materialproduct" class="form-label ">Chất Liệu</label>
-                                <input type="text" class="form-control input-size-addproduct color-input" id="tiechuan"
-                                       name="pmaterial"  placeholder="Nhập chất liệu sản phẩm" required>
+                                <input type="text" class="form-control input-size-addproduct color-input" id="product-material"
+                                       name="pmaterial"  placeholder="Nhập chất liệu sản phẩm" >
                             </div>
                             <!-- Chất liệu -->
                             <div class="mb-1">
                                 <label for="sizeproduct" class="form-label ">Kích Thước</label>
-                                <input type="text" class="form-control input-size-addproduct color-input" id="sizeproduct"
-                                       name="psize" placeholder="Nhập kích thước sản phẩm" required>
+                                <input type="text" class="form-control input-size-addproduct color-input" id="product-size"
+                                       name="psize" placeholder="Nhập kích thước sản phẩm" >
                             </div>
 
                             <!-- Xuất xứ -->
                             <div class="mb-1">
                                 <label for="origin" class="form-label">Xuất Xứ</label>
-                                <input type="text" class="form-control input-size-addproduct color-input" id="origin"
-                                       name="porigin"  placeholder="Nhập xuất xứ sản phẩm" required>
+                                <input type="text" class="form-control input-size-addproduct color-input" id="product-origin"
+                                       name="porigin"  placeholder="Nhập xuất xứ sản phẩm" >
                             </div>
 
                             <!-- Số lượng -->
                             <div class="mb-1">
                                 <label for="quantity" class="form-label">Số Lượng Trong Kho</label>
-                                <input type="number" class="form-control input-size-addproduct color-input" id="quantity"
-                                       name="pquanlity"  placeholder="Nhập số lượng sản phẩm" required>
+                                <input type="number" class="form-control input-size-addproduct color-input" id="product-quantity"
+                                       name="pquanlity"  placeholder="Nhập số lượng sản phẩm" >
                             </div>
 
                             <!-- Giá -->
                             <div class="mb-1">
                                 <label for="product-price" class="form-label">Giá</label>
                                 <input type="number" class="form-control input-size-addproduct color-input" id="product-price"
-                                       name="pprice"   placeholder="Nhập giá sản phẩm" required>
+                                       name="pprice"   placeholder="Nhập giá sản phẩm" >
                             </div>
 <%--                              <!-- ngày tạo -->--%>
 <%--                              <div class="mb-1 new-date-input">--%>
@@ -355,6 +393,37 @@
         function changeHref(link) {
             location.href = link;
         }
+
+        function checkForm() {
+
+            var name = document.getElementById('product-name').value;
+            var code = document.getElementById('product-code').value;
+            var description = document.getElementById('product-description').value;
+            var standard = document.getElementById('product-standard').value;
+            var matiral = document.getElementById('product-material').value;
+            var origin = document.getElementById('product-origin').value;
+            var size = document.getElementById('product-size').value;
+            var price = document.getElementById('product-price').value;
+            var quanlity = document.getElementById('product-quantity').value;
+
+            if (!name.trim() || !code.trim() || !description.trim() || !standard.trim() ||
+                    !matiral.trim() || !origin.trim() || !size.trim() || !price.trim()||!quanlity.trim())  {
+            document.getElementById('block_error').style.display = 'flex'
+            document.getElementById('error_text').innerHTML = 'Các trường dữ liệu không được bỏ trống, vui lòng nhập đủ thông tin'
+            return false;
+        }
+            else {
+
+            return true;
+        }
+
+
+
+
+
+
+        }
+
     </script>
 </body>
 
