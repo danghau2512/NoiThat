@@ -188,7 +188,7 @@
                         <!-- Chất liệu -->
                             <div class="mb-1">
                                 <%--@declare id="materialproduct"--%><label for="materialproduct" class="form-label ">Chất Liệu</label>
-                                <input type="text" class="form-control input-size-addproduct color-input" id="product-matiral"
+                                <input type="text" class="form-control input-size-addproduct color-input" id="product-material"
                                        name="pmaterial"  placeholder="Nhập chất liệu sản phẩm" >
                             </div>
                             <!-- Chất liệu -->
@@ -394,18 +394,20 @@
             location.href = link;
         }
 
-            function checkForm() {
+        function checkForm() {
 
             var name = document.getElementById('product-name').value;
             var code = document.getElementById('product-code').value;
             var description = document.getElementById('product-description').value;
             var standard = document.getElementById('product-standard').value;
-            var matiral = document.getElementById('product-matiral').value;
+            var matiral = document.getElementById('product-material').value;
             var origin = document.getElementById('product-origin').value;
             var size = document.getElementById('product-size').value;
             var price = document.getElementById('product-price').value;
+            var quanlity = document.getElementById('product-quantity').value;
+
             if (!name.trim() || !code.trim() || !description.trim() || !standard.trim() ||
-                    !matiral.trim() || !origin.trim() || !size.trim() || !price.trim())  {
+                    !matiral.trim() || !origin.trim() || !size.trim() || !price.trim()||!quanlity.trim())  {
             document.getElementById('block_error').style.display = 'flex'
             document.getElementById('error_text').innerHTML = 'Các trường dữ liệu không được bỏ trống, vui lòng nhập đủ thông tin'
             return false;
