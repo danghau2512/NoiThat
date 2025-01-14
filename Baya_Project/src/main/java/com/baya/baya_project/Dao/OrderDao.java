@@ -294,12 +294,19 @@ public class OrderDao implements DaoInterface<Order> {
     }
 
     public boolean setStatusOrder(int id, int idStatus) {
+        if(idStatus==3){
+            boolean check = updateProductQuantities(id);
+            if(!check) return false;
+        }
+
         int rs =  jdbi.withHandle(handle ->
                 handle.createUpdate("UPDATE orders SET orderStatusID = ? WHERE orderID = ?")
                         .bind(0, idStatus)
                         .bind(1, id)
                         .execute()
         );
+
+
 
         return rs>0;
     }
@@ -371,6 +378,49 @@ public class OrderDao implements DaoInterface<Order> {
 
     }
 
+    private boolean updateProductQuantities(int orderId) {
+
+        Order order = selectById(orderId);
+
+        for (OrderDetail orderDetail : order.getItems()) {
+            int quantity = orderDetail.getQuantity();
+            String productId = orderDetail.getProductID();
+
+
+            Integer currentStock = jdbi.withHandle(handle -> {
+                return handle.createQuery(
+                                "SELECT QuanlityStock FROM products WHERE productID = ?")
+                        .bind(0, productId)
+                        .mapTo(Integer.class)
+                        .findOne()
+                        .orElse(0);
+            });
+
+            if (currentStock < quantity) {
+
+                return false;
+            }
+
+        }
+
+        for (OrderDetail orderDetail : order.getItems()) {
+            int quantity = orderDetail.getQuantity();
+            String productId = orderDetail.getProductID();
+
+                jdbi.withHandle(handle -> {
+                    return handle.createUpdate(
+                                    "UPDATE products SET QuanlityStock = QuanlityStock - ?, QuanlitySell = QuanlitySell + ? WHERE productID = ?")
+                            .bind(0, quantity)
+                            .bind(1, quantity)
+                            .bind(2, productId)
+                            .execute();
+                });
+        }
+
+
+        return true;
+
+    }
 
 }
 

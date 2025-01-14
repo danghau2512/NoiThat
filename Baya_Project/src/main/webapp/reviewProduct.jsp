@@ -25,8 +25,8 @@
     <link rel="stylesheet" href="./assets/css/layout/breadcrumb.css">
     <link rel="stylesheet" href="./assets/css/styles.css">
     <script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
-
-
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/notyf@3/notyf.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/notyf@3/notyf.min.js"></script>
 
     <link rel="shortcut icon" href="./assets/images/favicons/favicon_logo.png" type="image/x-icon">
     <title>Document</title>
@@ -216,14 +216,15 @@
 <script>
 
     function comment(id){
+        var notyf= new Notyf();
         var rating = document.querySelector('input[name="rating"]:checked');
         var cmt =$('#review-text').val();
       if(rating== null){
-          alert('Vui long danh gia sao')
+          notyf.error('Vui long danh gia sao')
           return;
       }
       if(cmt.length==0){
-          alert('Vui nhap noi dung')
+          notyf.error('Vui nhap noi dung')
           return;
       }
 
@@ -241,7 +242,7 @@
             .then(response => response.json())
             .then(data => {
                 if(!data.islogin){
-                    alert(data.message)
+                    notyf.error(data.message)
                 }
 
                 if(data.success) {
@@ -257,7 +258,7 @@
                             stars += '☆';
                         }
                     }
-w
+
                     const newReview =
                         '<div class="review">' +
                         '<h3>' + data.fullName + '</h3>' +

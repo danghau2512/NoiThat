@@ -39,6 +39,8 @@ public class WriteReviewProductController extends HttpServlet {
             return;
         }
 
+        
+
 
         json.put("islogin", true);
 

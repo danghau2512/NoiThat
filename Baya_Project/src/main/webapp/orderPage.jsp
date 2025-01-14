@@ -26,14 +26,7 @@
 <c:if test="${requestScope.success != null}">
     <script>
 
-        function notifyUpdate(success){
-            const notyf = new Notyf();
-            if(success){
-                notyf.success(`Cập nhật đơn hàng thành công`);
-            }else{
-                notyf.fail(`Cập nhật đơn hàng thất bại`);
-            }
-        }
+
 
         notifyUpdate(${requestScope.success});
     </script>
@@ -147,13 +140,14 @@
     let selectedOrderId = null;
 
 
+
+
+
     $(document).on('click', '.btn-confirm-status', function () {
         const id = $(this).data('id');
         const idstatus = $(this).data('id-status');
 
         console.log(idstatus);
-
-
 
 
         $('#confirmOrderModal').data('order-id', id);
@@ -183,14 +177,28 @@
                 if(data.success){
 
                         console.log("Cập nhật trạng thái thành công!");
-                        $('#confirmOrderModal').modal('hide');
-                        const button = $(`.btn-confirm-status[data-id="${id}"]`);
+                    $('#confirmOrderModal').modal('hide');
+                    const button = $(`.btn-confirm-status[data-id="${id}"]`);
                         $('#table-order').DataTable().ajax.reload();
+                }else{
+
+                    function notifyUpdate(success){
+                        const notyf = new Notyf();
+                        if(success){
+                            notyf.success(`Cập nhật đơn hàng thành công`);
+                        }else{
+                            notyf.error(`Cập nhật thất bại sản phẩm trong kho đã hết`);
+                        }
+                    }
 
 
+                    $('#confirmOrderModal').modal('hide');
+
+                    notifyUpdate(false);
+                }
 
 
-            } })
+            })
             .catch(error => console.error('Error:', error));
 
 
@@ -214,7 +222,6 @@
             }
         ],
         "initComplete": function () {
-            // Tính tổng số dòng khi DataTable tải xong dữ liệu
             let totalRowCount = table.rows().count();
             document.getElementById("quantityitem").textContent = totalRowCount;
         }
@@ -236,6 +243,7 @@
 
             }
         }
+
 
 </script>
 </body>

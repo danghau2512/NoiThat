@@ -76,14 +76,15 @@ public class OrderService {
     }
 
     public List<Order> getOrderByUserIDAndStatus(int userID, String status) {
+        if(status.equalsIgnoreCase("all")) return orderDao.selectByUserId(userID);
         int statusID = 0;
         if(status.equals("Đang xử lí")){
             statusID = 1;
         }else if(status.equals("Đang vận chuyển")){
             statusID = 2;
-        }else if(status.equals("Hoàn Thành")){
+        }else if(status.equalsIgnoreCase("Hoàn Thành")){
             statusID = 3;
-        }else{
+        }else if(status.equalsIgnoreCase("Đã hủy")){
             statusID = 4;
         }
         return orderDao.selectByUserIdAndStatus(userID,statusID);
@@ -97,6 +98,8 @@ public class OrderService {
 
     public boolean setStatusOrder(int id, int idStatus) {
         if(idStatus<3)   idStatus++;
+
+
 
         return orderDao.setStatusOrder(id,idStatus);
     }

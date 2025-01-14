@@ -64,7 +64,7 @@
         <div class="order-content">
           <ul class="mb-3">
             <li class="nav-item">
-              <a class="nav-link active" href="#">Tất cả</a>
+              <a class="nav-link active" onclick="filterStatusOrder('all')">Tất cả </a>
             </li>
             <li class="nav-item">
               <a class="nav-link" onclick="filterStatusOrder('Đang xử lí')">Đang xử lí</a>
@@ -285,9 +285,13 @@
                 if (order.orderStatusID === 1) {
                   actionButton = '<button class="btn-cancel" onclick="cancelOrder(this,\'' + order.orderId + '\')">Hủy đơn</button>';
                 } else if (order.orderStatusID === 2) {
-                  actionButton = '<button class="btn-cancel" disabled style="opacity: 0.7">Đã hủy</button>';
+                  actionButton = '<button class="btn-cancel" onclick="cancelOrder(this,\'' + order.orderId + '\')">Hủy đơn</button>';
                 } else if (order.orderStatusID === 3) {
-                  actionButton = '<button class="btn-cancel">Hoàn Thành</button>';
+                }
+
+
+                if (order.orderStatusID === 3 || order.orderStatusID === 4) {
+                  actionButton += '<button class=" btn-cancel btn-detail" onclick="goToInforOrderDetail(\'' + order.orderId + '\')">Xem chi tiết</button>';
                 }
 
                 let orderHtml =
@@ -323,8 +327,5 @@
   }
 </script>
 </body>
-
-
-
 
 </html>

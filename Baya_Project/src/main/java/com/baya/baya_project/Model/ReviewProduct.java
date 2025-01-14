@@ -122,6 +122,7 @@ public class ReviewProduct {
         if (daysDiff == 0) {
             return "hôm nay";
         } else {
+
             return daysDiff + " ngày trước";
         }
     }

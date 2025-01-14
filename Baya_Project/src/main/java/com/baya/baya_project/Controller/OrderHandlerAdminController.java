@@ -29,18 +29,26 @@ public class OrderHandlerAdminController extends HttpServlet {
 
         String idStatus = request.getParameter("idstatus");
         OrderService orderService = new OrderService();
+        ProductDao productDao = new ProductDao();
         boolean check = orderService.setStatusOrder(Integer.parseInt(id),Integer.parseInt(idStatus));
-        if(check){
+        JSONObject jsonObject = new JSONObject();
+
+        if( check ){
             int newStatus=Integer.parseInt(idStatus);
             newStatus++;
-            JSONObject jsonObject = new JSONObject();
             jsonObject.put("success", true);
             jsonObject.put("newStatus", newStatus);
 
-            response.setContentType("application/json");
-            response.setCharacterEncoding("UTF-8");
-            response.getWriter().write(jsonObject.toString());
+        }else{
+            jsonObject.put("success", false);
         }
+
+        response.setContentType("application/json");
+        response.setCharacterEncoding("UTF-8");
+        System.out.println(jsonObject);
+        response.getWriter().write(jsonObject.toString());
+
+
 
     }
 

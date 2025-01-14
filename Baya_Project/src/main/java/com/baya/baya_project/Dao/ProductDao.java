@@ -185,4 +185,10 @@ public class ProductDao implements DaoInterface<Product> {
 
     }
 
+    public int setQuatityForProduct(String id) {
+        return jdbi.withHandle( handle -> {
+           return  handle.createUpdate("UPDATE products p SET p.QuanlitySell =  p.QuanlitySell+1 ,p.QuanlityStock=p.QuanlityStock-1\n" +
+                    "where p.productID= ?").bind(0,id).execute();
+        });
+    }
 }
