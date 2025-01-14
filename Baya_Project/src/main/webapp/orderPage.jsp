@@ -165,7 +165,7 @@
         var idstatus = $('#confirmOrderModal').data('order-idstatus');
         console.log(idstatus);
 
-        fetch('/Baya_Project/order-handler-admin', {
+        fetch('/order-handler-admin', {
             method: 'POST',
             headers: {'Content-Type': 'application/x-www-form-urlencoded'},
             body: 'id=' + id + '&idstatus=' + idstatus

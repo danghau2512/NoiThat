@@ -405,7 +405,7 @@
         }
 
 
-        fetch('/Baya_Project/voucher?code=' + discountCode, {
+        fetch('/voucher?code=' + discountCode, {
             method: 'POST',
             headers: {'Content-Type': 'application/x-www-form-urlencoded'},
         })
@@ -640,7 +640,7 @@
     function updateFeeInCart(fee){
 
 
-        fetch('/Baya_Project/update-fee', {
+        fetch('/update-fee', {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json'

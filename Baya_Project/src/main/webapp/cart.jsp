@@ -306,7 +306,7 @@
         let newQuantity = (isIncrement) ? ++currentQuantity : --currentQuantity;
         if (newQuantity <= 0) return;
 
-        fetch('/Baya_Project/cart-handler', {
+        fetch('/cart-handler', {
             method: 'POST',
             headers: {'Content-Type': 'application/x-www-form-urlencoded'},
             body: 'action=change&quatity=' + newQuantity + '&productId=' + id
@@ -329,7 +329,7 @@
     function removeCartItem(button, id) {
         var productItem = $(button).closest('.product-item');
 
-        fetch('/Baya_Project/cart-handler', {
+        fetch('/cart-handler', {
             method: 'POST',
             headers: {'Content-Type': 'application/x-www-form-urlencoded'},
             body: 'action=delete&quatity=' + 0 + '&productId=' + id

@@ -226,7 +226,7 @@
   function cancelOrder(button,id){
     var productItem = $(button).closest('.product');
 
-    fetch('/Baya_Project/cancel-order', {
+    fetch('/cancel-order', {
       method: 'POST',
       headers: {'Content-Type': 'application/x-www-form-urlencoded'},
       body: 'orderId=' + id
@@ -245,7 +245,7 @@
 
 
   function filterStatusOrder(status) {
-    fetch(`/Baya_Project/status-order?status=` + status, {
+    fetch(`/status-order?status=` + status, {
       method: 'GET',
       headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
     })

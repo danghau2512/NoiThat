@@ -235,7 +235,7 @@
 
 
        // window.location.href='write-review-product?'+'content='+cmt+'&rating='+rating+'&id='+'MFBNCB801.B16'
-        fetch('/Baya_Project/write-review-product', {
+        fetch('/write-review-product', {
             method: 'POST',
             headers: {'Content-Type': 'application/x-www-form-urlencoded'},
             body: 'content='+cmt+'&rating='+rating+'&id='+ id
@@ -290,7 +290,7 @@
     }
 
     function filterByStar(rating,id,btn) {
-        fetch('/Baya_Project/filter-review-product?' + 'rating=' + rating + '&id=' + id, {
+        fetch('/filter-review-product?' + 'rating=' + rating + '&id=' + id, {
             method: 'GET',
             headers: {'Content-Type': 'application/x-www-form-urlencoded'},
         })
