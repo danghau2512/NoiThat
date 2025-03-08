@@ -126,7 +126,7 @@
 <script>
     var table = new DataTable('#voucher', {
         ajax: {
-            url: '/Baya_Project/getSetVoucher',
+            url: '/getSetVoucher',
             dataSrc: 'voucher'
         },
         fixedHeader: true,
