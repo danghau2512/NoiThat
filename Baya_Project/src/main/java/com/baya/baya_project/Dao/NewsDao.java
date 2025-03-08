@@ -72,7 +72,11 @@ public class NewsDao implements DaoInterface<News>{
 
     @Override
     public int delete(String id) {
-        return 0;
+        return jdbi.withHandle(handle ->
+                handle.createUpdate("DELETE FROM News WHERE newsID = ? ")
+                        .bind(0, id)
+                        .execute() // Thực thi câu lệnh DELETE
+        );
     }
 
     public static void main(String[] args) {

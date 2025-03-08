@@ -3,6 +3,7 @@ package com.baya.baya_project.Dao;
 import com.baya.baya_project.Model.Product;
 import org.jdbi.v3.core.Jdbi;
 
+import java.util.Comparator;
 import java.util.List;
 
 public class ProductDao implements DaoInterface<Product> {
@@ -79,42 +80,78 @@ public class ProductDao implements DaoInterface<Product> {
         }
 
     }
-    public String filterProduct(int id){
-        switch (id){
-            case 10:
-                return "";
-            case 11:
-                return "  , price desc ";
-            case 12:
-                return " , price asc ";
-            case 13:
-                return " , quanlitySell desc ";
-            case 14:
-                return " , discountDefault desc ";
-            default:
-                return ""     ;
 
-        }
-
-    }
 
     public List<Product> searchP(String keyword, int idFilter, int pageIndex){
 
-        String orderBy = filterProd(idFilter);
-        return jdbi.withHandle(ha ->{
+
+        List<Product> list =  jdbi.withHandle(ha ->{
             return ha.createQuery(
                             "SELECT productID,  name,  price,  discountDefault,  description, subCategoryID, quanlityStock,  quanlitySell,  thumbnail,  createAt\n" +
                                     "FROM products\n" +
                                     "WHERE NAME LIKE ? \n" +
-                                    "order by  " +
-                                    " ? " +
+
+
                                     "LIMIT 20 OFFSET ? \n"
                     ).bind(0, "%"+ keyword +"%")
-                    .bind(1,orderBy )
-                    .bind(2, pageIndex*20)
+                    .bind(1, pageIndex*20)
                     .mapToBean(Product.class).list();
         });
+        sortProd(list, idFilter);
+        return list;
     }
+
+    public List<Product> filterP(String keyword, int idFilter, int pr){
+
+
+        List<Product>  list=  jdbi.withHandle(ha ->{
+            return ha.createQuery(
+                            "SELECT productID,  name,  price,  discountDefault,  description, subCategoryID, quanlityStock,  quanlitySell,  thumbnail,  createAt\n" +
+                                    "FROM products\n" +
+                                    "WHERE NAME LIKE ? \n" +
+
+
+                                    "LIMIT ? OFFSET 0 \n"
+                    ).bind(0, "%"+ keyword +"%")
+                    .bind(1,pr )
+
+                    .mapToBean(Product.class).list();
+        });
+        sortProd(list,idFilter);
+        return list;
+
+    }
+    public void sortProd(List<Product> list, int f){
+        switch (f) {
+            case 2:
+                System.out.println("chay vao day");
+                //ban chay
+                list.sort(Comparator.comparingInt(Product::getQuanlitySell).reversed());
+                break;
+            case 3:
+                //giam gia
+
+                list.sort(Comparator.comparingInt(Product::getDiscountDefault).reversed());
+                break;
+
+            case 4:
+
+                //gia giam dan
+                list.sort(Comparator.comparingDouble(Product::getFinalPrice).reversed());
+                break;
+            case 5:
+                //gia tang dan
+                list.sort(Comparator.comparingDouble(Product::getFinalPrice));
+                break;
+            default:
+                // Giữ nguyên danh sách
+                break;
+        }
+
+
+    }
+
+
     public List<Product> searchProduct(String keyword, int offset){
         return jdbi.withHandle(ha -> {
             return ha.createQuery(" \n" +
@@ -228,7 +265,6 @@ public class ProductDao implements DaoInterface<Product> {
     }
     public List<Product> featuredTopSells( int idFilter, int pageIndex ){
         String orderBy = filterProd(idFilter);
-
         return jdbi.withHandle(ha ->{
             return ha.createQuery(
                             "SELECT productID,  name,  price,  discountDefault,  description, subCategoryID, quanlityStock,  quanlitySell,  thumbnail,  createAt\n" +
@@ -265,11 +301,12 @@ public class ProductDao implements DaoInterface<Product> {
 
     public static void main(String[] args) {
         ProductDao dao = new ProductDao();
-        List<Product> products = dao.featuredFullCombo(10, 0);
+        List<Product> products = dao.filterP("tu", 2, 5);
+
         System.out.println(products.size());
-        for (Product product : products) {
-            System.out.println(product);
-        }
+       for (Product product : products) {
+           System.out.println(product);
+       }
 
 
     }

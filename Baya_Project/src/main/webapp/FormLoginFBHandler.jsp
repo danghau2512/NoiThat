@@ -33,22 +33,10 @@
     <link rel="stylesheet" href="./assets/css/layout/footer.css">
     <link rel="shortcut icon" href="./assets/images/favicons/favicon_logo.png" type="image/x-icon">
 </head>
-
 <style>
-    .block_error {
-        display: none;
-        width: 100% !important;
-        height: 40px !important;
 
-        background-color: rgb(255, 206, 210) !important;
-        align-content: center !important;
-        justify-items: center !important;
-    }
+    <jsp:include page="SharedViews/block_error.jsp" />
 
-    .error_text {
-
-        color: #dd2f2c;
-    }
 </style>
 
 <body>

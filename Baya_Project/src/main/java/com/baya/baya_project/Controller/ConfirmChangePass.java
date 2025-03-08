@@ -14,20 +14,26 @@ public class ConfirmChangePass extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
         HttpSession session = request.getSession();
+        String email;
+        if(session.getAttribute("user") != null) {
+           User user =  (User) session.getAttribute("user");
+           email = user.getEmail();
+        }
+        else{
+            email = session.getAttribute("email").toString();
+        }
 
-        String email = session.getAttribute("email").toString();
 
         String password = request.getParameter("password");
         UserDAO dao = new UserDAO();
         User user =dao.findUserByEmail(email);
+
         user.setPassword(new HashPasswords().hashPassword(password));
         String url;
         String message;
         if(dao.updatePassword(user.getEmail(), user.getPassword() ) >=1){
-            if(session.getAttribute("user")== null){
-                session.setAttribute("user", user);
-            }
 
+            message ="Thành công";
             url = "Success.jsp";
 
             

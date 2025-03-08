@@ -22,30 +22,10 @@ https://cdn.jsdelivr.net/npm/marked@15.0.6/lib/marked.umd.min.js
 "></script>
 
     <script src="assets/ckeditor/ckeditor.js"></script>
-
     <style>
-        .block_error{
-            display: none;
-        }
-        .block_error-message{
-            display: flex;
-        }
-        .block_error {
 
+        <jsp:include page="SharedViews/block_error.jsp" />
 
-            align-items: center;
-            border-radius: 5px;
-            justify-content: center;
-            height: 40px;
-            width: 100%;
-            background-color: #ffced2;
-        }
-
-        .block_error p {
-            color: #dd2f2c;
-
-
-        }
     </style>
 </head>
 

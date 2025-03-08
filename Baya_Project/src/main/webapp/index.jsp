@@ -2,7 +2,7 @@
 <%--<%@taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>--%>
 <%@ taglib prefix = "c" uri = "http://java.sun.com/jsp/jstl/core" %>
 <%@ taglib prefix = "f" uri = "http://java.sun.com/jsp/jstl/fmt" %>
-
+<fmt:setLocale value="vi_VN"/>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/notyf@3/notyf.min.css">
 <script src="https://cdn.jsdelivr.net/npm/notyf@3/notyf.min.js"></script>
 
@@ -30,73 +30,63 @@
   <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
 
 <style>
-  .body_home{
-    position: relative;
-  }
+  <jsp:include page="SharedViews/Recom_Header.jsp" />
 
-  /*.header_item {*/
-  /*  display: flex;*/
-  /*  width: 85px;*/
-  /*  justify-content: center;*/
-  /*  align-items: center;*/
+/*  .input_recom-wrap {*/
 
+/*    position: relative;*/
+/*    flex: 1;*/
+/*    width: 415px;*/
+/*    margin: 0 25px;*/
 
-  /*}*/
-  .input_recom-wrap {
-
-    position: relative;
-    flex: 1;
-    width: 415px;
-    margin: 0 25px;
-
-  }
+/*  }*/
 
 
 
-  .search_recom {
+/*  .search_recom {*/
 
-    z-index: 1000;
-    top: 140%;
-    left: 0;
-    width: 100%;
-    height: fit-content;
-    position: absolute;
-    background-color: #246fdf;
-    display: none;
-  }
+/*    z-index: 1000;*/
+/*    top: 140%;*/
+/*    left: 0;*/
+/*    width: 100%;*/
+/*    height: fit-content;*/
+/*    position: absolute;*/
+/*    background-color: #246fdf;*/
+/*    display: none;*/
+/*  }*/
 
-  .header_search:focus-within .search_recom {
-    display: block;
-  }
+/*  .header_search:focus-within .search_recom {*/
+/*    display: block;*/
+/*  }*/
 
-  .recom_item {
-    padding: 15px 20px;
-    display: flex;
+/*  .recom_item {*/
+/*    padding: 15px 20px;*/
+/*    display: flex;*/
 
-    height: 20%;
-    background-color: #fff;
-    color: #0e2238;
+/*    height: 20%;*/
+/*    background-color: #fff;*/
+/*    color: #0e2238;*/
 
-  }
-  .recom_item p{
-    color: #0e2238 !important;
-  }
-.header_search{
-  width: 100%  !important;
-  height: 100%  !important;
-  margin-left: 0 !important;
-  margin-right: 0 !important;
-}
-  /*.recom_item p {*/
-  /*  color: var(--color-black);*/
-  /*  margin: auto 0;*/
-  /*}*/
+/*  }*/
+/*  .recom_item p{*/
+/*    color: #0e2238 !important;*/
+/*  }*/
+/*.header_search{*/
+/*  width: 100%  !important;*/
+/*  height: 100%  !important;*/
+/*  margin-left: 0 !important;*/
+/*  margin-right: 0 !important;*/
+/*}*/
+/*  !*.recom_item p {*!*/
+/*  !*  color: var(--color-black);*!*/
+/*  !*  margin: auto 0;*!*/
+/*  !*}*!*/
 
-  .recom_item:hover {
-    cursor: pointer;
-    background-color: rgb(239, 239, 239);
-    color: var(--main_bg);
-  }
+/*  .recom_item:hover {*/
+/*    cursor: pointer;*/
+/*    background-color: rgb(239, 239, 239);*/
+/*    color: var(--main_bg);*/
+/*  }*/
 
 </style>
 </head>
@@ -137,33 +127,33 @@
         </div>
 
       </div>
-      <div class="block_category bg-while">
-        <div class="category_img img_top_left">
-          <img src="https://cdnv2.tgdd.vn/webmwg/2024/ContentMwg/images/noel/2024/dmx/icon-promo-l.png"
-               alt="">
-        </div>
+<%--      <div class="block_category bg-while">--%>
+<%--        <div class="category_img img_top_left">--%>
+<%--          <img src="https://cdnv2.tgdd.vn/webmwg/2024/ContentMwg/images/noel/2024/dmx/icon-promo-l.png"--%>
+<%--               alt="">--%>
+<%--        </div>--%>
 
-        <c:forEach var="subList" items="${subCategoryList}">
-
-
-          <a class="category_item" href="productSearch.html">
-            <img src="${subList.thumbnail}" alt="">
-            <p>${subList.name}</p>
-          </a>
-
-        </c:forEach>
-        <a class="category_item" href="productSearch.html">
-          <img src="./assets/images/category/banlamviec.png" alt="">
-          <p>Tất cả sản phẩm</p>
-        </a>
-
-        <div class="category_img img_right_bottom">
-          <img src="https://cdnv2.tgdd.vn/webmwg/2024/ContentMwg/images/noel/2024/dmx/icon-promo-r.png"
-               alt="">
-        </div>
+<%--        <c:forEach var="subList" items="${subCategoryList}">--%>
 
 
-      </div>
+<%--          <a class="category_item" href="productSearch.html">--%>
+<%--            <img src="${subList.thumbnail}" alt="">--%>
+<%--            <p>${subList.name}</p>--%>
+<%--          </a>--%>
+
+<%--        </c:forEach>--%>
+<%--        <a class="category_item" href="productSearch.html">--%>
+<%--          <img src="./assets/images/category/banlamviec.png" alt="">--%>
+<%--          <p>Tất cả sản phẩm</p>--%>
+<%--        </a>--%>
+
+<%--        <div class="category_img img_right_bottom">--%>
+<%--          <img src="https://cdnv2.tgdd.vn/webmwg/2024/ContentMwg/images/noel/2024/dmx/icon-promo-r.png"--%>
+<%--               alt="">--%>
+<%--        </div>--%>
+
+
+<%--      </div>--%>
 
       <div class="block_sale">
         <div class="sale_title">
@@ -189,10 +179,14 @@
                 <h4>${itemProduct.name}</h4>
               </div>
 
-              <p class="card_price-show">${itemProduct.formatPrice(itemProduct.price)} đ</p>
+              <p class="card_price-show">
+
+                  ${itemProduct.formatPrice(itemProduct.getPriceAfterDiscount())}  đ</p>
 
               <div class="card_price-discount">
-                <p class="card_price-through">${itemProduct.formatPrice(itemProduct.price)} đ</p>
+                <p class="card_price-through">
+                    ${itemProduct.formatPrice(itemProduct.price)} đ</p>
+                   </p>
                 <b>-${itemProduct.discountDefault}%</b>
               </div>
 
@@ -200,9 +194,8 @@
               <div class="card_bottom">
                 <div class="card_vote">
                   <i class="fa-solid fa-star"></i>
-                  <p class="magin-right">4.2</p>
-                  <p>(
-                  <p>187</p>)</p>
+                  <p class="magin-right">(${itemProduct.quanlitySell})</p>
+
 
                 </div>
                 <div class="card_add-cart" onclick="AddCart('${itemProduct.productID}',event)">
@@ -224,9 +217,9 @@
 
 
         </div>
-        <div class="view-more">
-          <a href="productDetail.html">Xem tất cả sản phẩm <i class="fa-solid fa-chevron-right"></i></a>
-        </div>
+<%--        <div class="view-more">--%>
+<%--          <a href="productDetail.html">Xem tất cả sản phẩm <i class="fa-solid fa-chevron-right"></i></a>--%>
+<%--        </div>--%>
       </div>
 
       <div class="block_product bg-while">
@@ -246,7 +239,9 @@
                 <h4>${productSell.name}</h4>
               </div>
 
-              <p class="card_price-show">${productSell.formatPrice(productSell.price)} đ</p>
+              <p class="card_price-show">
+
+                  ${productSell.formatPrice(productSell.getPriceAfterDiscount())} đ</p>
 
               <div class="card_price-discount">
                 <p class="card_price-through">${productSell.formatPrice(productSell.price)} đ</p>
@@ -257,9 +252,7 @@
               <div class="card_bottom">
                 <div class="card_vote">
                   <i class="fa-solid fa-star"></i>
-                  <p class="magin-right">4.2</p>
-                  <p>(
-                  <p>187</p>)</p>
+                  <p class="magin-right">(${productSell.quanlitySell})</p>
 
                 </div>
                 <div class="card_add-cart">
@@ -275,9 +268,7 @@
           </c:forEach>
 
         </div>
-        <div class="view-more">
-          <a href="productSearch.html">Xem tất cả sản phẩm <i class="fa-solid fa-chevron-right"></i></a>
-        </div>
+
       </div>
       <div class="block_product bg-while">
         <div class="product_list_title">
@@ -296,7 +287,9 @@
                 <h4>${product.name}</h4>
               </div>
 
-              <p class="card_price-show">${product.formatPrice(product.price)} đ</p>
+              <p class="card_price-show">
+
+                  ${product.formatPrice(product.getPriceAfterDiscount())} đ</p>
 
               <div class="card_price-discount">
                 <p class="card_price-through">${product.formatPrice(product.price)} đ</p>
@@ -307,9 +300,7 @@
               <div class="card_bottom">
                 <div class="card_vote">
                   <i class="fa-solid fa-star"></i>
-                  <p class="magin-right">4.2</p>
-                  <p>(
-                  <p>187</p>)</p>
+                  <p class="magin-right">(${product.quanlitySell})</p>
 
                 </div>
                 <div class="card_add-cart">
@@ -326,9 +317,7 @@
 
 
         </div>
-        <div class="view-more">
-          <a href="productDetail.html">Xem tất cả sản phẩm <i class="fa-solid fa-chevron-right"></i></a>
-        </div>
+
       </div>
       <!-- blog new  -->
       <div class="news-section">

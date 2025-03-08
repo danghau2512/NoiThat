@@ -27,6 +27,11 @@
     <link rel="stylesheet" href="assets/css/layout/breadcrumb.css">
     <link rel="shortcut icon" href="assets/images/favicons/favicon_logo.png" type="image/x-icon">
     <title>Chi tiết sản phẩm</title>
+
+    <style>
+    <jsp:include page="SharedViews/block_error.jsp" />
+        <jsp:include page="SharedViews/Recom_Header.jsp" />
+    </style>
 </head>
 
 <body>
@@ -150,19 +155,19 @@
                                         </li>
                                         <li>
                                             <h3>Kích thước: </h3>
-                                            <p></p>
+                                            <p>${specification.dimensions !=null? specification.dimensions :"20x20x50"}</p>
                                         </li>
                                         <li>
                                             <h3>Chất liệu: </h3>
-                                            <p></p>
+                                            <p>${specification.material !=null? specification.material :"Gỗ cao cấp"}</p>
                                         </li>
                                         <li>
                                             <h3>Xuất xứ: </h3>
-                                            <p></p>
+                                            <p>${specification.original !=null? specification.original :"Trung Quốc"}</p>
                                         </li>
                                         <li>
                                             <h3>Tiêu chuẩn: </h3>
-                                            <p></p>
+                                            <p>California Air Resources Board xuất khẩu Mỹ.</p>
                                         </li>
                                     </ul>
                                 </div>
@@ -172,24 +177,35 @@
 
                         </div>
                         <div class="content_blog-rating remove" id="content_blog-rating">
-                            <p> Hãy biến không gian sống của bạn trở nên đẳng cấp hơn với Sofa Góc Hiện Đại - Oslo,
-                                mẫu sofa được thiết kế dành riêng cho những ai yêu thích sự tinh tế và tiện lợi. Với
-                                phong cách hiện đại, Oslo không chỉ là một món nội thất, mà còn là điểm nhấn hoàn
-                                hảo cho phòng khách của bạn.
+                            <p>
+                                ${product.productID}
+                                <c:choose>
+                                    <c:when test="${product.description!= null}">
+                                        ${product.description!= null}
+                                    </c:when>
+                                    <c:otherwise>
+                                        Hãy biến không gian sống của bạn trở nên đẳng cấp hơn với Sofa Góc Hiện Đại - Oslo,
+                                        mẫu sofa được thiết kế dành riêng cho những ai yêu thích sự tinh tế và tiện lợi. Với
+                                        phong cách hiện đại, Oslo không chỉ là một món nội thất, mà còn là điểm nhấn hoàn
+                                        hảo cho phòng khách của bạn.
 
-                                Sản phẩm này được chế tác từ các vật liệu cao cấp nhằm đảm bảo sự thoải mái và độ
-                                bền dài lâu. Đệm ngồi sử dụng mousse đàn hồi cao, mang lại cảm giác êm ái vượt trội
-                                khi bạn ngồi hay nằm thư giãn. Phần tựa lưng được thiết kế với độ nghiêng lý tưởng
-                                để hỗ trợ cột sống, giúp giảm căng thẳng sau một ngày làm việc mệt mỏi.
+                                        Sản phẩm này được chế tác từ các vật liệu cao cấp nhằm đảm bảo sự thoải mái và độ
+                                        bền dài lâu. Đệm ngồi sử dụng mousse đàn hồi cao, mang lại cảm giác êm ái vượt trội
+                                        khi bạn ngồi hay nằm thư giãn. Phần tựa lưng được thiết kế với độ nghiêng lý tưởng
+                                        để hỗ trợ cột sống, giúp giảm căng thẳng sau một ngày làm việc mệt mỏi.
 
-                                Thiết kế góc chữ L thông minh không chỉ giúp tối ưu không gian mà còn tạo ra một khu
-                                vực sinh hoạt chung ấm cúng cho gia đình. Dù phòng khách của bạn có diện tích khiêm
-                                tốn hay rộng rãi, Oslo vẫn dễ dàng trở thành trung tâm thu hút mọi ánh nhìn.
+                                        Thiết kế góc chữ L thông minh không chỉ giúp tối ưu không gian mà còn tạo ra một khu
+                                        vực sinh hoạt chung ấm cúng cho gia đình. Dù phòng khách của bạn có diện tích khiêm
+                                        tốn hay rộng rãi, Oslo vẫn dễ dàng trở thành trung tâm thu hút mọi ánh nhìn.
 
-                                Bề mặt sofa được bọc từ chất liệu vải/da cao cấp, không chỉ mang lại vẻ ngoài sang
-                                trọng mà còn có khả năng chống bám bụi và dễ dàng vệ sinh. Tông màu trung tính đa
-                                dạng, từ xám thanh lịch, nâu ấm áp đến xanh pastel nhẹ nhàng, cho phép bạn dễ dàng
-                                phối hợp với các món nội thất khác trong nhà.
+                                        Bề mặt sofa được bọc từ chất liệu vải/da cao cấp, không chỉ mang lại vẻ ngoài sang
+                                        trọng mà còn có khả năng chống bám bụi và dễ dàng vệ sinh. Tông màu trung tính đa
+                                        dạng, từ xám thanh lịch, nâu ấm áp đến xanh pastel nhẹ nhàng, cho phép bạn dễ dàng
+                                        phối hợp với các món nội thất khác trong nhà.
+                                    </c:otherwise>
+                                </c:choose>
+
+
                             </p>
                         </div>
 
