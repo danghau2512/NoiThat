@@ -71,3 +71,8 @@ svg {
     width: 3rem;
     height: 3rem;
 }
+
+.containerPayement{
+    width: 600px;
+    margin: auto;
+}
