@@ -36,6 +36,11 @@ input:focus-visible {
 }
 
 
+.grid.bg-while{
+    width: 1200px;
+    margin: 20px auto;
+}
+
 .form-group {
     display: flex;
     gap: 1rem;
