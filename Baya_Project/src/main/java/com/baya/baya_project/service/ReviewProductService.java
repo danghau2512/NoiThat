@@ -50,7 +50,7 @@ public class ReviewProductService {
     }
 
     public static void main(String[] args) {
-        System.out.println(new ReviewProductService().getReviewProductByStar("MD.CS-1M21",5));
+        System.out.println(new ReviewProductService().checkUserPurchasedProduct("MHCBCDD02.BK5",11));
     }
 
 
@@ -64,6 +64,10 @@ public class ReviewProductService {
         }
 
         return list == null ? new ArrayList<ReviewProduct>() : list;
+    }
+
+    public boolean checkUserPurchasedProduct(String productId, int userID) {
+        return dao.checkUserPurchasedProduct(productId,userID);
     }
 
 

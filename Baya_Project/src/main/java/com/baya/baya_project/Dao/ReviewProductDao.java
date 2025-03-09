@@ -95,4 +95,19 @@ public class ReviewProductDao implements DaoInterface <ReviewProduct>{
                     map(new ReviewProductRowMapper()).list();
         });
     }
+
+    public boolean checkUserPurchasedProduct(String productId, int userID) {
+        int result =  jdbi.withHandle(handle -> {
+            return handle.createQuery(
+                            "SELECT Count(*) from users u join orders o on u.userID=o.userID join " +
+                                    "order_detail od on o.orderID =od.orderID\n" +
+                            "\n" +
+                            "where u.userID=? AND od.productID =?"
+                    ).
+                    bind(0, userID).
+                    bind(1, productId).mapTo(Integer.class).findOne().orElse(-1);
+        });
+
+        return result > 0;
+    }
 }
