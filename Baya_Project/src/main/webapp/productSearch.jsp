@@ -34,6 +34,12 @@
         padding: 15px;
         width: 400px;
     }
+    .sort-button.active {
+        background-color: #007bff;
+        /* Màu xanh khi button được chọn */
+        color: white;
+    }
+    <jsp:include page="SharedViews/Recom_Header.jsp" />
 </style>
 
 <body>
@@ -64,27 +70,25 @@
 
                     <div class="sort-options">
                         <span>Sắp xếp theo:</span>
-                        <button class="sort-button active"  onclick="loadMoreProduct(10)">Nổi bật</button>
-                        <button class="sort-button" onclick="loadMoreProduct(13)" >Bán chạy</button>
-                        <button class="sort-button"  onclick="loadMoreProduct(14)" >Giảm giá</button>
-                        <button class="sort-button">Mới</button>
-                        <button class="sort-button btn_hover-price">
-                            <p>Giá </p>
-                            <ul>
-                                <li value="11" onclick="loadMoreProduct(11)" >Từ cao đến thấp</li>
-                                <li value="12" onclick="loadMoreProduct(12)" >Từ thấp đến cao</li>
-                            </ul>
+                        <button class="sort-button active" value="1"  onclick="sort(1)">Nổi bật</button>
+                        <button class="sort-button" value="2" onclick="sort(2)" >Bán chạy</button>
+                        <button class="sort-button" value="3"  onclick="sort(3)" >Giảm giá</button>
+                        <button class="sort-button" value="2" onclick="sort(4)" >Từ cao đến thấp</button>
+                        <button class="sort-button" value="3"  onclick="sort(5)" >Từ thấp đến cao</button>
 
-                        </button>
                         <div>
 
                         </div>
                     </div>
                 </div>
                 <div class="product_list sale_list">
+
                    <c:choose>
+                       <c:when test="${message != null}">
+                           <h1 style="color: #9c3328">Vui lòng nhập từ khóa tìm kếm</h1>
+                       </c:when>
                        <c:when test="${list.isEmpty()}">
-                          <h1>list dang bi rong</h1>
+                          <h1 style="color: #9c3328">Không tìm thấy sản phẩm nào</h1>
 
 
                        </c:when>
@@ -102,7 +106,9 @@
                                        <h4>${itemProduct.name}</h4>
                                    </div>
 
-                                   <p class="card_price-show">${itemProduct.formatPrice(itemProduct.price)} đ</p>
+                                   <p class="card_price-show">
+                                           ${itemProduct.formatPrice(itemProduct.getPriceAfterDiscount())}
+                                         đ</p>
 
                                    <div class="card_price-discount">
                                        <p class="card_price-through">${itemProduct.formatPrice(itemProduct.price)} đ</p>
@@ -113,9 +119,7 @@
                                    <div class="card_bottom">
                                        <div class="card_vote">
                                            <i class="fa-solid fa-star"></i>
-                                           <p class="magin-right">4.2</p>
-                                           <p>(
-                                           <p>187</p>)</p>
+                                           <p class="magin-right">(${itemProduct.quanlitySell})</p>
 
                                        </div>
                                        <div class="card_add-cart">
@@ -136,12 +140,24 @@
 
 
                 </div>
+                <c:choose>
+                    <c:when test="${message!= null || list.size()<20}">
+                        <div class="see_more-product" style="display: none" id="see_more-product" >
+                            <div class="btn_rate buy_now view_more" href="writeReview.html" onclick="loadMoreProduct(10)">
+                                <p>Xem thêm sản phẩm</p>
+                            </div>
+                        </div>
+                    </c:when>
+                        <c:otherwise>
+                            <div class="see_more-product" style="display: flex" id="see_more-product">
+                                <div class="btn_rate buy_now view_more" href="writeReview.html" onclick="loadMoreProduct(10)">
+                                    <p>Xem thêm sản phẩm</p>
+                                </div>
+                            </div>
+                        </c:otherwise>
 
-                <div class="see_more-product" style="display: flex" id="see_more-product">
-                    <div class="btn_rate buy_now view_more" href="writeReview.html" onclick="loadMoreProduct(10)">
-                        <p>Xem thêm sản phẩm</p>
-                    </div>
-                </div>
+                </c:choose>
+
 
             </div>
         </div>
@@ -336,83 +352,20 @@
 </script>
 
 <script>
+    function sort (id){
+        const buttons = document.querySelectorAll('.sort-button');
 
-function sortData(i){
-
-    console.log("da click"+ i)
-    var filter = i;
-
-    var productContainer = document.querySelector('.product_card').parentNode; // Lấy phần tử chứa danh sách sản phẩm
-    var numberProduct = document.querySelectorAll('.product_card').length;
-    console.log('Số sản phẩm hiện có: ' + numberProduct);
-
-    var keySearch = document.getElementById('keySearch').value;
-
-
-    console.log('/sort?keySearch=' + keySearch + '&o=0&f='+filter+'&numb=' + numberProduct)
-    fetch('/search?keySearch=' + keySearch + '&o=0&f='+filter+'&numb=' + pageNumber, {           method: 'GET',
-        headers: {'Content-Type': 'application/x-www-form-urlencoded'},
-    })
-        .then(function(response) {
-            return response.json();
-        })
-        .then(function(data) {
-            console.log('Dữ liệu nhận được:', data);
-            data.list.forEach(function(product) {
-                var productHTML =
-                    '<div class="product_card" onclick=" goToProDetail(\'' + product.productID + '\')">' +
-                    '<div class="card_image">' +
-                    '<img src="' + product.thumbnail + '" alt="product">' +
-                    '</div>' +
-                    '<div class="card_tilte">' +
-                    '<h4>' + product.name + '</h4>' +
-                    '</div>' +
-                    '<p class="card_price-show">' + formatPrice(product.priceAfterDiscount) + ' đ</p>' +
-                    '<div class="card_price-discount">' +
-                    '<p class="card_price-through">' + formatPrice(product.price) + ' đ</p>' +
-                    '<b>' + product.discountDefault + '%</b>' +
-                    '</div>' +
-                    '<div class="card_bottom">' +
-                    '<div class="card_vote">' +
-                    '<i class="fa-solid fa-star"></i>' +
-                    '<p class="magin-right">' + product.rating + '</p>' +
-                    '<p>(' + product.quanlitySell + ')</p>' +
-                    '</div>' +
-                    '<div class="card_add-cart">' +
-                    '<i class="fa-solid fa-cart-arrow-down"></i>' +
-                    '</div>' +
-                    '</div>' +
-                    '</div>';
-
-                productContainer.insertAdjacentHTML('beforeend', productHTML);
-
-            });
-
-            var updateNumberProduct = document.querySelectorAll('.product_card').length
-            if(updateNumberProduct%20 !=0){
-                document.getElementById('see_more-product').style.display ='none'
-                return
-            }
-        })
-
-
-
-
-
-
-
-        .catch(function(error) {
-            console.error('Lỗi:', error);
-            alert('Đã xảy ra lỗi, vui lòng thử lại.');
+        // Loại bỏ class 'active' khỏi tất cả các nút
+        buttons.forEach(button => {
+            button.classList.remove('active');
         });
 
+        // Thêm class 'active' vào nút được nhấn
+        const selectedButton = buttons[id - 1];  // Chọn nút dựa trên chỉ số
+        selectedButton.classList.add('active');
 
-}
-    function loadMoreProduct(i) {
-
-        var filter = i;
-
-        var productContainer = document.querySelector('.product_card').parentNode; // Lấy phần tử chứa danh sách sản phẩm
+        console.log('da chay vao day')
+        var productContainer = document.querySelector('.product_card').parentNode;
         var numberProduct = document.querySelectorAll('.product_card').length;
         console.log('Số sản phẩm hiện có: ' + numberProduct);
 
@@ -420,18 +373,25 @@ function sortData(i){
         var pageNumber = Math.floor(numberProduct / 20);
         console.log('Số trang hiện tại: ' + pageNumber);
 
-console.log('/search?keySearch=' + keySearch + '&o=0&f='+filter+'&pi=' + pageNumber)
-        fetch('/search?keySearch=' + keySearch + '&o=0&f='+filter+'&pi=' + pageNumber, {           method: 'GET',
+
+
+        fetch('/filterProduct?keySearch=' + keySearch +'&o=0&f='+ id +'&pr=' +numberProduct, {           method: 'GET',
             headers: {'Content-Type': 'application/x-www-form-urlencoded'},
         })
             .then(function(response) {
+                if (!response.ok) {
+                    throw new Error('Lỗi: ' + response.status);
+                }
                 return response.json();
             })
+
             .then(function(data) {
                 console.log('Dữ liệu nhận được:', data);
+                productContainer.innerHTML = '';
                 data.list.forEach(function(product) {
+
                     var productHTML =
-                        '<div class="product_card" onchange=" goToProDetail(\'' + product.productID + '\')">' +
+                        '<div class="product_card" onclick=" goToProDetail(\'' + product.productID + '\')">' +
                         '<div class="card_image">' +
                         '<img src="' + product.thumbnail + '" alt="product">' +
                         '</div>' +
@@ -446,8 +406,82 @@ console.log('/search?keySearch=' + keySearch + '&o=0&f='+filter+'&pi=' + pageNum
                         '<div class="card_bottom">' +
                         '<div class="card_vote">' +
                         '<i class="fa-solid fa-star"></i>' +
-                        '<p class="magin-right">' + product.rating + '</p>' +
-                        '<p>(' + product.quanlitySell + ')</p>' +
+                        '<p class="magin-right">(' +  product.quanlitySell + ')</p>' +
+
+                        '</div>' +
+                        '<div class="card_add-cart">' +
+                        '<i class="fa-solid fa-cart-arrow-down"></i>' +
+                        '</div>' +
+                        '</div>' +
+                        '</div>';
+                    console.log(productHTML);
+                    productContainer.insertAdjacentHTML('beforeend', productHTML);
+
+                });
+
+                var updateNumberProduct = document.querySelectorAll('.product_card').length
+                if(updateNumberProduct%20 !=0){
+                    document.getElementById('see_more-product').style.display ='none'
+                    return
+                }
+
+
+            })
+
+            .catch(function(error) {
+                console.error('Lỗi:', error);
+                alert('Đã xảy ra lỗi, vui lòng thử lại.');
+            });
+
+    }
+
+
+
+
+</script>
+
+<script>
+    function loadMoreProduct(i) {
+        const activeButton = document.querySelector('.sort-button.active').value;
+        console.log('gia tri:::::'+activeButton);
+        var filter = i;
+
+        var productContainer = document.querySelector('.product_card').parentNode; // Lấy phần tử chứa danh sách sản phẩm
+        var numberProduct = document.querySelectorAll('.product_card').length;
+        console.log('Số sản phẩm hiện có: ' + numberProduct);
+
+        var keySearch = document.getElementById('keySearch').value;
+        var pageNumber = Math.floor(numberProduct / 20);
+        console.log('Số trang hiện tại: ' + pageNumber);
+
+console.log('/search?keySearch=' + keySearch + '&o=0&f='+filter+'&pi=' + pageNumber)
+        fetch('/search?keySearch=' + keySearch + '&o=0&f='+activeButton+'&pi=' + pageNumber, {           method: 'GET',
+            headers: {'Content-Type': 'application/x-www-form-urlencoded'},
+        })
+            .then(function(response) {
+                return response.json();
+            })
+            .then(function(data) {
+                console.log('Dữ liệu nhận được:', data);
+                data.list.forEach(function(product) {
+                    var productHTML =
+                        '<div class="product_card" onclick=" goToProDetail(\'' + product.productID + '\')">' +
+                        '<div class="card_image">' +
+                        '<img src="' + product.thumbnail + '" alt="product">' +
+                        '</div>' +
+                        '<div class="card_tilte">' +
+                        '<h4>' + product.name + '</h4>' +
+                        '</div>' +
+                        '<p class="card_price-show">' + formatPrice(product.priceAfterDiscount) + ' đ</p>' +
+                        '<div class="card_price-discount">' +
+                        '<p class="card_price-through">' + formatPrice(product.price) + ' đ</p>' +
+                        '<b>' + product.discountDefault + '%</b>' +
+                        '</div>' +
+                        '<div class="card_bottom">' +
+                        '<div class="card_vote">' +
+                        '<i class="fa-solid fa-star"></i>' +
+                        '<p class="magin-right">(' + product.quanlitySell+ ')</p>' +
+
                         '</div>' +
                         '<div class="card_add-cart">' +
                         '<i class="fa-solid fa-cart-arrow-down"></i>' +

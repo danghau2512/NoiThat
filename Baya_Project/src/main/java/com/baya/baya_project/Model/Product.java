@@ -130,14 +130,15 @@ public class Product {
         return (int) (price - (price * discountDefault / 100.0f));
     }
 
-    public String formatPrice(int price) {
-        DecimalFormatSymbols dec = new DecimalFormatSymbols();
-        dec.setDecimalSeparator('.');
+    public  String formatPrice(int price) {
+        DecimalFormatSymbols symbols = new DecimalFormatSymbols();
+        symbols.setGroupingSeparator('.'); // Dấu phân cách phần nghìn là "."
 
-        DecimalFormat decimalFormat = new DecimalFormat("#,###", dec);
+        DecimalFormat decimalFormat = new DecimalFormat("#,###", symbols);
         return decimalFormat.format(price);
-
-
+    }
+    public double getFinalPrice() {
+        return price - (discountDefault / 100.0) * price;
     }
 
 

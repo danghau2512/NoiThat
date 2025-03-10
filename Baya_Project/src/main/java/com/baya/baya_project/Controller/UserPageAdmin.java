@@ -14,6 +14,7 @@ public class UserPageAdmin extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
         UserDAO userDAO = new UserDAO();
+        /// ////////////////////////////////////////
         List<User> listUser = userDAO.selectAll();
         request.setAttribute("listUser", listUser);
         RequestDispatcher rd = request.getRequestDispatcher("userPage.jsp");

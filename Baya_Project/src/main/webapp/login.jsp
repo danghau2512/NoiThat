@@ -25,24 +25,13 @@
     <link rel="stylesheet" href="./assets/css/pages/login.css">
     <link rel="stylesheet" href="./assets/css/layout/footer.css">
     <link rel="shortcut icon" href="./assets/images/favicons/favicon_logo.png" type="image/x-icon">
+
+    <style>
+
+    <jsp:include page="SharedViews/block_error.jsp" />
+
+    </style>
 </head>
-
-<style>
-    .block_error {
-        display: none;
-        width: 100% !important;
-        height: 40px !important;
-
-        background-color: rgb(255, 206, 210) !important;
-        align-content: center !important;
-        justify-items: center !important;
-    }
-
-    .error_text {
-
-        color: #dd2f2c;
-    }
-</style>
 
 <body>
 
@@ -81,22 +70,22 @@ client_id=1107088940891688
 <%--            <p>hoặc</p>--%>
             <hr>
         </div>
-        <form class="block_main" action="login" method="get" onsubmit="return checkForm()">
+        <form class="block_main" action="login" method="post" onsubmit="return checkForm()">
             <c:choose>
                 <c:when test="${message!=null}">
                   <c:choose>
                       <c:when test="${message eq 'Đăng kí thành công'}">
-                          <div class="block_error" id="block_error" style="display: block; background-color: rgb(42, 131, 233)">
+                          <div class="block_error" id="block_error" style="display: block; background-color: rgb(66, 186, 150) !important;">
                               <p style="color: #fff">${message}</p>
                           </div>
                       </c:when>
                      <c:otherwise>
-
+                         <div class="block_error" id="block_error" style="display: block">
+                             <p >${message}</p>
+                         </div>
                      </c:otherwise>
                   </c:choose>
-                    <div class="block_error" id="block_error" style="display: block">
-                        <p >${message}</p>
-                    </div>
+
                 </c:when>
                 <c:otherwise>
                     <div class="block_error" id="block_error">
@@ -112,7 +101,7 @@ client_id=1107088940891688
             <p>Mật khẩu: </p>
 
             <input type="password" class="bg_form-input" placeholder="Nhập mật khẩu" name="password" id="password">
-            <a href="forgetPassword.html" class="forget-password">
+            <a href="/forgetPassword" class="forget-password">
                 <p>Quên mật khẩu?</p>
             </a>
             <button class="btn_submit-form">Đăng nhập</button>

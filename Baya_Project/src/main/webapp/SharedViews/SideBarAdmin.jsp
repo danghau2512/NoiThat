@@ -40,6 +40,12 @@
                 <div>Danh Sách Đơn Hàng</div>
             </a>
         </li>
+        <li class="sidebar-item">
+            <a href="/categoryAdmin" class="sidebar-link d-flex gap-3">
+                <i class="fa-solid fa-newspaper"></i>
+                <div>Quản lí danh mục</div>
+            </a>
+        </li>
 
         <!-- databstoggle: collapse như bảng điều khiển để chỉ định mở/đóng phần tử khác
             collapsed: ẩn menu con
