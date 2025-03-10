@@ -109,7 +109,7 @@
                             </ul>
 
                         </div>
-                        <button class="checkout-btn" onclick="goToCart()">THANH TOÁN</button>
+                        <button id="btn-checkout"  class="checkout-btn" onclick="goToCart()">THANH TOÁN</button>
                     </div>
 
 
@@ -292,7 +292,20 @@
     </div>
 </div>
 
+
 <script>
+    checkSize(${sessionScope.cart.cartSize()})
+
+    function checkSize(count){
+        if(count == 0) {
+             $('#btn-checkout').css({
+                 opacity : 0.5,
+                 cursor : 'default'
+             }).prop('disabled',true)
+        }
+    }
+
+
     function goToCart() {
         var url = "infor-payment";
         window.location.href = url;
