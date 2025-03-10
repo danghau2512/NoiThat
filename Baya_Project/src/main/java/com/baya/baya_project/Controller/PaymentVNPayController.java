@@ -68,6 +68,7 @@ public class PaymentVNPayController extends HttpServlet {
         } else {
             vnp_Params.put("vnp_Locale", "vn");
         }
+
         vnp_Params.put("vnp_ReturnUrl", ConfigVNPay.vnp_ReturnUrl);
         vnp_Params.put("vnp_IpAddr", vnp_IpAddr);
 

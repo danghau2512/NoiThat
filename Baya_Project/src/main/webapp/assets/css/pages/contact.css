@@ -51,8 +51,8 @@ input:focus-visible {
 .gender {
     display: flex;
     gap: 1rem;
-
 }
+
 
 .form-group > * {
     flex-basis: 50%;
