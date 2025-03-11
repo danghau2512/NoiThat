@@ -138,7 +138,6 @@
                   <div class="d-flex quantity-container">
                     <div class="" style="font-size: 1.2rem; font-weight: bold;">Số Lượng:</div>
                     <%List<User> userList = (List<User>) request.getAttribute("listUser");%>
-
                     <div class="quantity-item badge bg-success"><%=userList.size()%></div>
                     <div>Người dùng</div>
                   </div>
@@ -324,6 +323,39 @@
               },
               error: function (xhr) {
                 alert("Lỗi khi tải dữ liệu người dùng!");
+              }
+            });
+          });
+          $("#editUserForm").submit(function (e) {
+            e.preventDefault();
+
+            var userData = {
+              userID: $("#editUserID").val(),
+              fullName: $("#editFullName").val(),
+              email: $("#editEmail").val(),
+              phoneNumber: $("#editPhoneNumber").val(),
+              roleID: $("#editRole").val()
+            };
+            $.ajax({
+              url: "/editUser",
+              type: "POST",
+              contentType: "application/json",
+              data: JSON.stringify(userData),
+              dataType: "json",
+              success: function (response) {
+                if (response.success) {
+                  $("#userName_" + userData.userID).text(userData.fullName);
+                  $("#userEmail_" + userData.userID).text(userData.email);
+                  $("#userPhone_" + userData.userID).text(userData.phoneNumber);
+                  $("#userRole_" + userData.userID).text(userData.roleID);
+                  alert("Cập nhật thành công!");
+                  $("#editUserModal").modal("hide");
+                } else {
+                  alert(response.error);
+                }
+              },
+              error: function (xhr) {
+                alert("Lỗi khi cập nhật user! " + (xhr.responseJSON ? xhr.responseJSON.error : "Không có lỗi chi tiết."));
               }
             });
           });
