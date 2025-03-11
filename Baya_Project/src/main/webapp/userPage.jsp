@@ -17,13 +17,9 @@
   <link rel="stylesheet" href="//cdn.datatables.net/2.1.8/css/dataTables.dataTables.min.css">
   <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.1.0/jquery.min.js"></script>
   <script type="text/javascript" src="https://cdn.datatables.net/1.10.16/js/jquery.dataTables.min.js"></script>
-
-
   <!-- css data table -->
   <link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap5.min.css">
   <script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap5.min.js"></script>
-
-
   <link rel="stylesheet" href="assets/css/layout/styleAdmin.css">
 </head>
 
@@ -173,7 +169,6 @@
                 <td>${user.email}</td>
                 <td>${user.phoneNumber}</td>
                 <td>
-
                   <c:choose>
                     <c:when test="${user.roleID ==0}">
                       Quản trị viên
@@ -182,18 +177,20 @@
                   </c:choose>
                 </td>
                 <td>
-
-                  <a href="editUser?userID=${user.userID}"><button class="btn btn-warning btn-sm"><i
-                          class="fa-solid fa-pen-to-square"></i></button></a>
-                  <button class="btn btn-danger btn-sm btn-delete"data-bs-toggle="modal" data-bs-target="#userModal"><i class="fa-solid fa-trash"></i></button>
+                    <button class="btn btn-warning btn-sm btn-edit" data-id="${user.userID}">
+                      <i class="fa-solid fa-pen-to-square"></i>
+                    </button>
+                  <button class="btn btn-danger btn-sm btn-delete" data-bs-toggle="modal" data-bs-target="#userModal" data-userid="${user.userID}">
+                    <i class="fa-solid fa-trash"></i>
+                  </button>
                 </td>
               </tr>
-              <!-- Modal -->
+              <!-- Modal xác nhận xóa -->
               <div class="modal fade" id="userModal" tabindex="-1" aria-labelledby="deleteModalLabel" aria-hidden="true">
                 <div class="modal-dialog">
                   <div class="modal-content">
                     <div class="modal-header">
-                      <h5 class="modal-title" style="color: #2b2b2b" id="deleteModalLabell">Xác Nhận Xóa</h5>
+                      <h5 class="modal-title" style="color: #2b2b2b" id="deleteModalLabel">Xác Nhận Xóa</h5>
                       <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                     </div>
                     <div class="modal-body" style="color: #2b2b2b">
@@ -201,19 +198,56 @@
                     </div>
                     <div class="modal-footer">
                       <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Không</button>
-                      <a href="deleteUser?userID=${user.userID}" style="color: white">  <button type="button" class="btn btn-danger" id="DeleteBtn"> Đồng ý</button></a>
                     </div>
                   </div>
                 </div>
               </div>
             </c:forEach>
-
-
-
             </tbody>
           </table>
         </div>
       </div>
+      sửa
+      <!-- Modal chỉnh sửa user -->
+      <div class="modal fade" id="editUserModal" tabindex="-1" role="dialog">
+        <div class="modal-dialog modal-dialog-centered" role="document">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h5 class="modal-title">Thông tin người dùng</h5>
+              <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+              <form id="editUserForm">
+                <input type="hidden" id="editUserID">
+                <div class="form-group">
+                  <label class="form-label">Họ và Tên</label>
+                  <input type="text" id="editFullName" class="form-control input-custom" placeholder="Nhập tên người dùng" required>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Email</label>
+                  <input type="email" id="editEmail" class="form-control input-custom" placeholder="Nhập email người dùng" required>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Số điện thoại</label>
+                  <input type="number" id="editPhoneNumber" class="form-control input-custom" placeholder="Nhập số điện thoại người dùng" required>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Vai trò</label>
+                  <select id="editRole" class="form-control input-custom">
+                    <option value="1">Quản trị viên</option>
+                    <option value="2">Người dùng</option>
+                  </select>
+                </div>
+                <button type="submit" class="btn btn-primary w-100 mt-3">Cập nhật</button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CSS -->
+
+   sửa
       <div class="row pagination-container">
         <div class="col-md-6 pagination-left">
 
@@ -277,25 +311,6 @@
       </div>
     </div>
   </div> -->
-
-  <!-- Modal xác nhận xóa -->
-  <div class="modal fade " id="userModal" tabindex="-1" aria-labelledby="deleteModalLabel" aria-hidden="true">
-    <div class="modal-dialog">
-      <div class="modal-content">
-        <div class="modal-header">
-          <h5 class="modal-title" id="deleteModalLabel">Xác Nhận Xóa</h5>
-          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-        </div>
-        <div class="modal-body">
-          Bạn có chắc chắn muốn xóa người dùng này không?
-        </div>
-        <div class="modal-footer">
-          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Không</button>
-          <button type="button" class="btn btn-danger" id="confirmDeleteBtn">Đồng Ý</button>
-        </div>
-      </div>
-    </div>
-  </div>
   <!-- Thêm Popper.js và Bootstrap JS Bundle cho các tính năng JavaScript của Bootstrap -->
   <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.6/dist/umd/popper.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>

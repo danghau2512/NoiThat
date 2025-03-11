@@ -43,7 +43,6 @@
                     </div>
                 </div>
             </div>
-
             <div class="col-md-3">
                 <div class="card text-white mb-4" style="background-color: #003366">
                     <div class="card-header d-flex pr-1">
@@ -153,7 +152,6 @@
 
                    </tr>
                </c:forEach>
-
                 </tbody>
             </table>
         </div>

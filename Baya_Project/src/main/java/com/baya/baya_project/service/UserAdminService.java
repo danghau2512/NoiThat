@@ -64,18 +64,16 @@ public class UserAdminService {
                     .execute();
         });
     }
-    public static int deleteUser(int userID) {
+    public  int deleteUser(int userID) {
         return jdbi.withHandle(handle -> {
             // Xóa các bản ghi liên quan trong bảng order_detail
             handle.createUpdate("DELETE FROM order_detail WHERE orderID IN (SELECT orderID FROM orders WHERE userID = :userID)")
                     .bind("userID", userID)
                     .execute();
-
             // Xóa các đơn hàng trong bảng orders (nếu cần thiết)
             handle.createUpdate("DELETE FROM orders WHERE userID = :userID")
                     .bind("userID", userID)
                     .execute();
-
             // Xóa người dùng trong bảng users
             return handle.createUpdate("DELETE FROM users WHERE userID = :userID")
                     .bind("userID", userID)
@@ -93,18 +91,14 @@ public class UserAdminService {
 
     public static void updateUser(User user) {
         jdbi.withHandle(handle -> {
-            return
-                    handle.createUpdate("UPDATE users SET fullName = :fullName, email = :email, password = :password, " +
-                            "phoneNumber = :phoneNumber, roleID = :roleID, createAt = :createAt " +
-                            "WHERE userID = :userID")
+            return handle.createUpdate("UPDATE users SET fullName = :fullName, email = :email, " +
+                            "phoneNumber = :phoneNumber, roleID = :roleID WHERE userID = :userID")
                     .bind("userID", user.getUserID())
                     .bind("fullName", user.getFullName())
                     .bind("email", user.getEmail())
-                    .bind("password", user.getPassword())
                     .bind("phoneNumber", user.getPhoneNumber())
                     .bind("roleID", user.getRoleID())
-                    .bind("createAt", user.getCreateDate()) // Gắn giá trị LocalDateTime vào tham số
-                    .execute();  // Thực thi câu lệnh update
+                    .execute();
         });
     }
     public static void updateUserAndRoleWithTransaction(User user, Role role) {

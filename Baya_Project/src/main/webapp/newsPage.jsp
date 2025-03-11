@@ -21,11 +21,8 @@
     <!-- css data table -->
     <link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap5.min.css">
     <script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap5.min.js"></script>
-
-
     <link rel="stylesheet" href="assets/css/layout/styleAdmin.css">
     <style>
-
     <jsp:include page="SharedViews/block_error.jsp" />
 
     </style>
