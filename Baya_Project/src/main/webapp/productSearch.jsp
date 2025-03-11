@@ -154,11 +154,11 @@
                             <p style=" width: 25%">Khoảng giá:</p>
                             <label class="select" for="slct">
                                 <select id="slct" required="required">
-                                    <option value="" disabled="disabled" selected="selected">Vui lòng chọn</option>
-                                    <option value="#">Từ 0 đến 2.5 triệu</option>
-                                    <option value="#">Từ 2.5 đến 5 triệu</option>
-                                    <option value="#">Từ 5 đến 10 triệu</option>
-                                    <option value="#">Trên 10 triệu</option>
+                                    <option value="0" disabled="disabled" selected="selected">Vui lòng chọn</option>
+                                    <option value="1">Từ 0 đến 2.5 triệu</option>
+                                    <option value="2">Từ 2.5 đến 5 triệu</option>
+                                    <option value="3">Từ 5 đến 10 triệu</option>
+                                    <option value="4">Trên 10 triệu</option>
 
                                 </select>
                                 <svg>
@@ -491,7 +491,7 @@
         console.log('Số trang hiện tại: ' + pageNumber);
 
 
-        fetch('/filterProduct?keySearch=' + keySearch + '&o=0&f=' + id + '&pr=' + numberProduct, {
+        fetch('/filterProduct?keySearch=' + keySearch + '&o=0&f=' + id + '&pr=' + 20, {
             method: 'GET',
             headers: {'Content-Type': 'application/x-www-form-urlencoded'},
         })

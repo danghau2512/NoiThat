@@ -23,6 +23,14 @@ public class SpecificationDao implements DaoInterface<Specification> {
             ).mapToBean(Specification.class).list();
         });
     }
+    public String originalByID(String id) {
+        return jdbi.withHandle(ha -> {
+            return ha.createQuery("SELECT original\n" +
+                    "FROM specifications\n" +
+                    "WHERE specificationID = ?"
+            ).bind(0, id).mapTo(String.class).findOne().orElse(null);
+        });
+    }
 
     @Override
     public Specification selectById(String id) {
@@ -56,8 +64,10 @@ public class SpecificationDao implements DaoInterface<Specification> {
 
     public static void main(String[] args) {
         SpecificationDao dao = new SpecificationDao();
-        List<Specification> specifications = dao.selectAll();
-        Specification spe = dao.selectById("MFBNCBD01.B16");
-        System.out.println(spe);
+        String id = dao.originalByID("MKGSCCDD04.M15");
+        System.out.println(id);
+//        List<Specification> specifications = dao.selectAll();
+//        Specification spe = dao.selectById("MFBNCBD01.B16");
+//        System.out.println(spe);
     }
 }

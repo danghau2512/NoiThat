@@ -15,15 +15,17 @@ public class FilterProduct extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
         System.out.println("da chay vao servlet");
-        // fetch('/search?keySearch=' + keySearch +'&o=0&f='+ id +'&pr=' +numberProduct, {
+        // fetch('/search?keySearch=' + keySearch +'&o=0&p=1&f='+ id +'&pr=' +numberProduct, {
         String keySearch = request.getParameter("keySearch");
         System.out.println("keySearch: " + keySearch);
         int filter =Integer.parseInt(request.getParameter("f")) ;
+        int p = Integer.parseInt(request.getParameter("p"));
+        int o = Integer.parseInt(request.getParameter("o"));
         System.out.println("filter: " + filter);
         int prod =Integer.parseInt(request.getParameter("pr")) ;
         System.out.println(keySearch+ ":" + ":" + filter + ":" + prod);
         ProductDao dao = new ProductDao();
-       List<Product> list =  dao.filterP(keySearch, filter, prod);
+       List<Product> list =  dao.filterP(keySearch, filter, prod, 0, 0);
 
         System.out.println(list.toString());
         JSONObject jsonObject = new JSONObject();
