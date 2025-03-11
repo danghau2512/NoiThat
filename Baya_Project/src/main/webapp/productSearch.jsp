@@ -14,11 +14,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Tất cả sản phẩm</title>
-     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
     <link rel="stylesheet" href="./assets/css/reset/reset.css">
     <link rel="stylesheet" href="./assets/fonts/stylesheet.css">
     <link rel="stylesheet" href="./assets/css/styles.css">
-<%--    <script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>--%>
+    <%--    <script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>--%>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/fetch/3.6.20/fetch.min.js"></script>
     <link rel="stylesheet" href="./assets/css/pages/home.css">
     <link rel="stylesheet" href="./assets/css/pages/productDetail.css">
@@ -34,10 +34,12 @@
         padding: 15px;
         width: 400px;
     }
+
     .select {
         position: relative;
         min-width: 200px;
     }
+
     .select svg {
         position: absolute;
         right: 12px;
@@ -51,6 +53,7 @@
         stroke-linejoin: round;
         pointer-events: none;
     }
+
     .select select {
         -webkit-appearance: none;
         padding: 7px 40px 7px 12px;
@@ -64,23 +67,29 @@
         font-size: 16px;
         transition: all 150ms ease;
     }
+
     .select select:required:invalid {
-        color: #5a667f;
+        color: #333;
     }
+
     .select select option {
-        color: #223254;
+        color: #333;
     }
+
     .select select option[value=""][disabled] {
         display: none;
     }
+
     .select select:focus {
         outline: none;
 
         /*box-shadow: 0 0 0 2px rgba(0,119,255,0.2);*/
     }
+
     .select select:hover + svg {
         stroke: #07f;
     }
+
     .sprites {
         position: absolute;
         width: 0;
@@ -94,6 +103,7 @@
         /* Màu xanh khi button được chọn */
         color: white;
     }
+
     <jsp:include page="SharedViews/Recom_Header.jsp" />
 </style>
 
@@ -102,14 +112,14 @@
 
 
     <!-- HEADER  -->
-    <jsp:include page="SharedViews/header.jsp" />
+    <jsp:include page="SharedViews/header.jsp"/>
 
 
     <div class="body_home">
         <div class="main_container">
             <div class="breadcrumb">
                 <ul>
-                    <li> <a href="">Trang chủ</a> </li>
+                    <li><a href="">Trang chủ</a></li>
                     <li>/</li>
                     <li><a href="">Tất cả sản phẩm</a></li>
                 </ul>
@@ -118,59 +128,9 @@
             <div class="block_product bg-while">
                 <div class="filter-bar">
                     <div class="filter-options">
-                        <button class="filter-button"> <i class="fa-solid fa-filter"></i>
-                            Tất cả sản phẩm</button>
-
-                    </div>
-                    <div style="width: 100%; display: flex">
-                        <div style="display: flex; align-items: center; width: 400px; margin-bottom: 20px">
-                            <p style=" width: 25%">Khoảng giá:</p>
-                            <label class="select" for="slct">
-                                <select id="slct" required="required">
-                                    <option value="" disabled="disabled" selected="selected">Vui lòng chọn</option>
-                                    <option value="#">One</option>
-                                    <option value="#">Two</option>
-                                    <option value="#">Three</option>
-                                    <option value="#">Four</option>
-                                    <option value="#">Five</option>
-                                    <option value="#">Six</option>
-                                    <option value="#">Seven</option>
-                                </select>
-                                <svg>
-                                    <use xlink:href="#select-arrow-down"></use>
-                                </svg>
-                            </label>
-                            <!-- SVG Sprites-->
-                            <svg class="sprites">
-                                <symbol id="select-arrow-down" viewbox="0 0 10 6">
-                                    <polyline points="1 1 5 5 9 1"></polyline>
-                                </symbol>
-                            </svg>
-                        </div>
- <div style="display: flex; align-items: center; width: 500px; margin-bottom: 20px">
-                            <p style=" width: 25%">Nơi sản xuất:</p>
-                            <label class="select" for="slct">
-                                <select id="sorry" required="required">
-                                    <option value="" disabled="disabled" selected="selected">Vui lòng chọn</option>
-                                    <option value="#">One</option>
-                                    <option value="#">Two</option>
-                                    <option value="#">Three</option>
-                                    <option value="#">Four</option>
-                                    <option value="#">Five</option>
-                                    <option value="#">Six</option>
-                                    <option value="#">Seven</option>
-                                </select>
-                                <svg>
-                                    <use xlink:href="#select-arrow-down"></use>
-                                </svg>
-                            </label>
-                            <!-- SVG Sprites-->
-                            <svg class="sprites">
-                                <symbol id="select-arrow-down" viewbox="0 0 10 6">
-                                    <polyline points="1 1 5 5 9 1"></polyline>
-                                </symbol>
-                            </svg>
-                        </div>
+                        <button class="filter-button"><i class="fa-solid fa-filter"></i>
+                            Tất cả sản phẩm
+                        </button>
 
                     </div>
 
@@ -178,91 +138,144 @@
 
                     <div class="sort-options">
                         <span>Sắp xếp theo:</span>
-                        <button class="sort-button active" value="1"  onclick="sort(1)">Nổi bật</button>
-                        <button class="sort-button" value="2" onclick="sort(2)" >Bán chạy</button>
-                        <button class="sort-button" value="3"  onclick="sort(3)" >Giảm giá</button>
-                        <button class="sort-button" value="2" onclick="sort(4)" >Từ cao đến thấp</button>
-                        <button class="sort-button" value="3"  onclick="sort(5)" >Từ thấp đến cao</button>
+                        <button class="sort-button active" value="1" onclick="sort(1)">Nổi bật</button>
+                        <button class="sort-button" value="2" onclick="sort(2)">Bán chạy</button>
+                        <button class="sort-button" value="3" onclick="sort(3)">Giảm giá</button>
+                        <button class="sort-button" value="2" onclick="sort(4)">Từ cao đến thấp</button>
+                        <button class="sort-button" value="3" onclick="sort(5)">Từ thấp đến cao</button>
 
                         <div>
 
                         </div>
                     </div>
+                    <div style="width: 100%; display: flex; margin-top: 20px">
+
+                        <div style="display: flex; align-items: center; width: 400px; ">
+                            <p style=" width: 25%">Khoảng giá:</p>
+                            <label class="select" for="slct">
+                                <select id="slct" required="required">
+                                    <option value="" disabled="disabled" selected="selected">Vui lòng chọn</option>
+                                    <option value="#">Từ 0 đến 2.5 triệu</option>
+                                    <option value="#">Từ 2.5 đến 5 triệu</option>
+                                    <option value="#">Từ 5 đến 10 triệu</option>
+                                    <option value="#">Trên 10 triệu</option>
+
+                                </select>
+                                <svg>
+                                    <use xlink:href="#select-arrow-down"></use>
+                                </svg>
+                            </label>
+                            <!-- SVG Sprites-->
+                            <svg class="sprites">
+                                <symbol id="select-arrow-down" viewbox="0 0 10 6">
+                                    <polyline points="1 1 5 5 9 1"></polyline>
+                                </symbol>
+                            </svg>
+                        </div>
+                        <div style="display: flex; align-items: center; width: 500px;">
+                            <p style=" width: 25%">Nơi sản xuất:</p>
+                            <label class="select" for="slct">
+                                <select id="sorry" required="required">
+                                    <option value="" disabled="disabled" selected="selected">Vui lòng chọn</option>
+                                    <option value="#">Việt Name</option>
+                                    <option value="#">Trung Quốc</option>
+                                    <option value="#">Nhật Bản</option>
+                                    <option value="#">Châu Âu EU</option>
+                                    <option value="#">Hoa Kỳ</option>
+
+                                </select>
+                                <svg>
+                                    <use xlink:href="#select-arrow-down"></use>
+                                </svg>
+                            </label>
+                            <!-- SVG Sprites-->
+                            <svg class="sprites">
+                                <symbol id="select-arrow-down" viewbox="0 0 10 6">
+                                    <polyline points="1 1 5 5 9 1"></polyline>
+                                </symbol>
+                            </svg>
+                        </div>
+
+
+
+                    </div>
                 </div>
                 <div class="product_list sale_list">
 
-                   <c:choose>
-                       <c:when test="${message != null}">
-                           <h1 style="color: #9c3328">Vui lòng nhập từ khóa tìm kếm</h1>
-                       </c:when>
-                       <c:when test="${list.isEmpty()}">
-                          <h1 style="color: #9c3328">Không tìm thấy sản phẩm nào</h1>
+                    <c:choose>
+                        <c:when test="${message != null}">
+                            <h1 style="color: #9c3328">Vui lòng nhập từ khóa tìm kếm</h1>
+                        </c:when>
+                        <c:when test="${list.isEmpty()}">
+                            <h1 style="color: #9c3328">Không tìm thấy sản phẩm nào</h1>
 
 
-                       </c:when>
-                       <c:otherwise>
+                        </c:when>
+                        <c:otherwise>
 
-                           <c:forEach var="itemProduct" items="${list}">
-
-
-                               <div class="product_card " onclick="goToProDetail('${itemProduct.productID}')">
-                                   <div class="card_image">
-                                       <img src="${itemProduct.thumbnail}"
-                                            alt="product">
-                                   </div>
-                                   <div class="card_tilte">
-                                       <h4>${itemProduct.name}</h4>
-                                   </div>
-
-                                   <p class="card_price-show">
-                                           ${itemProduct.formatPrice(itemProduct.getPriceAfterDiscount())}
-                                         đ</p>
-
-                                   <div class="card_price-discount">
-                                       <p class="card_price-through">${itemProduct.formatPrice(itemProduct.price)} đ</p>
-                                       <b>${itemProduct.discountDefault}%</b>
-                                   </div>
+                            <c:forEach var="itemProduct" items="${list}">
 
 
-                                   <div class="card_bottom">
-                                       <div class="card_vote">
-                                           <i class="fa-solid fa-star"></i>
-                                           <p class="magin-right">(${itemProduct.quanlitySell})</p>
+                                <div class="product_card " onclick="goToProDetail('${itemProduct.productID}')">
+                                    <div class="card_image">
+                                        <img src="${itemProduct.thumbnail}"
+                                             alt="product">
+                                    </div>
+                                    <div class="card_tilte">
+                                        <h4>${itemProduct.name}</h4>
+                                    </div>
 
-                                       </div>
-                                       <div class="card_add-cart">
-                                           <i class="fa-solid fa-cart-arrow-down">
+                                    <p class="card_price-show">
+                                            ${itemProduct.formatPrice(itemProduct.getPriceAfterDiscount())}
+                                        đ</p>
 
-                                           </i>
+                                    <div class="card_price-discount">
+                                        <p class="card_price-through">${itemProduct.formatPrice(itemProduct.price)}
+                                            đ</p>
+                                        <b>${itemProduct.discountDefault}%</b>
+                                    </div>
 
-                                       </div>
 
-                                   </div>
+                                    <div class="card_bottom">
+                                        <div class="card_vote">
+                                            <i class="fa-solid fa-star"></i>
+                                            <p class="magin-right">(${itemProduct.quanlitySell})</p>
 
-                               </div>
-                           </c:forEach>
+                                        </div>
+                                        <div class="card_add-cart">
+                                            <i class="fa-solid fa-cart-arrow-down">
 
-                       </c:otherwise>
-                   </c:choose>
+                                            </i>
 
+                                        </div>
+
+                                    </div>
+
+                                </div>
+                            </c:forEach>
+
+                        </c:otherwise>
+                    </c:choose>
 
 
                 </div>
                 <c:choose>
                     <c:when test="${message!= null || list.size()<20}">
-                        <div class="see_more-product" style="display: none" id="see_more-product" >
-                            <div class="btn_rate buy_now view_more" href="writeReview.html" onclick="loadMoreProduct(10)">
+                        <div class="see_more-product" style="display: none" id="see_more-product">
+                            <div class="btn_rate buy_now view_more" href="writeReview.html"
+                                 onclick="loadMoreProduct(10)">
                                 <p>Xem thêm sản phẩm</p>
                             </div>
                         </div>
                     </c:when>
-                        <c:otherwise>
-                            <div class="see_more-product" style="display: flex" id="see_more-product">
-                                <div class="btn_rate buy_now view_more" href="writeReview.html" onclick="loadMoreProduct(10)">
-                                    <p>Xem thêm sản phẩm</p>
-                                </div>
+                    <c:otherwise>
+                        <div class="see_more-product" style="display: flex" id="see_more-product">
+                            <div class="btn_rate buy_now view_more" href="writeReview.html"
+                                 onclick="loadMoreProduct(10)">
+                                <p>Xem thêm sản phẩm</p>
                             </div>
-                        </c:otherwise>
+                        </div>
+                    </c:otherwise>
 
                 </c:choose>
 
@@ -303,7 +316,8 @@
                         Điện Biên
                         Phủ,
                         Phường 25, Quận Bình Thạnh, Thành phố Hồ
-                        Chí Minh </li>
+                        Chí Minh
+                    </li>
                     <li><i class="fa-solid fa-phone"></i> 1900 63 64 76</li>
                     <li><i class="fa-solid fa-envelope"></i> webshop@baya.vn</li>
                 </ul>
@@ -446,21 +460,16 @@
 <script src="./assets/js/modal.js"></script>
 <script>
     function goToProDetail(id) {
-        var url = "detailProduct?id="+id;
+        var url = "detailProduct?id=" + id;
         window.location.href = url;
 
     }
 
 
-
-
-
-
-
 </script>
 
 <script>
-    function sort (id){
+    function sort(id) {
         const buttons = document.querySelectorAll('.sort-button');
 
         // Loại bỏ class 'active' khỏi tất cả các nút
@@ -482,22 +491,21 @@
         console.log('Số trang hiện tại: ' + pageNumber);
 
 
-
-        fetch('/filterProduct?keySearch=' + keySearch +'&o=0&f='+ id +'&pr=' +numberProduct, {           method: 'GET',
+        fetch('/filterProduct?keySearch=' + keySearch + '&o=0&f=' + id + '&pr=' + numberProduct, {
+            method: 'GET',
             headers: {'Content-Type': 'application/x-www-form-urlencoded'},
         })
-            .then(function(response) {
+            .then(function (response) {
                 if (!response.ok) {
                     throw new Error('Lỗi: ' + response.status);
                 }
                 return response.json();
             })
 
-            .then(function(data) {
+            .then(function (data) {
                 console.log('Dữ liệu nhận được:', data);
                 productContainer.innerHTML = '';
-                data.list.forEach(function(product) {
-
+                data.list.forEach(function (product) {
                     var productHTML =
                         '<div class="product_card" onclick=" goToProDetail(\'' + product.productID + '\')">' +
                         '<div class="card_image">' +
@@ -514,7 +522,7 @@
                         '<div class="card_bottom">' +
                         '<div class="card_vote">' +
                         '<i class="fa-solid fa-star"></i>' +
-                        '<p class="magin-right">(' +  product.quanlitySell + ')</p>' +
+                        '<p class="magin-right">(' + product.quanlitySell + ')</p>' +
 
                         '</div>' +
                         '<div class="card_add-cart">' +
@@ -528,15 +536,15 @@
                 });
 
                 var updateNumberProduct = document.querySelectorAll('.product_card').length
-                if(updateNumberProduct%20 !=0){
-                    document.getElementById('see_more-product').style.display ='none'
+                if (updateNumberProduct % 20 != 0) {
+                    document.getElementById('see_more-product').style.display = 'none'
                     return
                 }
 
 
             })
 
-            .catch(function(error) {
+            .catch(function (error) {
                 console.error('Lỗi:', error);
                 alert('Đã xảy ra lỗi, vui lòng thử lại.');
             });
@@ -544,16 +552,13 @@
     }
 
 
-
-
 </script>
 
 <script>
     function loadMoreProduct(i) {
         const activeButton = document.querySelector('.sort-button.active').value;
-        console.log('gia tri:::::'+activeButton);
+        console.log('gia tri:::::' + activeButton);
         var filter = i;
-
         var productContainer = document.querySelector('.product_card').parentNode; // Lấy phần tử chứa danh sách sản phẩm
         var numberProduct = document.querySelectorAll('.product_card').length;
         console.log('Số sản phẩm hiện có: ' + numberProduct);
@@ -562,16 +567,17 @@
         var pageNumber = Math.floor(numberProduct / 20);
         console.log('Số trang hiện tại: ' + pageNumber);
 
-console.log('/search?keySearch=' + keySearch + '&o=0&f='+filter+'&pi=' + pageNumber)
-        fetch('/search?keySearch=' + keySearch + '&o=0&f='+activeButton+'&pi=' + pageNumber, {           method: 'GET',
+        console.log('/search?keySearch=' + keySearch + '&o=0&f=' + filter + '&pi=' + pageNumber)
+        fetch('/search?keySearch=' + keySearch + '&o=0&f=' + activeButton + '&pi=' + pageNumber, {
+            method: 'GET',
             headers: {'Content-Type': 'application/x-www-form-urlencoded'},
         })
-            .then(function(response) {
+            .then(function (response) {
                 return response.json();
             })
-            .then(function(data) {
+            .then(function (data) {
                 console.log('Dữ liệu nhận được:', data);
-                data.list.forEach(function(product) {
+                data.list.forEach(function (product) {
                     var productHTML =
                         '<div class="product_card" onclick=" goToProDetail(\'' + product.productID + '\')">' +
                         '<div class="card_image">' +
@@ -588,7 +594,7 @@ console.log('/search?keySearch=' + keySearch + '&o=0&f='+filter+'&pi=' + pageNum
                         '<div class="card_bottom">' +
                         '<div class="card_vote">' +
                         '<i class="fa-solid fa-star"></i>' +
-                        '<p class="magin-right">(' + product.quanlitySell+ ')</p>' +
+                        '<p class="magin-right">(' + product.quanlitySell + ')</p>' +
 
                         '</div>' +
                         '<div class="card_add-cart">' +
@@ -602,19 +608,13 @@ console.log('/search?keySearch=' + keySearch + '&o=0&f='+filter+'&pi=' + pageNum
                 });
 
                 var updateNumberProduct = document.querySelectorAll('.product_card').length
-                if(updateNumberProduct%20 !=0){
-                    document.getElementById('see_more-product').style.display ='none'
+                if (updateNumberProduct % 20 != 0) {
+                    document.getElementById('see_more-product').style.display = 'none'
                     return
                 }
             })
 
-
-
-
-
-
-
-            .catch(function(error) {
+            .catch(function (error) {
                 console.error('Lỗi:', error);
                 alert('Đã xảy ra lỗi, vui lòng thử lại.');
             });
@@ -631,7 +631,6 @@ console.log('/search?keySearch=' + keySearch + '&o=0&f='+filter+'&pi=' + pageNum
 
 
 </script>
-
 
 
 </body>
