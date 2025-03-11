@@ -138,6 +138,7 @@
                   <div class="d-flex quantity-container">
                     <div class="" style="font-size: 1.2rem; font-weight: bold;">Số Lượng:</div>
                     <%List<User> userList = (List<User>) request.getAttribute("listUser");%>
+
                     <div class="quantity-item badge bg-success"><%=userList.size()%></div>
                     <div>Người dùng</div>
                   </div>
@@ -168,6 +169,7 @@
                 <td>${user.email}</td>
                 <td>${user.phoneNumber}</td>
                 <td>
+
                   <c:choose>
                     <c:when test="${user.roleID ==0}">
                       Quản trị viên
@@ -197,6 +199,11 @@
                     </div>
                     <div class="modal-footer">
                       <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Không</button>
+                      <form action="${pageContext.request.contextPath}/userPage" method="post" style="display:inline;">
+                        <input type="hidden" name="action" value="delete"/>
+                        <input type="hidden" name="id" id="userIdToDelete"/>
+                        <button type="submit" class="btn btn-danger">Đồng ý</button>
+                      </form>
                     </div>
                   </div>
                 </div>
@@ -247,6 +254,7 @@
         .modal-dialog {
           max-width: 500px;
         }
+
         .modal-content {
           border-radius: 12px;
           padding: 20px;
@@ -281,7 +289,6 @@
           font-size: 14px;
           border: 1px solid #ccc;
         }
-
         .input-custom:focus {
           border-color: #007bff;
           box-shadow: 0 0 5px rgba(0, 123, 255, 0.3);
@@ -293,7 +300,6 @@
           padding: 10px;
           font-size: 16px;
         }
-
         .btn-close {
           position: absolute;
           right: 35px;
@@ -301,13 +307,14 @@
         }
       </style>
       <script>
+        // Lấy thông tin user lên form
         $(document).ready(function () {
           $(document).on("click", ".btn-edit", function () {
             var userID = $(this).data("id");
             $.ajax({
               url: "/getUserById",
               type: "GET",
-              data: { userID: userID },
+              data: {userID: userID},
               dataType: "json",
               success: function (user) {
                 if (user.error) {
@@ -326,9 +333,9 @@
               }
             });
           });
+          // Cập nhập user
           $("#editUserForm").submit(function (e) {
             e.preventDefault();
-
             var userData = {
               userID: $("#editUserID").val(),
               fullName: $("#editFullName").val(),
@@ -359,22 +366,31 @@
               }
             });
           });
-          // Khi nhấn "Hủy" hoặc đóng modal
+          // CLick đóng form
           $(".btn-close, .btn-secondary").click(function () {
             $("#editUserModal").modal("hide");
           });
+        });
+        // Xóa user
+          document.addEventListener("DOMContentLoaded", function () {
+          const userModal = document.getElementById('userModal');
+          userModal.addEventListener('show.bs.modal', function (event) {
+          let button = event.relatedTarget;
+          let userId = button.getAttribute('data-userid');
+          document.getElementById('userIdToDelete').value = userId;
+        });
         });
       </script>
       <div class="row pagination-container">
         <div class="col-md-6 pagination-left">
 
         </div>
-<%--        <div class="col-md-6 pagination-right d-flex justify-content-end">--%>
-<%--          <table>--%>
-<%--            <tr>--%>
-<%--              <td colspan="10">--%>
-<%--                <nav aria-label="Page navigation">--%>
-<%--                  <ul class="pagination justify-content-end pagination-menu">--%>
+        <%--        <div class="col-md-6 pagination-right d-flex justify-content-end">--%>
+        <%--          <table>--%>
+        <%--            <tr>--%>
+        <%--              <td colspan="10">--%>
+        <%--                <nav aria-label="Page navigation">--%>
+        <%--                  <ul class="pagination justify-content-end pagination-menu">--%>
 <%--                    <li class="page-item"><a class="page-link" href="#">Trước</a></li>--%>
 <%--                    <li class="page-item"><a class="page-link" href="#">1</a></li>--%>
 <%--                    <li class="page-item"><a class="page-link" href="#">2</a></li>--%>
