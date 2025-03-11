@@ -2,11 +2,14 @@ package com.baya.baya_project.Dao;
 
 import com.baya.baya_project.Model.Product;
 import org.jdbi.v3.core.Jdbi;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import java.util.Comparator;
 import java.util.List;
 
 public class ProductDao implements DaoInterface<Product> {
+    private static final Logger log = LoggerFactory.getLogger(ProductDao.class);
     public Jdbi jdbi;
 
     public ProductDao() {
@@ -127,11 +130,21 @@ public class ProductDao implements DaoInterface<Product> {
     }
 
     public void sortByOriginal(List<Product> list, int o) {
-        for (Product p : list) {
+        SpecificationDao dao = new SpecificationDao();
+        list.removeIf(p -> {
             String idProduct = p.getProductID();
+            String originalByID = dao.originalByID(idProduct);
 
-        }
+            switch (o) {
+                case 1: return !originalByID.equals("Việt Nam");
+                case 2: return !originalByID.equals("Trung Quốc");
+                case 3: return !originalByID.equals("Châu ÂU");
+                case 4: return !originalByID.equals("Hoa Kỳ");
+                default: return false;
+            }
+        });
     }
+
 
     public void sortProd(List<Product> list, int f) {
         switch (f) {
@@ -164,38 +177,18 @@ public class ProductDao implements DaoInterface<Product> {
     }
 
     public void sortByPrice(List<Product> list, int p) {
-
-
-        for (Product product : list) {
+        list.removeIf(product -> {
+            double price = product.getPrice();
             switch (p) {
-                case 1:
-                    if (product.getPrice() > 2500000) {
-                        list.remove(product);
-                    }
-                    break;
-                case 2:
-                    if (!(product.getPrice() > 2500000 && product.getPrice() < 5000000)) {
-                        list.remove(product);
-                    }
-                    break;
-
-                case 3:
-                    if (!(product.getPrice() > 5000000 && product.getPrice() < 10000000)) {
-                        list.remove(product);
-                    }
-                    break;
-                case 4:
-                    if (!(product.getPrice() > 10000000)) {
-                        list.remove(product);
-                        break;
-                    }
-                default:
-                    break;
-
+                case 1: return price > 2500000;
+                case 2: return !(price > 2500000 && price < 5000000);
+                case 3: return !(price > 5000000 && price < 10000000);
+                case 4: return !(price > 10000000);
+                default: return false;
             }
-        }
-
+        });
     }
+
 
 
     public List<Product> searchProduct(String keyword, int offset) {

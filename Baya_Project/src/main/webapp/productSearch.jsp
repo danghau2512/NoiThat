@@ -135,7 +135,6 @@
                     </div>
 
 
-
                     <div class="sort-options">
                         <span>Sắp xếp theo:</span>
                         <button class="sort-button active" value="1" onclick="sort(1)">Nổi bật</button>
@@ -176,12 +175,12 @@
                             <p style=" width: 25%">Nơi sản xuất:</p>
                             <label class="select" for="slct">
                                 <select id="sorry" required="required">
-                                    <option value="" disabled="disabled" selected="selected">Vui lòng chọn</option>
-                                    <option value="#">Việt Name</option>
-                                    <option value="#">Trung Quốc</option>
-                                    <option value="#">Nhật Bản</option>
-                                    <option value="#">Châu Âu EU</option>
-                                    <option value="#">Hoa Kỳ</option>
+                                    <option value="0" disabled="disabled" selected="selected">Vui lòng chọn</option>
+                                    <option value="1">Việt Name</option>
+                                    <option value="2">Trung Quốc</option>
+                                    <option value="3">Nhật Bản</option>
+                                    <option value="4">Châu Âu EU</option>
+                                    <option value="5">Hoa Kỳ</option>
 
                                 </select>
                                 <svg>
@@ -195,7 +194,6 @@
                                 </symbol>
                             </svg>
                         </div>
-
 
 
                     </div>
@@ -553,7 +551,29 @@
 
 
 </script>
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const countrySelect = document.getElementById("sorry"); // Select quốc gia
+        const priceSelect = document.getElementById("slct"); // Select giá tiền
 
+        function handleSelectionChange(event) {
+            const selectedCountry = countrySelect.value; // Lấy giá trị quốc gia
+            const selectedPrice = priceSelect.value; // Lấy giá trị giá tiền
+
+            console.log("Quốc gia đã chọn:", selectedCountry);
+            console.log("Mức giá đã chọn:", selectedPrice);
+
+
+
+
+        }
+
+        // Lắng nghe sự kiện thay đổi trên cả hai dropdown
+        countrySelect.addEventListener("change", handleSelectionChange);
+        priceSelect.addEventListener("change", handleSelectionChange);
+    });
+
+</script>
 <script>
     function loadMoreProduct(i) {
         const activeButton = document.querySelector('.sort-button.active').value;
