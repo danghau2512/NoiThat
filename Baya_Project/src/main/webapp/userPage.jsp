@@ -244,6 +244,63 @@
           </div>
         </div>
       </div>
+      <style>
+        .modal-dialog {
+          max-width: 500px;
+        }
+        .modal-content {
+          border-radius: 12px;
+          padding: 20px;
+        }
+
+        .modal-header {
+          text-align: center;
+          border-bottom: none;
+        }
+
+        .modal-title {
+          font-size: 20px;
+          text-align: center;
+          font-weight: bold;
+          color: rgba(0, 0, 0, 0.88);
+          width: 100%;
+        }
+
+        .form-group {
+          margin-bottom: 15px;
+        }
+
+        .form-label {
+          font-weight: 600;
+          color: #616161;
+          display: block;
+        }
+
+        .input-custom {
+          border-radius: 8px;
+          padding: 10px;
+          font-size: 14px;
+          border: 1px solid #ccc;
+        }
+
+        .input-custom:focus {
+          border-color: #007bff;
+          box-shadow: 0 0 5px rgba(0, 123, 255, 0.3);
+        }
+
+        .btn-primary {
+          background-color: #007bff;
+          border-radius: 8px;
+          padding: 10px;
+          font-size: 16px;
+        }
+
+        .btn-close {
+          position: absolute;
+          right: 35px;
+          top: 30px;
+        }
+      </style>
       <script>
         $(document).ready(function () {
           $(document).on("click", ".btn-edit", function () {
