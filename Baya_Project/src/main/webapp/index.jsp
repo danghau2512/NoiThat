@@ -15,7 +15,7 @@
   <title>Siêu thị nội thất Baya</title>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
   <link rel="stylesheet" href="assets/css/reset/reset.css">
-  <link rel="stylesheet" href="assets/fonts/stylesheet.css">
+
   <link rel="stylesheet" href="assets/css/styles.css">
   <link rel="stylesheet" href="assets/css/layout/backToTop.css">
   <link rel="stylesheet" href="assets/css/pages/home.css">
@@ -518,7 +518,7 @@
 
 </div>
 </script>
-<script src="./main.js"></script>
+
 <script src="./assets/js/sliderBanner.js"></script>
 
 
@@ -556,6 +556,16 @@
             })
             .catch(error => console.error('Error:', error));
 
+  }
+</script>
+<script>
+
+  function back_to_top() {
+    window.scroll(0, 0);
+  }
+  function closeSlider() {
+    var close = document.getElementById('block_top');
+    close.style.display = "none";
   }
 </script>
 </body>

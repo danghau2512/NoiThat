@@ -14,7 +14,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Tất cả sản phẩm</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
     <link rel="stylesheet" href="./assets/css/reset/reset.css">
     <link rel="stylesheet" href="./assets/fonts/stylesheet.css">
     <link rel="stylesheet" href="./assets/css/styles.css">
@@ -34,6 +34,61 @@
         padding: 15px;
         width: 400px;
     }
+    .select {
+        position: relative;
+        min-width: 200px;
+    }
+    .select svg {
+        position: absolute;
+        right: 12px;
+        top: calc(50% - 3px);
+        width: 10px;
+        height: 6px;
+        stroke-width: 2px;
+        stroke: #9098a9;
+        fill: none;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        pointer-events: none;
+    }
+    .select select {
+        -webkit-appearance: none;
+        padding: 7px 40px 7px 12px;
+        width: 100%;
+        border: 1px solid #e8eaed;
+        border-radius: 5px;
+        background: #fff;
+        box-shadow: 0 1px 3px -2px #9098a9;
+        cursor: pointer;
+        font-family: inherit;
+        font-size: 16px;
+        transition: all 150ms ease;
+    }
+    .select select:required:invalid {
+        color: #5a667f;
+    }
+    .select select option {
+        color: #223254;
+    }
+    .select select option[value=""][disabled] {
+        display: none;
+    }
+    .select select:focus {
+        outline: none;
+
+        /*box-shadow: 0 0 0 2px rgba(0,119,255,0.2);*/
+    }
+    .select select:hover + svg {
+        stroke: #07f;
+    }
+    .sprites {
+        position: absolute;
+        width: 0;
+        height: 0;
+        pointer-events: none;
+        user-select: none;
+    }
+
     .sort-button.active {
         background-color: #007bff;
         /* Màu xanh khi button được chọn */
@@ -67,6 +122,59 @@
                             Tất cả sản phẩm</button>
 
                     </div>
+                    <div style="width: 100%; display: flex">
+                        <div style="display: flex; align-items: center; width: 400px; margin-bottom: 20px">
+                            <p style=" width: 25%">Khoảng giá:</p>
+                            <label class="select" for="slct">
+                                <select id="slct" required="required">
+                                    <option value="" disabled="disabled" selected="selected">Vui lòng chọn</option>
+                                    <option value="#">One</option>
+                                    <option value="#">Two</option>
+                                    <option value="#">Three</option>
+                                    <option value="#">Four</option>
+                                    <option value="#">Five</option>
+                                    <option value="#">Six</option>
+                                    <option value="#">Seven</option>
+                                </select>
+                                <svg>
+                                    <use xlink:href="#select-arrow-down"></use>
+                                </svg>
+                            </label>
+                            <!-- SVG Sprites-->
+                            <svg class="sprites">
+                                <symbol id="select-arrow-down" viewbox="0 0 10 6">
+                                    <polyline points="1 1 5 5 9 1"></polyline>
+                                </symbol>
+                            </svg>
+                        </div>
+ <div style="display: flex; align-items: center; width: 500px; margin-bottom: 20px">
+                            <p style=" width: 25%">Nơi sản xuất:</p>
+                            <label class="select" for="slct">
+                                <select id="sorry" required="required">
+                                    <option value="" disabled="disabled" selected="selected">Vui lòng chọn</option>
+                                    <option value="#">One</option>
+                                    <option value="#">Two</option>
+                                    <option value="#">Three</option>
+                                    <option value="#">Four</option>
+                                    <option value="#">Five</option>
+                                    <option value="#">Six</option>
+                                    <option value="#">Seven</option>
+                                </select>
+                                <svg>
+                                    <use xlink:href="#select-arrow-down"></use>
+                                </svg>
+                            </label>
+                            <!-- SVG Sprites-->
+                            <svg class="sprites">
+                                <symbol id="select-arrow-down" viewbox="0 0 10 6">
+                                    <polyline points="1 1 5 5 9 1"></polyline>
+                                </symbol>
+                            </svg>
+                        </div>
+
+                    </div>
+
+
 
                     <div class="sort-options">
                         <span>Sắp xếp theo:</span>
