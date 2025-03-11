@@ -244,10 +244,38 @@
           </div>
         </div>
       </div>
-
-      <!-- CSS -->
-
-   sửa
+      <script>
+        $(document).ready(function () {
+          $(document).on("click", ".btn-edit", function () {
+            var userID = $(this).data("id");
+            $.ajax({
+              url: "/getUserById",
+              type: "GET",
+              data: { userID: userID },
+              dataType: "json",
+              success: function (user) {
+                if (user.error) {
+                  alert(user.error);
+                  return;
+                }
+                $("#editUserID").val(user.userID);
+                $("#editFullName").val(user.fullName);
+                $("#editEmail").val(user.email);
+                $("#editPhoneNumber").val(user.phoneNumber);
+                $("#editRole").val(user.roleID);
+                $("#editUserModal").modal("show");
+              },
+              error: function (xhr) {
+                alert("Lỗi khi tải dữ liệu người dùng!");
+              }
+            });
+          });
+          // Khi nhấn "Hủy" hoặc đóng modal
+          $(".btn-close, .btn-secondary").click(function () {
+            $("#editUserModal").modal("hide");
+          });
+        });
+      </script>
       <div class="row pagination-container">
         <div class="col-md-6 pagination-left">
 
