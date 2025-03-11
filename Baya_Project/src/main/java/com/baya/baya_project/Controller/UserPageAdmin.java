@@ -20,4 +20,22 @@ public class UserPageAdmin extends HttpServlet {
         RequestDispatcher rd = request.getRequestDispatcher("userPage.jsp");
         rd.forward(request, response);
     }
+
+    @Override
+    protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+        UserAdminService userAdminService = new UserAdminService();
+        String action = request.getParameter("action");
+
+        if ("delete".equals(action)) {
+            try {
+                int id = Integer.parseInt(request.getParameter("id"));
+                userAdminService.deleteUser(id);
+                request.setAttribute("message", "Xóa người dùng thành công.");
+            } catch (Exception e) {
+                request.setAttribute("message", "Đã xảy ra lỗi khi xóa người dùng: " + e.getMessage());
+            }
+        }
+        doGet(request, response);
+    }
+
 }
