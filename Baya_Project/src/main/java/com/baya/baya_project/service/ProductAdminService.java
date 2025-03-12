@@ -305,39 +305,44 @@ public static List<Category> getListCategory() {
         return new ArrayList<>(); // Trả về danh sách rỗng trong trường hợp có lỗi
     }
 }
-// xóa sản phẩm bao gồm đặc tả kỹ thuật,thông tin, ảnh
-public static void deleteProduct(String productID) {
-    // Sử dụng giao dịch để đảm bảo tính toàn vẹn của dữ liệu
-    jdbi.useTransaction(handle -> {
-        try {
-            // Xóa các hình ảnh liên quan đến sản phẩm trong bảng subImages
-            String sqlImages = "DELETE FROM subImages WHERE productID = :productID";
-            handle.createUpdate(sqlImages)
-                    .bind("productID", productID)
-                    .execute();
+    public static void deleteProduct(String productID) {
+        // Sử dụng giao dịch để đảm bảo tính toàn vẹn của dữ liệu
+        jdbi.useTransaction(handle -> {
+            try {
+                System.out.println("Bắt đầu xóa sản phẩm với ID: " + productID);
 
-            // Xóa chi tiết sản phẩm trong bảng specifications
-            String sqlDetails = "DELETE FROM specifications WHERE productID = :productID";
-            handle.createUpdate(sqlDetails)
-                    .bind("productID", productID)
-                    .execute();
+                // Xóa các hình ảnh liên quan đến sản phẩm trong bảng subImages
+                String sqlImages = "DELETE FROM subImages WHERE productID = :productID";
+                int deletedImages = handle.createUpdate(sqlImages)
+                        .bind("productID", productID)
+                        .execute();
+                System.out.println("Số ảnh bị xóa: " + deletedImages);
 
-            // Xóa sản phẩm trong bảng products
-            String sqlProduct = "DELETE FROM products WHERE productID = :productID";
-            handle.createUpdate(sqlProduct)
-                    .bind("productID", productID)
-                    .execute();
+                // Xóa chi tiết sản phẩm trong bảng specifications
+                String sqlDetails = "DELETE FROM specifications WHERE specificationID = :productID";
+                int deletedDetails = handle.createUpdate(sqlDetails)
+                        .bind("productID", productID)
+                        .execute();
+                System.out.println("Số thông tin đặc tả bị xóa: " + deletedDetails);
 
-            // Nếu không có lỗi, commit giao dịch
-            handle.commit();
+                // Xóa sản phẩm trong bảng products
+                String sqlProduct = "DELETE FROM products WHERE productID = :productID";
+                int affectedRows = handle.createUpdate(sqlProduct)
+                        .bind("productID", productID)
+                        .execute();
+                System.out.println("Số sản phẩm bị xóa: " + affectedRows);
 
-        } catch (Exception e) {
-            // Nếu có lỗi, rollback giao dịch
-            handle.rollback();
-            throw new RuntimeException("xóa fail: " + e.getMessage(), e);
-        }
-    });
-}
+                if (affectedRows == 0) {
+                    throw new RuntimeException("Không tìm thấy sản phẩm có ID: " + productID);
+                }
+
+            } catch (Exception e) {
+                System.err.println("Lỗi khi xóa sản phẩm: " + e.getMessage());
+                e.printStackTrace(); // Hiển thị lỗi chi tiết
+                handle.rollback();
+            }
+        });
+    }
 
     public static void main(String[] args) {
         ProductAdminService productAdminService = new ProductAdminService();

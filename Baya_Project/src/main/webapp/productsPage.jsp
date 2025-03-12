@@ -157,13 +157,14 @@
                   <!-- <button class="btn btn-info btn-sm"><i class="fa-solid fa-circle-info"></i></button> -->
                   <a href="EditProduct?id=<%=pro.getProduct().getProductID()%>"><button class="btn btn-warning btn-sm"><i
                         class="fa-solid fa-pen-to-square"></i></button></a>
-                  <button class="btn btn-danger btn-sm btn-delete"><i class="fa-solid fa-trash"></i></button>
+                  <button class="btn btn-danger btn-sm btn-delete" data-bs-toggle="modal" data-bs-target="#proModal" data-proId="<%=pro.getProduct().getProductID()%>">
+                    <i class="fa-solid fa-trash"></i>
+                  </button>
                 </td>
               </tr>
             </tbody>
             <!-- Phần modal popup thông báo xác nhận xóa -->
-            <!-- Modal xác nhận xóa -->
-            <div class="modal fade" id="deleteModal" tabindex="-1" aria-labelledby="deleteModalLabel" aria-hidden="true">
+            <div class="modal fade" id="proModal" tabindex="-1" aria-labelledby="deleteModalLabel" aria-hidden="true">
               <div class="modal-dialog">
                 <div class="modal-content">
                   <div class="modal-header">
@@ -175,14 +176,28 @@
                   </div>
                   <div class="modal-footer">
                     <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Không</button>
-                    <button type="button" class="btn btn-danger" id="confirmDeleteBtn"><a style="color: black;"href="deleteProduct?productID=<%=pro.getProduct().getProductID()%>">Đồng ý</a></button>
-                  </div>
+                    <form action="${pageContext.request.contextPath}/ListProductAdmin" method="post" style="display:inline;">
+                      <input type="hidden" name="action" value="delete"/>
+                      <input type="hidden" name="id" id="productIdToDelete"/>
+                      <button type="submit" class="btn btn-danger">Đồng ý</button>
+                    </form>
                 </div>
               </div>
             </div>
+
             <%}  %>
           </table>
         </div>
+     <script>
+       document.addEventListener("DOMContentLoaded", function () {
+         const userModal = document.getElementById('proModal');
+         userModal.addEventListener('show.bs.modal', function (event) {
+           let button = event.relatedTarget;
+           let proId = button.getAttribute('data-proId');
+           document.getElementById('productIdToDelete').value = proId;
+         });
+       });
+     </script>
       </div>
       <div class="row pagination-container">
         <div class="col-md-6 pagination-left">

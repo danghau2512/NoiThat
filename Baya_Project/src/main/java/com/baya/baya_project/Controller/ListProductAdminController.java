@@ -69,10 +69,20 @@ public class ListProductAdminController extends HttpServlet {
 
 
     }
-
     @Override
-    protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
-        super.doPost(req, resp);
+    protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+        ProductAdminService productAdminService = new ProductAdminService();
+        String action = request.getParameter("action");
+        if ("delete".equals(action)) {
+            try {
+                String id = request.getParameter("id");
+                productAdminService.deleteProduct(id);
+                request.setAttribute("message", "Xóa sản phẩm thành công thành công.");
+            } catch (Exception e) {
+                request.setAttribute("message", "Đã xảy ra lỗi khi xóa sản phẩm: " + e.getMessage());
+            }
+        }
+        response.sendRedirect(request.getContextPath() + "/ListProductAdmin");
     }
 
 }
