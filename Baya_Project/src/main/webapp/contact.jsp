@@ -13,6 +13,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Liên hệ và góp ý</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
     <link rel="stylesheet" href="./assets/css/reset/reset.css">
     <link rel="stylesheet" href="./assets/fonts/stylesheet.css">
     <link rel="stylesheet" href="./assets/css/pages/home.css">
@@ -23,6 +24,14 @@
     <link rel="stylesheet" href="./assets/css/layout/header.css">
     <link rel="stylesheet" href="./assets/css/layout/footer.css">
     <link rel="stylesheet" href="./assets/css/pages/contact.css">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.1/css/all.min.css"
+          integrity="sha512-5Hs3dF2AEPkpNAR7UiOHba+lRSJNeM2ECkwxUIxC1Q/FLycGTbNapWXB4tP889k5T5Ju8fs4b1P5z/iB4nMfSQ=="
+          crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+
+    <script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
+
 </head>
 
 <body>
@@ -37,20 +46,36 @@
                     <nav class="breadcrumb">
                         <a href="#">Trang chủ</a> › <span>Liên hệ và góp ý</span>
                     </nav>
-                    <h4>Liên hệ và góp ý cho Siêu thị Điện máy XANH</h4>
-                    <form class="form">
+                    <h4>Liên hệ và góp ý cho Baya</h4>
+                    <form id="form">
                         <div class="form-group">
+                            <div class="form-content">
+                                <input type="text" class="infor_contact" id="fullname" placeholder="Họ và tên">
 
-                            <input type="text" class="infor_contact" placeholder="Họ và tên">
+                                <p id="error-fullname" class="error"></p>
+                            </div>
                         </div>
                         <div class="form-group">
-                            <input type="text" class="infor_contact" placeholder="Số điện thoại">
-                            <input type="email" class="infor_contact" placeholder="Email của bạn">
-                        </div>
-                        <textarea
-                                placeholder="Nhập nội dung bạn muốn liên hệ hoặc góp ý với siêu thị Điện máy XANH"></textarea>
+                           <div class="form-content">
+                               <input type="number" class="infor_contact" id="phone" placeholder="Số điện thoại">
 
-                        <button type="submit">GỬI LIÊN HỆ</button>
+                               <p id="error-phone" class="error"></p>
+                           </div>
+
+                        </div>
+
+                        <div class="form-group">
+                            <div class="form-content">
+                                <input type="email" class="infor_contact"  id="email" placeholder="Email của bạn" required>
+
+                                <p id="error-email" class="error"></p>
+
+                            </div>
+                        </div>
+                        <textarea id="content" placeholder="Nhập nội dung bạn muốn liên hệ hoặc góp ý với siêu thị Điện máy XANH"></textarea>
+                        <p id="error-content" class="error"></p>
+
+                        <button type="button" id="btn-send">GỬI LIÊN HỆ</button>
                     </form>
                 </div>
             </div>
@@ -65,18 +90,119 @@
                     </ul>
                 </div>
                 <div>
-
                 </div>
             </div>
-
-
         </div>
-
     </div>
 
 </div>
 
 
 </body>
+
+
+<script>
+
+
+    $("#btn-send").click(
+        function (){
+            if(!checkErrorFullname()) return;
+            if(!checkErrorPhone()) return;
+            if(!checkErrorEmail()) return;
+            if(!checkErrorContent()) return;
+
+            $("#form").submit()
+
+        }
+    )
+
+
+
+    function isValidTelephone(telephone) {
+        return telephone.length >= 8
+    }
+
+    function checkErrorEmail() {
+        let email = $("#email").val();
+        let error_email = $("#error-email");
+        let emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+
+
+        if (!emailRegex.test(email) || email.length==0) {
+            error_email.text("Nhập đúng định dạng email");
+            return false;
+        } else {
+            error_email.text("");
+            return true;
+        }
+    }
+
+
+    function checkErrorPhone() {
+        let phone = $("#phone");
+        let phone_email = $("#error-phone")
+
+
+        if (phone.val().length<8) {
+
+            phone_email.text("Nhập số điện thoại trên 8 số");
+            return false;
+
+        } else {
+
+            phone_email.text("");
+            return true;
+
+        }
+
+    }
+
+
+    function checkErrorFullname() {
+
+        let phone = $("#fullname");
+
+
+        let error = $("#error-fullname")
+
+
+        if (phone.val().length == 0) {
+            error.text("Vui lòng nhập tên đầy đủ")
+            return false;
+        } else {
+            error.text("");
+            return true;
+        }
+
+    }
+
+
+    function checkErrorContent() {
+
+        let content = $("#content");
+        let error = $("#error-content")
+
+        if (content.val() === '') {
+            error.text("Vui lòng nội dung đầy đủ")
+            return false;
+        } else {
+            error.text("");
+            return true;
+        }
+
+    }
+</script>
+
+
+<script>
+
+
+
+
+
+
+
+</script>
 
 </html>

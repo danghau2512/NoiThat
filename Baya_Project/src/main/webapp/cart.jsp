@@ -319,6 +319,8 @@
         let newQuantity = (isIncrement) ? ++currentQuantity : --currentQuantity;
         if (newQuantity <= 0) return;
 
+
+
         fetch('/cart-handler', {
             method: 'POST',
             headers: {'Content-Type': 'application/x-www-form-urlencoded'},
