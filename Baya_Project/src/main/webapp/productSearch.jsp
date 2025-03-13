@@ -562,10 +562,69 @@
 
             console.log("Quốc gia đã chọn:", selectedCountry);
             console.log("Mức giá đã chọn:", selectedPrice);
+            const activeButton = document.querySelector('.sort-button.active').value;
+            console.log("activeButton"+ activeButton)
+            var productContainer = document.querySelector('.product_card').parentNode; // Lấy phần tử chứa danh sách sản phẩm
+            var numberProduct = document.querySelectorAll('.product_card').length;
+            var keySearch = document.getElementById('keySearch').value;
+            var pageNumber = Math.floor(numberProduct / 20);
+            fetch('/filterProduct?keySearch=' + keySearch + '&o='+selectedCountry+'&p='+selectedPrice+'&f=' + activeButton + '&pr=' + numberProduct, {
+                method: 'GET',
+                headers: {'Content-Type': 'application/x-www-form-urlencoded'},
+            })
+                .then(function (response) {
+                    if (!response.ok) {
+                        throw new Error('Lỗi: ' + response.status);
+                    }
+                    return response.json();
+                })
+
+                .then(function (data) {
+                    console.log('Dữ liệu nhận được:', data);
+                    productContainer.innerHTML = '';
+                    data.list.forEach(function (product) {
+                        var productHTML =
+                            '<div class="product_card" onclick=" goToProDetail(\'' + product.productID + '\')">' +
+                            '<div class="card_image">' +
+                            '<img src="' + product.thumbnail + '" alt="product">' +
+                            '</div>' +
+                            '<div class="card_tilte">' +
+                            '<h4>' + product.name + '</h4>' +
+                            '</div>' +
+                            '<p class="card_price-show">' + formatPrice(product.priceAfterDiscount) + ' đ</p>' +
+                            '<div class="card_price-discount">' +
+                            '<p class="card_price-through">' + formatPrice(product.price) + ' đ</p>' +
+                            '<b>' + product.discountDefault + '%</b>' +
+                            '</div>' +
+                            '<div class="card_bottom">' +
+                            '<div class="card_vote">' +
+                            '<i class="fa-solid fa-star"></i>' +
+                            '<p class="magin-right">(' + product.quanlitySell + ')</p>' +
+
+                            '</div>' +
+                            '<div class="card_add-cart">' +
+                            '<i class="fa-solid fa-cart-arrow-down"></i>' +
+                            '</div>' +
+                            '</div>' +
+                            '</div>';
+                        console.log(productHTML);
+                        productContainer.insertAdjacentHTML('beforeend', productHTML);
+
+                    });
+
+                    var updateNumberProduct = document.querySelectorAll('.product_card').length
+                    if (updateNumberProduct % 20 != 0) {
+                        document.getElementById('see_more-product').style.display = 'none'
+                        return
+                    }
 
 
+                })
 
-
+                .catch(function (error) {
+                    console.error('Lỗi:', error);
+                    alert('Đã xảy ra lỗi, vui lòng thử lại.');
+                });
         }
 
         // Lắng nghe sự kiện thay đổi trên cả hai dropdown

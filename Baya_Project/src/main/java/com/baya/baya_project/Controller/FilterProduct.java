@@ -26,7 +26,7 @@ public class FilterProduct extends HttpServlet {
         System.out.println("filter: " + filter+p+o+prod);
         System.out.println(keySearch+ ":" + ":" + filter + ":" + prod);
         ProductDao dao = new ProductDao();
-       List<Product> list =  dao.filterP(keySearch, filter, prod, 1, 2);
+       List<Product> list =  dao.filterP(keySearch, filter, prod, o, p);
 
         System.out.println(list.toString());
         JSONObject jsonObject = new JSONObject();
@@ -36,12 +36,6 @@ public class FilterProduct extends HttpServlet {
         response.setCharacterEncoding("UTF-8");
         response.getWriter().write(jsonObject.toString());
         System.out.println(jsonObject.toString());
-
-
-
-
-
-
 
     }
 
