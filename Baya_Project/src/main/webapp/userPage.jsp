@@ -160,20 +160,17 @@
               </tr>
             </thead>
             <tbody>
-            <c:set var="count" value="0" ></c:set>
-            <c:forEach var="user" items="${listUser}" >
-              <tr>
+            <c:set var="count" value="0"></c:set>
+            <c:forEach var="user" items="${listUser}">
+              <tr id="userRow_${user.userID}">
                 <c:set var="count" value="${count+1}"></c:set>
                 <td>${count}</td>
-                <td>${user.fullName}</td>
-                <td>${user.email}</td>
-                <td>${user.phoneNumber}</td>
-                <td>
-
+                <td id="userName_${user.userID}">${user.fullName}</td>
+                <td id="userEmail_${user.userID}">${user.email}</td>
+                <td id="userPhone_${user.userID}">${user.phoneNumber}</td>
+                <td id="userRole_${user.userID}">
                   <c:choose>
-                    <c:when test="${user.roleID ==0}">
-                      Quản trị viên
-                    </c:when>
+                    <c:when test="${user.roleID == 0}">Quản trị viên</c:when>
                     <c:otherwise>Người dùng</c:otherwise>
                   </c:choose>
                 </td>
@@ -293,7 +290,6 @@
           border-color: #007bff;
           box-shadow: 0 0 5px rgba(0, 123, 255, 0.3);
         }
-
         .btn-primary {
           background-color: #007bff;
           border-radius: 8px;
@@ -334,39 +330,42 @@
             });
           });
           // Cập nhập user
-          $("#editUserForm").submit(function (e) {
-            e.preventDefault();
-            var userData = {
-              userID: $("#editUserID").val(),
-              fullName: $("#editFullName").val(),
-              email: $("#editEmail").val(),
-              phoneNumber: $("#editPhoneNumber").val(),
-              roleID: $("#editRole").val()
-            };
-            $.ajax({
-              url: "/editUser",
-              type: "POST",
-              contentType: "application/json",
-              data: JSON.stringify(userData),
-              dataType: "json",
-              success: function (response) {
-                if (response.success) {
-                  $("#userName_" + userData.userID).text(userData.fullName);
-                  $("#userEmail_" + userData.userID).text(userData.email);
-                  $("#userPhone_" + userData.userID).text(userData.phoneNumber);
-                  $("#userRole_" + userData.userID).text(userData.roleID);
-                  alert("Cập nhật thành công!");
-                  $("#editUserModal").modal("hide");
-                } else {
-                  alert(response.error);
+          $(document).ready(function () {
+            $("#editUserForm").submit(function (e) {
+              e.preventDefault();
+              var userData = {
+                userID: $("#editUserID").val(),
+                fullName: $("#editFullName").val(),
+                email: $("#editEmail").val(),
+                phoneNumber: $("#editPhoneNumber").val(),
+                roleID: $("#editRole").val()
+              };
+              $.ajax({
+                url: "/editUser",
+                type: "POST",
+                contentType: "application/json",
+                data: JSON.stringify(userData),
+                dataType: "json",
+                success: function (response) {
+                  if (response.success) {
+                    // Cập nhật trực tiếp dữ liệu trên giao diện
+                    $("#userName_" + userData.userID).text(userData.fullName);
+                    $("#userEmail_" + userData.userID).text(userData.email);
+                    $("#userPhone_" + userData.userID).text(userData.phoneNumber);
+                    $("#userRole_" + userData.userID).text(userData.roleID == 0 ? "Quản trị viên" : "Người dùng");
+                    alert("Cập nhật thành công!");
+                    $("#editUserModal").modal("hide");
+                  } else {
+                    alert(response.error);
+                  }
+                },
+                error: function () {
+                  alert("Lỗi khi cập nhật user!");
                 }
-              },
-              error: function (xhr) {
-                alert("Lỗi khi cập nhật user! " + (xhr.responseJSON ? xhr.responseJSON.error : "Không có lỗi chi tiết."));
-              }
+              });
             });
           });
-          // CLick đóng form
+          //CLick đóng form
           $(".btn-close, .btn-secondary").click(function () {
             $("#editUserModal").modal("hide");
           });
