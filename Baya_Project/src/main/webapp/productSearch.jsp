@@ -489,7 +489,7 @@
         console.log('Số trang hiện tại: ' + pageNumber);
 
 
-        fetch('/filterProduct?keySearch=' + keySearch + '&o=0&f=' + id + '&pr=' + 20, {
+        fetch('/filterProduct?keySearch=' + keySearch + '&o=0&p=0&f=' + id + '&pr=' + 20, {
             method: 'GET',
             headers: {'Content-Type': 'application/x-www-form-urlencoded'},
         })

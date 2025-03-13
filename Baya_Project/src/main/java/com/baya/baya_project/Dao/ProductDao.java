@@ -5,6 +5,7 @@ import org.jdbi.v3.core.Jdbi;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 
@@ -123,9 +124,11 @@ public class ProductDao implements DaoInterface<Product> {
                     .mapToBean(Product.class).list();
         });
         sortProd(list, idFilter);
-        sortByPrice(list, p);
+       List<Product> result = sortPrice(list, p);
+//        sortByOriginal(result, o);
 
-        return list;
+
+        return result;
 
     }
 
@@ -136,11 +139,16 @@ public class ProductDao implements DaoInterface<Product> {
             String originalByID = dao.originalByID(idProduct);
 
             switch (o) {
-                case 1: return !originalByID.equals("Việt Nam");
-                case 2: return !originalByID.equals("Trung Quốc");
-                case 3: return !originalByID.equals("Châu ÂU");
-                case 4: return !originalByID.equals("Hoa Kỳ");
-                default: return false;
+                case 1:
+                    return !originalByID.equals("Việt Nam");
+                case 2:
+                    return !originalByID.equals("Trung Quốc");
+                case 3:
+                    return !originalByID.equals("Châu ÂU");
+                case 4:
+                    return !originalByID.equals("Hoa Kỳ");
+                default:
+                    return false;
             }
         });
     }
@@ -176,19 +184,57 @@ public class ProductDao implements DaoInterface<Product> {
 
     }
 
+    public List<Product> sortPrice(List<Product> list, int f) {
+        List<Product> result = new ArrayList<>();
+        for (Product p : list) {
+            switch (f) {
+                case 1:
+                    if (p.getPrice() < 2500000) {
+                        result.add(p);
+
+                    }
+                    break;
+                case 2:
+                    if (p.getPrice() > 2500000 && p.getPrice() < 5000000) {
+                        result.add(p);
+                    }
+                    break;
+                case 3:
+                    if (p.getPrice() > 5000000 && p.getPrice() < 10000000) {
+                        result.add(p);
+
+                    }
+                    break;
+                case 4:
+                    if (p.getPrice() > 10000000) {
+                        result.add(p);
+                    }
+                    break;
+                default:
+                    result.add(p);
+                    break;
+            }
+        }
+        return result;
+    }
+
     public void sortByPrice(List<Product> list, int p) {
         list.removeIf(product -> {
             double price = product.getPrice();
             switch (p) {
-                case 1: return price > 2500000;
-                case 2: return !(price > 2500000 && price < 5000000);
-                case 3: return !(price > 5000000 && price < 10000000);
-                case 4: return !(price > 10000000);
-                default: return false;
+                case 1:
+                    return price > 2500000;
+                case 2:
+                    return !(price > 2500000 && price < 5000000);
+                case 3:
+                    return !(price > 5000000 && price < 10000000);
+                case 4:
+                    return !(price > 10000000);
+                default:
+                    return false;
             }
         });
     }
-
 
 
     public List<Product> searchProduct(String keyword, int offset) {

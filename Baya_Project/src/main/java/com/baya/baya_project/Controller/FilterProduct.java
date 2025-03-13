@@ -21,11 +21,12 @@ public class FilterProduct extends HttpServlet {
         int filter =Integer.parseInt(request.getParameter("f")) ;
         int p = Integer.parseInt(request.getParameter("p"));
         int o = Integer.parseInt(request.getParameter("o"));
-        System.out.println("filter: " + filter);
+
         int prod =Integer.parseInt(request.getParameter("pr")) ;
+        System.out.println("filter: " + filter+p+o+prod);
         System.out.println(keySearch+ ":" + ":" + filter + ":" + prod);
         ProductDao dao = new ProductDao();
-       List<Product> list =  dao.filterP(keySearch, filter, prod, 0, 0);
+       List<Product> list =  dao.filterP(keySearch, filter, prod, 1, 2);
 
         System.out.println(list.toString());
         JSONObject jsonObject = new JSONObject();
