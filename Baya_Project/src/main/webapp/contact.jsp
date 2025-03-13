@@ -6,6 +6,9 @@
   To change this template use File | Settings | File Templates.
 --%>
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
+<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+
+
 <!DOCTYPE html>
 <html lang="vi">
 
@@ -32,9 +35,37 @@
 
     <script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
 
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/notyf@3/notyf.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/notyf@3/notyf.min.js"></script>
+
+
 </head>
 
 <body>
+
+<%
+    String isSuccess = request.getAttribute("isSuccess") !=null ? request.getAttribute("isSuccess").toString() : "";
+
+%>
+
+<c:set var="isSuccess" value="${requestScope.isSuccess}" />
+
+<c:if test="${not empty isSuccess}">
+   <script>
+       function notify(){
+
+           const notyf = new Notyf();
+           notyf.success('Gửi email phản hồi thành công');
+       }
+       notify()
+   </script>
+
+    <% request.removeAttribute("isSuccess");%>
+</c:if>
+
+
+
 <div class="body_home">
     <jsp:include page="SharedViews/header.jsp" />
 
@@ -47,17 +78,17 @@
                         <a href="#">Trang chủ</a> › <span>Liên hệ và góp ý</span>
                     </nav>
                     <h4>Liên hệ và góp ý cho Baya</h4>
-                    <form id="form">
+                    <form id="form" method="post" action="contact">
                         <div class="form-group">
                             <div class="form-content">
-                                <input type="text" class="infor_contact" id="fullname" placeholder="Họ và tên">
+                                <input type="text" class="infor_contact" id="fullname" name="fullname" placeholder="Họ và tên">
 
                                 <p id="error-fullname" class="error"></p>
                             </div>
                         </div>
                         <div class="form-group">
                            <div class="form-content">
-                               <input type="number" class="infor_contact" id="phone" placeholder="Số điện thoại">
+                               <input type="number" class="infor_contact" id="phone" name="phone" placeholder="Số điện thoại">
 
                                <p id="error-phone" class="error"></p>
                            </div>
@@ -66,13 +97,13 @@
 
                         <div class="form-group">
                             <div class="form-content">
-                                <input type="email" class="infor_contact"  id="email" placeholder="Email của bạn" required>
+                                <input type="email" class="infor_contact"  id="email" name="email" placeholder="Email của bạn" required>
 
                                 <p id="error-email" class="error"></p>
 
                             </div>
                         </div>
-                        <textarea id="content" placeholder="Nhập nội dung bạn muốn liên hệ hoặc góp ý với siêu thị Điện máy XANH"></textarea>
+                        <textarea id="content" name="content" placeholder="Nhập nội dung bạn muốn liên hệ hoặc góp ý với siêu thị Điện máy XANH"></textarea>
                         <p id="error-content" class="error"></p>
 
                         <button type="button" id="btn-send">GỬI LIÊN HỆ</button>
