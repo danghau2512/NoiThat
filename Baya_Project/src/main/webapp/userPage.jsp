@@ -21,6 +21,7 @@
   <link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap5.min.css">
   <script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap5.min.js"></script>
   <link rel="stylesheet" href="assets/css/layout/styleAdmin.css">
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 </head>
 
 <body>
@@ -79,7 +80,6 @@
         </li>
       </ul>
     </aside>
-    ////
     <!-- phần main -->
     <div class="container users-container">
       <div class="row">
@@ -237,8 +237,8 @@
                 <div class="form-group">
                   <label class="form-label">Vai trò</label>
                   <select id="editRole" class="form-control input-custom">
-                    <option value="1">Quản trị viên</option>
-                    <option value="2">Người dùng</option>
+                    <option value="0">Quản trị viên</option>
+                    <option value="1">Người dùng</option>
                   </select>
                 </div>
                 <button type="submit" class="btn btn-primary w-100 mt-3">Cập nhật</button>
@@ -247,6 +247,103 @@
           </div>
         </div>
       </div>
+      <script>
+        // Lấy thông tin user lên form
+        $(document).ready(function () {
+          $(document).on("click", ".btn-edit", function () {
+            var userID = $(this).data("id");
+            $.ajax({
+              url: "/getUserById",
+              type: "GET",
+              data: {userID: userID},
+              dataType: "json",
+              success: function (user) {
+                if (user.error) {
+                  alert(user.error);
+                  return;
+                }
+                $("#editUserID").val(user.userID);
+                $("#editFullName").val(user.fullName);
+                $("#editEmail").val(user.email);
+                $("#editPhoneNumber").val(user.phoneNumber);
+                $("#editRole").val(user.roleID);
+                $("#editUserModal").modal("show");
+              },
+              error: function (xhr) {
+                alert("Lỗi khi tải dữ liệu người dùng!");
+              }
+            });
+          });
+          // Cập nhật user
+          $(document).ready(function () {
+            $("#editUserForm").submit(function (e) {
+              e.preventDefault();
+              var userData = {
+                userID: $("#editUserID").val(),
+                fullName: $("#editFullName").val(),
+                email: $("#editEmail").val(),
+                phoneNumber: $("#editPhoneNumber").val(),
+                roleID: parseInt($("#editRole").val())
+              };
+              $.ajax({
+                url: "/editUser",
+                type: "POST",
+                contentType: "application/json",
+                data: JSON.stringify(userData),
+                dataType: "json",
+                success: function (response) {
+                  if (response.success) {
+                    $("#editUserModal").modal("hide");
+                    setTimeout(() => {
+                      Swal.fire({
+                        title: "Cập nhật thành công!",
+                        text: "Thông tin người dùng đã được cập nhật.",
+                        icon: "success",
+                        confirmButtonText: "OK",
+                        allowOutsideClick: false,
+                        allowEscapeKey: false
+                      }).then(() => {
+                        $("#userName_" + userData.userID).text(userData.fullName);
+                        $("#userEmail_" + userData.userID).text(userData.email);
+                        $("#userPhone_" + userData.userID).text(userData.phoneNumber);
+                        $("#userRole_" + userData.userID).text(userData.roleID == 0 ? "Quản trị viên" : "Người dùng");
+                      });
+                    }, 300);
+                  } else {
+                    Swal.fire({
+                      title: "Lỗi!",
+                      text: response.error,
+                      icon: "error",
+                      confirmButtonText: "Thử lại"
+                    });
+                  }
+                },
+                error: function () {
+                  Swal.fire({
+                    title: "Lỗi!",
+                    text: "Có lỗi xảy ra khi cập nhật!",
+                    icon: "error",
+                    confirmButtonText: "Thử lại"
+                  });
+                }
+              });
+            });
+          });
+          //CLick đóng form
+          $(".btn-close, .btn-secondary").click(function () {
+            $("#editUserModal").modal("hide");
+          });
+        });
+        // Xóa user
+          document.addEventListener("DOMContentLoaded", function () {
+          const userModal = document.getElementById('userModal');
+          userModal.addEventListener('show.bs.modal', function (event) {
+          let button = event.relatedTarget;
+          let userId = button.getAttribute('data-userid');
+          document.getElementById('userIdToDelete').value = userId;
+        });
+        });
+      </script>
       <style>
         .modal-dialog {
           max-width: 500px;
@@ -302,84 +399,6 @@
           top: 30px;
         }
       </style>
-      <script>
-        // Lấy thông tin user lên form
-        $(document).ready(function () {
-          $(document).on("click", ".btn-edit", function () {
-            var userID = $(this).data("id");
-            $.ajax({
-              url: "/getUserById",
-              type: "GET",
-              data: {userID: userID},
-              dataType: "json",
-              success: function (user) {
-                if (user.error) {
-                  alert(user.error);
-                  return;
-                }
-                $("#editUserID").val(user.userID);
-                $("#editFullName").val(user.fullName);
-                $("#editEmail").val(user.email);
-                $("#editPhoneNumber").val(user.phoneNumber);
-                $("#editRole").val(user.roleID);
-                $("#editUserModal").modal("show");
-              },
-              error: function (xhr) {
-                alert("Lỗi khi tải dữ liệu người dùng!");
-              }
-            });
-          });
-          // Cập nhập user
-          $(document).ready(function () {
-            $("#editUserForm").submit(function (e) {
-              e.preventDefault();
-              var userData = {
-                userID: $("#editUserID").val(),
-                fullName: $("#editFullName").val(),
-                email: $("#editEmail").val(),
-                phoneNumber: $("#editPhoneNumber").val(),
-                roleID: $("#editRole").val()
-              };
-              $.ajax({
-                url: "/editUser",
-                type: "POST",
-                contentType: "application/json",
-                data: JSON.stringify(userData),
-                dataType: "json",
-                success: function (response) {
-                  if (response.success) {
-                    // Cập nhật trực tiếp dữ liệu trên giao diện
-                    $("#userName_" + userData.userID).text(userData.fullName);
-                    $("#userEmail_" + userData.userID).text(userData.email);
-                    $("#userPhone_" + userData.userID).text(userData.phoneNumber);
-                    $("#userRole_" + userData.userID).text(userData.roleID == 0 ? "Quản trị viên" : "Người dùng");
-                    alert("Cập nhật thành công!");
-                    $("#editUserModal").modal("hide");
-                  } else {
-                    alert(response.error);
-                  }
-                },
-                error: function () {
-                  alert("Lỗi khi cập nhật user!");
-                }
-              });
-            });
-          });
-          //CLick đóng form
-          $(".btn-close, .btn-secondary").click(function () {
-            $("#editUserModal").modal("hide");
-          });
-        });
-        // Xóa user
-          document.addEventListener("DOMContentLoaded", function () {
-          const userModal = document.getElementById('userModal');
-          userModal.addEventListener('show.bs.modal', function (event) {
-          let button = event.relatedTarget;
-          let userId = button.getAttribute('data-userid');
-          document.getElementById('userIdToDelete').value = userId;
-        });
-        });
-      </script>
       <div class="row pagination-container">
         <div class="col-md-6 pagination-left">
 
@@ -404,8 +423,6 @@
       </div>
     </div>
   </div>
-
-
   <!-- Phần modal popup thông báo -->
   <!-- Modal xác nhận chặn -->
   <!-- <div class="modal modal-lock  fade" id="lockModal" tabindex="-1" aria-labelledby="lockModalLabel" aria-hidden="true">
@@ -442,13 +459,12 @@
         </div>
       </div>
     </div>
-  </div> -->
+  </div>
   <!-- Thêm Popper.js và Bootstrap JS Bundle cho các tính năng JavaScript của Bootstrap -->
   <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.6/dist/umd/popper.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
   <script src="assets/js/scriptAdmin.js"></script>
   <script>
-
   </script>
   <script>
     $(document).ready(function () {
