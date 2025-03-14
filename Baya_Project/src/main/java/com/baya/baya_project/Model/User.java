@@ -16,7 +16,7 @@ public class User implements Serializable {
     @ColumnName("password")
     private String password;
     @ColumnName("phoneNumber")
-    private int phoneNumber;
+    private String  phoneNumber;
     @ColumnName("roleID")
     private int roleID;
     @ColumnName("createAt")
@@ -28,7 +28,7 @@ public class User implements Serializable {
 
     }
 
-    public User(int userID, String fullName, String email, String password, int phoneNumber, int roleID, LocalDateTime createAt, int statusID) {
+    public User(int userID, String fullName, String email, String password, String phoneNumber, int roleID, LocalDateTime createAt, int statusID) {
         this.userID = userID;
         this.fullName = fullName;
         this.email = email;
@@ -71,11 +71,11 @@ public class User implements Serializable {
         this.password = password;
     }
 
-    public int getPhoneNumber() {
+    public String getPhoneNumber() {
         return phoneNumber;
     }
 
-    public void setPhoneNumber(int phoneNumber) {
+    public void setPhoneNumber(String phoneNumber) {
         this.phoneNumber = phoneNumber;
     }
 

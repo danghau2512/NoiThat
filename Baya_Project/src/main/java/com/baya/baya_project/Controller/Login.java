@@ -23,16 +23,15 @@ public class Login extends HttpServlet {
 
     public void doGet(HttpServletRequest request, HttpServletResponse response) throws IOException, ServletException {
         HttpSession session = request.getSession();
-        if(session.getAttribute("user") != null) {
+        if (session.getAttribute("user") != null) {
             response.sendRedirect("profile");
             return;
         }
 
 
-
         String email = request.getParameter("email");
         String password = request.getParameter("password");
-        if(email == null || password == null) {
+        if (email == null || password == null) {
             response.sendRedirect("login.jsp");
             return;
         }
@@ -41,10 +40,15 @@ public class Login extends HttpServlet {
         String url = null;
         String message = null;
         User user = userDAO.findUserByEmail(email);
-        if(user != null) {
+        if (user != null) {
             HashPasswords hashPasswords = new HashPasswords();
+            if (userDAO.checkStatus(email) == 2) {
+                message = "Tài khoản này hiện đang bị khóa, hãy nhập tài khoản khác";
+                url = "login.jsp";
 
-            if(hashPasswords.checkPassword(password, user.getPassword())) {
+            }
+            else
+            if (hashPasswords.checkPassword(password, user.getPassword())) {
                 session.setAttribute("user", user);
                 if (user.getRoleID() == 1) {
                     response.sendRedirect("/");
@@ -52,20 +56,17 @@ public class Login extends HttpServlet {
                 } else {
                     response.sendRedirect("adminPage.jsp");
                     return;
-
                 }
 
 
-            }
-            else{
-                message= "Tên đăng nhập hoặc mật khẩu sai";
+            } else {
+                message = "Tên đăng nhập hoặc mật khẩu sai";
                 url = "login.jsp";
             }
 
 
-        }
-        else{
-            message= "Không tìm thấy người dùng";
+        } else {
+            message = "Không tìm thấy người dùng";
 
             url = "login.jsp";
         }
@@ -74,6 +75,7 @@ public class Login extends HttpServlet {
         rd.forward(request, response);
 
     }
+
     protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
         doGet(request, response);
     }

@@ -15,7 +15,7 @@ public class DeleteUserAdmin extends HttpServlet {
         String userID = request.getParameter("userID");
         int id = Integer.parseInt(userID);
 
-        UserAdminService.deleteUser(id);
+//        UserAdminService.deleteUser(id);
         request.getRequestDispatcher("userPage").forward(request, response);
     }
 

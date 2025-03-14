@@ -17,10 +17,6 @@ public class SignUp extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 
-
-
-
-
     }
 
     @Override
@@ -28,17 +24,15 @@ public class SignUp extends HttpServlet {
         String fullName = request.getParameter("fullName");
         String email = request.getParameter("email");
         String password = request.getParameter("password");
-
-
-        int phoneNumber = Integer.parseInt(request.getParameter("phoneNumber"));
+        String phoneNumber = (request.getParameter("phoneNumber"));
 
 
         User user = new User();
-        user.setFullName(fullName);
-        user.setEmail(email);
-        user.setPassword(password);
-        user.setPhoneNumber(phoneNumber);
-        user.setCreateAt(LocalDateTime.now());
+//        user.setFullName(fullName);
+//        user.setEmail(email);
+//        user.setPassword(password);
+//        user.setPhoneNumber(phoneNumber);
+//        user.setCreateAt(LocalDateTime.now());
 
         UserDAO userDAO = new UserDAO();
         String url;
@@ -47,16 +41,18 @@ public class SignUp extends HttpServlet {
         if(userDAO.checkEmail(email)) {
             message = "Email đã tồn tại, vui lòng nhập email khác";
             url ="signUp.jsp";
-        }else{
+        }
+        else{
 //            User user = new User();
             user.setFullName(fullName);
             user.setEmail(email);
             user.setPassword(HashPasswords.hashPassword(password));
             user.setPhoneNumber(phoneNumber);
             user.setCreateAt(LocalDateTime.now());
+            user.setStatusID(3);
 
             if(  userDAO.insert(user) >=1){
-                message = "Đăng kí thành công";
+                message = "Vui lòng kiểm tra email để kích hoạt tài khoản";
                 url ="login.jsp";
                 new JavaMail().sendEmail(email, new CongratulationMail().getSubject(), new CongratulationMail().getContent());
 

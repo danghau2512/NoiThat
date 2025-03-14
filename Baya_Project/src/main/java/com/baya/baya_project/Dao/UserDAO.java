@@ -44,13 +44,14 @@ public class UserDAO implements DaoInterface<User> {
     @Override
     public int insert(User user) {
         return idbi.withHandle(handle ->
-                        handle.createUpdate("INSERT INTO users (fullName, email, password, phoneNumber, createAt) VALUE(\n" +
-                                        " ?, ?,?, ?, ?)")
+                        handle.createUpdate("INSERT INTO users (fullName, email, password, phoneNumber, createAt, statusID) VALUE(\n" +
+                                        " ?, ?,?, ?, ?, ?)")
                                 .bind(0,  user.getFullName())
                                 .bind(1, user.getEmail() )
                                 .bind(2, user.getPassword())
                                 .bind(3, user.getPhoneNumber())
-                                .bind(4, user.getCreateDate())
+                                .bind(4, user.getCreateAt())
+                                .bind(5, user.getStatusID())
                                 .execute()
                 // Thực thi câu lệnh update
         );
@@ -94,6 +95,14 @@ public class UserDAO implements DaoInterface<User> {
                     .orElse(null) ;
         });
         return user != null;
+    }
+    public int checkStatus(String email) {
+        return JDBIConnector.jdbi.withHandle(ha -> {
+            return ha.createQuery("SELECT statusID\n" +
+                            "FROM users\n" +
+                            "WHERE email = ?").bind(0,email).mapTo(Integer.class).findFirst()   // Trả về Optional
+                    .orElse(null);
+        });
     }
 
     public User findUser(String email, String password) {

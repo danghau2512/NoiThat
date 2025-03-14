@@ -21,7 +21,7 @@ public class HandlerFBForm extends HttpServlet {
         String name = request.getParameter("fullName");
         String email = request.getParameter("email");
 
-        int phoneNumber =Integer.parseInt(request.getParameter("phoneNumber"));
+        String phoneNumber =request.getParameter("phoneNumber");
         String password = request.getParameter("password");
 
         UserDAO dao = new UserDAO();
@@ -42,6 +42,7 @@ public class HandlerFBForm extends HttpServlet {
         user.setPassword( new HashPasswords().hashPassword(password));
         user.setRoleID(1);
         user.setCreateAt(LocalDateTime.now());
+        user.setStatusID(3);
 
 
         if(dao.insert(user) >=1){
