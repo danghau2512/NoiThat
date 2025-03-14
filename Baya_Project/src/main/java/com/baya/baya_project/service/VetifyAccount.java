@@ -102,7 +102,7 @@ public class VetifyAccount {
                 "                    <p class=\"congratulation-contents-para\"> Vui lòng xác thực email để trở thành thành viên của gia đình BAYA STORE.\n" +
                 "                    </p>\n" +
                 "                    <div class=\"btn-wrapper mt-4\">\n" +
-                "                        <a href=\"\" class=\"cmn-btn btn-bg-1\"> Nhấn vào đây để xác thực </a>\n" +
+                "                        <a href=\\\"http://localhost:8080/active?tokens=" + tokens + "\" class=\"cmn-btn btn-bg-1\"> Nhấn vào đây để xác thực </a>\n" +
                 "                    </div>\n" +
                 "                </div>\n" +
                 "            </div>\n" +
@@ -131,5 +131,10 @@ public class VetifyAccount {
 
     public void setContent(String content) {
         this.content = content;
+    }
+
+    public static void main(String[] args) {
+        VetifyAccount vetifyAccount = new VetifyAccount("abcxyz");
+        System.out.println(vetifyAccount.getContent());
     }
 }

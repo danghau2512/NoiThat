@@ -114,6 +114,18 @@ public class UserDAO implements DaoInterface<User> {
         }
         return null;
     }
+    public int updateStatus(String email, int status) {
+        return idbi.withHandle(handle ->
+                        handle.createUpdate("UPDATE users\n" +
+                                        "SET statusID = ? \n" +
+                                        "WHERE email = ?")
+                                .bind(0,  status)
+                                .bind(1, email)
+
+                                .execute()
+                // Thực thi câu lệnh update
+        );
+    }
 
 
 
@@ -159,7 +171,8 @@ public class UserDAO implements DaoInterface<User> {
         User user = new User();
         UserDAO dao = new UserDAO();
 
-        System.out.println(dao.findUserByEmail("tranthib@gmail.com"));
+        System.out.println(dao.updateStatus("pham@thanhthtai.com", 2));
+
 //        user.setUserID(1);
 //
 //
@@ -183,4 +196,6 @@ public class UserDAO implements DaoInterface<User> {
             return hanlder.createQuery("SELECT COUNT(*) as total from users").mapTo(Integer.class).findOne().orElse(0);
         });
     }
+
+
 }
