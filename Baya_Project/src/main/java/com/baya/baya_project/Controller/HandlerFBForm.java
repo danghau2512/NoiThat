@@ -20,10 +20,8 @@ public class HandlerFBForm extends HttpServlet {
         HttpSession session = request.getSession();
         String name = request.getParameter("fullName");
         String email = request.getParameter("email");
-
         String phoneNumber =request.getParameter("phoneNumber");
         String password = request.getParameter("password");
-
         UserDAO dao = new UserDAO();
         String url;
         String message;
@@ -38,11 +36,12 @@ public class HandlerFBForm extends HttpServlet {
         user.setFullName(name);
         user.setPhoneNumber(phoneNumber);
         user.setEmail(email);
+
         //
         user.setPassword( new HashPasswords().hashPassword(password));
         user.setRoleID(1);
         user.setCreateAt(LocalDateTime.now());
-        user.setStatusID(3);
+        user.setStatusID(1);
 
 
         if(dao.insert(user) >=1){
@@ -56,7 +55,6 @@ public class HandlerFBForm extends HttpServlet {
             message = "Đã xảy ra lỗi";
             request.setAttribute("message", message);
             url = "/login.jsp";
-
         }
         RequestDispatcher rd = request.getRequestDispatcher(url);
         rd.forward(request, response);

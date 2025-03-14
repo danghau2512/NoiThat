@@ -1,10 +1,12 @@
 package com.baya.baya_project.Controller;
 
 import com.baya.baya_project.Dao.UserDAO;
+import com.baya.baya_project.Handle.JWTUtil;
 import com.baya.baya_project.Model.HashPasswords;
 import com.baya.baya_project.Model.JavaMail;
 import com.baya.baya_project.Model.User;
 import com.baya.baya_project.service.CongratulationMail;
+import com.baya.baya_project.service.VetifyAccount;
 import jakarta.servlet.*;
 import jakarta.servlet.http.*;
 import jakarta.servlet.annotation.*;
@@ -52,9 +54,12 @@ public class SignUp extends HttpServlet {
             user.setStatusID(3);
 
             if(  userDAO.insert(user) >=1){
+                JWTUtil util = new JWTUtil();
+                String tokens = util.verifyEmail(user.getEmail());
                 message = "Vui lòng kiểm tra email để kích hoạt tài khoản";
                 url ="login.jsp";
-                new JavaMail().sendEmail(email, new CongratulationMail().getSubject(), new CongratulationMail().getContent());
+                new JavaMail().sendEmail(email, new VetifyAccount().getSubject(), new VetifyAccount(tokens).getContent());
+
 
             }
             else{
