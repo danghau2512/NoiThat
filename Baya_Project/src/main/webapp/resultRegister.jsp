@@ -6,11 +6,135 @@
   To change this template use File | Settings | File Templates.
 --%>
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
-<html>
-  <head>
-    <title>$Title$</title>
-  </head>
-  <body>
-  $END$
-  </body>
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Success</title>
+    <link rel="stylesheet" href="assets/css/reset/reset.css">
+
+    <link rel="stylesheet" href="assets/css/styles.css">
+    <link rel="stylesheet" href="assets/css/layout/backToTop.css">
+    <link rel="stylesheet" href="assets/css/pages/home.css">
+    <link rel="stylesheet" href="assets/css/layout/header.css">
+    <link rel="stylesheet" href="assets/css/layout/footer.css">
+    <link rel="shortcut icon" href="assets/images/favicons/favicon_logo.png" type="image/x-icon">
+    <link rel="stylesheet" href="assets/css/layout/modal.css">
+    <link rel="stylesheet" href="/assets/css/pages/home.css">
+    <link rel="stylesheet" href="/assets/css/styles.css">
+    <link rel="stylesheet" href="/assets/css/pages/error.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.1/css/all.min.css"
+          integrity="sha512-5Hs3dF2AEPkpNAR7UiOHba+lRSJNeM2ECkwxUIxC1Q/FLycGTbNapWXB4tP889k5T5Ju8fs4b1P5z/iB4nMfSQ=="
+          crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+
+    <style>
+        .block_container {
+
+            display: flex;
+            text-align: center;
+            box-sizing: border-box;
+            padding: 40px 0;
+
+        }
+
+        h1 {
+            color: var(--main_bg);
+
+            font-weight: 900;
+            font-size: 40px;
+            margin-bottom: 10px;
+        }
+
+        p {
+
+
+            font-size: 20px;
+            margin: 0;
+        }
+
+
+        .card {
+            width: 500px;
+            background: white;
+            padding: 60px;
+            border-radius: 4px;
+            box-shadow: 0 2px 3px #C8D0D8;
+
+            margin: auto;
+        }
+
+
+
+        .cart_button {
+            text-decoration: none;
+
+            color: rgb(42, 131, 233) !important;
+
+            width: 100%;
+            height: 40px;
+
+
+        }
+
+        .block_link {
+            border-radius: 10px;
+            display: flex;
+            width: fit-content;
+            height: fit-content;
+            padding: 20px 0;
+            margin-top: 20px;
+            border: rgb(42, 131, 233) 1px solid;
+
+        }
+    </style>
+</head>
+
+<body>
+<jsp:include page="SharedViews/header.jsp" />
+<div class="block_container">
+    <img src="" alt="">
+     <div class="card">
+        <img src="https://img.icons8.com/ios11/512/40C057/ok.png"
+            style="border-radius:200px; height:200px; width:200px; background: #F8FAF5; margin:0 auto;">
+
+        </img>
+        <h1 style="color: rgb(64 192 87);">Chào mừng</h1>
+        <p style="color: var(  --color-default);">Chúc mừng bạn đăng kí tài khoản thành công<br /></p>
+
+
+        <div class="error_omega-contact" style="margin-top: 20px; ">
+            <a href="index.html" style="background-color: rgb(64 192 87) !important;">Trở về trang chủ</a>
+
+        </div>
+    </div> 
+    <div class="card">
+        <img src="https://cdn-icons-png.flaticon.com/512/4201/4201973.png"
+             style="border-radius:200px; height:200px; width:200px; background: #F8FAF5; margin:0 auto;">
+
+        </img>
+        <h1 style="color: rgb(238 64 76);">Thất bại</h1>
+        <p style="color: var(  --color-default);">Vui lòng kiểm tra lại email hoặc đăng kí lại tài khoản<br /></p>
+        <!-- <div class="block_link">
+
+
+            <a href="abc.com" class="cart_button" style="height: 100%;">Quay về trang chủ</a>
+        </div> -->
+
+        <div class="error_omega-contact" style="margin-top: 20px; ">
+            <a href="index.html" style="background-color:rgb(238 64 76) !important; ;">Trở về trang chủ</a>
+
+        </div>
+    </div>
+</div>
+
+
+
+</div>
+
+</body>
+
 </html>
