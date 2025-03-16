@@ -52,7 +52,10 @@ public class StatusPaymentController extends HttpServlet {
         MailService mailService = new MailService();
         mailService.sendMailTo(email, "Thông tin đơn hàng", order);
 
-    }
+    }else{
+            response.sendRedirect("error-404.jsp");
+
+        }
     }
 
     @Override
