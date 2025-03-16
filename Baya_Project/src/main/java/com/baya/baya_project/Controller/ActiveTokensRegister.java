@@ -14,33 +14,31 @@ import java.security.Key;
 @WebServlet(name = "ActiveTokensRegister", value = "/active")
 public class ActiveTokensRegister extends HttpServlet {
     public final int IS_ACTIVE = 1;
+
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-        String activeTokens = request.getParameter("token");
-        String type ;
+        String activeTokens = request.getParameter("tokens");
+        System.out.println(activeTokens);
+        int type = -1;
         String message;
-        if(activeTokens != null || activeTokens.equals("")) {
-            type = "0";
-
-
-
-
-        }else{
+        if (activeTokens == null || activeTokens.isEmpty()) {
+            response.sendRedirect("/errorTokens");
+            return;
+        } else {
             String result = new JWTUtil().confirmToken(activeTokens);
-            if(result != null) {
+            if (result != null) {
                 UserDAO dao = new UserDAO();
-                if(dao.updateStatus(result, IS_ACTIVE)>0){
-                    type = "1";
-
+                if (dao.updateStatus(result, IS_ACTIVE) > 0) {
+                    type = 1;
+                    response.sendRedirect("/successTokens");
+                    return;
                 }
-
-            }
-            else {
-                type = "2";
-                message ="Đã xảy ra lỗi, vui lòng đăng kí lại";
+            } else {
+                response.sendRedirect("/errorTokens");
+                return;
             }
         }
-        response.sendRedirect("/");
+
 
     }
 

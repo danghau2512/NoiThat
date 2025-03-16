@@ -40,7 +40,7 @@ public class SignUp extends HttpServlet {
         String url;
         String message;
 
-        if(userDAO.checkEmail(email)) {
+        if(userDAO.checkEmail(email) && userDAO.checkStatus(email)!= 4) {
             message = "Email đã tồn tại, vui lòng nhập email khác";
             url ="signUp.jsp";
         }

@@ -1,3 +1,4 @@
+<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <%--
   Created by IntelliJ IDEA.
   User: PHAMTAI
@@ -6,6 +7,8 @@
   To change this template use File | Settings | File Templates.
 --%>
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
+
+<%@ taglib prefix="f" uri="http://java.sun.com/jsp/jstl/fmt" %>
 <!DOCTYPE html>
 <html lang="en">
 
@@ -27,7 +30,7 @@
     <link rel="stylesheet" href="/assets/css/pages/error.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.1/css/all.min.css"
           integrity="sha512-5Hs3dF2AEPkpNAR7UiOHba+lRSJNeM2ECkwxUIxC1Q/FLycGTbNapWXB4tP889k5T5Ju8fs4b1P5z/iB4nMfSQ=="
-          crossorigin="anonymous" referrerpolicy="no-referrer" />
+          crossorigin="anonymous" referrerpolicy="no-referrer"/>
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
 
@@ -68,7 +71,6 @@
         }
 
 
-
         .cart_button {
             text-decoration: none;
 
@@ -94,43 +96,52 @@
 </head>
 
 <body>
-<jsp:include page="SharedViews/header.jsp" />
+<jsp:include page="SharedViews/header.jsp"/>
 <div class="block_container">
     <img src="" alt="">
-     <div class="card">
-        <img src="https://img.icons8.com/ios11/512/40C057/ok.png"
-            style="border-radius:200px; height:200px; width:200px; background: #F8FAF5; margin:0 auto;">
+    <c:choose>
+        <c:when test="${type==1}">
 
-        </img>
-        <h1 style="color: rgb(64 192 87);">Chào mừng</h1>
-        <p style="color: var(  --color-default);">Chúc mừng bạn đăng kí tài khoản thành công<br /></p>
+            <div class="card">
+                <img src="https://img.icons8.com/ios11/512/40C057/ok.png"
+                     style="border-radius:200px; height:200px; width:200px; background: #F8FAF5; margin:0 auto;">
 
-
-        <div class="error_omega-contact" style="margin-top: 20px; ">
-            <a href="index.html" style="background-color: rgb(64 192 87) !important;">Trở về trang chủ</a>
-
-        </div>
-    </div>
-    <div class="card">
-        <img src="https://cdn-icons-png.flaticon.com/512/4201/4201973.png"
-             style="border-radius:200px; height:200px; width:200px; background: #F8FAF5; margin:0 auto;">
-
-        </img>
-        <h1 style="color: rgb(238 64 76);">Thất bại</h1>
-        <p style="color: var(  --color-default);">Vui lòng kiểm tra lại email hoặc đăng kí lại tài khoản<br /></p>
-        <!-- <div class="block_link">
+                </img>
+                <h1 style="color: rgb(64 192 87);">Chào mừng</h1>
+                <p style="color: var(  --color-default);">Chúc mừng bạn đăng kí tài khoản thành công<br/></p>
 
 
-            <a href="abc.com" class="cart_button" style="height: 100%;">Quay về trang chủ</a>
-        </div> -->
+                <div class="error_omega-contact" style="margin-top: 20px; ">
+                    <a href="" style="background-color: rgb(64 192 87) !important;">Đi đến trang đăng nhập</a>
 
-        <div class="error_omega-contact" style="margin-top: 20px; ">
-            <a href="index.html" style="background-color:rgb(238 64 76) !important; ;">Trở về trang chủ</a>
+                </div>
+            </div>
+        </c:when>
+        <c:otherwise>
 
-        </div>
-    </div>
+
+            <div class="card">
+                <img src="https://cdn-icons-png.flaticon.com/512/4201/4201973.png"
+                     style="border-radius:200px; height:200px; width:200px; background: #F8FAF5; margin:0 auto;">
+
+                </img>
+                <h1 style="color: rgb(238 64 76);">Thất bại</h1>
+                <p style="color: var(  --color-default);">Vui lòng kiểm tra lại email hoặc đăng kí lại tài khoản<br/>
+                </p>
+                <!-- <div class="block_link">
+
+
+                    <a href="abc.com" class="cart_button" style="height: 100%;">Quay về trang chủ</a>
+                </div> -->
+
+                <div class="error_omega-contact" style="margin-top: 20px; ">
+                    <a href="index.html" style="background-color:rgb(238 64 76) !important; ;">Trở về trang chủ</a>
+
+                </div>
+            </div>
+        </c:otherwise>
+    </c:choose>
 </div>
-
 
 
 </div>
