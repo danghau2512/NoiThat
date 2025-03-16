@@ -145,7 +145,7 @@
                 </div>
               </div>
             </div>
-      <!-- phần danh sách sản phẩm -->
+      <!-- phần danh sách người dùng-->
       <div class="row table-container ">
         <div class="col-12">
           <table id="listUser" class="table table-bordered table-striped" id="userList">

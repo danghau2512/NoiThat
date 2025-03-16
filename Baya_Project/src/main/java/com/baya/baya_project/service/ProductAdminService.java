@@ -238,15 +238,14 @@ public static void updateProduct(ProductListImg product) {
 
             // Cập nhật chi tiết sản phẩm vào bảng specifications
             String sqlDetails = "UPDATE specifications SET dimensions = :dimensions, material = :material, original = :original, " +
-                    "standard = :standard WHERE productID = :productID";
+                    "standard = :standard WHERE specificationID = :productID";
             handle.createUpdate(sqlDetails)
-                    .bind("productID", product.getProductID())
+                    .bind("productID", product.getProductID()) // Đổi thành specificationID nếu cần
                     .bind("dimensions", product.getSpecification().getDimensions())
                     .bind("material", product.getSpecification().getMaterial())
                     .bind("original", product.getSpecification().getOriginal())
                     .bind("standard", product.getSpecification().getStandard())
                     .execute();
-
             // Cập nhật hình ảnh trong bảng subImages (nếu có thay đổi)
             updateImages(handle, product);
 
@@ -260,7 +259,6 @@ public static void updateProduct(ProductListImg product) {
         }
     });
 }
-
     private static void updateImages(Handle handle, ProductListImg product) {
         // Trước tiên xóa tất cả các hình ảnh cũ
         String deleteImages = "DELETE FROM subImages WHERE productID = :productID";
@@ -280,8 +278,6 @@ public static void updateProduct(ProductListImg product) {
                     .execute();
         }
     }
-
-
     public static List<SubCategory> getListSubCategory() {
         try (Handle handle = jdbi.open()) {
             // Thực thi truy vấn và ánh xạ kết quả sang các đối tượng TypeOfCake

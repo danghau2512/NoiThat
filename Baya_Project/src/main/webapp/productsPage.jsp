@@ -12,13 +12,9 @@
   <link href="https://cdn.lineicons.com/4.0/lineicons.css" rel="stylesheet" />
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"
     integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
-
   <script src="https://kit.fontawesome.com/68512d5542.js" crossorigin="anonymous"></script>
-
-
-
-
   <link rel="stylesheet" href="assets/css/layout/styleAdmin.css">
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 </head>
 
 <body>
@@ -140,7 +136,6 @@
             pro = listProductPage.get(i);
 
             int numberPage = (int) request.getAttribute("numberPage") - 1;
-
           %>
             <tbody>
               <tr>
@@ -232,8 +227,20 @@
     </div>
   </div>
 
-
-
+  <script>
+    const urlParams = new URLSearchParams(window.location.search);
+    if (urlParams.has('success')) {
+      Swal.fire({
+        title: "Thành công!",
+        text: "Sản phẩm đã được cập nhật thành công!",
+        icon: "success",
+        confirmButtonText: "OK"
+      }).then(() => {
+        const newUrl = window.location.href.split("?")[0];
+        window.history.replaceState({}, document.title, newUrl);
+      });
+    }
+  </script>
   <!-- Thêm Popper.js và Bootstrap JS Bundle cho các tính năng JavaScript của Bootstrap -->
   <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.6/dist/umd/popper.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
