@@ -15,7 +15,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Success</title>
+    <title>Đăng kí</title>
     <link rel="stylesheet" href="assets/css/reset/reset.css">
 
     <link rel="stylesheet" href="assets/css/styles.css">
@@ -117,6 +117,22 @@
                 </div>
             </div>
         </c:when>
+      <c:when test="${type==2}">
+          <div class="card">
+              <img src="https://cdn-icons-png.flaticon.com/512/4201/4201973.png"
+                   style="border-radius:200px; height:200px; width:200px; background: #F8FAF5; margin:0 auto;">
+
+              </img>
+              <h1 style="color: rgb(238 64 76);">Tài khoản bị khóa</h1>
+              <p style="color: var(  --color-default);">Vui lòng đăng nhập bằng tài khoản khác<br/>
+              </p>
+
+              <div class="error_omega-contact" style="margin-top: 20px; ">
+                  <a href="index.html" style="background-color:rgb(238 64 76) !important; ;">Trở về trang chủ</a>
+
+              </div>
+          </div>
+      </c:when>
         <c:otherwise>
 
 

@@ -169,9 +169,18 @@ public class UserDAO implements DaoInterface<User> {
 
     public static void main(String[] args) {
         User user = new User();
+
+        user.setFullName("test");
+        user.setEmail("test@test.com");
+        user.setPassword("123456");
+        user.setPhoneNumber("123456789");
+        user.setRoleID(1);
+        user.setCreateAt(LocalDateTime.now());
+        user.setStatusID(1);
+
         UserDAO dao = new UserDAO();
 
-        System.out.println(dao.updateStatus("pham@thanhthtai.com", 2));
+        System.out.println(dao.insert(user));
 
 //        user.setUserID(1);
 //

@@ -31,6 +31,7 @@ public class HandlerGGForm extends HttpServlet {
         user.setPhoneNumber(phoneNumber);
         user.setEmail(acc.getEmail());
         user.setStatusID(1);
+
         //
         user.setPassword( new HashPasswords().hashPassword(password));
         user.setRoleID(1);

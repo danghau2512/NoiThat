@@ -15,7 +15,6 @@ public class AddArticleAdmin extends HttpServlet {
 
         String title = request.getParameter("title");
         String content = request.getParameter("content");
-
         System.out.println(content);
         String thumbnail = request.getParameter("thumbnail");
         int typeID = Integer.parseInt(request.getParameter("newsTypeID"));

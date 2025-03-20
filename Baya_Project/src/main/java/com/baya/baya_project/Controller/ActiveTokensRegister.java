@@ -1,8 +1,7 @@
 package com.baya.baya_project.Controller;
-
 import com.auth0.jwt.JWT;
 import com.baya.baya_project.Dao.UserDAO;
-import com.baya.baya_project.Handle.JWTUtil;
+import com.baya.baya_project.Model.HashTokens;
 import jakarta.servlet.*;
 import jakarta.servlet.http.*;
 import jakarta.servlet.annotation.*;
@@ -25,18 +24,18 @@ public class ActiveTokensRegister extends HttpServlet {
             response.sendRedirect("/errorTokens");
             return;
         } else {
-            String result = new JWTUtil().confirmToken(activeTokens);
-            if (result != null) {
-                UserDAO dao = new UserDAO();
-                if (dao.updateStatus(result, IS_ACTIVE) > 0) {
-                    type = 1;
-                    response.sendRedirect("/successTokens");
-                    return;
-                }
-            } else {
-                response.sendRedirect("/errorTokens");
-                return;
-            }
+//
+//            if (result != null) {
+//                UserDAO dao = new UserDAO();
+//                if (dao.updateStatus(result, IS_ACTIVE) > 0) {
+//                    type = 1;
+//                    response.sendRedirect("/successTokens");
+//                    return;
+//                }
+//            } else {
+//                response.sendRedirect("/errorTokens");
+//                return;
+//            }
         }
 
 

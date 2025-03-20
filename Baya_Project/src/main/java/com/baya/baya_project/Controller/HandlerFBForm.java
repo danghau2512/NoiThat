@@ -25,7 +25,7 @@ public class HandlerFBForm extends HttpServlet {
         UserDAO dao = new UserDAO();
         String url;
         String message;
-        if(dao.checkEmail(email)) {
+        if(dao.checkEmail(email) || dao.checkStatus(email)!= 4) {
             message = "Email đã tồn tại trong hệ thống vui lòng đăng nhập";
             request.setAttribute("message", message);
             RequestDispatcher rd = request.getRequestDispatcher("FormLoginFBHandler.jsp");
@@ -45,7 +45,7 @@ public class HandlerFBForm extends HttpServlet {
 
 
         if(dao.insert(user) >=1){
-            message = "Đăng ki thành công";
+            message = "Đăng kí thành công";
             session.setAttribute("user", user);
             new JavaMail().sendEmail(user.getEmail(), new CongratulationMail().getSubject(),  new CongratulationMail().getContent());
             url = "/";
