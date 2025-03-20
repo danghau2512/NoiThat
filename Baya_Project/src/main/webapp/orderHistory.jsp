@@ -49,7 +49,7 @@
         <hr>
         <nav>
 
-          <a href="profile.html" class=""><i class="fa-regular fa-user-astronaut icon"></i>
+          <a href="profile" class=""><i class="fa-regular fa-user-astronaut icon"></i>
             Tài Khoản Của Tôi</a>
           <a href="#" class="bold active"><i class="fa-solid fa-list icon"></i>
             Đơn Mua</a>
@@ -80,7 +80,25 @@
               <a class="nav-link" onclick="filterStatusOrder('Đã hủy')">Đã hủy</a>
             </li>
 
+
           </ul>
+
+          <div class="filter" style="margin-right: 0.3rem;margin-bottom: 1rem">
+
+            <label for="filterDate">Lọc đơn hàng theo:</label>
+            <select class="filter_order" id="filterDate">
+              <option value=""></option>
+              <option value="today">Hôm nay</option>
+              <option value="pending">Tháng </option>
+              <option value="shipping">Năm</option>
+            </select>
+
+            <select  class="filter_order" id="filterMethodPayment" class="">
+              <option value=""></option>
+              <option value="today">COD</option>
+              <option value="pending">Thanh toán online</option>
+            </select>
+          </div>
           <div class="list-product">
             <c:forEach var="o" items="${requestScope.orders}">
               <div class="product" >
