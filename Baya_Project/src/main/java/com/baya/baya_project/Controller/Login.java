@@ -12,6 +12,8 @@ import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
 
 import java.io.IOException;
+import java.time.Duration;
+import java.time.LocalDateTime;
 
 @WebServlet(name = "helloServlet", value = "/login")
 public class Login extends HttpServlet {
@@ -60,7 +62,32 @@ public class Login extends HttpServlet {
 
 
             } else {
-                message = "Tên đăng nhập hoặc mật khẩu sai";
+
+                int failPassword = userDAO.failPassword(email);
+                LocalDateTime lockUntil = userDAO.lockUntil(email);
+                if(lockUntil != null && lockUntil.isAfter(LocalDateTime.now())) {
+                    long minutesDifference = Duration.between(LocalDateTime.now(), lockUntil).toMinutes();
+                    message = "Vui lòng thử lại sau "+ minutesDifference+ " phút";
+                }
+                else{
+                    if(failPassword <3 ) {
+                        message = "Sai mật khẩu";
+                    }
+                    else if(failPassword ==3 ){
+                        message = "Mật khẩu nhập sai quá 5 lần thì sẽ bị khóa trong 15 phút";
+                    }
+
+                    else if(failPassword ==4 ) {
+                        message = "Bạn đã nhập sai mật khẩu quá 3 lần";
+
+                    }
+                    else{
+                        int updatFailPassword = userDAO.updateFailPassword(email, failPassword++);
+                    }
+
+                    userDAO.updateFailPassword(email,  failPassword+1);
+                }
+
                 url = "login.jsp";
             }
 

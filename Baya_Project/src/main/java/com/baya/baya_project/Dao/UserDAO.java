@@ -147,6 +147,46 @@ public class UserDAO implements DaoInterface<User> {
 
 
     }
+    public int updateFailPassword(String email, int failPassword) {
+        return idbi.withHandle(handle ->
+                        handle.createUpdate("UPDATE users\n" +
+                                        "SET failPassword = ? \n" +
+                                        "WHERE email = ?")
+                                .bind(0,  failPassword)
+                                .bind(1, email)
+
+                                .execute()
+                // Thực thi câu lệnh update
+        );
+    }
+    public int failPassword(String email) {
+        return JDBIConnector.jdbi.withHandle(ha -> {
+            return ha.createQuery("SELECT failPassword\n" +
+                            "FROM users\n" +
+                            "WHERE email = ?").bind(0,email).mapTo(Integer.class).findFirst()   // Trả về Optional
+                    .orElse(null);
+        });
+    }
+    public LocalDateTime lockUntil (String email) {
+        return JDBIConnector.jdbi.withHandle(ha -> {
+            return ha.createQuery("SELECT lockUntil\n" +
+                            "FROM users\n" +
+                            "WHERE email = ?").bind(0,email).mapTo(LocalDateTime.class).findFirst()   // Trả về Optional
+                    .orElse(null);
+        });
+    }
+    public int updateLockUntil(LocalDateTime time ,String email) {
+        return idbi.withHandle(handle ->
+                        handle.createUpdate("UPDATE users\n" +
+                                        "SET lockUntil = ? \n" +
+                                        "WHERE email = ?")
+                                .bind(0,  time)
+                                .bind(1, email)
+
+                                .execute()
+                // Thực thi câu lệnh update
+        );
+    }
     public int updatePassword(String email, String password) {
         return idbi.withHandle(handle ->
                         handle.createUpdate("UPDATE users\n" +
@@ -179,9 +219,12 @@ public class UserDAO implements DaoInterface<User> {
         user.setStatusID(1);
 
         UserDAO dao = new UserDAO();
-
-        System.out.println(dao.insert(user));
-
+        LocalDateTime now = LocalDateTime.now();
+        LocalDateTime now2 = LocalDateTime.now().plusMinutes(15);
+        System.out.println(dao.lockUntil("test@test.com"));
+//        System.out.println("NOW"+LocalDateTime.now());
+//        System.out.println("NOW"+LocalDateTime.now().plusMinutes(15));
+//        System.out.println(now2.isAfter(now));
 //        user.setUserID(1);
 //
 //
