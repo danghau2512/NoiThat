@@ -89,14 +89,14 @@
             <select class="filter_order" id="filterDate">
               <option value=""></option>
               <option value="today">Hôm nay</option>
-              <option value="pending">Tháng </option>
-              <option value="shipping">Năm</option>
+              <option value="month">Tháng </option>
+              <option value="year">Năm</option>
             </select>
 
             <select  class="filter_order" id="filterMethodPayment" class="">
-              <option value=""></option>
-              <option value="today">COD</option>
-              <option value="pending">Thanh toán online</option>
+              <option value="0"></option>
+              <option value="1">COD</option>
+              <option value="2">Thanh toán online</option>
             </select>
           </div>
           <div class="list-product">
@@ -137,11 +137,6 @@
                   <c:if test="${o.orderStatusID==1 || o.orderStatusID==2}">
                     <button class="btn-cancel" onclick="cancelOrder(this,'${o.orderId}')">Hủy đơn</button>
                   </c:if>
-
-
-
-
-
                 </div>
               </div>
             </c:forEach>
@@ -236,6 +231,14 @@
 
 <script>
 
+  let statusFilter = 'all'
+
+  $('select').on('change',function (){
+    filterStatusOrder(statusFilter)
+  })
+
+
+
   function formatCurrency(amount) {
     return amount.toLocaleString('vi-VN');
   }
@@ -262,8 +265,16 @@
   }
 
 
+
   function filterStatusOrder(status) {
-    fetch(`/status-order?status=` + status, {
+    statusFilter = status
+
+    let dateValue = $('#filterDate').val()
+    let methodPaymentValue = $('#filterMethodPayment').val()
+
+
+
+    fetch('/status-order?status='+status+'&date='+dateValue+'&methodPayment='+methodPaymentValue, {
       method: 'GET',
       headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
     })

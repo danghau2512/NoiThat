@@ -5,11 +5,9 @@ import com.baya.baya_project.Model.Cart;
 import com.baya.baya_project.Model.Order;
 import com.baya.baya_project.Model.OrderDetail;
 import com.baya.baya_project.Model.User;
-import com.google.gson.Gson;
-import org.json.JSONObject;
 
-import java.time.LocalDate;
-import java.time.ZoneId;
+import java.text.SimpleDateFormat;
+import java.time.*;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
@@ -75,9 +73,9 @@ public class OrderService {
         return orderDao.delete(id);
     }
 
-    public List<Order> getOrderByUserIDAndStatus(int userID, String status) {
-        if(status.equalsIgnoreCase("all")) return orderDao.selectByUserId(userID);
+    public List<Order> getOrderByFilter(int userID, String status,String date,int methodPaymentID) {
         int statusID = 0;
+
         if(status.equals("Đang xử lí")){
             statusID = 1;
         }else if(status.equals("Đang vận chuyển")){
@@ -87,7 +85,62 @@ public class OrderService {
         }else if(status.equalsIgnoreCase("Đã hủy")){
             statusID = 4;
         }
-        return orderDao.selectByUserIdAndStatus(userID,statusID);
+
+        Date startDate = null,endDate = null;
+
+
+        if(!date.isEmpty()){
+               SimpleDateFormat formatter = new SimpleDateFormat("yyyy-MM-dd");
+               switch (date){
+                   case "today" :
+                       startDate = java.sql.Date.valueOf(LocalDate.now());
+                       endDate = java.sql.Date.valueOf(LocalDate.now());
+                       break;
+                   case "month" :
+                       YearMonth thisMonth = YearMonth.now();
+                       startDate = java.sql.Date.valueOf(thisMonth.atDay(1));
+                       endDate = java.sql.Date.valueOf(thisMonth.atEndOfMonth());
+                       break;
+
+                   case "year" :
+                       YearMonth thisYear = YearMonth.now();
+
+                       startDate = java.sql.Date.valueOf(thisYear.atDay(1));
+                       if(thisYear.isLeapYear()){
+                           endDate = java.sql.Date.valueOf(thisYear.atDay(366));
+                       }else{
+                           endDate = java.sql.Date.valueOf(thisYear.atDay(365));
+                       }
+
+                       break;
+               }
+           }
+
+
+
+
+
+
+        if(!status.equalsIgnoreCase("all")){
+            if (methodPaymentID > 0 && !date.isEmpty()) {
+                return orderDao.selectByStatusDateAndMethodPayment(userID, statusID, startDate, endDate, methodPaymentID);
+            } else if (methodPaymentID > 0) {
+                return orderDao.selectByStatusAndMethodPayment(userID, statusID, methodPaymentID);
+            } else if (!date.isEmpty()) {
+                return orderDao.selectByStatusAndDate(userID, statusID, startDate, endDate);
+            }
+        }else{
+            if (methodPaymentID > 0 && !date.isEmpty()) {
+                return orderDao.selectByStatusDateAndMethodPayment(userID, null, startDate, endDate, methodPaymentID);
+            } else if (methodPaymentID > 0) {
+                return orderDao.selectByStatusAndMethodPayment(userID, null, methodPaymentID);
+            } else if (!date.isEmpty()) {
+                return orderDao.selectByStatusAndDate(userID, null, startDate, endDate);
+            }
+        }
+
+
+        return orderDao.selectByStatus(userID,statusID);
     }
 
 
@@ -109,6 +162,6 @@ public class OrderService {
     }
 
     public static void main(String[] args) {
-        System.out.println(new OrderService().updateOrder(new Order(50+"","A","tai@gmail.com",04230044+"","Soc Trang","cod","Đang xử lí","cap nhat ne")));
+        System.out.println(new OrderService().getOrderByFilter(11,"Đang xử lí","month",2).size());
     }
 }
