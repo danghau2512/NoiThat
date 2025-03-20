@@ -41,7 +41,7 @@
             </a>
         </li>
         <li class="sidebar-item">
-            <a href="/categoryAdmin" class="sidebar-link d-flex gap-3">
+            <a href="categoryAdmin" class="sidebar-link d-flex gap-3">
                 <i class="fa-solid fa-newspaper"></i>
                 <div>Quản lí danh mục</div>
             </a>

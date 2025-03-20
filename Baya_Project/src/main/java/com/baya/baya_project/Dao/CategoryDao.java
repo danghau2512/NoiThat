@@ -35,7 +35,6 @@ public class CategoryDao implements DaoInterface<Category> {
                     .bind(0, id).mapToBean(Category.class).findFirst().orElse(null);
         });
     }
-
     @Override
     public Category selectById(int id) {
         return null;
@@ -44,14 +43,13 @@ public class CategoryDao implements DaoInterface<Category> {
     @Override
     public int insert(Category category) {
         return jdbi.withHandle(handle ->
-                handle.createUpdate("\n" +
-                                "INSERT INTO category VALUE (?, ?)")  // Câu truy vấn với dấu ?
-                        .bind(0, category.getCategoryID())   // Gắn tham số name vào vị trí 0
-                        .bind(1, category.getName())  // Gắn tham số email vào vị trí 1
-
-                        .execute()      // Thực thi câu lệnh update
+                handle.createUpdate("INSERT INTO category (categoryID, name) VALUES (?, ?)")
+                        .bind(0, category.getCategoryID())
+                        .bind(1, category.getName())
+                        .execute()
         );
     }
+
 
     @Override
     public int update(Category category) {
