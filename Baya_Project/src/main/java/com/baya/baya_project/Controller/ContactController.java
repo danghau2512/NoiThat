@@ -27,10 +27,10 @@ public class ContactController extends HttpServlet {
             return;
         }
 
-        String email = request.getParameter("email");
-        String phone = request.getParameter("phone");
-        String fullname = request.getParameter("fullname");
-        String content = request.getParameter("content");
+        String email = request.getParameter("email_contact");
+        String phone = request.getParameter("phone_contact");
+        String fullname = request.getParameter("fullname_contact");
+        String content = request.getParameter("content_contact");
 
         ContactService  service = new ContactService();
         boolean isSuccess = service.insertContact(new Contact(fullname,Long.valueOf(phone),

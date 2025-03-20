@@ -81,14 +81,14 @@
                     <form id="form" method="post" action="contact">
                         <div class="form-group">
                             <div class="form-content">
-                                <input type="text" class="infor_contact" id="fullname" name="fullname" placeholder="Họ và tên">
+                                <input type="text" class="infor_contact" id="fullname" name="fullname_contact" placeholder="Họ và tên">
 
                                 <p id="error-fullname" class="error"></p>
                             </div>
                         </div>
                         <div class="form-group">
                            <div class="form-content">
-                               <input type="number" class="infor_contact" id="phone" name="phone" placeholder="Số điện thoại">
+                               <input type="number" class="infor_contact" id="phone" name="phone_contact" placeholder="Số điện thoại">
 
                                <p id="error-phone" class="error"></p>
                            </div>
@@ -97,13 +97,13 @@
 
                         <div class="form-group">
                             <div class="form-content">
-                                <input type="email" class="infor_contact"  id="email" name="email" placeholder="Email của bạn" required>
+                                <input type="email" class="infor_contact"  id="email" name="email_contact" placeholder="Email của bạn" required>
 
                                 <p id="error-email" class="error"></p>
 
                             </div>
                         </div>
-                        <textarea id="content" name="content" placeholder="Nhập nội dung bạn muốn liên hệ hoặc góp ý với siêu thị Điện máy XANH"></textarea>
+                        <textarea id="content" name="content_contact" placeholder="Nhập nội dung bạn muốn liên hệ hoặc góp ý với siêu thị Điện máy XANH"></textarea>
                         <p id="error-content" class="error"></p>
 
                         <button type="button" id="btn-send">GỬI LIÊN HỆ</button>
@@ -224,16 +224,7 @@
 
     }
 </script>
+<script src="./assets/js/handlerReloadForm.js"></script>
 
-
-<script>
-
-
-
-
-
-
-
-</script>
 
 </html>
