@@ -21,8 +21,7 @@
     <!-- css data table -->
     <link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap5.min.css">
     <script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap5.min.js"></script>
-
-
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <link rel="stylesheet" href="assets/css/layout/styleAdmin.css">
     <style>
 
@@ -185,6 +184,12 @@
                 right: 35px;
                 top: 30px;
             }
+            .small-popup {
+                width: 320px !important;
+                font-size: 14px !important;
+                padding: 15px !important;
+            }
+
         </style>
         <!-- phần danh sách sản phẩm -->
         <div class="row table-container">
@@ -225,14 +230,15 @@
 
                     <tr>
                         <td>${count}</td>
-                        <td>${items.categoryID}</td>
+                        <td >${items.categoryID}</td>
                         <td>${items.name}</td>
 
 
                         <td>
 
-                            <a href="/editCategory?id=${items.categoryID}"><button class="btn btn-warning btn-sm"><i
-                                    class="fa-solid fa-pen-to-square"></i></button></a>
+                            <button class="btn btn-warning btn-sm" onclick="openEditModal('${items.categoryID}', '${items.name}')">
+                                <i class="fa-solid fa-pen-to-square"></i>
+                            </button>
                             <a href="/removeCategory?id=${items.categoryID}"> <button class="btn btn-danger btn-sm btn-delete"><i
                                     class="fa-solid fa-trash"></i></button> </a>
                         </td>
@@ -266,40 +272,155 @@
         <%--                </div>--%>
     </div>
 </div>
+<!-- Modal chỉnh sửa danh mục -->
+<div class="modal fade" id="editCategoryModal" tabindex="-1" aria-labelledby="editCategoryModalLabel" aria-hidden="true" data-bs-backdrop="static" data-bs-keyboard="false">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="editCategoryModalLabel">Chỉnh Sửa Danh Mục</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form id="editCategoryForm">
+                    <div class="mb-3">
+                        <label for="editCategoryID" class="form-label">Mã Danh Mục</label>
+                        <input type="text" class="form-control" id="editCategoryID" readonly>
+                    </div>
+                    <div class="mb-3">
+                        <label for="editCategoryName" class="form-label">Tên Danh Mục</label>
+                        <input type="text" class="form-control" id="editCategoryName" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Cập Nhật</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
 <script>
     $(document).ready(function () {
         $("#btn-add").click(function () {
             $("#addCategoryModal").modal("show");
         });
-
         $("#categoryForm").submit(function (event) {
             event.preventDefault();
-
             var categoryID = $("#categoryID").val();
             var categoryName = $("#categoryName").val();
+            $("#addCategoryModal").modal("hide");
 
             $.ajax({
                 type: "POST",
                 url: "addCategory",
                 data: { categoryID: categoryID, categoryName: categoryName },
+                beforeSend: function () {
+                    Swal.fire({
+                        title: "Đang xử lý...",
+                        text: "Vui lòng đợi trong giây lát",
+                        allowOutsideClick: false,
+                        didOpen: () => {
+                            Swal.showLoading();
+                        }
+                    });
+                },
                 success: function (response) {
+                    Swal.close();
                     if (response === "success") {
-                        alert("Thêm danh mục thành công!");
-                        $("#addCategoryModal").modal("hide");
-                        $.ajax({
-                            type: "GET",
-                            url: "categoryAdmin",
-                            success: function (data) {
-                                var tbody = $(data).find("#list tbody").html();
-                                $("#list tbody").html(tbody);
+                        Swal.fire({
+                            icon: "success",
+                            title: "Thành công!",
+                            text: "Danh mục đã được thêm!",
+                            confirmButtonText: "OK"
+                        }).then((result) => {
+                            if (result.isConfirmed) {
+                                $.ajax({
+                                    type: "GET",
+                                    url: "categoryAdmin",
+                                    success: function (data) {
+                                        var tbody = $(data).find("#list tbody").html();
+                                        $("#list tbody").html(tbody);
+                                    }
+                                });
+                                $("#categoryForm")[0].reset();
                             }
                         });
                     } else {
-                        alert("Thêm danh mục thất bại!");
+                        Swal.fire({
+                            icon: "error",
+                            title: "Thất bại!",
+                            text: "Không thể thêm danh mục. Vui lòng thử lại!",
+                            confirmButtonText: "OK"
+                        });
                     }
                 },
                 error: function () {
-                    alert("Lỗi! Không thể thêm danh mục.");
+                    Swal.close();
+                    Swal.fire({
+                        icon: "error",
+                        title: "Lỗi hệ thống!",
+                        text: "Đã xảy ra lỗi. Vui lòng thử lại sau!",
+                        confirmButtonText: "OK"
+                    });
+                }
+            });
+        });
+    });
+    $(document).ready(function () {
+        window.openEditModal = function (categoryID, categoryName) {
+            $("#editCategoryID").val(categoryID);
+            $("#editCategoryName").val(categoryName);
+            $("#editCategoryModal").modal("show");
+        };
+        $("#editCategoryForm").submit(function (event) {
+            event.preventDefault();
+            var categoryID = $("#editCategoryID").val();
+            var categoryName = $("#editCategoryName").val();
+            $.ajax({
+                type: "POST",
+                url: "/editCategory",
+                data: { categoryID: categoryID, categoryName: categoryName },
+                beforeSend: function () {
+                    Swal.fire({
+                        title: "Đang cập nhật...",
+                        text: "Vui lòng đợi trong giây lát",
+                        allowOutsideClick: false,
+                        didOpen: () => {
+                            Swal.showLoading();
+                        }
+                    });
+                },
+                success: function (response) {
+                    Swal.close();
+                    if (response.trim() === "success") {
+                        $("#editCategoryModal").modal("hide");
+                        setTimeout(() => {
+                            Swal.fire({
+                                icon: "success",
+                                title: "Cập nhật thành công!",
+                                text: "Thông tin đã được cập nhật.",
+                                confirmButtonText: "OK",
+                                allowOutsideClick: false,
+                                allowEscapeKey: false
+                            }).then(() => {
+                                location.reload()
+                            });
+                        }, 300);
+                    } else {
+                        Swal.fire({
+                            icon: "error",
+                            title: "Lỗi!",
+                            text: "Không thể cập nhật danh mục. Vui lòng thử lại!",
+                            confirmButtonText: "OK"
+                        });
+                    }
+                },
+                error: function () {
+                    Swal.close();
+                    Swal.fire({
+                        icon: "error",
+                        title: "Lỗi hệ thống!",
+                        text: "Đã xảy ra lỗi. Vui lòng thử lại sau!",
+                        confirmButtonText: "OK"
+                    });
                 }
             });
         });
