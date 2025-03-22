@@ -156,6 +156,7 @@
                 <th>Email</th>
                 <th>SĐT</th>
                 <th>Quyền</th>
+                <th>Trạng thái</th>
                 <th>Tùy chọn</th>
               </tr>
             </thead>
@@ -174,6 +175,7 @@
                     <c:otherwise>Người dùng</c:otherwise>
                   </c:choose>
                 </td>
+                <td id="userStatus_${user.userID}">${user.description}</td>
                 <td>
                     <button class="btn btn-warning btn-sm btn-edit" data-id="${user.userID}">
                       <i class="fa-solid fa-pen-to-square"></i>

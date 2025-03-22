@@ -6,10 +6,8 @@ import com.baya.baya_project.Model.User;
 import jakarta.servlet.*;
 import jakarta.servlet.http.*;
 import jakarta.servlet.annotation.*;
-
 import java.io.IOException;
 import java.util.List;
-
 @WebServlet(name = "UserPageAdmin", value = "/userPage")
 public class UserPageAdmin extends HttpServlet {
     @Override
