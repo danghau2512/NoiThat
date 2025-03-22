@@ -473,6 +473,23 @@
       $('#listUser').DataTable();
     });
   </script>
+  <script>
+    $(document).ready(function () {
+      let table = $('#listUser').DataTable();
+      let currentPage = localStorage.getItem("currentPage");
+      if (currentPage !== null && !isNaN(currentPage)) {
+        currentPage = parseInt(currentPage);
+        let totalPages = table.page.info().pages;
+        if (currentPage >= 0 && currentPage < totalPages) {
+          table.page(currentPage).draw(false);
+        }
+      }
+      table.on('page.dt', function () {
+        let page = table.page.info().page;
+        localStorage.setItem("currentPage", page);
+      });
+    });
+  </script>
 </body>
 
 </html>
