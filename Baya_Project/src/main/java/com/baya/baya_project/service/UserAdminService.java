@@ -64,22 +64,14 @@ public class UserAdminService {
                     .execute();
         });
     }
-    public  int deleteUser(int userID) {
-        return jdbi.withHandle(handle -> {
-            // Xóa các bản ghi liên quan trong bảng order_detail
-            handle.createUpdate("DELETE FROM order_detail WHERE orderID IN (SELECT orderID FROM orders WHERE userID = :userID)")
-                    .bind("userID", userID)
-                    .execute();
-            // Xóa các đơn hàng trong bảng orders (nếu cần thiết)
-            handle.createUpdate("DELETE FROM orders WHERE userID = :userID")
-                    .bind("userID", userID)
-                    .execute();
-            // Xóa người dùng trong bảng users
-            return handle.createUpdate("DELETE FROM users WHERE userID = :userID")
-                    .bind("userID", userID)
-                    .execute();
-        });
+    public int deleteUser(int userID) {
+        return jdbi.withHandle(handle ->
+                handle.createUpdate("UPDATE users SET statusID = 4 WHERE userID = :userID")
+                        .bind("userID", userID)
+                        .execute()
+        );
     }
+
 
     public static void updateRole(Role role) {
         jdbi.withHandle(handle -> {
