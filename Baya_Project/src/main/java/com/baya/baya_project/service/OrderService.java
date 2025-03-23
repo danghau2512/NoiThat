@@ -45,7 +45,8 @@ public class OrderService {
                 });
         order.setItems(details);
         int rs = orderDao.insert(order);
-        return rs>0?order:null;
+        order.setOrderId(rs);
+        return order;
     }
 
     public List<Order> getOrderByUserID(int userID) {

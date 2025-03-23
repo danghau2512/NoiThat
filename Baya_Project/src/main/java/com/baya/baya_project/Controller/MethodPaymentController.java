@@ -4,6 +4,7 @@ import com.baya.baya_project.Dao.ProductDao;
 import com.baya.baya_project.Dao.SpecificationDao;
 import com.baya.baya_project.Dao.SubImageDao;
 import com.baya.baya_project.Model.*;
+import com.baya.baya_project.service.LogService;
 import com.baya.baya_project.service.MailService;
 import com.baya.baya_project.service.OrderService;
 import com.baya.baya_project.service.VoucherService;
@@ -38,16 +39,22 @@ public class MethodPaymentController extends HttpServlet {
 
         String note = session.getAttribute("note").toString();
 
-        System.out.println(name + " " + email + " " + phone + " " + address + " " + note);
+        User user = (User) session.getAttribute("user");
 
+        LogService logService = new LogService();
+        String beforeData= "UserId : "+user.getUserID()+" đang thực hiện mua hàng " ;
+        String location ="Mua hàng";
+        String afterData="";
         System.out.println(method);
 
         if ("cod".equalsIgnoreCase(method)) {
             OrderService service = new OrderService();
             Order order =service.insertOrder((User) session.getAttribute("user"), (Cart)session.getAttribute("cart"),name,email,phone,address,note,method);
+            afterData = "mua thành công với mã đơn hàng "+order.getOrderId();
+            logService.infor(user.getUserID(),location,beforeData,afterData);
             response.sendRedirect("inforOrder.jsp");
-//            MailService mailService = new MailService();
-//            mailService.sendMailTo(email, "Thông tin đơn hàng", order);
+
+
         } else  {
             response.sendRedirect(request.getContextPath() + "/payment-vnpay");
         }
