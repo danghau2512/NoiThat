@@ -5,10 +5,11 @@ import com.baya.baya_project.Model.HashTokens;
 import jakarta.servlet.*;
 import jakarta.servlet.http.*;
 import jakarta.servlet.annotation.*;
-
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.security.Key;
+import java.time.Duration;
+import java.time.LocalDateTime;
 
 @WebServlet(name = "ActiveTokensRegister", value = "/active")
 public class ActiveTokensRegister extends HttpServlet {
@@ -18,6 +19,8 @@ public class ActiveTokensRegister extends HttpServlet {
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
         String activeTokens = request.getParameter("tokens");
         System.out.println(activeTokens);
+        UserDAO userDAO = new UserDAO();
+        String email = request.getParameter("email");
         int type = -1;
         String message;
         if (activeTokens == null || activeTokens.isEmpty()) {
@@ -36,6 +39,27 @@ public class ActiveTokensRegister extends HttpServlet {
 //                response.sendRedirect("/errorTokens");
 //                return;
 //            }
+            LocalDateTime now = LocalDateTime.now();
+            if(userDAO.checkEmail(email) && new HashTokens().checkTokens(activeTokens, userDAO.getActiveCode(email))) {
+                LocalDateTime timeCreated = userDAO.getTimeActiveMail(email);
+                if(Duration.between(now, timeCreated).toHours() <24){
+                    if(userDAO.updateStatus(email, IS_ACTIVE)>0){
+                        userDAO.updateCreateAt(now, email);
+                        response.sendRedirect("/successTokens");
+                        return;
+                    }
+                }
+                else{
+                    response.sendRedirect("/expiredTokens");
+                    return;
+                }
+
+
+
+            }
+            response.sendRedirect("/errorTokens");
+            return;
+
         }
 
 
