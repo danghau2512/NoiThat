@@ -189,7 +189,16 @@
                 font-size: 14px !important;
                 padding: 15px !important;
             }
-
+            .d-flex .btn-print {
+                margin-top: -55px;
+                display: flex;
+                height: 33px;
+                width: 60px;
+                gap: 6px;
+                align-items: center;
+                justify-content: center;
+                margin-left: 10px;
+            }
         </style>
         <!-- phần danh sách sản phẩm -->
         <div class="row table-container">
@@ -247,6 +256,11 @@
 
                 </tbody>
             </table>
+        </div>
+        <div class="d-flex justify-content-start mt-3">
+            <button class="btn btn-primary btn-print">
+                <i class="fa-solid fa-print"></i> In
+            </button>
         </div>
     </div>
     <div class="row pagination-container">

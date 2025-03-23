@@ -1602,3 +1602,13 @@ i.dandev-plus {
 ul.dandev_attach_view li input {
     display: none;
 }
+.btn-print {
+    margin-top: -35px;
+    display: flex;
+    height: 33px;
+    gap: 6px;
+    width: 60px;
+    align-items: center;
+    justify-content: center;
+    margin-left: 10px;
+}

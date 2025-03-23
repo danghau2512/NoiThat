@@ -212,7 +212,11 @@
           </table>
         </div>
       </div>
-      sửa
+      <div class="d-flex justify-content-start mt-3">
+        <button class="btn btn-primary btn-print">
+          <i class="fa-solid fa-print"></i> In
+        </button>
+      </div>
       <!-- Modal chỉnh sửa user -->
       <div class="modal fade" id="editUserModal" tabindex="-1" role="dialog">
         <div class="modal-dialog modal-dialog-centered" role="document">
@@ -400,6 +404,17 @@
           right: 35px;
           top: 30px;
         }
+        .d-flex .btn-print{
+          margin-top: -50px;
+          display: flex;
+          height: 33px;
+          gap: 6px;
+          width: 60px;
+          align-items: center;
+          justify-content: center;
+          margin-left: 10px;
+        }
+
       </style>
       <div class="row pagination-container">
         <div class="col-md-6 pagination-left">
@@ -490,6 +505,8 @@
       });
     });
   </script>
+
+
 </body>
 
 </html>

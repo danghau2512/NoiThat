@@ -179,11 +179,10 @@
                 </div>
               </div>
             </div>
-
             <%}  %>
           </table>
         </div>
-     <script>
+        <script>
        document.addEventListener("DOMContentLoaded", function () {
          const userModal = document.getElementById('proModal');
          userModal.addEventListener('show.bs.modal', function (event) {
@@ -196,7 +195,9 @@
       </div>
       <div class="row pagination-container">
         <div class="col-md-6 pagination-left">
-
+          <button class="btn btn-primary btn-print d-flex align-items-center">
+            <i class="fa-solid fa-print me-2"></i> In
+          </button>
         </div>
         <div class="col-md-6 pagination-right d-flex justify-content-end">
           <table>
@@ -206,17 +207,22 @@
                   <ul class="pagination justify-content-end pagination-menu">
                     <% int numberPage = (int) request.getAttribute("numberPage");%>
 
-                    <li class="page-item"><a class="page-link" href="ListProductAdmin?page=<%=numberPage-1%>">Trước</a></li>
-                    <%for(int i = numberPage-1; i <= numberPage+2; i++){
-                      if(i<1){
-                        continue;
-                      }
-                      if(i==numberPage){%>
-                    <li class="page-item page-item-light"><a class="page-link" href="ListProductAdmin?page=<%=i%>"><%=numberPage%></a></li>
-                    <%}else {%><li class="page-item "><a class="page-link" href="ListProductAdmin?page=<%=i%>"><%=i%></a></li>
-                    <%}%>
-                    <%}%>
-                    <li class="page-item"><a class="page-link" href="ListProductAdmin?page=<%=numberPage+1%>">Sau</a></li>
+                    <li class="page-item">
+                      <a class="page-link" href="ListProductAdmin?page=<%=numberPage-1%>">Trước</a>
+                    </li>
+                    <% for(int i = numberPage-1; i <= numberPage+2; i++){ if(i<1){ continue; } if(i==numberPage){ %>
+                    <li class="page-item page-item-light">
+                      <a class="page-link" href="ListProductAdmin?page=<%=i%>"><%=numberPage%></a>
+                    </li>
+                    <% } else { %>
+                    <li class="page-item">
+                      <a class="page-link" href="ListProductAdmin?page=<%=i%>"><%=i%></a>
+                    </li>
+                    <% } %>
+                    <% } %>
+                    <li class="page-item">
+                      <a class="page-link" href="ListProductAdmin?page=<%=numberPage+1%>">Sau</a>
+                    </li>
                   </ul>
                 </nav>
               </td>
