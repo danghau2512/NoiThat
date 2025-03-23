@@ -25,8 +25,8 @@ public class Login extends HttpServlet {
         HttpSession session = request.getSession();
         if(session.getAttribute("user") != null) {
 
-               response.sendRedirect("/profile");
-               return;
+            response.sendRedirect("/profile");
+            return;
 
         }
 
