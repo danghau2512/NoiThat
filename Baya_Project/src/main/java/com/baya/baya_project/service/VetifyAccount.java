@@ -7,7 +7,7 @@ public class VetifyAccount {
     public VetifyAccount() {
 
     }
-    public VetifyAccount(String tokens) {
+    public VetifyAccount(String tokens, String email) {
         content ="<!DOCTYPE html>\n" +
                 "<html lang=\"en\">\n" +
                 "\n" +
@@ -186,7 +186,7 @@ public class VetifyAccount {
                 "\n" +
                 "</body>\n" +
                 "\n" +
-                "</html> Nhấn vào đây: http://localhost:8080/active?tokens="+tokens+" ";
+                "</html> Nhấn vào đây: http://localhost:8080/active?tokens="+tokens+ "&email="+email+"";
     }
 //    "                        <a href=\\\"http://localhost:8080/active?tokens=" + tokens + "\" class=\"cmn-btn btn-bg-1\"> Nhấn vào đây để xác thực </a>\n" +
     public String getSubject() {
@@ -206,7 +206,7 @@ public class VetifyAccount {
     }
 
     public static void main(String[] args) {
-        VetifyAccount vetifyAccount = new VetifyAccount("abcxyz");
+        VetifyAccount vetifyAccount = new VetifyAccount("abcxyz", "22130242@st.hcmuaf.edu.vn");
         System.out.println(vetifyAccount.getContent());
     }
 }

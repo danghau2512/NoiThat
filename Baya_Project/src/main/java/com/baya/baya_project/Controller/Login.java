@@ -64,25 +64,25 @@ public class Login extends HttpServlet {
             } else {
 
                 int failPassword = userDAO.failPassword(email);
+                System.out.println(failPassword);
                 LocalDateTime lockUntil = userDAO.lockUntil(email);
                 if(lockUntil != null && lockUntil.isAfter(LocalDateTime.now())) {
                     long minutesDifference = Duration.between(LocalDateTime.now(), lockUntil).toMinutes();
                     message = "Vui lòng thử lại sau "+ minutesDifference+ " phút";
                 }
                 else{
-                    if(failPassword <3 ) {
+                    if(failPassword <2 ) {
                         message = "Sai mật khẩu";
                     }
-                    else if(failPassword ==3 ){
+                    else if(failPassword ==2 ){
                         message = "Mật khẩu nhập sai quá 5 lần thì sẽ bị khóa trong 15 phút";
                     }
-
-                    else if(failPassword ==4 ) {
-                        message = "Bạn đã nhập sai mật khẩu quá 3 lần";
-
+                    else if(failPassword ==3){
+                        message = "Tài khoản chỉ còn 1 lần nhập sai nữa";
                     }
-                    else{
-                        int updatFailPassword = userDAO.updateFailPassword(email, failPassword++);
+                    else if(failPassword ==4 ) {
+                        message = "Bạn đã bị khóa tài khoản trong 15 phút";
+                        int updatFailPassword = userDAO.updateLockUntil(LocalDateTime.now().plusMinutes(15), email);
                     }
 
                     userDAO.updateFailPassword(email,  failPassword+1);

@@ -51,7 +51,7 @@ public class JavaMail {
     }
 
     public static void main(String[] args) {
-        new JavaMail().sendEmail("22130242@st.hcmuaf.edu.vn", new VetifyAccount().getSubject(), new VetifyAccount("123").getContent());
+       new JavaMail().sendEmail("22130242@st.hcmuaf.edu.vn", new VetifyAccount().getSubject(), new VetifyAccount("1111111", "22130242@st.hcmuaf.edu.vn").getContent());
 
     }
 

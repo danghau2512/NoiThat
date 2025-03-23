@@ -205,7 +205,19 @@ public class UserDAO implements DaoInterface<User> {
     public int delete(String id) {
         return 0;
     }
+    public int updateActiveMail(String email, String code) {
+        return idbi.withHandle(handle ->
+                        handle.createUpdate("UPDATE users\n" +
+                                        "SET activateCode = ? \n" +
+                                        "WHERE email = ?")
+                                .bind(0,  code)
+                                .bind(1, email)
 
+                                .execute()
+                // Thực thi câu lệnh update
+        );
+
+    }
 
     public static void main(String[] args) {
         User user = new User();
@@ -219,9 +231,10 @@ public class UserDAO implements DaoInterface<User> {
         user.setStatusID(1);
 
         UserDAO dao = new UserDAO();
-        LocalDateTime now = LocalDateTime.now();
-        LocalDateTime now2 = LocalDateTime.now().plusMinutes(15);
-        System.out.println(dao.lockUntil("test@test.com"));
+//        LocalDateTime now = LocalDateTime.now();
+//        LocalDateTime now2 = LocalDateTime.now().plusMinutes(15);
+        System.out.println(dao.updateActiveMail("22130242@st.hcmuaf.edu.vn", "test"));
+//        System.out.println(dao.updateActiveMail("test@test.com","@@@@@@"));
 //        System.out.println("NOW"+LocalDateTime.now());
 //        System.out.println("NOW"+LocalDateTime.now().plusMinutes(15));
 //        System.out.println(now2.isAfter(now));

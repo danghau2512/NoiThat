@@ -16,7 +16,7 @@ public class HashPasswords {
     }
 
     public static void main(String[] args) {
-        String password = "1234";
+        String password = "123456789";
         String hashedPassword = BCrypt.hashpw(password, BCrypt.gensalt());
         String hashedPassword_2 = BCrypt.hashpw(password, BCrypt.gensalt());
         System.out.println("truoc: " + hashedPassword);
