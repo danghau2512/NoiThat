@@ -11,4 +11,8 @@ public class HashTokens {
         return BCrypt.checkpw(pass, hash);
     }
 
+    public static void main(String[] args) {
+
+
+    }
 }

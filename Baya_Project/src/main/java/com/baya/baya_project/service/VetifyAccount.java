@@ -186,7 +186,7 @@ public class VetifyAccount {
                 "\n" +
                 "</body>\n" +
                 "\n" +
-                "</html> Nhấn vào đây: http://localhost:8080/active?tokens="+tokens+ "&email="+email+"";
+                "</html> Nhấn vào đây: http://localhost:8080/activate?tokens="+tokens+ "&email="+email+"";
     }
 //    "                        <a href=\\\"http://localhost:8080/active?tokens=" + tokens + "\" class=\"cmn-btn btn-bg-1\"> Nhấn vào đây để xác thực </a>\n" +
     public String getSubject() {

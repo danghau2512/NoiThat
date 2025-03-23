@@ -96,6 +96,7 @@
 </head>
 
 <body>
+
 <jsp:include page="SharedViews/header.jsp"/>
 <div class="block_container">
     <img src="" alt="">
@@ -121,7 +122,6 @@
           <div class="card">
               <img src="https://cdn-icons-png.flaticon.com/512/4201/4201973.png"
                    style="border-radius:200px; height:200px; width:200px; background: #F8FAF5; margin:0 auto;">
-
               </img>
               <h1 style="color: rgb(238 64 76);">Tài khoản bị khóa</h1>
               <p style="color: var(  --color-default);">Vui lòng đăng nhập bằng tài khoản khác<br/>
@@ -133,9 +133,52 @@
               </div>
           </div>
       </c:when>
+        <c:when test="${type ==3}">
+            <div class="card">
+                <img src="https://cdn-icons-png.flaticon.com/512/4201/4201973.png"
+                     style="border-radius:200px; height:200px; width:200px; background: #F8FAF5; margin:0 auto;">
+
+                </img>
+                <h1 style="color: rgb(238 64 76);">Thất bại</h1>
+                <p style="color: var(  --color-default);">Đã hết thời gian kích hoạt tài khoản<br/>
+                </p>
+                <!-- <div class="block_link">
+
+
+                    <a href="abc.com" class="cart_button" style="height: 100%;">Quay về trang chủ</a>
+                </div> -->
+                <form action="reactivate" method="get" style="height: fit-content; width: fit-content">
+                    <input type="hidden" name="${email}">
+                    <button type="submit" class="error_omega-contact" style="margin-top: 20px; ">
+                        <div style="background-color: rgb(64 192 87) !important; ;">Kích hoạt lại</div>
+                    </button>
+                </form>
+                    <div class="error_omega-contact" style="margin-top: 20px; ">
+                        <a href="index.html" style="background-color:rgb(238 64 76) !important; ;">Trở về trang chủ</a>
+
+                    </div>
+
+
+            </div>
+        </c:when>
+        <c:when test="${type==4}">
+
+            <div class="card">
+                <img src="https://img.icons8.com/ios11/512/40C057/ok.png"
+                     style="border-radius:200px; height:200px; width:200px; background: #F8FAF5; margin:0 auto;">
+
+                </img>
+                <h1 style="color: rgb(64 192 87);">Đã kích hoạt</h1>
+                <p style="color: var(  --color-default);">Tài khoản của bạn đang ở trạng thái được kích hoạt<br/></p>
+
+
+                <div class="error_omega-contact" style="margin-top: 20px; ">
+                    <a href="" style="background-color: rgb(64 192 87) !important;">Đi đến trang đăng nhập</a>
+
+                </div>
+            </div>
+        </c:when>
         <c:otherwise>
-
-
             <div class="card">
                 <img src="https://cdn-icons-png.flaticon.com/512/4201/4201973.png"
                      style="border-radius:200px; height:200px; width:200px; background: #F8FAF5; margin:0 auto;">

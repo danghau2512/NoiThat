@@ -37,7 +37,6 @@ public class SignUp extends HttpServlet {
 //        user.setPassword(password);
 //        user.setPhoneNumber(phoneNumber);
 //        user.setCreateAt(LocalDateTime.now());
-
         UserDAO userDAO = new UserDAO();
         String url;
         String message;
@@ -63,7 +62,7 @@ public class SignUp extends HttpServlet {
                 userDAO.updateActiveMail(email, hashTokens);
                 message = "Vui lòng kiểm tra email để kích hoạt tài khoản";
                 url ="login.jsp";
-                new JavaMail().sendEmail(email, new VetifyAccount().getSubject(), new VetifyAccount(hashTokens, email).getContent());
+                new JavaMail().sendEmail(email, new VetifyAccount().getSubject(), new VetifyAccount(tokens, email).getContent());
 
             }
             else{

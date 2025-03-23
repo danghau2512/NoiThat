@@ -12,7 +12,7 @@ public class SuccessTokens extends HttpServlet {
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
         int type = 1;
         request.setAttribute("type", type);
-        RequestDispatcher rd = request.getRequestDispatcher("resultRegister.jsp") ;
+        RequestDispatcher rd = request.getRequestDispatcher("/resultRegister.jsp") ;
         rd.forward(request, response);
     }
 

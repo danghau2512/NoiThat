@@ -167,6 +167,7 @@ public class UserDAO implements DaoInterface<User> {
                     .orElse(null);
         });
     }
+
     public LocalDateTime lockUntil (String email) {
         return JDBIConnector.jdbi.withHandle(ha -> {
             return ha.createQuery("SELECT lockUntil\n" +
@@ -179,6 +180,18 @@ public class UserDAO implements DaoInterface<User> {
         return idbi.withHandle(handle ->
                         handle.createUpdate("UPDATE users\n" +
                                         "SET lockUntil = ? \n" +
+                                        "WHERE email = ?")
+                                .bind(0,  time)
+                                .bind(1, email)
+
+                                .execute()
+                // Thực thi câu lệnh update
+        );
+    }
+    public int updateCreateAt(LocalDateTime time, String email) {
+        return idbi.withHandle(handle ->
+                        handle.createUpdate("UPDATE users\n" +
+                                        "SET createAt = ? \n" +
                                         "WHERE email = ?")
                                 .bind(0,  time)
                                 .bind(1, email)
@@ -218,6 +231,22 @@ public class UserDAO implements DaoInterface<User> {
         );
 
     }
+    public String getActiveCode(String email) {
+        return JDBIConnector.jdbi.withHandle(ha -> {
+            return ha.createQuery("SELECT activateCode\n" +
+                            "FROM users\n" +
+                            "WHERE email = ?").bind(0,email).mapTo(String.class).findFirst()   // Trả về Optional
+                    .orElse(null);
+        });
+    }
+    public LocalDateTime getTimeActiveMail(String email) {
+        return JDBIConnector.jdbi.withHandle(ha -> {
+            return ha.createQuery("SELECT createAt\n" +
+                            "FROM users\n" +
+                            "WHERE email = ?").bind(0,email).mapTo(LocalDateTime.class).findFirst()   // Trả về Optional
+                    .orElse(null);
+        });
+    }
 
     public static void main(String[] args) {
         User user = new User();
@@ -229,11 +258,11 @@ public class UserDAO implements DaoInterface<User> {
         user.setRoleID(1);
         user.setCreateAt(LocalDateTime.now());
         user.setStatusID(1);
-
+        LocalDateTime time = LocalDateTime.now().plusMinutes(20);
         UserDAO dao = new UserDAO();
 //        LocalDateTime now = LocalDateTime.now();
 //        LocalDateTime now2 = LocalDateTime.now().plusMinutes(15);
-        System.out.println(dao.updateActiveMail("22130242@st.hcmuaf.edu.vn", "test"));
+        System.out.println(dao.updateLockUntil(time, "22130242@st.hcmuaf.edu.vn"));
 //        System.out.println(dao.updateActiveMail("test@test.com","@@@@@@"));
 //        System.out.println("NOW"+LocalDateTime.now());
 //        System.out.println("NOW"+LocalDateTime.now().plusMinutes(15));

@@ -1,18 +1,17 @@
 package com.baya.baya_project.Controller;
-import com.auth0.jwt.JWT;
+
 import com.baya.baya_project.Dao.UserDAO;
 import com.baya.baya_project.Model.HashTokens;
 import jakarta.servlet.*;
 import jakarta.servlet.http.*;
 import jakarta.servlet.annotation.*;
+
 import java.io.IOException;
-import java.nio.charset.StandardCharsets;
-import java.security.Key;
 import java.time.Duration;
 import java.time.LocalDateTime;
 
-@WebServlet(name = "ActiveTokensRegister", value = "/active")
-public class ActiveTokensRegister extends HttpServlet {
+@WebServlet(name = "ActiveTokensRegister", value = "/activate")
+public class ActivateTokensRegister extends HttpServlet {
     public final int IS_ACTIVE = 1;
 
     @Override
@@ -40,22 +39,35 @@ public class ActiveTokensRegister extends HttpServlet {
 //                return;
 //            }
             LocalDateTime now = LocalDateTime.now();
-            if(userDAO.checkEmail(email) && new HashTokens().checkTokens(activeTokens, userDAO.getActiveCode(email))) {
-                LocalDateTime timeCreated = userDAO.getTimeActiveMail(email);
-                if(Duration.between(now, timeCreated).toHours() <24){
-                    if(userDAO.updateStatus(email, IS_ACTIVE)>0){
-                        userDAO.updateCreateAt(now, email);
-                        response.sendRedirect("/successTokens");
+            HttpSession session = request.getSession();
+            if (userDAO.checkStatus(email) == IS_ACTIVE) {
+
+
+                response.sendRedirect("/isActivate");
+                return;
+            }
+            else {
+
+
+                if (userDAO.checkEmail(email) && new HashTokens().checkTokens(activeTokens, userDAO.getActiveCode(email))) {
+                    LocalDateTime timeCreated = userDAO.getTimeActiveMail(email);
+                    if (Duration.between(now, timeCreated).toHours() < 24) {
+                        if (userDAO.updateStatus(email, IS_ACTIVE) > 0 && userDAO.updateCreateAt(now, email) > 0) {
+
+                            response.sendRedirect("/successTokens");
+                            return;
+                        }
+                    } else {
+
+
+                        session.setAttribute("email", email);
+
+                        response.sendRedirect("/expiredTokens");
                         return;
                     }
+
+
                 }
-                else{
-                    response.sendRedirect("/expiredTokens");
-                    return;
-                }
-
-
-
             }
             response.sendRedirect("/errorTokens");
             return;
