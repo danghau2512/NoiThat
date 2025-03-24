@@ -22,8 +22,10 @@
   <script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap5.min.js"></script>
   <link rel="stylesheet" href="assets/css/layout/styleAdmin.css">
   <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-</head>
-
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <body>
   <div class="wrapper">
     <aside id="sidebar">
@@ -148,7 +150,7 @@
       <!-- phần danh sách người dùng-->
       <div class="row table-container ">
         <div class="col-12">
-          <table id="listUser" class="table table-bordered table-striped" id="userList">
+          <table id="listUser" class="table table-bordered table-striped" >
             <thead class="table-dark">
               <tr>
                 <th>STT</th>
@@ -504,9 +506,29 @@
         localStorage.setItem("currentPage", page);
       });
     });
+
+    $(document).ready(function () {
+      let dataTable = $('#listUser').DataTable();
+      $(".btn-print").click(function () {
+        dataTable.page.len(-1).draw();
+        $("#listUser th:nth-child(7), #listUser td:nth-child(7)").hide();
+        html2canvas(document.querySelector("#listUser")).then(canvas => {
+          const imgData = canvas.toDataURL("image/png");
+          const { jsPDF } = window.jspdf;
+          let pdf = new jsPDF('l', 'mm', 'a4');
+          let imgWidth = 290;
+          let imgHeight = (canvas.height * imgWidth) / canvas.width;
+          pdf.addImage(imgData, 'PNG', 10, 10, imgWidth, imgHeight);
+          pdf.save("DanhSachNguoiDung.pdf");
+          $("#listUser th:nth-child(7), #listUser td:nth-child(7)").show();
+          dataTable.page.len(10).draw();
+        });
+      });
+    });
   </script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 
 
 </body>
-
 </html>

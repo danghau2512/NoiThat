@@ -15,6 +15,8 @@
   <script src="https://kit.fontawesome.com/68512d5542.js" crossorigin="anonymous"></script>
   <link rel="stylesheet" href="assets/css/layout/styleAdmin.css">
   <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 </head>
 
 <body>
@@ -112,7 +114,7 @@
       <!-- phần danh sách sản phẩm -->
       <div class="row table-container">
         <div class="col-12">
-          <table class="table table-bordered table-striped">
+          <table id="listProducts" class="table table-bordered table-striped">
             <thead class="table-dark">
               <tr>
                 <th>Mã SP</th>
@@ -195,44 +197,54 @@
       </div>
       <div class="row pagination-container">
         <div class="col-md-6 pagination-left">
-          <button class="btn btn-primary btn-print d-flex align-items-center">
+          <button class="btn btn-primary btn-print">
             <i class="fa-solid fa-print me-2"></i> In
           </button>
         </div>
         <div class="col-md-6 pagination-right d-flex justify-content-end">
           <table>
-            <tr>
-              <td colspan="10">
-                <nav aria-label="Page navigation">
-                  <ul class="pagination justify-content-end pagination-menu">
-                    <% int numberPage = (int) request.getAttribute("numberPage");%>
+            <tr><td colspan="10">
+              <nav aria-label="Page navigation">
+                <ul class="pagination justify-content-end pagination-menu">
+                  <%
+                    int numberPage = (int) request.getAttribute("numberPage");
+                    int totalPages = (int) request.getAttribute("totalPages");
+                  %>
+                  <% if (numberPage > 1) { %>
+                  <li class="page-item">
+                    <a class="page-link" href="ListProductAdmin?page=<%=numberPage - 1%>">Trước</a>
+                  </li>
+                  <% } %>
+                  <%
+                    int startPage = Math.max(1, numberPage - 1);
+                    int endPage = Math.min(totalPages, numberPage + 2);
 
-                    <li class="page-item">
-                      <a class="page-link" href="ListProductAdmin?page=<%=numberPage-1%>">Trước</a>
-                    </li>
-                    <% for(int i = numberPage-1; i <= numberPage+2; i++){ if(i<1){ continue; } if(i==numberPage){ %>
-                    <li class="page-item page-item-light">
-                      <a class="page-link" href="ListProductAdmin?page=<%=i%>"><%=numberPage%></a>
-                    </li>
-                    <% } else { %>
-                    <li class="page-item">
-                      <a class="page-link" href="ListProductAdmin?page=<%=i%>"><%=i%></a>
-                    </li>
-                    <% } %>
-                    <% } %>
-                    <li class="page-item">
-                      <a class="page-link" href="ListProductAdmin?page=<%=numberPage+1%>">Sau</a>
-                    </li>
-                  </ul>
-                </nav>
-              </td>
+                    for (int i = startPage; i <= endPage; i++) {
+                      if (i == numberPage) { // Trang hiện tại
+                  %>
+                  <li class="page-item active">
+                    <a class="page-link" href="ListProductAdmin?page=<%=i%>"><%=i%></a>
+                  </li>
+                  <% } else { %>
+                  <li class="page-item">
+                    <a class="page-link" href="ListProductAdmin?page=<%=i%>"><%=i%></a>
+                  </li>
+                  <% } } %>
+                  <% if (numberPage < totalPages) { %>
+                  <li class="page-item">
+                    <a class="page-link" href="ListProductAdmin?page=<%=numberPage + 1%>">Sau</a>
+                  </li>
+                  <% } %>
+                </ul>
+              </nav>
+            </td>
+
             </tr>
           </table>
         </div>
       </div>
     </div>
   </div>
-
   <script>
     const urlParams = new URLSearchParams(window.location.search);
     if (urlParams.has('success')) {
@@ -246,6 +258,40 @@
         window.history.replaceState({}, document.title, newUrl);
       });
     }
+    document.querySelector(".btn-print").addEventListener("click", function () {
+      const { jsPDF } = window.jspdf;
+      const table = document.querySelector("#listProducts");
+      const hiddenColumns = document.querySelectorAll("#listProducts td:nth-child(9), #listProducts th:nth-child(9)");
+      hiddenColumns.forEach(cell => cell.style.display = "none");
+      html2canvas(table, {
+        scale: 2,
+        scrollX: 0,
+        scrollY: -window.scrollY,
+        useCORS: true,
+      }).then((canvas) => {
+        hiddenColumns.forEach(cell => cell.style.display = "");
+        const imgData = canvas.toDataURL("image/png");
+        const pdf = new jsPDF("p", "mm", "a4");
+        const imgWidth = 210;
+        const pageHeight = 297;
+        const imgHeight = (canvas.height * imgWidth) / canvas.width;
+        let heightLeft = imgHeight;
+        let position = 0;
+
+        pdf.addImage(imgData, "PNG", 0, position, imgWidth, imgHeight);
+        heightLeft -= pageHeight;
+
+        while (heightLeft > 0) {
+          position -= pageHeight;
+          pdf.addPage();
+          pdf.addImage(imgData, "PNG", 0, position, imgWidth, imgHeight);
+          heightLeft -= pageHeight;
+        }
+
+        pdf.save("DanhSachSanPham.pdf");
+      });
+    });
+
   </script>
   <!-- Thêm Popper.js và Bootstrap JS Bundle cho các tính năng JavaScript của Bootstrap -->
   <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.6/dist/umd/popper.min.js"></script>

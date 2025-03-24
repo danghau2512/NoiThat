@@ -8,6 +8,7 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collections;
 import java.util.List;
 
 import static com.baya.baya_project.Dao.JDBIConnector.jdbi;
@@ -113,22 +114,28 @@ public ProductAdminService(){
     public int getTotalProduct(){
     return selectTableListProducts().size();
     }
-    public static List<ProductAdminCateDTO> getPaginationPageOwn(int page, List<ProductAdminCateDTO> data) {
+    public static List<ProductAdminCateDTO> getPaginationPageOwn(int page, List<ProductAdminCateDTO> products) {
+        int itemsPerPage = 15; // Số sản phẩm trên mỗi trang
+        int totalProducts = products.size();
+        int totalPages = (int) Math.ceil((double) totalProducts / itemsPerPage);
 
-        List<ProductAdminCateDTO> result = new ArrayList<>();
-        // biến lưu vị trí phần tử đầu cho mỗi 15 sản phẩm, vd:trang1 begin=0, trang 2 thì begin=15
-        int begin = (page - 1) * 15;
-        // vị trí cuối
-        int endList = begin + 15;
+        if (page > totalPages) {
+            page = totalPages;
+        }
+        if (page < 1) {
+            page = 1;
+        }
 
-        if (begin > data.size() - 15) {
-            endList = data.size();
+        int start = (page - 1) * itemsPerPage;
+        int end = Math.min(start + itemsPerPage, totalProducts);
+
+        if (start >= totalProducts) {
+            return Collections.emptyList(); // Tránh lỗi khi không có dữ liệu
         }
-        for (int i = begin; i < endList; i++) {
-            result.add(data.get(i));
-        }
-        return result;
+
+        return products.subList(start, end);
     }
+
     public static void addProductTest(Product product){
         jdbi.useTransaction(handle -> {
             try {

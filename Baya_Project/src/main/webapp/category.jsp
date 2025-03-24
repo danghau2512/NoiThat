@@ -16,8 +16,8 @@
     <link rel="stylesheet" href="//cdn.datatables.net/2.1.8/css/dataTables.dataTables.min.css">
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.1.0/jquery.min.js"></script>
     <script type="text/javascript" src="https://cdn.datatables.net/1.10.16/js/jquery.dataTables.min.js"></script>
-
-
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
     <!-- css data table -->
     <link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap5.min.css">
     <script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap5.min.js"></script>
@@ -436,6 +436,24 @@
                         confirmButtonText: "OK"
                     });
                 }
+            });
+        });
+    });
+    $(document).ready(function () {
+        let dataTable = $('#list').DataTable();
+        $(".btn-print").click(function () {
+            dataTable.page.len(-1).draw();
+            $("#list th:nth-child(4), #list td:nth-child(4)").hide();
+            html2canvas(document.querySelector("#list")).then(canvas => {
+                const imgData = canvas.toDataURL("image/png");
+                const { jsPDF } = window.jspdf;
+                let pdf = new jsPDF('l', 'mm', 'a4');
+                let imgWidth = 290;
+                let imgHeight = (canvas.height * imgWidth) / canvas.width;
+                pdf.addImage(imgData, 'PNG', 10, 10, imgWidth, imgHeight);
+                pdf.save("DanhSachDanhMuc.pdf");
+                $("#list th:nth-child(4), #list td:nth-child(4)").show();
+                dataTable.page.len(10).draw();
             });
         });
     });
