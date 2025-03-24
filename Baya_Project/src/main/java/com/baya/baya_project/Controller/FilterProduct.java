@@ -8,6 +8,7 @@ import jakarta.servlet.annotation.*;
 import org.json.JSONObject;
 
 import java.io.IOException;
+import java.util.ArrayList;
 import java.util.List;
 
 @WebServlet(name = "FilterProduct", value = "/filterProduct")
@@ -16,6 +17,7 @@ public class FilterProduct extends HttpServlet {
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
         System.out.println("da chay vao servlet");
         // fetch('/search?keySearch=' + keySearch +'&o=0&p=1&f='+ id +'&pr=' +numberProduct, {
+
         String keySearch = request.getParameter("keySearch");
         System.out.println("keySearch: " + keySearch);
         int filter =Integer.parseInt(request.getParameter("f")) ;
@@ -26,7 +28,7 @@ public class FilterProduct extends HttpServlet {
         System.out.println("filter: " + filter+p+o+prod);
         System.out.println(keySearch+ ":" + ":" + filter + ":" + prod);
         ProductDao dao = new ProductDao();
-       List<Product> list =  dao.filterP(keySearch, filter, prod, o, p);
+       List<Product> list = new ArrayList<Product>();
 
         System.out.println(list.toString());
         JSONObject jsonObject = new JSONObject();

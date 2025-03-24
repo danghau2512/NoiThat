@@ -7,6 +7,7 @@ import org.slf4j.LoggerFactory;
 
 import java.util.ArrayList;
 import java.util.Comparator;
+import java.util.Iterator;
 import java.util.List;
 
 public class ProductDao implements DaoInterface<Product> {
@@ -107,9 +108,31 @@ public class ProductDao implements DaoInterface<Product> {
         return list;
     }
 
-    public List<Product> filterP(String keyword, int idFilter, int pr, int o, int p) {
-
-
+//    public List<Product> filterP(String keyword, int idFilter, int pr, int o, int p) {
+//
+//
+//        List<Product> list = jdbi.withHandle(ha -> {
+//            return ha.createQuery(
+//                            "SELECT productID,  name,  price,  discountDefault,  description, subCategoryID, quanlityStock,  quanlitySell,  thumbnail,  createAt\n" +
+//                                    "FROM products\n" +
+//                                    "WHERE NAME LIKE ? \n" +
+//
+//
+//                                    "LIMIT ? OFFSET 0 \n"
+//                    ).bind(0, "%" + keyword + "%")
+//                    .bind(1, pr)
+//
+//                    .mapToBean(Product.class).list();
+//        });
+//        sortProd(list, idFilter);
+////       List<Product> result = sortPrice(list, p);
+////        sortByOriginal(result, o);
+//
+//
+//        return result;
+//
+//    }
+    public List<Product> loadProd(String keyword, int pageIndex ) {
         List<Product> list = jdbi.withHandle(ha -> {
             return ha.createQuery(
                             "SELECT productID,  name,  price,  discountDefault,  description, subCategoryID, quanlityStock,  quanlitySell,  thumbnail,  createAt\n" +
@@ -117,19 +140,13 @@ public class ProductDao implements DaoInterface<Product> {
                                     "WHERE NAME LIKE ? \n" +
 
 
-                                    "LIMIT ? OFFSET 0 \n"
+                                    "LIMIT 20 OFFSET ? \n"
                     ).bind(0, "%" + keyword + "%")
-                    .bind(1, pr)
-
+                    .bind(1, pageIndex * 20)
                     .mapToBean(Product.class).list();
         });
-        sortProd(list, idFilter);
-       List<Product> result = sortPrice(list, p);
-//        sortByOriginal(result, o);
 
-
-        return result;
-
+        return list;
     }
 
     public void sortByOriginal(List<Product> list, int o) {
@@ -184,7 +201,7 @@ public class ProductDao implements DaoInterface<Product> {
 
     }
 
-    public List<Product> sortPrice(List<Product> list, int f) {
+    public List<Product> sortPri(List<Product> list, int f) {
         List<Product> result = new ArrayList<>();
         for (Product p : list) {
             switch (f) {
@@ -216,6 +233,31 @@ public class ProductDao implements DaoInterface<Product> {
             }
         }
         return result;
+    }
+    public void sortPrice(List<Product> list, int f) {
+
+            Iterator<Product> iterator = list.iterator();
+            while (iterator.hasNext()) {
+                Product p = iterator.next();
+                switch (f) {
+                    case 1:
+                        if (p.getPrice() >= 2500000) iterator.remove();
+                        break;
+                    case 2:
+                        if (p.getPrice() <= 2500000 || p.getPrice() >= 5000000) iterator.remove();
+                        break;
+                    case 3:
+                        if (p.getPrice() <= 5000000 || p.getPrice() >= 10000000) iterator.remove();
+                        break;
+                    case 4:
+                        if (p.getPrice() <= 10000000) iterator.remove();
+                        break;
+                    default:
+                        break;
+                }
+            }
+
+
     }
 
     public void sortByPrice(List<Product> list, int p) {

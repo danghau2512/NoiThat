@@ -489,7 +489,7 @@
         console.log('Số trang hiện tại: ' + pageNumber);
 
 
-        fetch('/filterProduct?keySearch=' + keySearch + '&o=0&p=0&f=' + id + '&pr=' + 20, {
+        fetch('/filterProducts?keySearch=' + keySearch + '&o=0&p=0&f=' + id + '&pr=0' , {
             method: 'GET',
             headers: {'Content-Type': 'application/x-www-form-urlencoded'},
         })
@@ -568,7 +568,7 @@
             var numberProduct = document.querySelectorAll('.product_card').length;
             var keySearch = document.getElementById('keySearch').value;
             var pageNumber = Math.floor(numberProduct / 20);
-            fetch('/filterProduct?keySearch=' + keySearch + '&o='+selectedCountry+'&p='+selectedPrice+'&f=' + activeButton + '&pr=' + numberProduct, {
+            fetch('/filterProducts?keySearch=' + keySearch + '&o='+selectedCountry+'&p='+selectedPrice+'&f=' + activeButton + '&pr=' + numberProduct, {
                 method: 'GET',
                 headers: {'Content-Type': 'application/x-www-form-urlencoded'},
             })
