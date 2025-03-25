@@ -57,7 +57,6 @@ public class SignUp extends HttpServlet {
             if(  userDAO.insert(user) >=1){
 
                 String tokens = new RandomTokens().generateToken();
-
                 String hashTokens =  HashTokens.hashTokens(tokens);
                 userDAO.updateActiveMail(email, hashTokens);
                 message = "Vui lòng kiểm tra email để kích hoạt tài khoản";

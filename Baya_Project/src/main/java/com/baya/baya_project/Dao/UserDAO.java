@@ -231,6 +231,8 @@ public class UserDAO implements DaoInterface<User> {
         );
 
     }
+
+
     public String getActiveCode(String email) {
         return JDBIConnector.jdbi.withHandle(ha -> {
             return ha.createQuery("SELECT activateCode\n" +
@@ -260,6 +262,7 @@ public class UserDAO implements DaoInterface<User> {
         user.setStatusID(1);
         LocalDateTime time = LocalDateTime.now().plusMinutes(20);
         UserDAO dao = new UserDAO();
+
 //        LocalDateTime now = LocalDateTime.now();
 //        LocalDateTime now2 = LocalDateTime.now().plusMinutes(15);
         System.out.println(dao.updateLockUntil(time, "22130242@st.hcmuaf.edu.vn"));
@@ -277,11 +280,7 @@ public class UserDAO implements DaoInterface<User> {
 //for (User user1 : list) {
 //    System.out.println(user1);
 //}
-//
-//
-//
-//
-//
+
     }
 
     public int getTotalUsers() {

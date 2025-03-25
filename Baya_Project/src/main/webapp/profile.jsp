@@ -52,8 +52,7 @@
                 <c:choose>
                     <c:when test="${user != null}">
                         <div style="color: rgb(42, 131, 233);  margin-bottom: 20px; border-radius: 5px; height: 40px; width: 100%; text-align: center; align-content: center; border:1px solid rgb(42, 131, 233); right: 0; top: 0; cursor: pointer; ">
-                            <a type="submit"   href="ForgetPasswordC.jsp" style=" margin-top: 10px; background-color: #fff; color: rgb(42, 131, 233)">Quên mật khẩu</a>
-////
+                            <a type="submit"   href="/forget" style=" margin-top: 10px; background-color: #fff; color: rgb(42, 131, 233)">Quên mật khẩu</a>
 
                         </div>
                     </c:when>

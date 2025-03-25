@@ -149,14 +149,42 @@
                 </div> -->
                 <form action="reactivate" method="get" style="height: fit-content; width: fit-content">
                     <input type="hidden" name="${email}">
-                    <button type="submit" class="error_omega-contact" style="margin-top: 20px; ">
+                    <div type="submit" class="error_omega-contact" style="width: 100%;margin-top: 20px; ">
                         <div style="background-color: rgb(64 192 87) !important; ;">Kích hoạt lại</div>
-                    </button>
+                    </div>
                 </form>
                     <div class="error_omega-contact" style="margin-top: 20px; ">
                         <a href="index.html" style="background-color:rgb(238 64 76) !important; ;">Trở về trang chủ</a>
 
                     </div>
+
+
+            </div>
+        </c:when>
+        <c:when test="${type ==5}">
+            <div class="card">
+                <img src="https://media.istockphoto.com/id/1407160246/vi/vec-to/bi%E1%BB%83u-t%C6%B0%E1%BB%A3ng-tam-gi%C3%A1c-nguy-hi%E1%BB%83m.jpg?s=612x612&w=0&k=20&c=tbTVS87KiLRU6rjklVK5zwoEx6406QrKQZTPN4sFRSk="
+                     style="border-radius:200px; height:200px; width:200px; background: #F8FAF5; margin:0 auto;">
+
+                </img>
+                <h1 style="color: rgb(251 189 4)">Kiểm tra Mail</h1>
+                <p style="color: var(  --color-default);">Vui lòng kiểm tra Email để thay đổi lại mật khẩu<br/>
+                </p>
+                <!-- <div class="block_link">
+
+
+                    <a href="abc.com" class="cart_button" style="height: 100%;">Quay về trang chủ</a>
+                </div> -->
+                <form action="reactivate" method="get" style="height: fit-content; width: fit-content">
+                    <input type="hidden" name="${email}">
+                    <button type="submit" class="error_omega-contact" style="margin-top: 20px; ">
+                        <div style="background-color: rgb(64 192 87) !important; ;">Kích hoạt lại</div>
+                    </button>
+                </form>
+                <div class="error_omega-contact" style="margin-top: 20px; ">
+                    <a href="index.html" style="background-color:rgb(251 189 4) !important; ;">Trở về trang chủ</a>
+
+                </div>
 
 
             </div>
@@ -178,6 +206,7 @@
                 </div>
             </div>
         </c:when>
+
         <c:otherwise>
             <div class="card">
                 <img src="https://cdn-icons-png.flaticon.com/512/4201/4201973.png"
