@@ -153,7 +153,7 @@
                             <p style=" width: 25%">Khoảng giá:</p>
                             <label class="select" for="slct">
                                 <select id="slct" required="required">
-                                    <option value="0" disabled="disabled" selected="selected">Vui lòng chọn</option>
+                                    <option value="0" >Vui lòng chọn</option>
                                     <option value="1">Từ 0 đến 2.5 triệu</option>
                                     <option value="2">Từ 2.5 đến 5 triệu</option>
                                     <option value="3">Từ 5 đến 10 triệu</option>
@@ -198,7 +198,7 @@
 
                     </div>
                 </div>
-                <div class="product_list sale_list">
+                <div class="product_list sale_list" id="productList">
 
                     <c:choose>
                         <c:when test="${message != null}">
@@ -489,7 +489,7 @@
         console.log('Số trang hiện tại: ' + pageNumber);
 
 
-        fetch('/filterProducts?keySearch=' + keySearch + '&o=0&p=0&f=' + id + '&pr=0' , {
+        fetch('/filterProducts?keySearch=' + keySearch + '&m=0&o=0&p=0&f=' + id + '&pr=0' , {
             method: 'GET',
             headers: {'Content-Type': 'application/x-www-form-urlencoded'},
         })
@@ -568,7 +568,7 @@
             var numberProduct = document.querySelectorAll('.product_card').length;
             var keySearch = document.getElementById('keySearch').value;
             var pageNumber = Math.floor(numberProduct / 20);
-            fetch('/filterProducts?keySearch=' + keySearch + '&o='+selectedCountry+'&p='+selectedPrice+'&f=' + activeButton + '&pr=' + numberProduct, {
+            fetch('/filterProducts?keySearch=' + keySearch + '&m=0&o='+selectedCountry+'&p='+selectedPrice+'&f=' + activeButton + '&pr=' + numberProduct, {
                 method: 'GET',
                 headers: {'Content-Type': 'application/x-www-form-urlencoded'},
             })
@@ -617,6 +617,10 @@
                         document.getElementById('see_more-product').style.display = 'none'
                         return
                     }
+                    else{
+                        document.getElementById('see_more-product').style.display = 'flex'
+                        return
+                    }
 
 
                 })
@@ -635,7 +639,10 @@
 </script>
 <script>
     function loadMoreProduct(i) {
+        const priceSelect = document.getElementById("slct"); // Select giá tiền
+        let productList = document.getElementById("productList")
         const activeButton = document.querySelector('.sort-button.active').value;
+        const selectedPrice = priceSelect.value;
         console.log('gia tri:::::' + activeButton);
         var filter = i;
         var productContainer = document.querySelector('.product_card').parentNode; // Lấy phần tử chứa danh sách sản phẩm
@@ -647,7 +654,7 @@
         console.log('Số trang hiện tại: ' + pageNumber);
 
         console.log('/search?keySearch=' + keySearch + '&o=0&f=' + filter + '&pi=' + pageNumber)
-        fetch('/search?keySearch=' + keySearch + '&o=0&f=' + activeButton + '&pi=' + pageNumber, {
+        fetch('/filterProducts?keySearch=' + keySearch + '&m=1&o=0&f=' + activeButton +'&p='+ selectedPrice+ '&pr=' + pageNumber, {
             method: 'GET',
             headers: {'Content-Type': 'application/x-www-form-urlencoded'},
         })
@@ -656,6 +663,7 @@
             })
             .then(function (data) {
                 console.log('Dữ liệu nhận được:', data);
+                productList.innerHTML =''
                 data.list.forEach(function (product) {
                     var productHTML =
                         '<div class="product_card" onclick=" goToProDetail(\'' + product.productID + '\')">' +

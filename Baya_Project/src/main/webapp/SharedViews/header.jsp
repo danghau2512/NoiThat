@@ -28,85 +28,80 @@
         </div>
 
         <div class="input_recom-wrap" style="width: 35%;" id="input_recom-wrap">
-        <form class="header_search"method="get" action="/filterProducts">
-            <button type="submit"  class="search_box search_box_color" id="searchButton">
+            <form class="header_search" method="get" action="/filterProducts">
+                <button type="submit" class="search_box search_box_color" id="searchButton">
 
-                <i class="fa-solid fa-magnifying-glass" ></i>
+                    <i class="fa-solid fa-magnifying-glass"></i>
 
-            </button>
+                </button>
 
-                    <input type="text" class="search_input " autocomplete="off" id="keySearch" name="keySearch"  value="${keySearch}"  placeholder="Bạn tìm gì..." >
-                    <input type="hidden" name="o" value="0">
-                    <input type="hidden" name="f" value="0">
-                    <input type="hidden" name="p" value="0">
-
-            <input type="hidden" name="pr" value="0">
-            <div class="search_recom" id="search_recom">
-
-
-
-
-            </div>
-            <script>
-                document.getElementById("keySearch").addEventListener("input", function() {
-                    var searchRecom = document.getElementById('searchRecom')
-
-                    console.log('da chay vao function')
-                    let query = this.value.trim();
+                <input type="text" class="search_input " autocomplete="off" id="keySearch" name="keySearch"
+                       value="${keySearch}" placeholder="Bạn tìm gì...">
+                <input type="hidden" name="o" value="0">
+                <input type="hidden" name="f" value="0">
+                <input type="hidden" name="p" value="0">
+                <input type="hidden" name="m" value="0">
+                <input type="hidden" name="pr" value="0">
+                <div class="search_recom" id="search_recom">
 
 
+                </div>
+                <script>
+                    document.getElementById("keySearch").addEventListener("input", function () {
+                        var searchRecom = document.getElementById('searchRecom')
+
+                        console.log('da chay vao function')
+                        let query = this.value.trim();
 
 
+                        fetch("/searchRecom?keyword=" + query, {
+                            method: 'GET',
+                            headers: {'Content-Type': 'application/x-www-form-urlencoded'},
+                        })
+                            .then(function (response) {
+                                return response.json();
+                            })
+                            .then(function (data) {
 
-                    fetch("/searchRecom?keyword=" + query, {
-                        method: 'GET',
-                        headers: {'Content-Type': 'application/x-www-form-urlencoded'},
+
+                                //hien thi ra item tu json do
+                                console.log('chay vao trong fetch');
+                                console.log(data); // Danh sách gợi ý từ API
+
+                                // Xóa nội dung cũ trước khi thêm mới
+
+
+                                // Hiển thị danh sách gợi ý
+                                var result = "";
+                                for (var i = 0; i < data.list.length; i++) {
+                                    var item = data.list[i];
+                                    console.log('hien thi item ' + item);
+
+                                    // Sử dụng chuỗi thông thường để nối
+                                    var html = '<a class="recom_item" href="/search?keySearch=' + item + '&o=0&f=10&pi=0">' +
+                                        '<p>' + item + '</p>' +
+                                        '</a>';
+                                    console.log(html);
+                                    result += html;
+                                }
+
+                                // document.getElementById('search_recom').insertAdjacentHTML('beforeend', result);
+                                document.getElementById('search_recom').innerHTML = result;
+                            })
+
+
+                            .catch(function (error) {
+                                console.error('Lỗi:', error);
+                                alert('Đã xảy ra lỗi, vui lòng thử lại.');
+
+
+                            });
                     })
-                        .then(function (response) {
-                            return response.json();
-                        })
-                        .then(function (data) {
+
+                </script>
 
 
-
-                            //hien thi ra item tu json do
-                            console.log('chay vao trong fetch');
-                            console.log(data); // Danh sách gợi ý từ API
-
-                            // Xóa nội dung cũ trước khi thêm mới
-
-
-                            // Hiển thị danh sách gợi ý
-                            var result = "";
-                            for (var i = 0; i < data.list.length; i++) {
-                                var item = data.list[i];
-                                console.log('hien thi item ' + item);
-
-                                // Sử dụng chuỗi thông thường để nối
-                                var html = '<a class="recom_item" href="/search?keySearch='+item+'&o=0&f=10&pi=0">' +
-                                    '<p>' + item + '</p>' +
-                                    '</a>';
-                                console.log(html);
-                                result += html;
-                            }
-
-                            // document.getElementById('search_recom').insertAdjacentHTML('beforeend', result);
-                            document.getElementById('search_recom').innerHTML = result;
-                        })
-
-
-                        .catch(function (error) {
-                            console.error('Lỗi:', error);
-                            alert('Đã xảy ra lỗi, vui lòng thử lại.');
-
-
-                        });
-                })
-
-            </script>
-
-
-        </form>
+            </form>
 
         </div>
 
@@ -140,7 +135,7 @@
         <% } else {
 
 
-       %>
+        %>
         <a href="login" class="header_item">
 
 
@@ -182,12 +177,12 @@
                     <c:forEach var="item" items="${categoryDao}">
 
 
-                    <li>
-                        <div class="menu_category" data-category="${item.categoryID}">
-                            <p>${item.name}</p>
-                            <i class="fa-solid fa-chevron-right"></i>
-                        </div>
-                    </li>
+                        <li>
+                            <div class="menu_category" data-category="${item.categoryID}">
+                                <p>${item.name}</p>
+                                <i class="fa-solid fa-chevron-right"></i>
+                            </div>
+                        </li>
                     </c:forEach>
 
                 </ul>
@@ -197,18 +192,17 @@
 
                 <c:forEach items="${subCategoryList}" var="item">
 
-                <div class="category_list" id="${item.categoryID}">
-                    <a class="category-item" href="productSearch.html">
+                    <div class="category_list" id="${item.categoryID}">
+                        <a class="category-item" href="productSearch.html">
 
-                        <img src="${item.thumbnail}"
-                             alt="img">
-                        <p>${item.name}</p>
+                            <img src="${item.thumbnail}"
+                                 alt="img">
+                            <p>${item.name}</p>
 
-                    </a>
+                        </a>
 
 
-
-                </div>
+                    </div>
                 </c:forEach>
 
 
@@ -220,7 +214,7 @@
 </div>
 <script src="assets/js/modal.js"></script>
 <script>
-    $('#keySearch').on('keypress', function(event) {
+    $('#keySearch').on('keypress', function (event) {
         if (event.key === 'Enter') {
             const keyword = $('#keySearch').val().trim();
             if (keyword) {

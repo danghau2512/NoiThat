@@ -429,6 +429,7 @@ public class ProductDao implements DaoInterface<Product> {
         ProductDao dao = new ProductDao();
 
 
+
     }
 
     public int getTotalProducts() {

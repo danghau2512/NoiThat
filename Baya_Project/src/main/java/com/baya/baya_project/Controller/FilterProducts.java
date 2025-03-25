@@ -13,33 +13,35 @@ import java.util.List;
 
 @WebServlet(name = "FilterProducts", value = "/filterProducts")
 public class FilterProducts extends HttpServlet {
-    private List<Product> listProducts= new ArrayList<>();
+    private List<Product> listProducts = new ArrayList<>();
+
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+        System.out.println("da chay voao filter");
         String keySearch = request.getParameter("keySearch");
         System.out.println("keySearch: " + keySearch);
-        int filter =Integer.parseInt(request.getParameter("f"));
+        int more = Integer.parseInt(request.getParameter("m"));
+        int filter = Integer.parseInt(request.getParameter("f"));
         int p = Integer.parseInt(request.getParameter("p"));
         int o = Integer.parseInt(request.getParameter("o"));
-        int prod =Integer.parseInt(request.getParameter("pr"));
-        System.out.println("filter: " + filter+p+o+prod);
-        System.out.println(keySearch+ ":" + ":" + filter + ":" + prod);
+        int prod = Integer.parseInt(request.getParameter("pr"));
+        System.out.println("filter: " + filter + p + o + prod);
+        System.out.println(keySearch + ":" + ":" + filter + ":" + prod);
         ProductDao dao = new ProductDao();
 
 
         List<Product> list = new ArrayList<>();
 
+        list.clear();
+        if (prod == 0 && filter == 0) {
+            if (keySearch.length() != 0) {
+                listProducts.removeAll(listProducts);
 
-        if(prod ==0){
-            if(keySearch.length()!=0){
-                listProducts.clear();
                 listProducts.addAll(dao.loadProd(keySearch, prod));
                 list.addAll(listProducts);
                 request.setAttribute("keySearch", keySearch);
                 request.setAttribute("list", list);
-
-            }
-            else{
+            } else {
                 request.setAttribute("message", "Vui lòng nhập từ khoá tìm kiếm");
             }
 
@@ -47,27 +49,30 @@ public class FilterProducts extends HttpServlet {
             dispatcher.forward(request, response);
             return;
         }
-        listProducts.addAll(dao.loadProd(keySearch, prod));
+
+        if(more ==1){
+            int index = listProducts.size()/20;
+            listProducts.addAll(dao.loadProd(keySearch, index));
+
+
+        }
+
+
+//        listProducts.addAll(dao.loadProd(keySearch, prod));
+//        list.clear();
         list.addAll(listProducts);
-            dao.sortProd(list, filter);
-            dao.sortPrice(list, p);
-            System.out.println(list.toString());
-            JSONObject jsonObject = new JSONObject();
-            jsonObject.put("list",list.toArray());
-
-            response.setContentType("application/json");
-            response.setCharacterEncoding("UTF-8");
-            response.getWriter().write(jsonObject.toString());
-            System.out.println(jsonObject.toString());
+        dao.sortProd(list, filter);
+        dao.sortPrice(list, p);
+        System.out.println(list.toString());
+        JSONObject jsonObject = new JSONObject();
+        jsonObject.put("list", list.toArray());
 
 
 
-
-
-
-
-
-
+        response.setContentType("application/json");
+        response.setCharacterEncoding("UTF-8");
+        response.getWriter().write(jsonObject.toString());
+        System.out.println(jsonObject.toString());
 
 
     }
