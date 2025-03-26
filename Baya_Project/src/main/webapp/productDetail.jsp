@@ -26,6 +26,9 @@
     <link rel="stylesheet" href="assets/css/layout/footer.css">
     <link rel="stylesheet" href="assets/css/layout/breadcrumb.css">
     <link rel="shortcut icon" href="assets/images/favicons/favicon_logo.png" type="image/x-icon">
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/notyf@3/notyf.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/notyf@3/notyf.min.js"></script>
     <title>Chi tiết sản phẩm</title>
 
     <style>
@@ -260,10 +263,12 @@
 
                     </div>
                     <div class="block_buy">
-                        <a class="btn_add-cart buy_now" href="cart.html">
-                            <i class="fa-solid fa-cart-plus"></i>
-                            <p>Thêm vào giỏ hàng</p>
-                        </a>
+                       <div class="btn_add-cart buy_now" onclick="AddCart('${product.productID}',event)">
+
+                               <i class="fa-solid fa-cart-plus"></i>
+                               <p>Thêm vào giỏ hàng</p>
+
+                       </div>
                         <a class="btn_buynow buy_now" href="buy-now?id=${product.productID}">
                             <p>Mua Ngay</p>
                         </a>
@@ -461,5 +466,7 @@
 </body>
 <script src="assets/js/sliderProduct.js"></script>
 <script src="./assets/js/modal.js"></script>
+<script src="./assets/js/addCart.js"></script>
+
 
 </html>
