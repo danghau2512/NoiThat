@@ -176,6 +176,14 @@ public class UserDAO implements DaoInterface<User> {
                     .orElse(null);
         });
     }
+    public String getPassword(String email) {
+        return JDBIConnector.jdbi.withHandle(ha -> {
+            return ha.createQuery("SELECT password\n" +
+                            "FROM users\n" +
+                            "WHERE email = ?").bind(0,email).mapTo(String.class).findFirst()   // Trả về Optional
+                    .orElse(null);
+        });
+    }
     public int updateLockUntil(LocalDateTime time ,String email) {
         return idbi.withHandle(handle ->
                         handle.createUpdate("UPDATE users\n" +

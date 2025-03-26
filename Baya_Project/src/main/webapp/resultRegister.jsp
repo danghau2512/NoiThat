@@ -118,6 +118,23 @@
                 </div>
             </div>
         </c:when>
+        <c:when test="${type==6}">
+
+            <div class="card">
+                <img src="https://img.icons8.com/ios11/512/40C057/ok.png"
+                     style="border-radius:200px; height:200px; width:200px; background: #F8FAF5; margin:0 auto;">
+
+                </img>
+                <h1 style="color: rgb(64 192 87);">Chào mừng</h1>
+                <p style="color: var(  --color-default);">Bạn đã thay đổi mật khẩu thành công<br/></p>
+
+
+                <div class="error_omega-contact" style="margin-top: 20px; ">
+                    <a href="" style="background-color: rgb(64 192 87) !important;">Về lại trang chủ</a>
+
+                </div>
+            </div>
+        </c:when>
       <c:when test="${type==2}">
           <div class="card">
               <img src="https://cdn-icons-png.flaticon.com/512/4201/4201973.png"

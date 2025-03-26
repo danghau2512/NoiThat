@@ -8,6 +8,7 @@ import jakarta.servlet.http.*;
 import jakarta.servlet.annotation.*;
 
 import java.io.IOException;
+import java.time.LocalDateTime;
 
 @WebServlet(name = "ConfirmChangePass", value = "/confirmPassword")
 public class ConfirmChangePass extends HttpServlet {
@@ -15,39 +16,46 @@ public class ConfirmChangePass extends HttpServlet {
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
         HttpSession session = request.getSession();
         String email;
-        if(session.getAttribute("user") != null) {
-           User user =  (User) session.getAttribute("user");
-           email = user.getEmail();
-        }
-        else{
+        //cần xử trường hợp khi người dùng đã out tài khoản mà nhấn vào link với mk mới và mk cũ trùng nhau
+        if (session.getAttribute("user") != null) {
+            User user = (User) session.getAttribute("user");
+            email = user.getEmail();
+        } else {
             email = session.getAttribute("email").toString();
         }
-
-
         String password = request.getParameter("password");
         UserDAO dao = new UserDAO();
-        User user =dao.findUserByEmail(email);
+        User user = dao.findUserByEmail(email);
+        HashPasswords hashPasswords = new HashPasswords();
 
-        user.setPassword(new HashPasswords().hashPassword(password));
         String url;
         String message;
-        if(dao.updatePassword(user.getEmail(), user.getPassword() ) >=1){
+        if (hashPasswords.checkPassword(password, dao.getPassword(user.getPassword()))) {
+            message = "Mật khẩu cũ và mật khẩu mới không được trùng nhau";
+            url = "/ForgetPasswordC.jsp";
 
-            message ="Thành công";
-            url = "Success.jsp";
+        } else {
 
-            
+
+            if (dao.updatePassword(user.getEmail(), user.getPassword()) >= 1 && dao.updatePassword(user.getEmail(), user.getPassword()) > 0) {
+
+                message = "Thành công";
+
+                int type = 6;
+                request.setAttribute("type", type);
+                url ="/resultRegister.jsp";
+
+
+            } else {
+                message = "Đã xảy ra lỗi";
+                request.setAttribute("message", message);
+                url = "/ForgetPasswordC.jsp";
+
+            }
+            RequestDispatcher rd = request.getRequestDispatcher(url);
+            rd.forward(request, response);
+
         }
-        else{
-            message="Đã xảy ra lỗi";
-            request.setAttribute("message", message);
-            url = "ForgetPasswordC.jsp";
-
-        }
-        RequestDispatcher rd = request.getRequestDispatcher(url);
-        rd.forward(request, response);
-
-
     }
 
     @Override
