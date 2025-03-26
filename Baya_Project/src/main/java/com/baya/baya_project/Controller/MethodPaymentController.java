@@ -53,8 +53,6 @@ public class MethodPaymentController extends HttpServlet {
             afterData = "mua thành công với mã đơn hàng "+order.getOrderId();
             logService.infor(user.getUserID(),location,beforeData,afterData);
             response.sendRedirect("inforOrder.jsp");
-
-
         } else  {
             response.sendRedirect(request.getContextPath() + "/payment-vnpay");
         }

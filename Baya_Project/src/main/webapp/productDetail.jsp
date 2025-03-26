@@ -264,7 +264,7 @@
                             <i class="fa-solid fa-cart-plus"></i>
                             <p>Thêm vào giỏ hàng</p>
                         </a>
-                        <a class="btn_buynow buy_now" href="form_checkout.html">
+                        <a class="btn_buynow buy_now" href="buy-now?id=${product.productID}">
                             <p>Mua Ngay</p>
                         </a>
                     </div>

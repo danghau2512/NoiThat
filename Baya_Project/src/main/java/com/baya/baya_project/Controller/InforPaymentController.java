@@ -21,7 +21,7 @@ public class InforPaymentController extends HttpServlet {
             response.sendRedirect("login");
             return;
         }
-        ;
+
 
         VoucherService voucherService = new VoucherService();
 
