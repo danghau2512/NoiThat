@@ -60,8 +60,6 @@
 
 
         <form class="block_main" action="/confirmPassword" method="get" onsubmit="return checkForm()">
-
-
             <p>Nhập mật khẩu mới: </p>
             <input type="text" class="bg_form-input" placeholder="Nhập mật khẩu" id="password" name="password">
             <p>Nhập lại mật khẩu mới: </p>
@@ -78,8 +76,6 @@
 
 
 </div>
-
-
 
 
 </body>

@@ -43,6 +43,7 @@ public class Home extends HttpServlet {
         session.setAttribute("categoryDao", categoryList);
         RequestDispatcher rd = request.getRequestDispatcher("index.jsp");
         rd.forward(request, response);
+
     }
 
     @Override

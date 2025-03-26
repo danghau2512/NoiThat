@@ -70,7 +70,7 @@ client_id=1107088940891688
 <%--            <p>hoặc</p>--%>
             <hr>
         </div>
-        <form class="block_main" action="login" method="post" onsubmit="return checkForm()">
+        <form class="block_main" action="/login" method="post" onsubmit="return checkForm()">
             <c:choose>
                 <c:when test="${message!=null}">
                   <c:choose>

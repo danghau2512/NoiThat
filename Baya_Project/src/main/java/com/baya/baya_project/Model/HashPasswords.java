@@ -16,15 +16,11 @@ public class HashPasswords {
     }
 
     public static void main(String[] args) {
-        String password = "123456789";
-        String hashedPassword = BCrypt.hashpw(password, BCrypt.gensalt());
-        String hashedPassword_2 = BCrypt.hashpw(password, BCrypt.gensalt());
-        System.out.println("truoc: " + hashedPassword);
-        System.out.println("truoc 2: " + hashedPassword);
+        HashPasswords hp = new HashPasswords();
+        System.out.println(hp.hashPassword("thanhtaipham1134567"));
+//         System.out.println(  hp.checkPassword("thanhtaipham113456", "$2a$10$gcXK.Q4Wr7Rne/kjZ0MuL.v2i5OQnqJFE8RW1YTA/0ReutHISHEF.")
+//       );
 
-        // Verifying the password
-        boolean isPasswordCorrect = BCrypt.checkpw("1234566", hashedPassword_2);
-        System.out.println("sau: " + isPasswordCorrect);
     }
 
 }

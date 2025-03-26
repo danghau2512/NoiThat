@@ -223,7 +223,27 @@
                 </div>
             </div>
         </c:when>
+        <c:when test="${type==7}">
+            <div class="card">
+                <img src="https://cdn-icons-png.flaticon.com/512/4201/4201973.png"
+                     style="border-radius:200px; height:200px; width:200px; background: #F8FAF5; margin:0 auto;">
 
+                </img>
+                <h1 style="color: rgb(238 64 76);">Không hợp lệ</h1>
+                <p style="color: var(  --color-default);">Vui lòng đăng nhập tài khoản<br/>
+                </p>
+                <!-- <div class="block_link">
+
+
+                    <a href="abc.com" class="cart_button" style="height: 100%;">Quay về trang chủ</a>
+                </div> -->
+
+                <div class="error_omega-contact" style="margin-top: 20px; ">
+                    <a href="index.html" style="background-color:rgb(238 64 76) !important; ;">Trở về trang chủ</a>
+
+                </div>
+            </div>
+        </c:when>
         <c:otherwise>
             <div class="card">
                 <img src="https://cdn-icons-png.flaticon.com/512/4201/4201973.png"

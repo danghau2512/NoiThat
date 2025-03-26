@@ -270,10 +270,10 @@ public class UserDAO implements DaoInterface<User> {
         user.setStatusID(1);
         LocalDateTime time = LocalDateTime.now().plusMinutes(20);
         UserDAO dao = new UserDAO();
-
+        System.out.println(dao.getPassword("22130242@st.hcmuaf.edu.vn"));
 //        LocalDateTime now = LocalDateTime.now();
 //        LocalDateTime now2 = LocalDateTime.now().plusMinutes(15);
-        System.out.println(dao.updateLockUntil(time, "22130242@st.hcmuaf.edu.vn"));
+//        System.out.println(dao.updateLockUntil(time, "22130242@st.hcmuaf.edu.vn"));
 //        System.out.println(dao.updateActiveMail("test@test.com","@@@@@@"));
 //        System.out.println("NOW"+LocalDateTime.now());
 //        System.out.println("NOW"+LocalDateTime.now().plusMinutes(15));

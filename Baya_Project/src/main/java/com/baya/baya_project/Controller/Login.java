@@ -46,16 +46,17 @@ public class Login extends HttpServlet {
             HashPasswords hashPasswords = new HashPasswords();
             int failPassword = userDAO.failPassword(email);
             LocalDateTime lockUntil = userDAO.lockUntil(email);
+            String hash = user.getPassword();
+            System.out.println(hash);
             if (userDAO.checkStatus(email) == 2) {
                 message = "Tài khoản này hiện đang bị khóa, hãy nhập tài khoản khác";
                 url = "login.jsp";
 
-            }
-          else  if(lockUntil != null && lockUntil.isAfter(LocalDateTime.now())){
+            } else if (lockUntil != null && lockUntil.isAfter(LocalDateTime.now())) {
                 long minutesDifference = Duration.between(LocalDateTime.now(), lockUntil).toMinutes();
                 message = "Vui lòng thử lại sau " + minutesDifference + " phút";
             }
-            else if (hashPasswords.checkPassword(password, user.getPassword()) ) {
+            else if (hashPasswords.checkPassword(password, hash)) {
 
                 session.setAttribute("user", user);
                 userDAO.updateFailPassword(email, 0);
@@ -69,22 +70,21 @@ public class Login extends HttpServlet {
 
             } else {
 
-                    if (failPassword < 2) {
-                        message = "Sai mật khẩu";
-                    } else if (failPassword == 2) {
-                        message = "Mật khẩu nhập sai quá 5 lần thì sẽ bị khóa trong 15 phút";
-                    } else if (failPassword == 3) {
-                        message = "Tài khoản chỉ còn 1 lần nhập sai nữa";
-                    } else if (failPassword == 4) {
-                        message = "Bạn đã bị khóa tài khoản trong 15 phút";
-                        int updatFailPassword = userDAO.updateLockUntil(LocalDateTime.now().plusMinutes(15), email);
-                    }
-
-                    userDAO.updateFailPassword(email, failPassword + 1);
+                if (failPassword < 2) {
+                    message = "Sai mật khẩu";
+                } else if (failPassword == 2) {
+                    message = "Mật khẩu nhập sai quá 5 lần thì sẽ bị khóa trong 15 phút";
+                } else if (failPassword == 3) {
+                    message = "Tài khoản chỉ còn 1 lần nhập sai nữa";
+                } else if (failPassword == 4) {
+                    message = "Bạn đã bị khóa tài khoản trong 15 phút";
+                    int updatFailPassword = userDAO.updateLockUntil(LocalDateTime.now().plusMinutes(15), email);
                 }
 
-                url = "login.jsp";
+                userDAO.updateFailPassword(email, failPassword + 1);
+            }
 
+            url = "login.jsp";
 
 
         } else {
