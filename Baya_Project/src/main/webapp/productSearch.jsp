@@ -67,7 +67,6 @@
                             Tất cả sản phẩm</button>
 
                     </div>
-
                     <div class="sort-options">
                         <span>Sắp xếp theo:</span>
                         <button class="sort-button active" value="1"  onclick="sort(1)">Nổi bật</button>

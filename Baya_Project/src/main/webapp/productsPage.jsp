@@ -92,9 +92,9 @@
 <%--              abc--%>
             </div>
 
-            <form action="SearchProductAdmin" method="" class="d-flex search-container">
+            <form  class="d-flex search-container">
               <input class="form-control custom-search me-2" type="search" placeholder="Tìm kiếm..."
-                aria-label="Search" value="">
+                     aria-label="Search" id="searchInput">
               <button class="btn btn-search" type="submit"><i class="fa-solid fa-magnifying-glass"></i></button>
             </form>
           </div>
@@ -245,6 +245,24 @@
       </div>
     </div>
   </div>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      const searchInput = document.getElementById("searchInput");
+      const tableRows = document.querySelectorAll("#listProducts tbody tr");
+      searchInput.addEventListener("input", function () {
+        let filter = searchInput.value.toLowerCase();
+        tableRows.forEach(row => {
+          let productName = row.cells[2].textContent.toLowerCase();
+
+          if (productName.includes(filter)) {
+            row.style.display = "";
+          } else {
+            row.style.display = "none";
+          }
+        });
+      });
+    });
+  </script>
   <script>
     const urlParams = new URLSearchParams(window.location.search);
     if (urlParams.has('success')) {
