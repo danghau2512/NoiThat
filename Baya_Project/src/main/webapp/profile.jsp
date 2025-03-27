@@ -51,8 +51,8 @@
                     Thông tin tài khoản</p>
                 <c:choose>
                     <c:when test="${user != null}">
-                        <div style="color: rgb(42, 131, 233);  margin-bottom: 20px; border-radius: 5px; height: 40px; width: 100%; text-align: center; align-content: center; border:1px solid rgb(42, 131, 233); right: 0; top: 0; cursor: pointer; ">
-                            <a type="submit"   href="/forget" style=" margin-top: 10px; background-color: #fff; color: rgb(42, 131, 233)">Quên mật khẩu</a>
+                        <div style="color: rgb(42, 131, 233);  margin-top: 20px; margin-bottom: 20px; border-radius: 5px; height: 40px; width: 100%; text-align: center; align-content: center; border:1px solid rgb(42, 131, 233); right: 0; top: 0; cursor: pointer; ">
+                            <a type="submit"   href="/forget" style="  background-color: #fff; color: rgb(42, 131, 233)">Thay đổi mật khẩu</a>
 
                         </div>
                     </c:when>
@@ -82,7 +82,7 @@
 
                         </c:otherwise>
                     </c:choose>
-                    <form class="" action="updateProfile" method="post">
+                    <form class="" action="/updateProfile" method="post">
 
                         <div class="row">
 

@@ -26,7 +26,7 @@ public class SendMailForgetPassword extends HttpServlet {
         String hashTokens =  HashTokens.hashTokens(tokens);
         userDAO.updateActiveMail(email, hashTokens);
         userDAO.updateCreateAt(LocalDateTime.now().plusHours(24), email);
-        new JavaMail().sendEmail(email, new VetifyAccount().getSubject(), new MailForgetPassword(tokens, email).getContent());
+        new JavaMail().sendEmail(email, new VetifyAccount().getSubject(), new MailForgetPassword(tokens, email,1).getContent());
         int type = 5;
         request.setAttribute("type", type);
         RequestDispatcher rd = request.getRequestDispatcher("/resultRegister.jsp") ;

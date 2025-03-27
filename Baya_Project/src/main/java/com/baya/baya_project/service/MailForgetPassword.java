@@ -7,7 +7,7 @@ public class MailForgetPassword {
     public MailForgetPassword() {
 
     }
-    public MailForgetPassword(String tokens, String email) {
+    public MailForgetPassword(String tokens, String email, int type) {
         content ="<!DOCTYPE html>\n" +
                 "<html lang=\"en\">\n" +
                 "\n" +
@@ -186,7 +186,7 @@ public class MailForgetPassword {
                 "\n" +
                 "</body>\n" +
                 "\n" +
-                "</html> Nhấn vào đây: http://localhost:8080/activateForgetPassword?tokens="+tokens+ "&email="+email+"";
+                "</html> Nhấn vào đây: http://localhost:8080/activateForgetPassword?tokens="+tokens+ "&email="+email+ "&type="+ type+ "";
     }
     //    "                        <a href=\\\"http://localhost:8080/active?tokens=" + tokens + "\" class=\"cmn-btn btn-bg-1\"> Nhấn vào đây để xác thực </a>\n" +
     public String getSubject() {
@@ -205,4 +205,8 @@ public class MailForgetPassword {
         this.content = content;
     }
 
+    public static void main(String[] args) {
+
+        System.out.println( new MailForgetPassword("aaa", "22130242@st.hcmuaf.edu.vb", 1).getContent());
+    }
 }
