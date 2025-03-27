@@ -88,7 +88,7 @@
 
       <div class="form_links" style="text-align: right">
 
-        <p ><a href="ForgetPassword.jsp">Quên mật khẩu?</a></p>
+        <p ><a href="forgetPassword.jsp">Quên mật khẩu?</a></p>
 
       </div>
 

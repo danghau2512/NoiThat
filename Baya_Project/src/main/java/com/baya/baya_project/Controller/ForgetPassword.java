@@ -1,6 +1,7 @@
 package com.baya.baya_project.Controller;
 
 import com.baya.baya_project.Dao.UserDAO;
+import com.baya.baya_project.Model.User;
 import jakarta.servlet.*;
 import jakarta.servlet.http.*;
 import jakarta.servlet.annotation.*;
@@ -14,20 +15,8 @@ public class ForgetPassword extends HttpServlet {
         HttpSession session = request.getSession();
         String email = request.getParameter("email");
         UserDAO dao = new UserDAO();
-        String url;
-        String message;
-        if(dao.checkEmail(email)) {
-            session.setAttribute("email", email);
-            url = "ForgetPasswordC.jsp";
+        User user = dao.findUserByEmail(email);
 
-        }
-        else{
-            message = "Không tìm thấy email";
-            url ="ForgetPassword.jsp";
-
-        }
-        RequestDispatcher rd = request.getRequestDispatcher(url);
-        rd.forward(request, response);
     }
 
     @Override

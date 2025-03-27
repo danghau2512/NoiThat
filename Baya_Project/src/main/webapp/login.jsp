@@ -101,7 +101,7 @@ client_id=1107088940891688
             <p>Mật khẩu: </p>
 
             <input type="password" class="bg_form-input" placeholder="Nhập mật khẩu" name="password" id="password">
-            <a href="/forgetPassword" class="forget-password">
+            <a href="/forgetPassword.jsp" class="forget-password">
                 <p>Quên mật khẩu?</p>
             </a>
             <button class="btn_submit-form">Đăng nhập</button>
