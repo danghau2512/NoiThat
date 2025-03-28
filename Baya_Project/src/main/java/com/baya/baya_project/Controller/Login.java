@@ -10,23 +10,19 @@ import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
-
 import java.io.IOException;
-
 @WebServlet(name = "helloServlet", value = "/login")
 public class Login extends HttpServlet {
     private static final long serialVersionUID = 1L;
-
     public Login() {
         super();
     }
-
     public void doGet(HttpServletRequest request, HttpServletResponse response) throws IOException, ServletException {
         HttpSession session = request.getSession();
         if(session.getAttribute("user") != null) {
 
-               response.sendRedirect("/profile");
-               return;
+            response.sendRedirect("/profile");
+            return;
         }
         String email = request.getParameter("email");
         String password = request.getParameter("password");
@@ -37,7 +33,6 @@ public class Login extends HttpServlet {
         UserDAO userDAO = new UserDAO();
         String url = null;
         String message = null;
-
         User user = userDAO.findUserByEmail(email);
         if(user != null) {
             HashPasswords hashPasswords = new HashPasswords();
