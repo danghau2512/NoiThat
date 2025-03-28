@@ -51,8 +51,8 @@
             collapsed: ẩn menu con
             collapse: đặt ở menu con để ẩn nó, khi ấp vào lớp này sẽ xóa để hiển thị ra
             data-bs-parent="#sidebar": nó quy định chỉ có 1 menu được mở ở trong sidebar nếu mở 1 cái all cái đóng lại.
-
             -->
+
         </li>
         <li class="sidebar-item">
             <a href="promotionPage.jsp" class="sidebar-link d-flex gap-3">
@@ -64,6 +64,12 @@
             <a href="/newsPage" class="sidebar-link d-flex gap-3" >
                 <i class="fa-solid fa-newspaper"></i>
                 <div>Danh Sách Tin Tức</div>
+            </a>
+        </li>
+        <li class="sidebar-item">
+            <a href="activityLog.jsp" class="sidebar-link d-flex gap-3">
+                <i class="fa-solid fa-clock-rotate-left"></i>
+                <div>Nhật Ký Hoạt Động</div>
             </a>
         </li>
         <li class="sidebar-item">

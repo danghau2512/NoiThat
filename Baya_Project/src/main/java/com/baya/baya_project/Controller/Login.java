@@ -27,18 +27,13 @@ public class Login extends HttpServlet {
 
                response.sendRedirect("/profile");
                return;
-
         }
-
-
-
         String email = request.getParameter("email");
         String password = request.getParameter("password");
         if(email == null || password == null) {
             response.sendRedirect("/login.jsp");
             return;
         }
-
         UserDAO userDAO = new UserDAO();
         String url = null;
         String message = null;
@@ -46,7 +41,6 @@ public class Login extends HttpServlet {
         User user = userDAO.findUserByEmail(email);
         if(user != null) {
             HashPasswords hashPasswords = new HashPasswords();
-
             if(hashPasswords.checkPassword(password, user.getPassword())) {
                 session.setAttribute("user", user);
                 if (user.getRoleID() == 1) {
@@ -55,18 +49,12 @@ public class Login extends HttpServlet {
                 } else {
                     response.sendRedirect("adminPage.jsp");
                     return;
-
                 }
-
-
             }
             else{
                 message= "Tên đăng nhập hoặc mật khẩu sai";
                 url = "login.jsp";
             }
-
-
-
         }
         else{
             message= "Không tìm thấy người dùng";
@@ -76,10 +64,8 @@ public class Login extends HttpServlet {
         request.setAttribute("message", message);
         RequestDispatcher rd = request.getRequestDispatcher(url);
         rd.forward(request, response);
-
     }
     protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
         doGet(request, response);
     }
-
 }
