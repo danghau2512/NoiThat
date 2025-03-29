@@ -1,20 +1,19 @@
 package com.baya.baya_project.Model;
 
-import java.time.LocalDateTime;
-
+import java.sql.Timestamp;
 public class News {
     private int newsID;
     private String title;
     private String content;
-    private LocalDateTime createdAt;
+    private Timestamp createAt;
     private String thumbnail;
     private int newsTypeID;
 
-    public News(int newsID, String title, String content, LocalDateTime createdAt, String thumbnail, int newsTypeID) {
+    public News(int newsID, String title, String content, Timestamp createAt, String thumbnail, int newsTypeID) {
         this.newsID = newsID;
         this.title = title;
         this.content = content;
-        this.createdAt = createdAt;
+        this.createAt = createAt;
         this.thumbnail = thumbnail;
         this.newsTypeID = newsTypeID;
     }
@@ -46,12 +45,12 @@ public class News {
         this.content = content;
     }
 
-    public LocalDateTime getCreatedAt() {
-        return createdAt;
+    public Timestamp getCreateAt() {
+        return createAt;
     }
 
-    public void setCreatedAt(LocalDateTime createdAt) {
-        this.createdAt = createdAt;
+    public void setCreateAt(Timestamp createAt) {
+        this.createAt = createAt;
     }
 
     public String getThumbnail() {
@@ -76,7 +75,7 @@ public class News {
                 "newsID=" + newsID +
                 ", title='" + title + '\'' +
                 ", content='" + content + '\'' +
-                ", createdAt=" + createdAt +
+                ", createdAt=" + createAt +
                 ", thumbnail='" + thumbnail + '\'' +
                 ", newsTypeID=" + newsTypeID +
                 '}';

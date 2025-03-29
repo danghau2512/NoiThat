@@ -64,13 +64,23 @@ public class UserAdminService {
                     .execute();
         });
     }
-    public int deleteUser(int userID) {
-        return jdbi.withHandle(handle ->
+    public User deleteUser(int userID) {
+        return jdbi.withHandle(handle -> {
+            User userToDelete = handle.createQuery("SELECT * FROM users WHERE userID = :userID")
+                    .bind("userID", userID)
+                    .mapToBean(User.class)
+                    .findOne()
+                    .orElse(null);
+            if (userToDelete != null) {
                 handle.createUpdate("UPDATE users SET statusID = 4 WHERE userID = :userID")
                         .bind("userID", userID)
-                        .execute()
-        );
+                        .execute();
+            }
+
+            return userToDelete;
+        });
     }
+
 
 
     public static void updateRole(Role role) {
