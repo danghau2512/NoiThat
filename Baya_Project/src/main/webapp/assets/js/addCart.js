@@ -13,9 +13,13 @@ function AddCart(id,event){
 
             const notyf = new Notyf();
             notyf.success(`Thêm vào giỏ hàng thành công`);
-
-
         })
         .catch(error => console.error('Error:', error));
 
+}
+
+
+function AddOrder(id){
+    alert(id)
+    location.href = '/repruchase?orderId='+id
 }

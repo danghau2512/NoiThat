@@ -284,10 +284,13 @@
               orderContent.innerHTML = '';
 
 
+
               data.forEach(order => {
                 let itemsHtml = '';
+                console.log(order)
 
                 if (Array.isArray(order.items) && order.items.length > 0) {
+
                   order.items.forEach(item => {
                     itemsHtml +=
                             '<div class="product-item">' +
@@ -316,11 +319,19 @@
                 } else if (order.orderStatusID === 2) {
                   actionButton = '<button class="btn-cancel" onclick="cancelOrder(this,\'' + order.orderId + '\')">Hủy đơn</button>';
                 } else if (order.orderStatusID === 3) {
+
                 }
+                let listId = JSON.stringify(order.items)
 
 
                 if (order.orderStatusID === 3 || order.orderStatusID === 4) {
+
+                  actionButton += '<button class=" btn-cancel btn-detail" ' +
+                          'onclick="AddOrder(\'' + order.orderId + '\')">Mua lại</button>';
+
                   actionButton += '<button class=" btn-cancel btn-detail" onclick="goToInforOrderDetail(\'' + order.orderId + '\')">Xem chi tiết</button>';
+
+
                 }
 
                 let orderHtml =
@@ -344,7 +355,6 @@
             .catch(error => console.error('Error:', error));
   }
 
-
   function render(id){
     return `<div class="product"
             <h3 class="order_Cod">Mã đơn hàng: ${id}</h3>
@@ -354,7 +364,12 @@
   function goToInforOrderDetail(id){
     window.location.href ='infor-order-detail?id='+id;
   }
+
+
 </script>
+
+<script src="assets/js/addCart.js"></script>
+
 </body>
 
 </html>

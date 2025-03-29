@@ -163,6 +163,6 @@ public class OrderService {
     }
 
     public static void main(String[] args) {
-        System.out.println(new OrderService().getOrderByFilter(11,"Đang xử lí","month",2).size());
+        System.out.println(new OrderService().getOrderByFilter(11,"Hoàn thành","",1));
     }
 }
