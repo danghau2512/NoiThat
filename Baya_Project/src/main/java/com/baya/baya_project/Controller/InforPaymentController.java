@@ -1,8 +1,5 @@
 package com.baya.baya_project.Controller;
 
-import com.baya.baya_project.Dao.ProductDao;
-import com.baya.baya_project.Dao.SpecificationDao;
-import com.baya.baya_project.Dao.SubImageDao;
 import com.baya.baya_project.Model.*;
 import com.baya.baya_project.service.VoucherService;
 import jakarta.servlet.*;
@@ -29,13 +26,13 @@ public class InforPaymentController extends HttpServlet {
         Cart cart = (Cart) session.getAttribute("cart");
 
 
+        List<Voucher> vouchers =  voucherService.getVoucherTop3BestByCondition(cart.totalPriceCartItemInCart());
+
         if (cart == null) {
             cart = new Cart();
             session.setAttribute("cart", cart);
         }
-
-
-        request.setAttribute("vouchers", voucherService.getTop10Vouchers());
+        request.setAttribute("vouchers",vouchers);
         request.getRequestDispatcher("inforPayment.jsp").forward(request, response);
 
     }
