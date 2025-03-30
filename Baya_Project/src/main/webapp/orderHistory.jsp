@@ -231,7 +231,7 @@
 
 <script>
 
-  let statusFilter = 'all'
+  var statusFilter = 'all'
 
   $('select').on('change',function (){
     filterStatusOrder(statusFilter)
@@ -274,7 +274,7 @@
 
 
 
-    fetch('/status-order?status='+status+'&date='+dateValue+'&methodPayment='+methodPaymentValue, {
+    fetch('/status-order?status='+statusFilter+'&date='+dateValue+'&methodPayment='+methodPaymentValue, {
       method: 'GET',
       headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
     })

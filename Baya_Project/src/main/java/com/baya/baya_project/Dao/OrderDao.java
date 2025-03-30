@@ -243,6 +243,7 @@ public class OrderDao implements DaoInterface<Order> {
 
 
     public List<Order> selectByStatus(int userID, int statusID) {
+        System.out.println(statusID);
         return jdbi.withHandle(handle ->
                 handle.createQuery("SELECT \n" +
                                 "    o.orderID,\n" +

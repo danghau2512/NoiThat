@@ -75,6 +75,11 @@ public class OrderService {
     }
 
     public List<Order> getOrderByFilter(int userID, String status,String date,int methodPaymentID) {
+
+        System.out.println(userID);
+        System.out.println(status);
+        System.out.println(date);
+        System.out.println(methodPaymentID);
         int statusID = 0;
 
         if(status.equals("Đang xử lí")){
@@ -163,6 +168,6 @@ public class OrderService {
     }
 
     public static void main(String[] args) {
-        System.out.println(new OrderService().getOrderByFilter(11,"Hoàn thành","",1));
+        System.out.println(new OrderService().getOrderByFilter(11,"Hoàn thành","",1).get(0).getItems().size());
     }
 }
