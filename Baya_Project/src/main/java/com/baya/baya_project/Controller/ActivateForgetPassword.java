@@ -18,11 +18,11 @@ public class ActivateForgetPassword extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
         String activeTokens = request.getParameter("tokens");
-        HttpSession session = request.getSession();
-        User user = (User) session.getAttribute("user");
-        System.out.println(activeTokens);
-        UserDAO userDAO = new UserDAO();
         String email = request.getParameter("email");
+        UserDAO userDAO = new UserDAO();
+        HttpSession session = request.getSession();
+        User user = userDAO.findUserByEmail(email);
+        System.out.println(activeTokens);
         int typeChange = Integer.parseInt(request.getParameter("type"));
         int type = -1;
         String message;
