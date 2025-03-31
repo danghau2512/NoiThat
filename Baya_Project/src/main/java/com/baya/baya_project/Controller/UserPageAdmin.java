@@ -2,7 +2,6 @@ package com.baya.baya_project.Controller;
 
 import com.baya.baya_project.Dao.UserDAO;
 import com.baya.baya_project.service.UserAdminService;
-import com.baya.baya_project.service.LogServiceAdmin;
 import com.baya.baya_project.Model.User;
 import jakarta.servlet.*;
 import jakarta.servlet.http.*;
@@ -19,30 +18,17 @@ public class UserPageAdmin extends HttpServlet {
         RequestDispatcher rd = request.getRequestDispatcher("userPage.jsp");
         rd.forward(request, response);
     }
+
     @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-        String action = request.getParameter("action");
         UserAdminService userAdminService = new UserAdminService();
-        LogServiceAdmin logServiceAdmin = new LogServiceAdmin();
+        String action = request.getParameter("action");
 
         if ("delete".equals(action)) {
             try {
-                int userIdToDelete = Integer.parseInt(request.getParameter("id"));
-                User deletedUser = userAdminService.deleteUser(userIdToDelete);
-
-                if (deletedUser != null) {
-                    HttpSession session = request.getSession();
-                    Integer adminId = (Integer) session.getAttribute("adminId");
-                    logServiceAdmin.alert(
-                            adminId,
-                            "Admin Panel",
-                            "Đang thực hiện xóa  User ID: " + deletedUser.getUserID(),
-                            "Deleted"
-                    );
-                    request.setAttribute("message", "Xóa người dùng thành công.");
-                } else {
-                    request.setAttribute("message", "Người dùng không tồn tại.");
-                }
+                int id = Integer.parseInt(request.getParameter("id"));
+                userAdminService.deleteUser(id);
+                request.setAttribute("message", "Xóa người dùng thành công.");
             } catch (Exception e) {
                 request.setAttribute("message", "Đã xảy ra lỗi khi xóa người dùng: " + e.getMessage());
             }

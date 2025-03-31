@@ -179,9 +179,12 @@
                 </td>
                 <td id="userStatus_${user.userID}">${user.description}</td>
                 <td>
-                    <button class="btn btn-warning btn-sm btn-edit" data-id="${user.userID}">
-                      <i class="fa-solid fa-pen-to-square"></i>
-                    </button>
+                  <button class="btn btn-warning btn-sm btn-edit"
+                          data-id="${user.userID}"
+                          data-status="${user.description}">
+                    <i class="fa-solid fa-pen-to-square"></i>
+                  </button>
+
                   <button class="btn btn-danger btn-sm btn-delete" data-bs-toggle="modal" data-bs-target="#userModal" data-userid="${user.userID}">
                     <i class="fa-solid fa-trash"></i>
                   </button>
@@ -514,7 +517,7 @@
         $("#listUser th:nth-child(7), #listUser td:nth-child(7)").hide();
         html2canvas(document.querySelector("#listUser")).then(canvas => {
           const imgData = canvas.toDataURL("image/png");
-          const { jsPDF } = window.jspdf;
+          const {jsPDF} = window.jspdf;
           let pdf = new jsPDF('l', 'mm', 'a4');
           let imgWidth = 290;
           let imgHeight = (canvas.height * imgWidth) / canvas.width;
@@ -523,6 +526,17 @@
           $("#listUser th:nth-child(7), #listUser td:nth-child(7)").show();
           dataTable.page.len(10).draw();
         });
+      });
+    });
+      $(document).ready(function () {
+      $(".btn-edit").each(function () {
+        var status = $(this).data("status");
+        if (status !== "Đang hoạt động" && status !== "Đang chờ kích hoạt") {
+          $(this).prop("disabled", true).css({
+            "cursor": "not-allowed",
+            "opacity": "0.5"
+          });
+        }
       });
     });
   </script>
