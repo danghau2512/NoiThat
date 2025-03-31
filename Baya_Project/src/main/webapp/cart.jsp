@@ -64,7 +64,16 @@
                     <c:forEach var="c" items="${sessionScope.cart.getAllCartItems()}">
 
                         <div class="product-item">
-                            <button class="btn btn-remove" onclick="removeCartItem(this,'${c.productId}')">Xóa</button>
+                            <c:if test="${c.isChoose()}">
+                                <input type="checkbox" class="select-product" id="${c.productId}" checked>
+                            </c:if>
+
+                            <c:if test="${!c.isChoose()}">
+                                <input type="checkbox" class="select-product" id="${c.productId}" >
+                            </c:if>
+
+
+
                             <img src="${c.thumbnail}" alt="Product 2">
                             <div class="product-details">
                                 <h5>${c.name}</h5>
@@ -75,17 +84,23 @@
                                 </div>
                             </div>
                             <div class="caculator_total">
-                                <div class="quantity-controls">
-                                    <button onclick="changeQuatityCartItem(this,'${c.productId}',false)">−</button>
-                                    <span class="quality-product">${c.quantity}</span>
-                                    <button onclick="changeQuatityCartItem(this,'${c.productId}',true)">+</button>
-                                </div>
-                                <div class="total-price">
-                                    <f:formatNumber
-                                            value="${c.totalPriceCartItem() ==null ?  0 : c.totalPriceCartItem()}"
-                                            type="number" groupingUsed="true" maxFractionDigits="0"/>
-                                    đ
-                                </div>
+                             <div>
+                                 <div class="quantity-controls">
+                                     <button onclick="changeQuatityCartItem(this,'${c.productId}',false)">−</button>
+                                     <span class="quality-product">${c.quantity}</span>
+                                     <button onclick="changeQuatityCartItem(this,'${c.productId}',true)">+</button>
+                                 </div>
+                                 <div class="total-price">
+                                     <f:formatNumber
+                                             value="${c.totalPriceCartItem() ==null ?  0 : c.totalPriceCartItem()}"
+                                             type="number" groupingUsed="true" maxFractionDigits="0"/>
+                                     đ
+                                 </div>
+                             </div>
+
+
+                                <button class="btn btn-remove" onclick="removeCartItem(this,'${c.productId}')">Xóa</button>
+
                             </div>
                         </div>
 
@@ -335,7 +350,6 @@
                 productItem.find('.total-price').text(new Intl.NumberFormat('vi-VN').format(data.totalPriceCartItem) + " đ")
 
                 document.getElementById('id-total-price-checkout').textContent = new Intl.NumberFormat('vi-VN').format(data.totalPriceCart) + " đ"
-                // Định dạng tổng tiền của giỏ hàng
             })
             .catch(error => console.error('Error:', error));
     }
@@ -362,6 +376,32 @@
     }
 
 
+
+    $('.select-product').change(function() {
+
+        let id = $(this).attr('id');
+        let check = $(this).is(':checked')
+
+        let productItem = $(this).closest('.product-item');
+
+        fetch('/cart-handler', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/x-www-form-urlencoded'},
+            body: 'action=choose&isChoose=' + check + '&productId=' + id
+        })
+            .then(response => {
+
+                return response.json();
+            })
+            .then(data => {
+                let total = new Intl.NumberFormat('vi-VN').format(data.totalPriceCart)+ " đ"
+
+
+                $('#id-total-price-checkout').text(total)
+            })
+            .catch(error => console.error('Error:', error));
+
+    });
 </script>
 </body>
 
