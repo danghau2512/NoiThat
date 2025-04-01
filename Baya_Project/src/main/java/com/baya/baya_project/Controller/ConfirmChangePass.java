@@ -28,7 +28,7 @@ public class ConfirmChangePass extends HttpServlet {
         }
         try{
 
-
+        String typeForget = request.getParameter("type");
         String password = request.getParameter("password");
         UserDAO dao = new UserDAO();
         User user = dao.findUserByEmail(email);
@@ -56,8 +56,6 @@ public class ConfirmChangePass extends HttpServlet {
                 url = "/ForgetPasswordC.jsp";
 
             }
-
-
         }
         request.setAttribute("message", message);
         RequestDispatcher rd = request.getRequestDispatcher(url);

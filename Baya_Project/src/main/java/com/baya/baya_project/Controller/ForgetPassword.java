@@ -26,6 +26,7 @@ public class ForgetPassword extends HttpServlet {
 
         new JavaMail().sendEmail(email, new MailForgetPassword().getSubject(), new MailForgetPassword(tokens, email, 0).getContent());
         int type = 5;
+        request.setAttribute("type", type);
         request.getRequestDispatcher("/resultRegister.jsp").forward(request, response);
     }
 
