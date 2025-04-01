@@ -43,19 +43,17 @@ public class NewsDao implements DaoInterface<News>{
             ).bind(0, id).mapToBean(News.class).findOne().orElse(null);
         });
     }
-
     @Override
     public int insert(News news) {
         return jdbi.withHandle(handle ->
                 handle.createUpdate("INSERT INTO news (title, content, thumbnail, newsTypeID) VALUE(?, ?, ?, ?)")  // Câu truy vấn với dấu ?
-                        .bind(0, news.getTitle())   // Gắn tham số name vào vị trí 0
-                        .bind(1, news.getContent())  // Gắn tham số email vào vị trí 1
+                        .bind(0, news.getTitle())
+                        .bind(1, news.getContent())
                         .bind(2, news.getThumbnail())
-                        .bind(3, news.getNewsTypeID())// Gắn tham số id vào vị trí 2
-                        .execute()       // Thực thi câu lệnh update
+                        .bind(3, news.getNewsTypeID())
+                        .execute()
         );
     }
-
     @Override
     public int update(News news) {
         return jdbi.withHandle(handle ->

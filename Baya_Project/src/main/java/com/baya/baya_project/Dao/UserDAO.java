@@ -15,13 +15,14 @@ public class UserDAO implements DaoInterface<User> {
 
     @Override
     public List<User> selectAll() {
-
-        return idbi.withHandle(ha -> {
-            return ha.createQuery("SELECT userID, fullName, email, password, phoneNumber, roleID, createAt " +
-                    "FROM users").mapToBean(User.class).list();
-        });
+        return idbi.withHandle(handle ->
+                handle.createQuery("SELECT u.userID, u.fullName, u.email, u.password, u.phoneNumber, u.roleID, u.createAt, u.statusID, s.description " +
+                                "FROM users u " +
+                                "JOIN status_user s ON u.statusID = s.statusID")
+                        .mapToBean(User.class)
+                        .list()
+        );
     }
-
     @Override
     public User selectById(String id) {
         return null;

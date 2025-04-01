@@ -18,6 +18,8 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/notyf@3/notyf.min.css">
     <script src="https://cdn.jsdelivr.net/npm/notyf@3/notyf.min.js"></script>
     <link rel="stylesheet" href="assets/css/layout/styleAdmin.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 </head>
 
 <body>
@@ -76,7 +78,13 @@
                     </thead>
                 </table>
             </div>
+            <div class="d-flex justify-content-start mt-3">
+                <button class="btn btn-primary btn-print">
+                    <i class="fa-solid fa-print"></i> In
+                </button>
+            </div>
         </div>
+
     </div>
 </div>
 
@@ -229,7 +237,24 @@
             }
         }
 
-
+    $(document).ready(function () {
+        let dataTable = $('#table-order').DataTable();
+        $(".btn-print").click(function () {
+            dataTable.page.len(-1).draw();
+            $("#table-order th:nth-child(8), #list td:nth-child(8)").hide();
+            html2canvas(document.querySelector("#table-order")).then(canvas => {
+                const imgData = canvas.toDataURL("image/png");
+                const { jsPDF } = window.jspdf;
+                let pdf = new jsPDF('l', 'mm', 'a4');
+                let imgWidth = 290;
+                let imgHeight = (canvas.height * imgWidth) / canvas.width;
+                pdf.addImage(imgData, 'PNG', 10, 10, imgWidth, imgHeight);
+                pdf.save("DanhSachDonHang.pdf");
+                $("#table-order th:nth-child(8), #table-order td:nth-child(8)").show();
+                dataTable.page.len(10).draw();
+            });
+        });
+    });
 </script>
 </body>
 </html>

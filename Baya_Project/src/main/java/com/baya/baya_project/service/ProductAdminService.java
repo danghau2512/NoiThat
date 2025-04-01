@@ -8,6 +8,7 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collections;
 import java.util.List;
 
 import static com.baya.baya_project.Dao.JDBIConnector.jdbi;
@@ -113,22 +114,28 @@ public ProductAdminService(){
     public int getTotalProduct(){
     return selectTableListProducts().size();
     }
-    public static List<ProductAdminCateDTO> getPaginationPageOwn(int page, List<ProductAdminCateDTO> data) {
+    public static List<ProductAdminCateDTO> getPaginationPageOwn(int page, List<ProductAdminCateDTO> products) {
+        int itemsPerPage = 15; // Số sản phẩm trên mỗi trang
+        int totalProducts = products.size();
+        int totalPages = (int) Math.ceil((double) totalProducts / itemsPerPage);
 
-        List<ProductAdminCateDTO> result = new ArrayList<>();
-        // biến lưu vị trí phần tử đầu cho mỗi 15 sản phẩm, vd:trang1 begin=0, trang 2 thì begin=15
-        int begin = (page - 1) * 15;
-        // vị trí cuối
-        int endList = begin + 15;
+        if (page > totalPages) {
+            page = totalPages;
+        }
+        if (page < 1) {
+            page = 1;
+        }
 
-        if (begin > data.size() - 15) {
-            endList = data.size();
+        int start = (page - 1) * itemsPerPage;
+        int end = Math.min(start + itemsPerPage, totalProducts);
+
+        if (start >= totalProducts) {
+            return Collections.emptyList(); // Tránh lỗi khi không có dữ liệu
         }
-        for (int i = begin; i < endList; i++) {
-            result.add(data.get(i));
-        }
-        return result;
+
+        return products.subList(start, end);
     }
+
     public static void addProductTest(Product product){
         jdbi.useTransaction(handle -> {
             try {
@@ -238,15 +245,14 @@ public static void updateProduct(ProductListImg product) {
 
             // Cập nhật chi tiết sản phẩm vào bảng specifications
             String sqlDetails = "UPDATE specifications SET dimensions = :dimensions, material = :material, original = :original, " +
-                    "standard = :standard WHERE productID = :productID";
+                    "standard = :standard WHERE specificationID = :productID";
             handle.createUpdate(sqlDetails)
-                    .bind("productID", product.getProductID())
+                    .bind("productID", product.getProductID()) // Đổi thành specificationID nếu cần
                     .bind("dimensions", product.getSpecification().getDimensions())
                     .bind("material", product.getSpecification().getMaterial())
                     .bind("original", product.getSpecification().getOriginal())
                     .bind("standard", product.getSpecification().getStandard())
                     .execute();
-
             // Cập nhật hình ảnh trong bảng subImages (nếu có thay đổi)
             updateImages(handle, product);
 
@@ -260,7 +266,6 @@ public static void updateProduct(ProductListImg product) {
         }
     });
 }
-
     private static void updateImages(Handle handle, ProductListImg product) {
         // Trước tiên xóa tất cả các hình ảnh cũ
         String deleteImages = "DELETE FROM subImages WHERE productID = :productID";
@@ -280,8 +285,6 @@ public static void updateProduct(ProductListImg product) {
                     .execute();
         }
     }
-
-
     public static List<SubCategory> getListSubCategory() {
         try (Handle handle = jdbi.open()) {
             // Thực thi truy vấn và ánh xạ kết quả sang các đối tượng TypeOfCake
@@ -305,39 +308,44 @@ public static List<Category> getListCategory() {
         return new ArrayList<>(); // Trả về danh sách rỗng trong trường hợp có lỗi
     }
 }
-// xóa sản phẩm bao gồm đặc tả kỹ thuật,thông tin, ảnh
-public static void deleteProduct(String productID) {
-    // Sử dụng giao dịch để đảm bảo tính toàn vẹn của dữ liệu
-    jdbi.useTransaction(handle -> {
-        try {
-            // Xóa các hình ảnh liên quan đến sản phẩm trong bảng subImages
-            String sqlImages = "DELETE FROM subImages WHERE productID = :productID";
-            handle.createUpdate(sqlImages)
-                    .bind("productID", productID)
-                    .execute();
+    public static void deleteProduct(String productID) {
+        // Sử dụng giao dịch để đảm bảo tính toàn vẹn của dữ liệu
+        jdbi.useTransaction(handle -> {
+            try {
+                System.out.println("Bắt đầu xóa sản phẩm với ID: " + productID);
 
-            // Xóa chi tiết sản phẩm trong bảng specifications
-            String sqlDetails = "DELETE FROM specifications WHERE productID = :productID";
-            handle.createUpdate(sqlDetails)
-                    .bind("productID", productID)
-                    .execute();
+                // Xóa các hình ảnh liên quan đến sản phẩm trong bảng subImages
+                String sqlImages = "DELETE FROM subImages WHERE productID = :productID";
+                int deletedImages = handle.createUpdate(sqlImages)
+                        .bind("productID", productID)
+                        .execute();
+                System.out.println("Số ảnh bị xóa: " + deletedImages);
 
-            // Xóa sản phẩm trong bảng products
-            String sqlProduct = "DELETE FROM products WHERE productID = :productID";
-            handle.createUpdate(sqlProduct)
-                    .bind("productID", productID)
-                    .execute();
+                // Xóa chi tiết sản phẩm trong bảng specifications
+                String sqlDetails = "DELETE FROM specifications WHERE specificationID = :productID";
+                int deletedDetails = handle.createUpdate(sqlDetails)
+                        .bind("productID", productID)
+                        .execute();
+                System.out.println("Số thông tin đặc tả bị xóa: " + deletedDetails);
 
-            // Nếu không có lỗi, commit giao dịch
-            handle.commit();
+                // Xóa sản phẩm trong bảng products
+                String sqlProduct = "DELETE FROM products WHERE productID = :productID";
+                int affectedRows = handle.createUpdate(sqlProduct)
+                        .bind("productID", productID)
+                        .execute();
+                System.out.println("Số sản phẩm bị xóa: " + affectedRows);
 
-        } catch (Exception e) {
-            // Nếu có lỗi, rollback giao dịch
-            handle.rollback();
-            throw new RuntimeException("xóa fail: " + e.getMessage(), e);
-        }
-    });
-}
+                if (affectedRows == 0) {
+                    throw new RuntimeException("Không tìm thấy sản phẩm có ID: " + productID);
+                }
+
+            } catch (Exception e) {
+                System.err.println("Lỗi khi xóa sản phẩm: " + e.getMessage());
+                e.printStackTrace(); // Hiển thị lỗi chi tiết
+                handle.rollback();
+            }
+        });
+    }
 
     public static void main(String[] args) {
         ProductAdminService productAdminService = new ProductAdminService();

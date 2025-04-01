@@ -237,8 +237,6 @@
 
         </div>
     </div>
-    <!-- end addproduct-container -->
-
 </div>
 <!-- Phần modal popup thông báo xác nhận xóa -->
 <!-- Modal xác nhận xóa -->

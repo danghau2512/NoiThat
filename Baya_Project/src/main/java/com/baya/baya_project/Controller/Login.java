@@ -26,6 +26,13 @@ public class Login extends HttpServlet {
         HttpSession session = request.getSession();
         if(session.getAttribute("user") != null) {
 
+
+               response.sendRedirect("/profile");
+               return;
+
+        }
+
+
             response.sendRedirect("/profile");
             return;
 
@@ -40,6 +47,7 @@ public class Login extends HttpServlet {
         UserDAO userDAO = new UserDAO();
         String url = null;
         String message = null;
+
         User user = userDAO.findUserByEmail(email);
         LogService logService = new LogService();
         String beforeData="";
@@ -71,6 +79,7 @@ public class Login extends HttpServlet {
                 url = "login.jsp";
                 afterData="Đăng nhập thất bại, mật khẩu không chính xác";
             }
+
 
 
         }

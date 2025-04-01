@@ -34,6 +34,8 @@
 </head>
 <body>
 
+
+
 <jsp:include page="SharedViews/header.jsp" />
 
 <div class="body_home">

@@ -88,7 +88,6 @@
                                 console.log(html);
                                 result += html;
                             }
-
                             // document.getElementById('search_recom').insertAdjacentHTML('beforeend', result);
                             document.getElementById('search_recom').innerHTML = result;
                         })

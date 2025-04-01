@@ -19,12 +19,7 @@ public class NewsControler extends HttpServlet {
         RequestDispatcher dispatcher = request.getRequestDispatcher("News.jsp");
         dispatcher.forward(request, response);
 
-
-
-
-
     }
-
     @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 
