@@ -39,7 +39,7 @@ public class LoginGoogleHandler extends HttpServlet {
         }
         else{
             session.setAttribute("acc", acc);
-            url = "FormLoginHandler.jsp";
+                        url = "FormLoginHandler.jsp";
 
         }
         RequestDispatcher rd = request.getRequestDispatcher(url);

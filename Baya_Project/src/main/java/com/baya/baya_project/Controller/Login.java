@@ -24,10 +24,8 @@ public class Login extends HttpServlet {
     public void doGet(HttpServletRequest request, HttpServletResponse response) throws IOException, ServletException {
         HttpSession session = request.getSession();
         if(session.getAttribute("user") != null) {
-
-               response.sendRedirect("/profile");
-               return;
-
+            response.sendRedirect("profile");
+            return;
         }
 
 
@@ -35,14 +33,13 @@ public class Login extends HttpServlet {
         String email = request.getParameter("email");
         String password = request.getParameter("password");
         if(email == null || password == null) {
-            response.sendRedirect("/login.jsp");
+            response.sendRedirect("login.jsp");
             return;
         }
 
         UserDAO userDAO = new UserDAO();
         String url = null;
         String message = null;
-
         User user = userDAO.findUserByEmail(email);
         if(user != null) {
             HashPasswords hashPasswords = new HashPasswords();
@@ -64,7 +61,6 @@ public class Login extends HttpServlet {
                 message= "Tên đăng nhập hoặc mật khẩu sai";
                 url = "login.jsp";
             }
-
 
 
         }

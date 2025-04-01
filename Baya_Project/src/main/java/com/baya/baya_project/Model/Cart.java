@@ -20,6 +20,7 @@ public class Cart {
         } else {
             CartItem newItem = new CartItem(p.getProductID(), p.getName(), p.getPrice(),
                     p.getDiscountDefault(), p.getThumbnail(), quantity);
+            newItem.setChoose(false);
             carts.put(p.getProductID(), newItem);
         }
     }
@@ -39,6 +40,7 @@ public class Cart {
 
     public int totalPriceCartItemInCart() {
         return carts.values().stream()
+                .filter(CartItem::isChoose)
                 .mapToInt(CartItem::totalPriceCartItem)
                 .sum();
     }
@@ -96,6 +98,12 @@ public class Cart {
 
     public void setFee(int fee) {
         this.fee = fee;
+    }
+
+    public void setChooseItem(String id, boolean check) {
+        if (carts.containsKey(id)) {
+            carts.get(id).setChoose(check);
+        }
     }
 }
 

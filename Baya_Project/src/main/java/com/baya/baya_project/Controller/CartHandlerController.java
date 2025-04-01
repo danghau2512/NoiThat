@@ -62,8 +62,16 @@ public class CartHandlerController extends HttpServlet {
                     cart.updateQuantity(id, quatity);
                     mess = "Cập nhật số lượng sản phẩm trong giỏ hàng thành công ";
                     jsonResponse.put("totalPriceCartItem", cart.getCarts().get(id).totalPriceCartItem());
-
                     break;
+
+                case "choose":
+
+                    boolean check = Boolean.parseBoolean(request.getParameter("isChoose"));
+
+                    cart.setChooseItem(id,check);
+                    mess = "Cập nhật trạng thái chọn đơn hàng thành công";
+                    break;
+
 
             }
 

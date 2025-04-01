@@ -51,17 +51,13 @@
     margin-bottom: 1.3rem;
     padding: 0.6rem;
     border: var(--main_bg) solid 1px;
-    background-color: #fff;
+    background-color: rgb(42, 131, 233);
     margin-right: 0.5rem;
     border-radius: 5px;
     width: 100%;
-    color: #55a1fd;
+    color: #fff;
 }
 
-.signout:hover {
-    background-color: var(--main_bg);
-    color: white;
-}
 
 .form-input-profile,
 .form-select-option {
@@ -69,15 +65,13 @@
     padding: 0.6rem;
     font-size: 1rem;
     width: 100%;
+    border: rgb(204, 204, 204) 1px solid;
     border-radius: 5px;
-    border: #b2d2f4 1px solid;
+    outline: none;
+
 }
 
-.form-input-profile,
-.form-select-option:focus-visible {
-    outline: 2px solid #b2d2f4 !important;
-    border-radius: 5px;
-}
+
 
 .gender {
     margin-top: 1rem;
@@ -104,7 +98,7 @@
 }
 
 .btn-option .cancel {
-    background-color: #696c6f;
+    background-color: #9f9f9f;
 }
 
 .profile-info {

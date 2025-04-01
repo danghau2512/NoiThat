@@ -32,6 +32,7 @@
   <h1 class="header-title text-center mb-4">Thông tin đơn hàng</h1>
 
 
+
   <div class="mb-4">
     <h4>Thông tin khách hàng</h4>
     <ul class="list-group">
@@ -112,7 +113,7 @@
   </div>
 </div>
 
-<!-- Bootstrap JS -->
+
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha3/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>

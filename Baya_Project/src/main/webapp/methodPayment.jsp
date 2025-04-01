@@ -33,12 +33,9 @@
 
 </head>
 <body>
-
-<jsp:include page="SharedViews/header.jsp" />
-
-<div class="body_home">
-  <div class="grid" style="max-width: 1200px;margin: 0 auto">
-
+<div class="containerPage">
+  <jsp:include page="SharedViews/header.jsp"/>
+  <div class="grid">
     <div class="breadcrumb">
       <ul>
         <li> <a href="">Giỏ hàng</a> </li>
@@ -165,9 +162,8 @@
       </div>
     </div>
   </div>
-
-
 </div>
+
 <script>
   function goToPayment(){
     var url="method-payment";
