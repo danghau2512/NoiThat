@@ -27,9 +27,6 @@ public class StatusPaymentController extends HttpServlet {
     String status = request.getParameter("vnp_TransactionStatus");
 
         HttpSession session = request.getSession(true);
-
-
-
         Date date = Date.from(LocalDate.now().atStartOfDay(ZoneId.systemDefault()).toInstant());
         SimpleDateFormat dateFormat = new SimpleDateFormat("dd/MM/yyyy HH:mm:ss");
 

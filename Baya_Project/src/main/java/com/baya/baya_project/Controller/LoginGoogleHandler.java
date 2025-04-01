@@ -32,27 +32,29 @@ public class LoginGoogleHandler extends HttpServlet {
         }
         UserDAO dao = new UserDAO();
         String url=null;
-        if(dao.checkEmail(acc.getEmail())){
-            User user = dao.findUserByEmail(acc.getEmail());
-            session.setAttribute("user", user);
-            url = "/";
+        if(dao.checkEmail(acc.getEmail()) ){
+            if(dao.checkStatus(acc.getEmail()) == 1){
+                User user = dao.findUserByEmail(acc.getEmail());
+                session.setAttribute("user", user);
+                url = "/";
+            }
+            else if(dao.checkStatus(acc.getEmail()) == 2){
+                int type = 2;
+                request.setAttribute("type", type);
+                url = "resultRegister.jsp";
+            }
+
         }
         else{
-            session.setAttribute("acc", acc);
-                        url = "FormLoginHandler.jsp";
+
+            request.setAttribute("acc", acc);
+            url = "FormLoginHandler.jsp";
 
         }
+
+
         RequestDispatcher rd = request.getRequestDispatcher(url);
         rd.forward(request, response);
-
-
-
-
-
-
-//        RequestDispatcher rd = request.getRequestDispatcher("/index.jsp");
-//        rd.forward(request, response);
-
 
     }
 

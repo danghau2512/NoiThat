@@ -16,20 +16,26 @@ public class User implements Serializable {
     @ColumnName("password")
     private String password;
     @ColumnName("phoneNumber")
-    private int phoneNumber;
+    private String  phoneNumber;
     @ColumnName("roleID")
     private int roleID;
     @ColumnName("createAt")
     private LocalDateTime createAt;
-
     @ColumnName("statusID")
     private int statusID;
+    @ColumnName("lockUntil")
+    private LocalDateTime lockUntil;
+    @ColumnName("failPassword")
+    private int failPassword;
 
-    @ColumnName("description")
-    private String description;
 
 
-    public User(int userID, String fullName, String email, String password, int phoneNumber, int roleID, LocalDateTime createAt,int statusID,String description) {
+    public User(){
+
+    }
+
+    public User(int userID, String fullName, String email, String password, String phoneNumber, int roleID, LocalDateTime createAt, int statusID, LocalDateTime lockUntil, int failPassword) {
+
         this.userID = userID;
         this.fullName = fullName;
         this.email = email;
@@ -38,28 +44,21 @@ public class User implements Serializable {
         this.roleID = roleID;
         this.createAt = createAt;
         this.statusID = statusID;
-        this.description = description;
+
+        this.lockUntil = lockUntil;
+        this.failPassword = failPassword;
+
     }
 
-    public User() {
-
-    }
-
-
-    public String getFullName() {
-        return fullName;
-    }
-
-    public String getPassword() {
-        return password;
-    }
-
-    public String getEmail() {
-        return email;
-    }
-
-    public int getPhoneNumber() {
-        return phoneNumber;
+    public User(int userID, String fullName, String email, String password, String phoneNumber, int roleID, LocalDateTime createAt, int statusID) {
+        this.userID = userID;
+        this.fullName = fullName;
+        this.email = email;
+        this.password = password;
+        this.phoneNumber = phoneNumber;
+        this.roleID = roleID;
+        this.createAt = createAt;
+        this.statusID = statusID;
     }
 
     public int getUserID() {
@@ -70,12 +69,36 @@ public class User implements Serializable {
         this.userID = userID;
     }
 
-    public int getRoleID() {
-        return roleID;
+    public String getFullName() {
+        return fullName;
     }
 
-    public LocalDateTime getCreateDate() {
-        return createAt;
+    public void setFullName(String fullName) {
+        this.fullName = fullName;
+    }
+
+    public String getEmail() {
+        return email;
+    }
+
+    public void setEmail(String email) {
+        this.email = email;
+    }
+
+    public String getPassword() {
+        return password;
+    }
+
+    public void setPassword(String password) {
+        this.password = password;
+    }
+
+    public String getPhoneNumber() {
+        return phoneNumber;
+    }
+
+    public void setPhoneNumber(String phoneNumber) {
+        this.phoneNumber = phoneNumber;
     }
     public int getStatusID() {
         return statusID;
@@ -85,34 +108,30 @@ public class User implements Serializable {
     }
 
 
-
-    public void setFullName(String fullName) {
-        this.fullName = fullName;
+    public int getRoleID() {
+        return roleID;
     }
 
-    public void setPassword(String password) {
-        this.password = password;
-    }
-
-    public void setEmail(String email) {
-        this.email = email;
-    }
-
-    public void setPhoneNumber(int phoneNumber) {
-        this.phoneNumber = phoneNumber;
-    }
-    public void setStatusID(int statusID) {
-        this.statusID = statusID;
-    }
-public void setDescription(String description) {
-        this.description = description;
-}
     public void setRoleID(int roleID) {
         this.roleID = roleID;
     }
 
+    public LocalDateTime getCreateAt() {
+        return createAt;
+    }
+
     public void setCreateAt(LocalDateTime createAt) {
         this.createAt = createAt;
+    }
+
+
+    public int getStatusID() {
+        return statusID;
+
+    }
+
+    public void setStatusID(int statusID) {
+        this.statusID = statusID;
     }
 
     @Override
@@ -125,6 +144,9 @@ public void setDescription(String description) {
                 ", phoneNumber='" + phoneNumber + '\'' +
                 ", roleID=" + roleID +
                 ", createAt=" + createAt +
+                ", statusID=" + statusID +
+                ", lockUntil=" + lockUntil +
+                ", failPassword=" + failPassword +
                 '}';
     }
 

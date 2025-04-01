@@ -1,6 +1,7 @@
 package com.baya.baya_project.Model;
 
 import com.baya.baya_project.service.CongratulationMail;
+import com.baya.baya_project.service.VetifyAccount;
 
 import javax.mail.*;
 import javax.mail.internet.InternetAddress;
@@ -50,10 +51,7 @@ public class JavaMail {
     }
 
     public static void main(String[] args) {
-        for(int i =0; i<10; i++){
-            new JavaMail().sendEmail("22130217@st.hcmuaf.edu.vn",new CongratulationMail().getSubject(), new CongratulationMail().getContent() );
-
-        }
+       new JavaMail().sendEmail("22130242@st.hcmuaf.edu.vn", new VetifyAccount().getSubject(), new VetifyAccount("1111111", "22130242@st.hcmuaf.edu.vn").getContent());
 
     }
 

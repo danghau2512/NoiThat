@@ -63,7 +63,7 @@
       <input type="text" class="bg_form-input" placeholder="Nhập họ và tên" id="fullName" name="fullName">
 
       <p>Số điện thoại:</p>
-      <input type="number" autocomplete="off" name="phoneNumber" class="bg_form-input" placeholder="Nhập số điện thoại"
+      <input type="text" autocomplete="off" name="phoneNumber" class="bg_form-input" placeholder="Nhập số điện thoại"
              id="phoneNumber">
 
       <p>Mật khẩu:</p>

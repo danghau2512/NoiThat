@@ -45,30 +45,29 @@
             <br>
 
         </div>
-<c:choose>
-    <c:when test="${message!= null}">
-        <div class="block_error" id="block_error" style="display: block">
-            <p >${message}</p>
-        </div>
-    </c:when>
-    <c:otherwise>
-        <div class="block_error" id="block_error" >
-            <p id="error_text"></p>
-        </div>
-    </c:otherwise>
-</c:choose>
+        <c:choose>
+            <c:when test="${message!= null}">
+                <div class="block_error" id="block_error" style="display: block">
+                    <p>${message}</p>
+                </div>
+            </c:when>
+            <c:otherwise>
+                <div class="block_error" id="block_error">
+                    <p id="error_text"></p>
+                </div>
+            </c:otherwise>
+        </c:choose>
 
 
-        <form class="block_main" action="/confirmPassword" method="get" onsubmit="return checkForm()">
-
-
+        <form class="block_main" action="/confirmPassword" method="get" onsubmit="return checkForm()"
+              autocomplete="off">
             <p>Nhập mật khẩu mới: </p>
-            <input type="text" class="bg_form-input" placeholder="Nhập mật khẩu" id="password" name="password">
+            <input type="password" class="bg_form-input" placeholder="Nhập mật khẩu" id="password" name="password">
             <p>Nhập lại mật khẩu mới: </p>
-            <input type="text" class="bg_form-input" placeholder="Nhập lại mật khẩu" id="passwordC"
+            <input type="password" class="bg_form-input" placeholder="Nhập lại mật khẩu" id="passwordC"
                    name="passwordC">
 
-            <button class="btn_submit-form">Hoàn tất </button>
+            <button class="btn_submit-form">Hoàn tất</button>
 
         </form>
 
@@ -76,10 +75,7 @@
     </div>
 
 
-
 </div>
-
-
 
 
 </body>
@@ -87,7 +83,7 @@
 <script>
 
     function checkForm() {
-
+        console.log("da chay vao function")
         var password = document.getElementById('password').value;
         var passwordContinue = document.getElementById('passwordC').value;
 
@@ -96,25 +92,22 @@
             document.getElementById('block_error').style.display = 'flex'
             document.getElementById('error_text').innerHTML = 'Các trường dữ liệu không được bỏ trống'
             return false;
-        }
-        if (password.length < 10) {
+        } else if (password.length < 10) {
             document.getElementById('block_error').style.display = 'flex'
             document.getElementById('error_text').innerHTML = 'Mật khẩu phải ít nhất 10 kí tự'
             return false
-        }
-
-        if (password != passwordContinue) {
+        } else if (password != passwordContinue) {
+            console.log("da chay vao mat khau ko trung nhau")
             document.getElementById('block_error').style.display = 'flex'
             document.getElementById('error_text').innerHTML = 'Mật khẩu không khớp. Vui lòng nhập lại'
             return false
-        }
-        else {
-
+        } else {
+            console.log("da chay vao truong hop dung")
             return true;
         }
 
     }
 </script>
-<script src="./assets/js/modal.js"></script>
+
 
 </html>

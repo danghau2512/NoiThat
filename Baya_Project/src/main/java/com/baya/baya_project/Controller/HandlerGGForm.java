@@ -20,7 +20,7 @@ public class HandlerGGForm extends HttpServlet {
 
         HttpSession session = request.getSession();
         String name = request.getParameter("fullName");
-        int phoneNumber =Integer.parseInt(request.getParameter("phoneNumber"));
+        String phoneNumber =request.getParameter("phoneNumber");
         String password = request.getParameter("password");
         AccountGoogle acc = (AccountGoogle) session.getAttribute("acc");
 
@@ -30,6 +30,8 @@ public class HandlerGGForm extends HttpServlet {
         user.setFullName(acc.getName());
         user.setPhoneNumber(phoneNumber);
         user.setEmail(acc.getEmail());
+        user.setStatusID(1);
+
         //
         user.setPassword( new HashPasswords().hashPassword(password));
         user.setRoleID(1);

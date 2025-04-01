@@ -45,13 +45,14 @@ public class UserDAO implements DaoInterface<User> {
     @Override
     public int insert(User user) {
         return idbi.withHandle(handle ->
-                        handle.createUpdate("INSERT INTO users (fullName, email, password, phoneNumber, createAt) VALUE(\n" +
-                                        " ?, ?,?, ?, ?)")
+                        handle.createUpdate("INSERT INTO users (fullName, email, password, phoneNumber, createAt, statusID) VALUE(\n" +
+                                        " ?, ?,?, ?, ?, ?)")
                                 .bind(0,  user.getFullName())
                                 .bind(1, user.getEmail() )
                                 .bind(2, user.getPassword())
                                 .bind(3, user.getPhoneNumber())
-                                .bind(4, user.getCreateDate())
+                                .bind(4, user.getCreateAt())
+                                .bind(5, user.getStatusID())
                                 .execute()
                 // Thực thi câu lệnh update
         );
@@ -96,6 +97,14 @@ public class UserDAO implements DaoInterface<User> {
         });
         return user != null;
     }
+    public int checkStatus(String email) {
+        return JDBIConnector.jdbi.withHandle(ha -> {
+            return ha.createQuery("SELECT statusID\n" +
+                            "FROM users\n" +
+                            "WHERE email = ?").bind(0,email).mapTo(Integer.class).findFirst()   // Trả về Optional
+                    .orElse(null);
+        });
+    }
 
     public User findUser(String email, String password) {
         List<User> list = selectAll();
@@ -105,6 +114,18 @@ public class UserDAO implements DaoInterface<User> {
             }
         }
         return null;
+    }
+    public int updateStatus(String email, int status) {
+        return idbi.withHandle(handle ->
+                        handle.createUpdate("UPDATE users\n" +
+                                        "SET statusID = ? \n" +
+                                        "WHERE email = ?")
+                                .bind(0,  status)
+                                .bind(1, email)
+
+                                .execute()
+                // Thực thi câu lệnh update
+        );
     }
 
 
@@ -127,6 +148,67 @@ public class UserDAO implements DaoInterface<User> {
 
 
     }
+    public int updateFailPassword(String email, int failPassword) {
+        return idbi.withHandle(handle ->
+                        handle.createUpdate("UPDATE users\n" +
+                                        "SET failPassword = ? \n" +
+                                        "WHERE email = ?")
+                                .bind(0,  failPassword)
+                                .bind(1, email)
+
+                                .execute()
+                // Thực thi câu lệnh update
+        );
+    }
+    public int failPassword(String email) {
+        return JDBIConnector.jdbi.withHandle(ha -> {
+            return ha.createQuery("SELECT failPassword\n" +
+                            "FROM users\n" +
+                            "WHERE email = ?").bind(0,email).mapTo(Integer.class).findFirst()   // Trả về Optional
+                    .orElse(null);
+        });
+    }
+
+    public LocalDateTime lockUntil (String email) {
+        return JDBIConnector.jdbi.withHandle(ha -> {
+            return ha.createQuery("SELECT lockUntil\n" +
+                            "FROM users\n" +
+                            "WHERE email = ?").bind(0,email).mapTo(LocalDateTime.class).findFirst()   // Trả về Optional
+                    .orElse(null);
+        });
+    }
+    public String getPassword(String email) {
+        return JDBIConnector.jdbi.withHandle(ha -> {
+            return ha.createQuery("SELECT password\n" +
+                            "FROM users\n" +
+                            "WHERE email = ?").bind(0,email).mapTo(String.class).findFirst()   // Trả về Optional
+                    .orElse(null);
+        });
+    }
+    public int updateLockUntil(LocalDateTime time ,String email) {
+        return idbi.withHandle(handle ->
+                        handle.createUpdate("UPDATE users\n" +
+                                        "SET lockUntil = ? \n" +
+                                        "WHERE email = ?")
+                                .bind(0,  time)
+                                .bind(1, email)
+
+                                .execute()
+                // Thực thi câu lệnh update
+        );
+    }
+    public int updateCreateAt(LocalDateTime time, String email) {
+        return idbi.withHandle(handle ->
+                        handle.createUpdate("UPDATE users\n" +
+                                        "SET createAt = ? \n" +
+                                        "WHERE email = ?")
+                                .bind(0,  time)
+                                .bind(1, email)
+
+                                .execute()
+                // Thực thi câu lệnh update
+        );
+    }
     public int updatePassword(String email, String password) {
         return idbi.withHandle(handle ->
                         handle.createUpdate("UPDATE users\n" +
@@ -145,13 +227,58 @@ public class UserDAO implements DaoInterface<User> {
     public int delete(String id) {
         return 0;
     }
+    public int updateActiveMail(String email, String code) {
+        return idbi.withHandle(handle ->
+                        handle.createUpdate("UPDATE users\n" +
+                                        "SET activateCode = ? \n" +
+                                        "WHERE email = ?")
+                                .bind(0,  code)
+                                .bind(1, email)
 
+                                .execute()
+                // Thực thi câu lệnh update
+        );
+
+    }
+
+
+    public String getActiveCode(String email) {
+        return JDBIConnector.jdbi.withHandle(ha -> {
+            return ha.createQuery("SELECT activateCode\n" +
+                            "FROM users\n" +
+                            "WHERE email = ?").bind(0,email).mapTo(String.class).findFirst()   // Trả về Optional
+                    .orElse(null);
+        });
+    }
+    public LocalDateTime getTimeActiveMail(String email) {
+        return JDBIConnector.jdbi.withHandle(ha -> {
+            return ha.createQuery("SELECT createAt\n" +
+                            "FROM users\n" +
+                            "WHERE email = ?").bind(0,email).mapTo(LocalDateTime.class).findFirst()   // Trả về Optional
+                    .orElse(null);
+        });
+    }
 
     public static void main(String[] args) {
         User user = new User();
-        UserDAO dao = new UserDAO();
 
-        System.out.println(dao.findUserByEmail("tranthib@gmail.com"));
+        user.setFullName("test");
+        user.setEmail("test@test.com");
+        user.setPassword("123456");
+        user.setPhoneNumber("123456789");
+        user.setRoleID(1);
+        user.setCreateAt(LocalDateTime.now());
+        user.setStatusID(1);
+        LocalDateTime time = LocalDateTime.now().plusMinutes(20);
+        UserDAO dao = new UserDAO();
+        System.out.println(dao.getPassword("22130242@st.hcmuaf.edu.vn"));
+//        LocalDateTime now = LocalDateTime.now();
+//        LocalDateTime now2 = LocalDateTime.now().plusMinutes(15);
+//        System.out.println(dao.updateLockUntil(time, "22130242@st.hcmuaf.edu.vn"));
+//        System.out.println(dao.updateActiveMail("test@test.com","@@@@@@"));
+//        System.out.println("NOW"+LocalDateTime.now());
+//        System.out.println("NOW"+LocalDateTime.now().plusMinutes(15));
+//        System.out.println(now2.isAfter(now));
 //        user.setUserID(1);
 //
 //
@@ -162,11 +289,7 @@ public class UserDAO implements DaoInterface<User> {
 //for (User user1 : list) {
 //    System.out.println(user1);
 //}
-//
-//
-//
-//
-//
+
     }
 
     public int getTotalUsers() {
@@ -175,4 +298,6 @@ public class UserDAO implements DaoInterface<User> {
             return hanlder.createQuery("SELECT COUNT(*) as total from users").mapTo(Integer.class).findOne().orElse(0);
         });
     }
+
+
 }

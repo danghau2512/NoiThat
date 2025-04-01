@@ -1,10 +1,14 @@
 package com.baya.baya_project.Controller;
 
 import com.baya.baya_project.Dao.UserDAO;
+
 import com.baya.baya_project.Model.HashPasswords;
+import com.baya.baya_project.Model.HashTokens;
 import com.baya.baya_project.Model.JavaMail;
 import com.baya.baya_project.Model.User;
 import com.baya.baya_project.service.CongratulationMail;
+import com.baya.baya_project.service.RandomTokens;
+import com.baya.baya_project.service.VetifyAccount;
 import jakarta.servlet.*;
 import jakarta.servlet.http.*;
 import jakarta.servlet.annotation.*;
@@ -17,10 +21,6 @@ public class SignUp extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 
-
-
-
-
     }
 
     @Override
@@ -28,37 +28,40 @@ public class SignUp extends HttpServlet {
         String fullName = request.getParameter("fullName");
         String email = request.getParameter("email");
         String password = request.getParameter("password");
-
-
-        int phoneNumber = Integer.parseInt(request.getParameter("phoneNumber"));
+        String phoneNumber = (request.getParameter("phoneNumber"));
 
 
         User user = new User();
-        user.setFullName(fullName);
-        user.setEmail(email);
-        user.setPassword(password);
-        user.setPhoneNumber(phoneNumber);
-        user.setCreateAt(LocalDateTime.now());
-
+//        user.setFullName(fullName);
+//        user.setEmail(email);
+//        user.setPassword(password);
+//        user.setPhoneNumber(phoneNumber);
+//        user.setCreateAt(LocalDateTime.now());
         UserDAO userDAO = new UserDAO();
         String url;
         String message;
 
-        if(userDAO.checkEmail(email)) {
+        if(userDAO.checkEmail(email) && userDAO.checkStatus(email)!= 4) {
             message = "Email đã tồn tại, vui lòng nhập email khác";
             url ="signUp.jsp";
-        }else{
+        }
+        else{
 //            User user = new User();
             user.setFullName(fullName);
             user.setEmail(email);
             user.setPassword(HashPasswords.hashPassword(password));
             user.setPhoneNumber(phoneNumber);
             user.setCreateAt(LocalDateTime.now());
+            user.setStatusID(3);
 
             if(  userDAO.insert(user) >=1){
-                message = "Đăng kí thành công";
+
+                String tokens = new RandomTokens().generateToken();
+                String hashTokens =  HashTokens.hashTokens(tokens);
+                userDAO.updateActiveMail(email, hashTokens);
+                message = "Vui lòng kiểm tra email để kích hoạt tài khoản";
                 url ="login.jsp";
-                new JavaMail().sendEmail(email, new CongratulationMail().getSubject(), new CongratulationMail().getContent());
+                new JavaMail().sendEmail(email, new VetifyAccount().getSubject(), new VetifyAccount(tokens, email).getContent());
 
             }
             else{

@@ -11,6 +11,7 @@ import java.io.IOException;
 
 @WebServlet(name = "EditUser", value = "/editUser")
 public class EditUserAdmin extends HttpServlet {
+
     @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
         response.setContentType("application/json");
@@ -36,3 +37,4 @@ public class EditUserAdmin extends HttpServlet {
         }
     }
 }
+

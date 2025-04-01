@@ -20,14 +20,12 @@ public class HandlerFBForm extends HttpServlet {
         HttpSession session = request.getSession();
         String name = request.getParameter("fullName");
         String email = request.getParameter("email");
-
-        int phoneNumber =Integer.parseInt(request.getParameter("phoneNumber"));
+        String phoneNumber =request.getParameter("phoneNumber");
         String password = request.getParameter("password");
-
         UserDAO dao = new UserDAO();
         String url;
         String message;
-        if(dao.checkEmail(email)) {
+        if(dao.checkEmail(email) || dao.checkStatus(email)!= 4) {
             message = "Email đã tồn tại trong hệ thống vui lòng đăng nhập";
             request.setAttribute("message", message);
             RequestDispatcher rd = request.getRequestDispatcher("FormLoginFBHandler.jsp");
@@ -38,14 +36,16 @@ public class HandlerFBForm extends HttpServlet {
         user.setFullName(name);
         user.setPhoneNumber(phoneNumber);
         user.setEmail(email);
+
         //
         user.setPassword( new HashPasswords().hashPassword(password));
         user.setRoleID(1);
         user.setCreateAt(LocalDateTime.now());
+        user.setStatusID(1);
 
 
         if(dao.insert(user) >=1){
-            message = "Đăng ki thành công";
+            message = "Đăng kí thành công";
             session.setAttribute("user", user);
             new JavaMail().sendEmail(user.getEmail(), new CongratulationMail().getSubject(),  new CongratulationMail().getContent());
             url = "/";
@@ -55,7 +55,6 @@ public class HandlerFBForm extends HttpServlet {
             message = "Đã xảy ra lỗi";
             request.setAttribute("message", message);
             url = "/login.jsp";
-
         }
         RequestDispatcher rd = request.getRequestDispatcher(url);
         rd.forward(request, response);

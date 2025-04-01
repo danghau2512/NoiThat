@@ -31,17 +31,25 @@ public class LoginFacebookHandler extends HttpServlet {
         String url=null;
         if(acc.getEmail() !=null){
           if(dao.checkEmail(acc.getEmail())) {
-              User user = dao.findUserByEmail(acc.getEmail());
-              session.setAttribute("user", user);
-              url = "/";
+              if(dao.checkStatus(acc.getEmail()) == 1){
+                  User user = dao.findUserByEmail(acc.getEmail());
+                  session.setAttribute("user", user);
+                  url = "/";
+              }
+              else if(dao.checkStatus(acc.getEmail()) == 2){
+                  int type = 2;
+                  request.setAttribute("type", type);
+                  url = "resultRegister.jsp";
+              }
+//              User user = dao.findUserByEmail(acc.getEmail());
+//              session.setAttribute("user", user);
+//              url = "/";
 
           }
         }
-
         else{
             request.setAttribute("acc", acc);
             url = "FormLoginFBHandler.jsp";
-
         }
         RequestDispatcher rd = request.getRequestDispatcher(url);
         rd.forward(request, response);

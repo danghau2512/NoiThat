@@ -77,7 +77,7 @@
       <input type="text" class="bg_form-input" placeholder="Nhập họ và tên" id="fullName" name="fullName">
 
       <p>Số điện thoại:</p>
-      <input type="number" class="bg_form-input" placeholder="Nhập số điện thoại" id="phoneNumber" name="phoneNumber">
+      <input type="text" class="bg_form-input" placeholder="Nhập số điện thoại" id="phoneNumber" name="phoneNumber">
       <p>Email: </p>
       <input type="email" class="bg_form-input" placeholder="Nhập email" id="email" name="email">
       <p>Mật khẩu:</p>
@@ -88,7 +88,7 @@
 
       <div class="form_links" style="text-align: right">
 
-        <p ><a href="ForgetPassword.jsp">Quên mật khẩu?</a></p>
+        <p ><a href="forgetPassword.jsp">Quên mật khẩu?</a></p>
 
       </div>
 

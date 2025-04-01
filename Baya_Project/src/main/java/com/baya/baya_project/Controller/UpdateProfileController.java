@@ -29,7 +29,7 @@ public class UpdateProfileController extends HttpServlet {
         try{
             phone = Integer.parseInt(request.getParameter("phoneNumber"));
             user.setFullName(fullName);
-            user.setPhoneNumber(phone);
+//            user.setPhoneNumber(phone);
             String message;
             UserDAO dao = new UserDAO();
             if(dao.update(user) >=1 ){
