@@ -7,8 +7,11 @@
   To change this template use File | Settings | File Templates.
 --%>
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/notyf@3/notyf.min.css">
+<script src="https://cdn.jsdelivr.net/npm/notyf@3/notyf.min.js"></script>
 <!DOCTYPE html>
 <html lang="en">
+
 
 <head>
     <meta charset="UTF-8">
@@ -28,9 +31,6 @@
     <link rel="stylesheet" href="./assets/css/layout/footer.css">
     <link rel="stylesheet" href="./assets/css/layout/breadcrumb.css">
     <link rel="shortcut icon" href="./assets/images/favicons/favicon_logo.png" type="image/x-icon">
-
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/notyf@3/notyf.min.css">
-    <script src="https://cdn.jsdelivr.net/npm/notyf@3/notyf.min.js"></script>
 </head>
 <style>
     .view_more {
@@ -137,6 +137,7 @@
 
                     </div>
 
+
                     <div class="sort-options">
                         <span>Sắp xếp theo:</span>
                         <button class="sort-button active" value="1" onclick="sort(1)">Nổi bật</button>
@@ -235,10 +236,6 @@
                                         <b>${itemProduct.discountDefault}%</b>
                                     </div>
 
-                                       </div>
-                                       <div class="card_add-cart" onclick="AddCart('${itemProduct.productID}',event)">
-                                           <i class="fa-solid fa-cart-arrow-down">
-
 
                                     <div class="card_bottom">
                                         <div class="card_vote">
@@ -246,7 +243,7 @@
                                             <p class="magin-right">(${itemProduct.quanlitySell})</p>
 
                                         </div>
-                                        <div class="card_add-cart">
+                                        <div class="card_add-cart"  onclick="AddCart('${itemProduct.productID}',event)">
                                             <i class="fa-solid fa-cart-arrow-down">
 
                                             </i>
@@ -509,11 +506,9 @@
             .then(function (data) {
                 console.log('Dữ liệu nhận được:', data);
                 productContainer.innerHTML = '';
-
-                data.list.forEach(function(product) {
-
+                data.list.forEach(function (product) {
                     var productHTML =
-                        '<div class="product_card" onclick="goToProDetail(\'' + product.productID + '\')">' +
+                        '<div class="product_card" onclick=" goToProDetail(\'' + product.productID + '\')">' +
                         '<div class="card_image">' +
                         '<img src="' + product.thumbnail + '" alt="product">' +
                         '</div>' +
@@ -531,15 +526,14 @@
                         '<p class="magin-right">(' + product.quanlitySell + ')</p>' +
 
                         '</div>' +
-                        // Thêm onclick vào nút thêm vào giỏ hàng
-                        '<div class="card_add-cart" onclick="AddCart(' + product.productID + ', event)">' +
+                        '<div class="card_add-cart" onclick="AddCart(\'' + product.productID + '\', event)">' +
                         '<i class="fa-solid fa-cart-arrow-down"></i>' +
                         '</div>' +
                         '</div>' +
                         '</div>';
-
                     console.log(productHTML);
                     productContainer.insertAdjacentHTML('beforeend', productHTML);
+
                 });
 
                 var updateNumberProduct = document.querySelectorAll('.product_card').length
@@ -611,7 +605,7 @@
                             '<p class="magin-right">(' + product.quanlitySell + ')</p>' +
 
                             '</div>' +
-                            '<div class="card_add-cart">' +
+                            '<div class="card_add-cart" onclick="AddCart(\'' + product.productID + '\', event)">' +
                             '<i class="fa-solid fa-cart-arrow-down"></i>' +
                             '</div>' +
                             '</div>' +
@@ -651,10 +645,8 @@
         const priceSelect = document.getElementById("slct"); // Select giá tiền
         let productList = document.getElementById("productList")
         const activeButton = document.querySelector('.sort-button.active').value;
-
         const selectedPrice = priceSelect.value;
         console.log('gia tri:::::' + activeButton);
-
         var filter = i;
         var productContainer = document.querySelector('.product_card').parentNode; // Lấy phần tử chứa danh sách sản phẩm
         var numberProduct = document.querySelectorAll('.product_card').length;
@@ -668,7 +660,6 @@
         fetch('/filterProducts?keySearch=' + keySearch + '&m=1&o=0&f=' + activeButton +'&p='+ selectedPrice+ '&pr=' + pageNumber, {
             method: 'GET',
             headers: {'Content-Type': 'application/x-www-form-urlencoded'},
-
         })
             .then(function (response) {
                 return response.json();
@@ -678,7 +669,7 @@
                 productList.innerHTML =''
                 data.list.forEach(function (product) {
                     var productHTML =
-                        '<div class="product_card" onclick="goToProDetail(\'' + product.productID + '\')">' +
+                        '<div class="product_card" onclick=" goToProDetail(\'' + product.productID + '\')">' +
                         '<div class="card_image">' +
                         '<img src="' + product.thumbnail + '" alt="product">' +
                         '</div>' +
@@ -696,7 +687,6 @@
                         '<p class="magin-right">(' + product.quanlitySell + ')</p>' +
 
                         '</div>' +
-                        // Thêm onclick vào nút giỏ hàng
                         '<div class="card_add-cart" onclick="AddCart(\'' + product.productID + '\', event)">' +
                         '<i class="fa-solid fa-cart-arrow-down"></i>' +
                         '</div>' +
@@ -704,8 +694,8 @@
                         '</div>';
 
                     productContainer.insertAdjacentHTML('beforeend', productHTML);
-                });
 
+                });
 
                 var updateNumberProduct = document.querySelectorAll('.product_card').length
                 if (updateNumberProduct % 20 != 0) {
@@ -715,10 +705,10 @@
             })
 
             .catch(function (error) {
-
                 console.error('Lỗi:', error);
                 alert('Đã xảy ra lỗi, vui lòng thử lại.');
             });
+
     }
 
     // Hàm định dạng giá tiền
@@ -727,8 +717,12 @@
     }
 
 </script>
-<script src="assets/js/addCart.js"></script>
+<script>
 
+
+</script>
+
+<script src="assets/js/addCart.js"></script>
 
 </body>
 

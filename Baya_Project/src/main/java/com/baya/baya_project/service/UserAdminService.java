@@ -61,7 +61,7 @@ public class UserAdminService {
                     .bind("password", user.getPassword())
                     .bind("phoneNumber", user.getPhoneNumber())
                     .bind("roleID", user.getRoleID())
-                    .bind("createAt", user.getCreateDate())
+                    .bind("createAt", user.getCreateAt())
                     .execute();
         });
     }
