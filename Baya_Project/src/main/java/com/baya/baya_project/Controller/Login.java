@@ -68,9 +68,7 @@ public class Login extends HttpServlet {
                 userDAO.updateFailPassword(email, 0);
 
                 if (user.getRoleID() == 1) {
-                    afterData= user.getEmail()+" đăng nhập thành công với vai trò user";
                     response.sendRedirect("/");
-                    logService.alert(null,location,beforeData,afterData);
                     return;
                 } else {
 
@@ -99,13 +97,8 @@ public class Login extends HttpServlet {
 
         } else {
             message = "Không tìm thấy người dùng";
-
-
             url = "login.jsp";
-            beforeData = "Email "+email+" không tồn tại, thực hiện đăng nhập";
-            afterData="Login fail, "+email+" không tồn tại";
         }
-        logService.alert(null,location,beforeData,afterData);
 
         request.setAttribute("message", message);
         RequestDispatcher rd = request.getRequestDispatcher(url);
