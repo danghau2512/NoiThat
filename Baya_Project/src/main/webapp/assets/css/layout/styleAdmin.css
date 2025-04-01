@@ -73,14 +73,12 @@ body {
 .wrapper {
     display: flex;
     background-color: var(--bg-body-home);
-
-
+    align-items: stretch;
+    min-height: 100vh;
 }
-
 .main {
     display: flex;
     flex-direction: column;
-    min-height: 100vh;
     width: 100%;
     overflow: hidden;
     transition: all 0.35s ease-in-out;
@@ -94,50 +92,40 @@ body {
     z-index: 1000;
     transition: all .25s ease-in-out;
     background-color: #0e2238;
-    display: flex;
     flex-direction: column;
-    height: auto;
+    min-height: 100vh;
 }
-
 #sidebar.expand {
     width: 260px;
     min-width: 260px;
-    height: auto;
-    max-height: 2000px;
+    min-height: 100vh;
 }
-
 .toggle-btn {
     background-color: transparent;
     cursor: pointer;
     border: 0;
     padding: 1rem 1.5rem;
 }
-
 .toggle-btn i {
     font-size: 1.5rem;
     color: #FFF;
 }
-
 .sidebar-logo {
     margin: auto 0;
 }
-
 .sidebar-logo a {
     color: #FFF;
     font-size: 1.15rem;
     font-weight: 600;
 }
-
 #sidebar:not(.expand) .sidebar-logo,
 #sidebar:not(.expand) a.sidebar-link span {
     display: none;
 }
-
 #sidebar.expand .sidebar-logo,
 #sidebar.expand a.sidebar-link span {
     animation: fadeIn .25s ease;
 }
-
 @keyframes fadeIn {
     0% {
         opacity: 0;
@@ -1613,4 +1601,14 @@ i.dandev-plus {
 
 ul.dandev_attach_view li input {
     display: none;
+}
+.btn-print{
+    margin-top: 20px;
+    display: flex;
+    height: 33px;
+    gap: 6px;
+    width: 60px;
+    align-items: center;
+    justify-content: center;
+    margin-left: 7px;
 }

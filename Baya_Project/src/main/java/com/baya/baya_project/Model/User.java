@@ -22,7 +22,14 @@ public class User implements Serializable {
     @ColumnName("createAt")
     private LocalDateTime createAt;
 
-    public User(int userID, String fullName, String email, String password, int phoneNumber, int roleID, LocalDateTime createAt) {
+    @ColumnName("statusID")
+    private int statusID;
+
+    @ColumnName("description")
+    private String description;
+
+
+    public User(int userID, String fullName, String email, String password, int phoneNumber, int roleID, LocalDateTime createAt,int statusID,String description) {
         this.userID = userID;
         this.fullName = fullName;
         this.email = email;
@@ -30,6 +37,8 @@ public class User implements Serializable {
         this.phoneNumber = phoneNumber;
         this.roleID = roleID;
         this.createAt = createAt;
+        this.statusID = statusID;
+        this.description = description;
     }
 
     public User() {
@@ -68,6 +77,13 @@ public class User implements Serializable {
     public LocalDateTime getCreateDate() {
         return createAt;
     }
+    public int getStatusID() {
+        return statusID;
+    }
+    public String getDescription() {
+        return description;
+    }
+
 
 
     public void setFullName(String fullName) {
@@ -85,7 +101,12 @@ public class User implements Serializable {
     public void setPhoneNumber(int phoneNumber) {
         this.phoneNumber = phoneNumber;
     }
-
+    public void setStatusID(int statusID) {
+        this.statusID = statusID;
+    }
+public void setDescription(String description) {
+        this.description = description;
+}
     public void setRoleID(int roleID) {
         this.roleID = roleID;
     }

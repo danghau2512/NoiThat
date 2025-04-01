@@ -35,7 +35,6 @@ public class CategoryDao implements DaoInterface<Category> {
                     .bind(0, id).mapToBean(Category.class).findFirst().orElse(null);
         });
     }
-
     @Override
     public Category selectById(int id) {
         return null;
@@ -44,39 +43,28 @@ public class CategoryDao implements DaoInterface<Category> {
     @Override
     public int insert(Category category) {
         return jdbi.withHandle(handle ->
-                handle.createUpdate("\n" +
-                                "INSERT INTO category VALUE (?, ?)")  // Câu truy vấn với dấu ?
-                        .bind(0, category.getCategoryID())   // Gắn tham số name vào vị trí 0
-                        .bind(1, category.getName())  // Gắn tham số email vào vị trí 1
-
-                        .execute()      // Thực thi câu lệnh update
+                handle.createUpdate("INSERT INTO category (categoryID, name) VALUES (?, ?)")
+                        .bind(0, category.getCategoryID())
+                        .bind(1, category.getName())
+                        .execute()
         );
     }
-
     @Override
     public int update(Category category) {
         return jdbi.withHandle(handle ->
-                handle.createUpdate("\n" +
-                                "Update Category " +
-                                "Set categoryID =? , name =?  " +
-                                "where categoryID =?")  // Câu truy vấn với dấu ?
-                        .bind(0, category.getCategoryID())   // Gắn tham số name vào vị trí 0
-                        .bind(1, category.getName())
-                        .bind(2,  category.getCategoryID())// Gắn tham số email vào vị trí 1
-
-                        .execute()       // Thực thi câu lệnh update
+                handle.createUpdate("UPDATE Category SET name = ? WHERE categoryID = ?")
+                        .bind(0, category.getName())
+                        .bind(1, category.getCategoryID())
+                        .execute()
         );
     }
-
     @Override
     public int delete(String id) {
         return jdbi.withHandle(handle ->
                 handle.createUpdate("DELETE FROM Category WHERE categoryID = ?")
                         .bind(0, id)
-                        .execute() // Thực thi câu lệnh DELETE
+                        .execute()
         );
-
-
     }
     public boolean checkID(String id) {
         return jdbi.withHandle(ha ->{
@@ -96,7 +84,6 @@ public class CategoryDao implements DaoInterface<Category> {
                     .bind(0, name).mapToBean(Category.class).findFirst().orElse(null);
         })!= null;
     }
-
     public static void main(String[] args) {
         CategoryDao dao = new CategoryDao();
         Category category = new Category("B", "okê");

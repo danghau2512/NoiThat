@@ -26,17 +26,25 @@ request.setAttribute("category", category);
 
 RequestDispatcher rd = request.getRequestDispatcher("editDetailCategory.jsp");
 rd.forward(request, response);
-
-
-
-
-
-
-
     }
 
     @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+        String categoryID = request.getParameter("categoryID");
+        String categoryName = request.getParameter("categoryName");
 
+        if (categoryID == null || categoryName == null || categoryName.isEmpty()) {
+            response.getWriter().write("error");
+            return;
+        }
+        CategoryDao categoryDao = new CategoryDao();
+        Category category = new Category(categoryID, categoryName);
+        int result = categoryDao.update(category);
+
+        if (result > 0) {
+            response.getWriter().write("success");
+        } else {
+            response.getWriter().write("error");
+        }
     }
 }
