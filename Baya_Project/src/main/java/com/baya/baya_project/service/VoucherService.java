@@ -4,6 +4,7 @@ import com.baya.baya_project.Dao.VoucherDao;
 import com.baya.baya_project.Model.Voucher;
 
 import java.util.List;
+import java.util.stream.Collectors;
 
 public class VoucherService {
 
@@ -27,5 +28,32 @@ public class VoucherService {
         return voucherDao.selectByCodeHasCondition(code, totalPrice);
     }
 
+    public List<Voucher> getVoucherTop3BestByCondition(int totalPrice)
+    {
+            return voucherDao.selectByCondition(totalPrice).stream()
+                .sorted((v1, v2) -> Integer.compare(
+                        getDiscountValue(v2, totalPrice),
+                        getDiscountValue(v1, totalPrice)
+                ))
+                .limit(3)
+                .collect(Collectors.toList());
+    }
+
+    public static void main(String[] args) {
+        System.out.println(new VoucherService().getVoucherTop3BestByCondition(30000000));
+    }
+
+    private int getDiscountValue(Voucher voucher, double cartTotal) {
+
+        int totalDiscount = 0;
+        if(voucher.getTypeID()==1){
+            totalDiscount = (int) ((voucher.getVoucherPercent() / 100.0) * cartTotal);
+        }else{
+            totalDiscount= voucher.getVoucherCash();
+
+        }
+
+        return Math.min(totalDiscount, voucher.getMaximumValue());
+    }
 
 }

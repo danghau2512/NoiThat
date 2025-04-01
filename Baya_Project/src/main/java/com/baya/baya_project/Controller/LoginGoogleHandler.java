@@ -46,8 +46,10 @@ public class LoginGoogleHandler extends HttpServlet {
 
         }
         else{
+
             request.setAttribute("acc", acc);
             url = "FormLoginHandler.jsp";
+
         }
 
 

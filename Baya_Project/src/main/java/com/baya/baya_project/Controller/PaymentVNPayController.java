@@ -40,13 +40,17 @@ public class PaymentVNPayController extends HttpServlet {
         String vnp_Command = "pay";
         String orderType = "other";
         Cart cart = (Cart) req.getSession(true).getAttribute("cart");
-        long amount = cart.totalPriceCart()*100;
         String bankCode = req.getParameter("bankCode");
 
         String vnp_TxnRef = ConfigVNPay.getRandomNumber(8);
         String vnp_IpAddr = ConfigVNPay.getIpAddress(req);
 
         String vnp_TmnCode = ConfigVNPay.vnp_TmnCode;
+
+        long amount = (long) cart.totalPriceCart() * 100;
+
+        System.out.println(cart.totalPriceCart());
+        System.out.println(amount);
 
         Map<String, String> vnp_Params = new HashMap<>();
         vnp_Params.put("vnp_Version", vnp_Version);
@@ -68,6 +72,7 @@ public class PaymentVNPayController extends HttpServlet {
         } else {
             vnp_Params.put("vnp_Locale", "vn");
         }
+
         vnp_Params.put("vnp_ReturnUrl", ConfigVNPay.vnp_ReturnUrl);
         vnp_Params.put("vnp_IpAddr", vnp_IpAddr);
 

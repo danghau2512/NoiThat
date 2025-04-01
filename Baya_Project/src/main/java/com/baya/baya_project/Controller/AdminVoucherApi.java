@@ -33,6 +33,7 @@ public class AdminVoucherApi extends HttpServlet {
         response.setContentType("application/json");
         response.setCharacterEncoding("UTF-8");
         PrintWriter out = response.getWriter();
+        System.out.println(jsonObject.toString());
         out.print(jsonObject.toString());
 
     }

@@ -17,16 +17,15 @@
   <link rel="stylesheet" href="//cdn.datatables.net/2.1.8/css/dataTables.dataTables.min.css">
   <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.1.0/jquery.min.js"></script>
   <script type="text/javascript" src="https://cdn.datatables.net/1.10.16/js/jquery.dataTables.min.js"></script>
-
-
   <!-- css data table -->
   <link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap5.min.css">
   <script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap5.min.js"></script>
-
-
   <link rel="stylesheet" href="assets/css/layout/styleAdmin.css">
-</head>
-
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <body>
   <div class="wrapper">
     <aside id="sidebar">
@@ -148,10 +147,10 @@
                 </div>
               </div>
             </div>
-      <!-- phần danh sách sản phẩm -->
+      <!-- phần danh sách người dùng-->
       <div class="row table-container ">
         <div class="col-12">
-          <table id="listUser" class="table table-bordered table-striped" id="userList">
+          <table id="listUser" class="table table-bordered table-striped" >
             <thead class="table-dark">
               <tr>
                 <th>STT</th>
@@ -159,40 +158,44 @@
                 <th>Email</th>
                 <th>SĐT</th>
                 <th>Quyền</th>
+                <th>Trạng thái</th>
                 <th>Tùy chọn</th>
               </tr>
             </thead>
             <tbody>
-            <c:set var="count" value="0" ></c:set>
-            <c:forEach var="user" items="${listUser}" >
-              <tr>
+            <c:set var="count" value="0"></c:set>
+            <c:forEach var="user" items="${listUser}">
+              <tr id="userRow_${user.userID}">
                 <c:set var="count" value="${count+1}"></c:set>
                 <td>${count}</td>
-                <td>${user.fullName}</td>
-                <td>${user.email}</td>
-                <td>${user.phoneNumber}</td>
-                <td>
-
+                <td id="userName_${user.userID}">${user.fullName}</td>
+                <td id="userEmail_${user.userID}">${user.email}</td>
+                <td id="userPhone_${user.userID}">${user.phoneNumber}</td>
+                <td id="userRole_${user.userID}">
                   <c:choose>
-                    <c:when test="${user.roleID ==0}">
-                      Quản trị viên
-                    </c:when>
+                    <c:when test="${user.roleID == 0}">Quản trị viên</c:when>
                     <c:otherwise>Người dùng</c:otherwise>
                   </c:choose>
                 </td>
+                <td id="userStatus_${user.userID}">${user.description}</td>
                 <td>
+                  <button class="btn btn-warning btn-sm btn-edit"
+                          data-id="${user.userID}"
+                          data-status="${user.description}">
+                    <i class="fa-solid fa-pen-to-square"></i>
+                  </button>
 
-                  <a href="editUser?userID=${user.userID}"><button class="btn btn-warning btn-sm"><i
-                          class="fa-solid fa-pen-to-square"></i></button></a>
-                  <button class="btn btn-danger btn-sm btn-delete"data-bs-toggle="modal" data-bs-target="#userModal"><i class="fa-solid fa-trash"></i></button>
+                  <button class="btn btn-danger btn-sm btn-delete" data-bs-toggle="modal" data-bs-target="#userModal" data-userid="${user.userID}">
+                    <i class="fa-solid fa-trash"></i>
+                  </button>
                 </td>
               </tr>
-              <!-- Modal -->
+              <!-- Modal xác nhận xóa -->
               <div class="modal fade" id="userModal" tabindex="-1" aria-labelledby="deleteModalLabel" aria-hidden="true">
                 <div class="modal-dialog">
                   <div class="modal-content">
                     <div class="modal-header">
-                      <h5 class="modal-title" style="color: #2b2b2b" id="deleteModalLabell">Xác Nhận Xóa</h5>
+                      <h5 class="modal-title" style="color: #2b2b2b" id="deleteModalLabel">Xác Nhận Xóa</h5>
                       <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                     </div>
                     <div class="modal-body" style="color: #2b2b2b">
@@ -200,29 +203,234 @@
                     </div>
                     <div class="modal-footer">
                       <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Không</button>
-                      <a href="deleteUser?userID=${user.userID}" style="color: white">  <button type="button" class="btn btn-danger" id="DeleteBtn"> Đồng ý</button></a>
+                      <form action="${pageContext.request.contextPath}/userPage" method="post" style="display:inline;">
+                        <input type="hidden" name="action" value="delete"/>
+                        <input type="hidden" name="id" id="userIdToDelete"/>
+                        <button type="submit" class="btn btn-danger">Đồng ý</button>
+                      </form>
                     </div>
                   </div>
                 </div>
               </div>
             </c:forEach>
-
-
-
             </tbody>
           </table>
         </div>
       </div>
+      <div class="d-flex justify-content-start mt-3">
+        <button class="btn btn-primary btn-print">
+          <i class="fa-solid fa-print"></i> In
+        </button>
+      </div>
+      <!-- Modal chỉnh sửa user -->
+      <div class="modal fade" id="editUserModal" tabindex="-1" role="dialog">
+        <div class="modal-dialog modal-dialog-centered" role="document">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h5 class="modal-title">Thông tin người dùng</h5>
+              <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+              <form id="editUserForm">
+                <input type="hidden" id="editUserID">
+                <div class="form-group">
+                  <label class="form-label">Họ và Tên</label>
+                  <input type="text" id="editFullName" class="form-control input-custom" placeholder="Nhập tên người dùng" required>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Email</label>
+                  <input type="email" id="editEmail" class="form-control input-custom" placeholder="Nhập email người dùng" required>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Số điện thoại</label>
+                  <input type="number" id="editPhoneNumber" class="form-control input-custom" placeholder="Nhập số điện thoại người dùng" required>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Vai trò</label>
+                  <select id="editRole" class="form-control input-custom">
+                    <option value="0">Quản trị viên</option>
+                    <option value="1">Người dùng</option>
+                  </select>
+                </div>
+                <button type="submit" class="btn btn-primary w-100 mt-3">Cập nhật</button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+      <script>
+        // Lấy thông tin user lên form
+        $(document).ready(function () {
+          $(document).on("click", ".btn-edit", function () {
+            var userID = $(this).data("id");
+            $.ajax({
+              url: "/getUserById",
+              type: "GET",
+              data: {userID: userID},
+              dataType: "json",
+              success: function (user) {
+                if (user.error) {
+                  alert(user.error);
+                  return;
+                }
+                $("#editUserID").val(user.userID);
+                $("#editFullName").val(user.fullName);
+                $("#editEmail").val(user.email);
+                $("#editPhoneNumber").val(user.phoneNumber);
+                $("#editRole").val(user.roleID);
+                $("#editUserModal").modal("show");
+              },
+              error: function (xhr) {
+                alert("Lỗi khi tải dữ liệu người dùng!");
+              }
+            });
+          });
+          // Cập nhật user
+          $(document).ready(function () {
+            $("#editUserForm").submit(function (e) {
+              e.preventDefault();
+              var userData = {
+                userID: $("#editUserID").val(),
+                fullName: $("#editFullName").val(),
+                email: $("#editEmail").val(),
+                phoneNumber: $("#editPhoneNumber").val(),
+                roleID: parseInt($("#editRole").val())
+              };
+              $.ajax({
+                url: "/editUser",
+                type: "POST",
+                contentType: "application/json",
+                data: JSON.stringify(userData),
+                dataType: "json",
+                success: function (response) {
+                  if (response.success) {
+                    $("#editUserModal").modal("hide");
+                    setTimeout(() => {
+                      Swal.fire({
+                        title: "Cập nhật thành công!",
+                        text: "Thông tin người dùng đã được cập nhật.",
+                        icon: "success",
+                        confirmButtonText: "OK",
+                        allowOutsideClick: false,
+                        allowEscapeKey: false
+                      }).then(() => {
+                        $("#userName_" + userData.userID).text(userData.fullName);
+                        $("#userEmail_" + userData.userID).text(userData.email);
+                        $("#userPhone_" + userData.userID).text(userData.phoneNumber);
+                        $("#userRole_" + userData.userID).text(userData.roleID == 0 ? "Quản trị viên" : "Người dùng");
+                      });
+                    }, 300);
+                  } else {
+                    Swal.fire({
+                      title: "Lỗi!",
+                      text: response.error,
+                      icon: "error",
+                      confirmButtonText: "Thử lại"
+                    });
+                  }
+                },
+                error: function () {
+                  Swal.fire({
+                    title: "Lỗi!",
+                    text: "Có lỗi xảy ra khi cập nhật!",
+                    icon: "error",
+                    confirmButtonText: "Thử lại"
+                  });
+                }
+              });
+            });
+          });
+          //CLick đóng form
+          $(".btn-close, .btn-secondary").click(function () {
+            $("#editUserModal").modal("hide");
+          });
+        });
+        // Xóa user
+          document.addEventListener("DOMContentLoaded", function () {
+          const userModal = document.getElementById('userModal');
+          userModal.addEventListener('show.bs.modal', function (event) {
+          let button = event.relatedTarget;
+          let userId = button.getAttribute('data-userid');
+          document.getElementById('userIdToDelete').value = userId;
+        });
+        });
+      </script>
+      <style>
+        .modal-dialog {
+          max-width: 500px;
+        }
+
+        .modal-content {
+          border-radius: 12px;
+          padding: 20px;
+        }
+
+        .modal-header {
+          text-align: center;
+          border-bottom: none;
+        }
+
+        .modal-title {
+          font-size: 20px;
+          text-align: center;
+          font-weight: bold;
+          color: rgba(0, 0, 0, 0.88);
+          width: 100%;
+        }
+
+        .form-group {
+          margin-bottom: 15px;
+        }
+
+        .form-label {
+          font-weight: 600;
+          color: #616161;
+          display: block;
+        }
+
+        .input-custom {
+          border-radius: 8px;
+          padding: 10px;
+          font-size: 14px;
+          border: 1px solid #ccc;
+        }
+        .input-custom:focus {
+          border-color: #007bff;
+          box-shadow: 0 0 5px rgba(0, 123, 255, 0.3);
+        }
+        .btn-primary {
+          background-color: #007bff;
+          border-radius: 8px;
+          padding: 10px;
+          font-size: 16px;
+        }
+        .btn-close {
+          position: absolute;
+          right: 35px;
+          top: 30px;
+        }
+        .d-flex .btn-print{
+          margin-top: -50px;
+          display: flex;
+          height: 33px;
+          gap: 6px;
+          width: 60px;
+          align-items: center;
+          justify-content: center;
+          margin-left: 10px;
+        }
+
+      </style>
       <div class="row pagination-container">
         <div class="col-md-6 pagination-left">
 
         </div>
-<%--        <div class="col-md-6 pagination-right d-flex justify-content-end">--%>
-<%--          <table>--%>
-<%--            <tr>--%>
-<%--              <td colspan="10">--%>
-<%--                <nav aria-label="Page navigation">--%>
-<%--                  <ul class="pagination justify-content-end pagination-menu">--%>
+        <%--        <div class="col-md-6 pagination-right d-flex justify-content-end">--%>
+        <%--          <table>--%>
+        <%--            <tr>--%>
+        <%--              <td colspan="10">--%>
+        <%--                <nav aria-label="Page navigation">--%>
+        <%--                  <ul class="pagination justify-content-end pagination-menu">--%>
 <%--                    <li class="page-item"><a class="page-link" href="#">Trước</a></li>--%>
 <%--                    <li class="page-item"><a class="page-link" href="#">1</a></li>--%>
 <%--                    <li class="page-item"><a class="page-link" href="#">2</a></li>--%>
@@ -237,8 +445,6 @@
       </div>
     </div>
   </div>
-
-
   <!-- Phần modal popup thông báo -->
   <!-- Modal xác nhận chặn -->
   <!-- <div class="modal modal-lock  fade" id="lockModal" tabindex="-1" aria-labelledby="lockModalLabel" aria-hidden="true">
@@ -275,38 +481,68 @@
         </div>
       </div>
     </div>
-  </div> -->
-
-  <!-- Modal xác nhận xóa -->
-  <div class="modal fade " id="userModal" tabindex="-1" aria-labelledby="deleteModalLabel" aria-hidden="true">
-    <div class="modal-dialog">
-      <div class="modal-content">
-        <div class="modal-header">
-          <h5 class="modal-title" id="deleteModalLabel">Xác Nhận Xóa</h5>
-          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-        </div>
-        <div class="modal-body">
-          Bạn có chắc chắn muốn xóa người dùng này không?
-        </div>
-        <div class="modal-footer">
-          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Không</button>
-          <button type="button" class="btn btn-danger" id="confirmDeleteBtn">Đồng Ý</button>
-        </div>
-      </div>
-    </div>
   </div>
   <!-- Thêm Popper.js và Bootstrap JS Bundle cho các tính năng JavaScript của Bootstrap -->
   <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.6/dist/umd/popper.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
   <script src="assets/js/scriptAdmin.js"></script>
   <script>
-
   </script>
   <script>
     $(document).ready(function () {
       $('#listUser').DataTable();
     });
   </script>
-</body>
+  <script>
+    $(document).ready(function () {
+      let table = $('#listUser').DataTable();
+      let currentPage = localStorage.getItem("currentPage");
+      if (currentPage !== null && !isNaN(currentPage)) {
+        currentPage = parseInt(currentPage);
+        let totalPages = table.page.info().pages;
+        if (currentPage >= 0 && currentPage < totalPages) {
+          table.page(currentPage).draw(false);
+        }
+      }
+      table.on('page.dt', function () {
+        let page = table.page.info().page;
+        localStorage.setItem("currentPage", page);
+      });
+    });
 
+    $(document).ready(function () {
+      let dataTable = $('#listUser').DataTable();
+      $(".btn-print").click(function () {
+        dataTable.page.len(-1).draw();
+        $("#listUser th:nth-child(7), #listUser td:nth-child(7)").hide();
+        html2canvas(document.querySelector("#listUser")).then(canvas => {
+          const imgData = canvas.toDataURL("image/png");
+          const {jsPDF} = window.jspdf;
+          let pdf = new jsPDF('l', 'mm', 'a4');
+          let imgWidth = 290;
+          let imgHeight = (canvas.height * imgWidth) / canvas.width;
+          pdf.addImage(imgData, 'PNG', 10, 10, imgWidth, imgHeight);
+          pdf.save("DanhSachNguoiDung.pdf");
+          $("#listUser th:nth-child(7), #listUser td:nth-child(7)").show();
+          dataTable.page.len(10).draw();
+        });
+      });
+    });
+      $(document).ready(function () {
+      $(".btn-edit").each(function () {
+        var status = $(this).data("status");
+        if (status !== "Đang hoạt động" && status !== "Đang chờ kích hoạt") {
+          $(this).prop("disabled", true).css({
+            "cursor": "not-allowed",
+            "opacity": "0.5"
+          });
+        }
+      });
+    });
+  </script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+
+</body>
 </html>

@@ -15,7 +15,14 @@ public class CartController extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
         HttpSession session = request.getSession(true);
+
+        Cart cartOld = (Cart) session.getAttribute("oldCart");
         Cart cart = (Cart) session.getAttribute("cart");
+
+        if(cartOld !=null){
+            cart = cartOld;
+            session.setAttribute("cart", cart);
+        }
 
         if (cart == null) {
             cart = new Cart();

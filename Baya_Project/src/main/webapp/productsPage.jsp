@@ -12,13 +12,11 @@
   <link href="https://cdn.lineicons.com/4.0/lineicons.css" rel="stylesheet" />
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"
     integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
-
   <script src="https://kit.fontawesome.com/68512d5542.js" crossorigin="anonymous"></script>
-
-
-
-
   <link rel="stylesheet" href="assets/css/layout/styleAdmin.css">
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 </head>
 
 <body>
@@ -94,9 +92,9 @@
 <%--              abc--%>
             </div>
 
-            <form action="SearchProductAdmin" method="" class="d-flex search-container">
+            <form  class="d-flex search-container">
               <input class="form-control custom-search me-2" type="search" placeholder="Tìm kiếm..."
-                aria-label="Search" value="">
+                     aria-label="Search" id="searchInput">
               <button class="btn btn-search" type="submit"><i class="fa-solid fa-magnifying-glass"></i></button>
             </form>
           </div>
@@ -116,7 +114,7 @@
       <!-- phần danh sách sản phẩm -->
       <div class="row table-container">
         <div class="col-12">
-          <table class="table table-bordered table-striped">
+          <table id="listProducts" class="table table-bordered table-striped">
             <thead class="table-dark">
               <tr>
                 <th>Mã SP</th>
@@ -140,7 +138,6 @@
             pro = listProductPage.get(i);
 
             int numberPage = (int) request.getAttribute("numberPage") - 1;
-
           %>
             <tbody>
               <tr>
@@ -157,13 +154,14 @@
                   <!-- <button class="btn btn-info btn-sm"><i class="fa-solid fa-circle-info"></i></button> -->
                   <a href="EditProduct?id=<%=pro.getProduct().getProductID()%>"><button class="btn btn-warning btn-sm"><i
                         class="fa-solid fa-pen-to-square"></i></button></a>
-                  <button class="btn btn-danger btn-sm btn-delete"><i class="fa-solid fa-trash"></i></button>
+                  <button class="btn btn-danger btn-sm btn-delete" data-bs-toggle="modal" data-bs-target="#proModal" data-proId="<%=pro.getProduct().getProductID()%>">
+                    <i class="fa-solid fa-trash"></i>
+                  </button>
                 </td>
               </tr>
             </tbody>
             <!-- Phần modal popup thông báo xác nhận xóa -->
-            <!-- Modal xác nhận xóa -->
-            <div class="modal fade" id="deleteModal" tabindex="-1" aria-labelledby="deleteModalLabel" aria-hidden="true">
+            <div class="modal fade" id="proModal" tabindex="-1" aria-labelledby="deleteModalLabel" aria-hidden="true">
               <div class="modal-dialog">
                 <div class="modal-content">
                   <div class="modal-header">
@@ -175,50 +173,144 @@
                   </div>
                   <div class="modal-footer">
                     <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Không</button>
-                    <button type="button" class="btn btn-danger" id="confirmDeleteBtn"><a style="color: black;"href="deleteProduct?productID=<%=pro.getProduct().getProductID()%>">Đồng ý</a></button>
-                  </div>
+                    <form action="${pageContext.request.contextPath}/ListProductAdmin" method="post" style="display:inline;">
+                      <input type="hidden" name="action" value="delete"/>
+                      <input type="hidden" name="id" id="productIdToDelete"/>
+                      <button type="submit" class="btn btn-danger">Đồng ý</button>
+                    </form>
                 </div>
               </div>
             </div>
             <%}  %>
           </table>
         </div>
+        <script>
+       document.addEventListener("DOMContentLoaded", function () {
+         const userModal = document.getElementById('proModal');
+         userModal.addEventListener('show.bs.modal', function (event) {
+           let button = event.relatedTarget;
+           let proId = button.getAttribute('data-proId');
+           document.getElementById('productIdToDelete').value = proId;
+         });
+       });
+     </script>
       </div>
       <div class="row pagination-container">
         <div class="col-md-6 pagination-left">
-
+          <button class="btn btn-primary btn-print">
+            <i class="fa-solid fa-print me-2"></i> In
+          </button>
         </div>
         <div class="col-md-6 pagination-right d-flex justify-content-end">
           <table>
-            <tr>
-              <td colspan="10">
-                <nav aria-label="Page navigation">
-                  <ul class="pagination justify-content-end pagination-menu">
-                    <% int numberPage = (int) request.getAttribute("numberPage");%>
+            <tr><td colspan="10">
+              <nav aria-label="Page navigation">
+                <ul class="pagination justify-content-end pagination-menu">
+                  <%
+                    int numberPage = (int) request.getAttribute("numberPage");
+                    int totalPages = (int) request.getAttribute("totalPages");
+                  %>
+                  <% if (numberPage > 1) { %>
+                  <li class="page-item">
+                    <a class="page-link" href="ListProductAdmin?page=<%=numberPage - 1%>">Trước</a>
+                  </li>
+                  <% } %>
+                  <%
+                    int startPage = Math.max(1, numberPage - 1);
+                    int endPage = Math.min(totalPages, numberPage + 2);
 
-                    <li class="page-item"><a class="page-link" href="ListProductAdmin?page=<%=numberPage-1%>">Trước</a></li>
-                    <%for(int i = numberPage-1; i <= numberPage+2; i++){
-                      if(i<1){
-                        continue;
-                      }
-                      if(i==numberPage){%>
-                    <li class="page-item page-item-light"><a class="page-link" href="ListProductAdmin?page=<%=i%>"><%=numberPage%></a></li>
-                    <%}else {%><li class="page-item "><a class="page-link" href="ListProductAdmin?page=<%=i%>"><%=i%></a></li>
-                    <%}%>
-                    <%}%>
-                    <li class="page-item"><a class="page-link" href="ListProductAdmin?page=<%=numberPage+1%>">Sau</a></li>
-                  </ul>
-                </nav>
-              </td>
+                    for (int i = startPage; i <= endPage; i++) {
+                      if (i == numberPage) { // Trang hiện tại
+                  %>
+                  <li class="page-item active">
+                    <a class="page-link" href="ListProductAdmin?page=<%=i%>"><%=i%></a>
+                  </li>
+                  <% } else { %>
+                  <li class="page-item">
+                    <a class="page-link" href="ListProductAdmin?page=<%=i%>"><%=i%></a>
+                  </li>
+                  <% } } %>
+                  <% if (numberPage < totalPages) { %>
+                  <li class="page-item">
+                    <a class="page-link" href="ListProductAdmin?page=<%=numberPage + 1%>">Sau</a>
+                  </li>
+                  <% } %>
+                </ul>
+              </nav>
+            </td>
+
             </tr>
           </table>
         </div>
       </div>
     </div>
   </div>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      const searchInput = document.getElementById("searchInput");
+      const tableRows = document.querySelectorAll("#listProducts tbody tr");
+      searchInput.addEventListener("input", function () {
+        let filter = searchInput.value.toLowerCase();
+        tableRows.forEach(row => {
+          let productName = row.cells[2].textContent.toLowerCase();
 
+          if (productName.includes(filter)) {
+            row.style.display = "";
+          } else {
+            row.style.display = "none";
+          }
+        });
+      });
+    });
+  </script>
+  <script>
+    const urlParams = new URLSearchParams(window.location.search);
+    if (urlParams.has('success')) {
+      Swal.fire({
+        title: "Thành công!",
+        text: "Sản phẩm đã được cập nhật thành công!",
+        icon: "success",
+        confirmButtonText: "OK"
+      }).then(() => {
+        const newUrl = window.location.href.split("?")[0];
+        window.history.replaceState({}, document.title, newUrl);
+      });
+    }
+    document.querySelector(".btn-print").addEventListener("click", function () {
+      const { jsPDF } = window.jspdf;
+      const table = document.querySelector("#listProducts");
+      const hiddenColumns = document.querySelectorAll("#listProducts td:nth-child(9), #listProducts th:nth-child(9)");
+      hiddenColumns.forEach(cell => cell.style.display = "none");
+      html2canvas(table, {
+        scale: 2,
+        scrollX: 0,
+        scrollY: -window.scrollY,
+        useCORS: true,
+      }).then((canvas) => {
+        hiddenColumns.forEach(cell => cell.style.display = "");
+        const imgData = canvas.toDataURL("image/png");
+        const pdf = new jsPDF("p", "mm", "a4");
+        const imgWidth = 210;
+        const pageHeight = 297;
+        const imgHeight = (canvas.height * imgWidth) / canvas.width;
+        let heightLeft = imgHeight;
+        let position = 0;
 
+        pdf.addImage(imgData, "PNG", 0, position, imgWidth, imgHeight);
+        heightLeft -= pageHeight;
 
+        while (heightLeft > 0) {
+          position -= pageHeight;
+          pdf.addPage();
+          pdf.addImage(imgData, "PNG", 0, position, imgWidth, imgHeight);
+          heightLeft -= pageHeight;
+        }
+
+        pdf.save("DanhSachSanPham.pdf");
+      });
+    });
+
+  </script>
   <!-- Thêm Popper.js và Bootstrap JS Bundle cho các tính năng JavaScript của Bootstrap -->
   <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.6/dist/umd/popper.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>

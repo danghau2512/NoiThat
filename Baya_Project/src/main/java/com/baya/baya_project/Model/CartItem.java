@@ -9,6 +9,8 @@ public class CartItem {
     String thumbnail;
     int quantity;
 
+    boolean isChoose = false;
+
     public CartItem(String productId, String name, int price, int discountDefault, String thumbnail, int quantity) {
         this.productId = productId;
         this.name = name;
@@ -16,6 +18,8 @@ public class CartItem {
         this.discountDefault = discountDefault;
         this.thumbnail = thumbnail;
         this.quantity = quantity;
+        isChoose = false;
+
     }
 
     public int totalPriceCartItem() {
@@ -74,5 +78,13 @@ public class CartItem {
 
     public void setQuantity(int quantity) {
         this.quantity = quantity;
+    }
+
+    public boolean isChoose() {
+        return isChoose;
+    }
+
+    public void setChoose(boolean choose) {
+        isChoose = choose;
     }
 }

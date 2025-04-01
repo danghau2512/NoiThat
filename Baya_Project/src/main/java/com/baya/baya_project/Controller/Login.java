@@ -3,6 +3,7 @@ package com.baya.baya_project.Controller;
 import com.baya.baya_project.Dao.UserDAO;
 import com.baya.baya_project.Model.HashPasswords;
 import com.baya.baya_project.Model.User;
+import com.baya.baya_project.service.LogService;
 import jakarta.servlet.RequestDispatcher;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
@@ -25,6 +26,7 @@ public class Login extends HttpServlet {
 
     public void doGet(HttpServletRequest request, HttpServletResponse response) throws IOException, ServletException {
         HttpSession session = request.getSession();
+
         if (session.getAttribute("user") != null) {
             response.sendRedirect("profile");
             return;
@@ -35,14 +37,18 @@ public class Login extends HttpServlet {
         String password = request.getParameter("password");
         if (email == null || password == null) {
             response.sendRedirect("login.jsp");
+
             return;
         }
 
         UserDAO userDAO = new UserDAO();
         String url = null;
         String message = null;
+
         User user = userDAO.findUserByEmail(email);
+
         if (user != null) {
+
             HashPasswords hashPasswords = new HashPasswords();
             int failPassword = userDAO.failPassword(email);
             LocalDateTime lockUntil = userDAO.lockUntil(email);
@@ -60,10 +66,14 @@ public class Login extends HttpServlet {
 
                 session.setAttribute("user", user);
                 userDAO.updateFailPassword(email, 0);
+
                 if (user.getRoleID() == 1) {
+                    afterData= user.getEmail()+" đăng nhập thành công với vai trò user";
                     response.sendRedirect("/");
+                    logService.alert(null,location,beforeData,afterData);
                     return;
                 } else {
+
                     response.sendRedirect("/adminPage.jsp");
                     return;
                 }
@@ -90,16 +100,19 @@ public class Login extends HttpServlet {
         } else {
             message = "Không tìm thấy người dùng";
 
+
             url = "login.jsp";
+            beforeData = "Email "+email+" không tồn tại, thực hiện đăng nhập";
+            afterData="Login fail, "+email+" không tồn tại";
         }
+        logService.alert(null,location,beforeData,afterData);
+
         request.setAttribute("message", message);
         RequestDispatcher rd = request.getRequestDispatcher(url);
         rd.forward(request, response);
-
     }
 
     protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
         doGet(request, response);
     }
-
 }

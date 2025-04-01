@@ -21,13 +21,14 @@
     <!-- css data table -->
     <link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap5.min.css">
     <script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap5.min.js"></script>
-
-
     <link rel="stylesheet" href="assets/css/layout/styleAdmin.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
     <style>
-
     <jsp:include page="SharedViews/block_error.jsp" />
-
+        .btn-print{
+            margin-top: -45px;
+        }
     </style>
 </head>
 
@@ -123,7 +124,6 @@
                         </c:otherwise>
                     </c:choose>
 
-                    </div>
                     <table class="table table-bordered table-striped" id="list">
                         <thead class="table-dark">
                             <tr>
@@ -157,7 +157,7 @@
                                     </c:choose>
                                 </td>
 
-                                <td> </td>
+                                <td>"${items.createAt}"</td>
 
                                 <td>
 
@@ -171,6 +171,12 @@
 
                         </tbody>
                     </table>
+                    <div class="d-flex justify-content-start mt-3">
+                        <button class="btn btn-primary btn-print">
+                            <i class="fa-solid fa-print"></i> In
+                        </button>
+                    </div>
+                </div>
                 </div>
             </div>
             <div class="row pagination-container">
@@ -197,8 +203,6 @@
             </div>
         </div>
     </div>
-
-
     <!-- Phần modal popup thông báo xác nhận xóa -->
     <!-- Modal xác nhận xóa -->
     <div class="modal fade" id="deleteModal" tabindex="-1" aria-labelledby="deleteModalLabel" aria-hidden="true">
@@ -238,6 +242,7 @@
             </div>
         </div>
     </div>
+
     <!-- Thêm Popper.js và Bootstrap JS Bundle cho các tính năng JavaScript của Bootstrap -->
     <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.6/dist/umd/popper.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
@@ -249,6 +254,30 @@
         $(document).ready(function () {
             $('#list').DataTable();
         });
+        $(document).ready(function () {
+            let dataTable = $('#list').DataTable();
+            $(".btn-print").click(function () {
+                dataTable.page.len(-1).draw();
+                $("#list th:nth-child(6), #list td:nth-child(6)").hide();
+                setTimeout(function () {
+                    html2canvas(document.querySelector("#list"), {
+                        scale: 2,
+                        useCORS: true
+                    }).then(canvas => {
+                        const imgData = canvas.toDataURL("image/png");
+                        const { jsPDF } = window.jspdf;
+                        let pdf = new jsPDF('l', 'mm', 'a4');
+                        let imgWidth = 290;
+                        let imgHeight = (canvas.height * imgWidth) / canvas.width;
+                        pdf.addImage(imgData, 'PNG', 10, 10, imgWidth, imgHeight);
+                        pdf.save("DanhSachTinTuc.pdf");
+                        $("#list th:nth-child(6), #list td:nth-child(6)").show();
+                        dataTable.page.len(10).draw();
+                    });
+                }, 500);
+            });
+        });
+
     </script>
 </body>
 

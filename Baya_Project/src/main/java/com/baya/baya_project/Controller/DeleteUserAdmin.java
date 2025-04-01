@@ -10,14 +10,15 @@ import java.io.IOException;
 
 @WebServlet(name = "DeleteUser", value = "/deleteUser")
 public class DeleteUserAdmin extends HttpServlet {
-    @Override
-    protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-        String userID = request.getParameter("userID");
-        int id = Integer.parseInt(userID);
 
+//    protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+//        String userID = request.getParameter("userID");
+//        int id = Integer.parseInt(userID);
+//
 //        UserAdminService.deleteUser(id);
-        request.getRequestDispatcher("userPage").forward(request, response);
-    }
+//        request.getRequestDispatcher("userPage").forward(request, response);
+//    }
+
 
 
     @Override

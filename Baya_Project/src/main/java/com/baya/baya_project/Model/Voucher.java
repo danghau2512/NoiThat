@@ -2,6 +2,8 @@ package com.baya.baya_project.Model;
 
 
 public class Voucher {
+
+
     private int voucherID;
     private String code;
     private String name;
@@ -15,6 +17,7 @@ public class Voucher {
 
     private String startDate;
     private String endDate;
+
 
     public Voucher() {
     }
@@ -122,6 +125,8 @@ public class Voucher {
         this.minOrderValue = minOrderValue;
     }
 
+
+
     @Override
     public String toString() {
         return "Voucher{" +
@@ -138,4 +143,6 @@ public class Voucher {
                 ", endDate='" + endDate + '\'' +
                 '}';
     }
+
+
 }

@@ -10,17 +10,15 @@ import java.sql.SQLException;
 import java.util.*;
 
 public class OrderListRowMapper implements RowMapper<List<Order>> {
-
+    Map<Integer, Order> orderMap = new HashMap<>();
     @Override
     public List<Order> map(ResultSet rs, StatementContext ctx) throws SQLException {
 
-        Map<Integer, Order> orderMap = new HashMap<>();
-
         while (rs.next()) {
+
             int orderId = rs.getInt("orderID");
-
-
             Order order = orderMap.get(orderId);
+
             if (order == null) {
 
                 order = new Order(
@@ -43,6 +41,9 @@ public class OrderListRowMapper implements RowMapper<List<Order>> {
                         rs.getInt("discount"));
                         orderMap.put(orderId, order);
             }
+
+
+            System.out.println(orderId);
 
             // Tạo OrderDetail
             OrderDetail orderDetail = new OrderDetail(

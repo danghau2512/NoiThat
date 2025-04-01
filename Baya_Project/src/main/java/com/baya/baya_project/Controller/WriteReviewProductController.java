@@ -2,6 +2,7 @@ package com.baya.baya_project.Controller;
 
 import com.baya.baya_project.Dao.ProductDao;
 import com.baya.baya_project.Model.*;
+import com.baya.baya_project.service.LogService;
 import com.baya.baya_project.service.OrderService;
 import com.baya.baya_project.service.ReviewProductService;
 import com.google.gson.JsonObject;
@@ -32,28 +33,37 @@ public class WriteReviewProductController extends HttpServlet {
 
         JSONObject json = new JSONObject();
 
-        if(user == null) {
-            json.put("islogin", false);
+        String reviewText = request.getParameter("content");
+        String productId = request.getParameter("id");
+        String rating = request.getParameter("rating")==null?"5":request.getParameter("rating");
+        ReviewProductService service = new ReviewProductService();
+        LogService logService = new LogService();
+
+
+
+        if(user == null ) {
+            json.put("error", true);
+            json.put("success",false);
             json.put("message", "Vui lòng đăng nhập để bình luận");
             response.getWriter().write(json.toString());
             return;
         }
 
-        
+        String beforeData= "UserId : "+ user.getUserID()+" đang thực hiện thực bình luận với productId "+productId ;
+        String location ="Bình luận";
+        String afterData="";
 
 
-        json.put("islogin", true);
-
-        System.out.println("oke review");
-        String reviewText = request.getParameter("content");
-        String productId = request.getParameter("id");
-        String rating = request.getParameter("rating")==null?"5":request.getParameter("rating");
-
-        System.out.println(reviewText+" "+productId+" "+rating);
-
-        ReviewProductService service = new ReviewProductService();
+        if(!service.checkUserPurchasedProduct(productId,user.getUserID())){
+            json.put("error", true);
+            json.put("success",false);
+            json.put("message", "Vui lòng mua sản phẩm để bình luận");
+            afterData="bình luận thất bại do user chưa mua sản phẩm";
+            logService.infor(user.getUserID(), location,beforeData,afterData);
+            response.getWriter().write(json.toString());
+            return;
+        }
         ReviewProduct rp = service.insertReviewComment(productId,user.getUserID(),rating,reviewText);
-
 
         if(rp!=null){
             json.put("success",true);
@@ -61,11 +71,13 @@ public class WriteReviewProductController extends HttpServlet {
             json.put("comment",rp.getComment());
             json.put("fullName",user.getFullName());
             json.put("createAt",rp.formatCreateAt());
+            afterData = " bình luận thành công  "+ productId+" với nội dung "+ reviewText;
         }else{
             json.put("success",false);
         }
 
 
+        logService.infor(user.getUserID(), location,beforeData,afterData);
         response.setContentType("application/json");
         response.setCharacterEncoding("UTF-8");
         response.getWriter().write(json.toString());

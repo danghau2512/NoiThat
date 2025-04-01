@@ -4,9 +4,10 @@ import com.baya.baya_project.Dao.mapper.OrderListRowMapper;
 import com.baya.baya_project.Dao.mapper.OrderRowMapper;
 import com.baya.baya_project.Model.Order;
 import com.baya.baya_project.Model.OrderDetail;
-import com.baya.baya_project.Model.Product;
 import org.jdbi.v3.core.Jdbi;
 
+import java.util.ArrayList;
+import java.util.Date;
 import java.util.List;
 import java.util.concurrent.atomic.AtomicInteger;
 
@@ -241,7 +242,8 @@ public class OrderDao implements DaoInterface<Order> {
     }
 
 
-    public List<Order> selectByUserIdAndStatus(int userID, int statusID) {
+    public List<Order> selectByStatus(int userID, int statusID) {
+        System.out.println(statusID);
         return jdbi.withHandle(handle ->
                 handle.createQuery("SELECT \n" +
                                 "    o.orderID,\n" +
@@ -421,6 +423,152 @@ public class OrderDao implements DaoInterface<Order> {
         return true;
 
     }
+
+    public List<Order> selectByStatusAndMethodPayment(int userID, Integer statusID, int methodPaymentID) {
+        return jdbi.withHandle(handle ->
+                handle.createQuery("SELECT \n" +
+                                "    o.orderID,\n" +
+                                "    o.userID,\n" +
+                                "    o.fullname,\n" +
+                                "    o.email,\n" +
+                                "    o.phoneNumber,\n" +
+                                "    o.address,\n" +
+                                "    o.paymentID,\n" +
+                                "    pm.paymentName,\n" +
+                                "    os.orderStatusName,\n" +
+                                "    o.orderStatusID,\n" +
+                                "    o.totalPrice,\n" +
+                                "    o.createAt,\n" +
+                                "    o.deliveredDate,\n" +
+                                "    o.note,\n" +
+                                "    od.productID,\n" +
+                                "    p.name,\n" +
+                                "    p.price,\n" +
+                                "    p.discountDefault,\n" +
+                                "    p.thumbnail,\n" +
+                                "    od.quantity,\n" +
+                                "    o.fee,\n" +
+                                "    o.discount,\n" +
+                                "    od.totalPrice AS totalPriceDetail\n" +
+                                "FROM \n" +
+                                "    orders o\n" +
+                                "LEFT JOIN \n" +
+                                "    order_detail od ON o.orderID = od.orderID\n" +
+                                "LEFT JOIN \n" +
+                                "    payment pm ON o.paymentID = pm.paymentID\n" +
+                                "LEFT JOIN \n" +
+                                "    order_status os ON o.orderStatusID = os.orderStatusID\n" +
+                                "LEFT JOIN \n" +
+                                "    products p ON p.productID = od.productID\n" +
+                                "WHERE o.userID = :userID " +
+                                "AND (:statusID IS NULL OR o.orderStatusID = :statusID) " +
+                                "AND o.paymentID = :methodPaymentID " +
+                                "ORDER BY o.orderId, od.productId;")
+                        .bind("userID", userID)
+                        .bind("statusID", statusID)
+                        .bind("methodPaymentID", methodPaymentID)
+                        .map(new OrderListRowMapper())
+                        .findOne().orElse(new ArrayList<>()));
+    }
+
+    public List<Order> selectByStatusAndDate(int userID, Integer statusID, Date startdate, Date enddate) {
+        return jdbi.withHandle(handle ->
+                handle.createQuery("SELECT \n" +
+                                "    o.orderID,\n" +
+                                "    o.userID,\n" +
+                                "    o.fullname,\n" +
+                                "    o.email,\n" +
+                                "    o.phoneNumber,\n" +
+                                "    o.address,\n" +
+                                "    o.paymentID,\n" +
+                                "    pm.paymentName,\n" +
+                                "    os.orderStatusName,\n" +
+                                "    o.orderStatusID,\n" +
+                                "    o.totalPrice,\n" +
+                                "    o.createAt,\n" +
+                                "    o.deliveredDate,\n" +
+                                "    o.note,\n" +
+                                "    od.productID,\n" +
+                                "    p.name,\n" +
+                                "    p.price,\n" +
+                                "    p.discountDefault,\n" +
+                                "    p.thumbnail,\n" +
+                                "    od.quantity,\n" +
+                                "    o.fee,\n" +
+                                "    o.discount,\n" +
+                                "    od.totalPrice AS totalPriceDetail\n" +
+                                "FROM \n" +
+                                "    orders o\n" +
+                                "LEFT JOIN \n" +
+                                "    order_detail od ON o.orderID = od.orderID\n" +
+                                "LEFT JOIN \n" +
+                                "    payment pm ON o.paymentID = pm.paymentID\n" +
+                                "LEFT JOIN \n" +
+                                "    order_status os ON o.orderStatusID = os.orderStatusID\n" +
+                                "LEFT JOIN \n" +
+                                "    products p ON p.productID = od.productID\n" +
+                                "WHERE o.userID = :userID " +
+                                "AND (:statusID IS NULL OR o.orderStatusID = :statusID) " +
+                                "AND (o.createAt BETWEEN :startDate AND :endDate) " +
+                                "ORDER BY o.orderId, od.productId;")
+                        .bind("userID", userID)
+                        .bind("statusID", statusID)
+                        .bind("startDate", startdate)
+                        .bind("endDate", enddate)
+                        .map(new OrderListRowMapper())
+                        .findOne().orElse(new ArrayList<>()));
+    }
+
+    public List<Order> selectByStatusDateAndMethodPayment(int userID, Integer statusID, Date startDate, Date endDate, int methodPaymentID) {
+        return jdbi.withHandle(handle ->
+                handle.createQuery("SELECT \n" +
+                                "    o.orderID,\n" +
+                                "    o.userID,\n" +
+                                "    o.fullname,\n" +
+                                "    o.email,\n" +
+                                "    o.phoneNumber,\n" +
+                                "    o.address,\n" +
+                                "    o.paymentID,\n" +
+                                "    pm.paymentName,\n" +
+                                "    os.orderStatusName,\n" +
+                                "    o.orderStatusID,\n" +
+                                "    o.totalPrice,\n" +
+                                "    o.createAt,\n" +
+                                "    o.deliveredDate,\n" +
+                                "    o.note,\n" +
+                                "    od.productID,\n" +
+                                "    p.name,\n" +
+                                "    p.price,\n" +
+                                "    p.discountDefault,\n" +
+                                "    p.thumbnail,\n" +
+                                "    od.quantity,\n" +
+                                "    o.fee,\n" +
+                                "    o.discount,\n" +
+                                "    od.totalPrice AS totalPriceDetail\n" +
+                                "FROM \n" +
+                                "    orders o\n" +
+                                "LEFT JOIN \n" +
+                                "    order_detail od ON o.orderID = od.orderID\n" +
+                                "LEFT JOIN \n" +
+                                "    payment pm ON o.paymentID = pm.paymentID\n" +
+                                "LEFT JOIN \n" +
+                                "    order_status os ON o.orderStatusID = os.orderStatusID\n" +
+                                "LEFT JOIN \n" +
+                                "    products p ON p.productID = od.productID\n" +
+                                "WHERE o.userID = :userID " +
+                                "AND (:statusID IS NULL OR o.orderStatusID = :statusID) " +
+                                "AND (o.createAt BETWEEN :startDate AND :endDate) " +
+                                "AND o.paymentID = :methodPaymentID " +
+                                "ORDER BY o.orderId, od.productId;")
+                        .bind("userID", userID)
+                        .bind("statusID", statusID)
+                        .bind("startDate", startDate)
+                        .bind("endDate", endDate)
+                        .bind("methodPaymentID", methodPaymentID)
+                        .map(new OrderListRowMapper())
+                        .findOne().orElse(new ArrayList<>()));
+    }
+
 
 }
 
