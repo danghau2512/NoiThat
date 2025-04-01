@@ -343,4 +343,14 @@ public class ProductDao implements DaoInterface<Product> {
                     "where p.productID= ?").bind(0,id).execute();
         });
     }
+
+    public List<Product> getListProductByOrder(int orderID) {
+        return jdbi.withHandle( handle -> {
+            return  handle.createQuery(
+                            "SELECT p.* from \n" +
+                            "orders o JOIN order_detail od on o.orderID =od.orderID join products p on p.productID=od.productID\n" +
+                            "where o.orderID=?").
+                    bind(0,orderID).mapToBean(Product.class).list();
+        });
+    }
 }

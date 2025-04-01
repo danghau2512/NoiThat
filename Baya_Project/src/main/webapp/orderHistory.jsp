@@ -49,7 +49,7 @@
         <hr>
         <nav>
 
-          <a href="profile.html" class=""><i class="fa-regular fa-user-astronaut icon"></i>
+          <a href="profile" class=""><i class="fa-regular fa-user-astronaut icon"></i>
             Tài Khoản Của Tôi</a>
           <a href="#" class="bold active"><i class="fa-solid fa-list icon"></i>
             Đơn Mua</a>
@@ -80,7 +80,25 @@
               <a class="nav-link" onclick="filterStatusOrder('Đã hủy')">Đã hủy</a>
             </li>
 
+
           </ul>
+
+          <div class="filter" style="margin-right: 0.3rem;margin-bottom: 1rem">
+
+            <label for="filterDate">Lọc đơn hàng theo:</label>
+            <select class="filter_order" id="filterDate">
+              <option value=""></option>
+              <option value="today">Hôm nay</option>
+              <option value="month">Tháng </option>
+              <option value="year">Năm</option>
+            </select>
+
+            <select  class="filter_order" id="filterMethodPayment" class="">
+              <option value="0"></option>
+              <option value="1">COD</option>
+              <option value="2">Thanh toán online</option>
+            </select>
+          </div>
           <div class="list-product">
             <c:forEach var="o" items="${requestScope.orders}">
               <div class="product" >
@@ -119,11 +137,6 @@
                   <c:if test="${o.orderStatusID==1 || o.orderStatusID==2}">
                     <button class="btn-cancel" onclick="cancelOrder(this,'${o.orderId}')">Hủy đơn</button>
                   </c:if>
-
-
-
-
-
                 </div>
               </div>
             </c:forEach>
@@ -218,6 +231,14 @@
 
 <script>
 
+  var statusFilter = 'all'
+
+  $('select').on('change',function (){
+    filterStatusOrder(statusFilter)
+  })
+
+
+
   function formatCurrency(amount) {
     return amount.toLocaleString('vi-VN');
   }
@@ -244,8 +265,16 @@
   }
 
 
+
   function filterStatusOrder(status) {
-    fetch(`/status-order?status=` + status, {
+    statusFilter = status
+
+    let dateValue = $('#filterDate').val()
+    let methodPaymentValue = $('#filterMethodPayment').val()
+
+
+
+    fetch('/status-order?status='+statusFilter+'&date='+dateValue+'&methodPayment='+methodPaymentValue, {
       method: 'GET',
       headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
     })
@@ -255,10 +284,13 @@
               orderContent.innerHTML = '';
 
 
+
               data.forEach(order => {
                 let itemsHtml = '';
+                console.log(order)
 
                 if (Array.isArray(order.items) && order.items.length > 0) {
+
                   order.items.forEach(item => {
                     itemsHtml +=
                             '<div class="product-item">' +
@@ -287,11 +319,19 @@
                 } else if (order.orderStatusID === 2) {
                   actionButton = '<button class="btn-cancel" onclick="cancelOrder(this,\'' + order.orderId + '\')">Hủy đơn</button>';
                 } else if (order.orderStatusID === 3) {
+
                 }
+                let listId = JSON.stringify(order.items)
 
 
                 if (order.orderStatusID === 3 || order.orderStatusID === 4) {
+
+                  actionButton += '<button class=" btn-cancel btn-detail" ' +
+                          'onclick="AddOrder(\'' + order.orderId + '\')">Mua lại</button>';
+
                   actionButton += '<button class=" btn-cancel btn-detail" onclick="goToInforOrderDetail(\'' + order.orderId + '\')">Xem chi tiết</button>';
+
+
                 }
 
                 let orderHtml =
@@ -315,7 +355,6 @@
             .catch(error => console.error('Error:', error));
   }
 
-
   function render(id){
     return `<div class="product"
             <h3 class="order_Cod">Mã đơn hàng: ${id}</h3>
@@ -325,7 +364,12 @@
   function goToInforOrderDetail(id){
     window.location.href ='infor-order-detail?id='+id;
   }
+
+
 </script>
+
+<script src="assets/js/addCart.js"></script>
+
 </body>
 
 </html>

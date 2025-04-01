@@ -387,6 +387,8 @@
 <script src="./assets/js/check-valid-form-checkout.js"></script>
 <script src="./assets/js/modal.js"></script>
 <script src="./assets/js/check-valid.js"></script>
+<script src="./assets/js/handlerReloadForm.js"></script>
+
 
 <script>
 
@@ -663,6 +665,7 @@
             });
     }
 </script>
+
 
 
 </html>

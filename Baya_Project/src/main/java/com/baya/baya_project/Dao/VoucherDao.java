@@ -3,6 +3,8 @@ package com.baya.baya_project.Dao;
 import com.baya.baya_project.Model.Voucher;
 import org.jdbi.v3.core.Jdbi;
 
+import java.sql.Date;
+import java.time.LocalDate;
 import java.util.List;
 
 public class VoucherDao implements DaoInterface<Voucher> {
@@ -39,6 +41,16 @@ public class VoucherDao implements DaoInterface<Voucher> {
         });
 
         return voucher;
+    }
+
+    public List<Voucher> selectByCondition(int totalPrice) {
+        return  jdbi.withHandle(handle -> {
+            return handle.createQuery("select * from voucher WHERE ? <= endDate  AND minOrderValue <= ?").
+                    bind(0, Date.valueOf(LocalDate.now()))
+                    .bind(1, totalPrice)
+                    .mapToBean(Voucher.class).list();
+        });
+
     }
 
     @Override

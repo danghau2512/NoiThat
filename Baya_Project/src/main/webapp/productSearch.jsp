@@ -28,6 +28,9 @@
     <link rel="stylesheet" href="./assets/css/layout/footer.css">
     <link rel="stylesheet" href="./assets/css/layout/breadcrumb.css">
     <link rel="shortcut icon" href="./assets/images/favicons/favicon_logo.png" type="image/x-icon">
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/notyf@3/notyf.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/notyf@3/notyf.min.js"></script>
 </head>
 <style>
     .view_more {
@@ -121,7 +124,7 @@
                                            <p class="magin-right">(${itemProduct.quanlitySell})</p>
 
                                        </div>
-                                       <div class="card_add-cart">
+                                       <div class="card_add-cart" onclick="AddCart('${itemProduct.productID}',event)">
                                            <i class="fa-solid fa-cart-arrow-down">
 
                                            </i>
@@ -388,9 +391,8 @@
                 console.log('Dữ liệu nhận được:', data);
                 productContainer.innerHTML = '';
                 data.list.forEach(function(product) {
-
                     var productHTML =
-                        '<div class="product_card" onclick=" goToProDetail(\'' + product.productID + '\')">' +
+                        '<div class="product_card" onclick="goToProDetail(\'' + product.productID + '\')">' +
                         '<div class="card_image">' +
                         '<img src="' + product.thumbnail + '" alt="product">' +
                         '</div>' +
@@ -405,17 +407,17 @@
                         '<div class="card_bottom">' +
                         '<div class="card_vote">' +
                         '<i class="fa-solid fa-star"></i>' +
-                        '<p class="magin-right">(' +  product.quanlitySell + ')</p>' +
-
+                        '<p class="magin-right">(' + product.quanlitySell + ')</p>' +
                         '</div>' +
-                        '<div class="card_add-cart">' +
+                        // Thêm onclick vào nút thêm vào giỏ hàng
+                        '<div class="card_add-cart" onclick="AddCart(' + product.productID + ', event)">' +
                         '<i class="fa-solid fa-cart-arrow-down"></i>' +
                         '</div>' +
                         '</div>' +
                         '</div>';
+
                     console.log(productHTML);
                     productContainer.insertAdjacentHTML('beforeend', productHTML);
-
                 });
 
                 var updateNumberProduct = document.querySelectorAll('.product_card').length
@@ -442,7 +444,7 @@
 <script>
     function loadMoreProduct(i) {
         const activeButton = document.querySelector('.sort-button.active').value;
-        console.log('gia tri:::::'+activeButton);
+        console.log('Giá trị bộ lọc:', activeButton);
         var filter = i;
 
         var productContainer = document.querySelector('.product_card').parentNode; // Lấy phần tử chứa danh sách sản phẩm
@@ -453,9 +455,10 @@
         var pageNumber = Math.floor(numberProduct / 20);
         console.log('Số trang hiện tại: ' + pageNumber);
 
-console.log('/search?keySearch=' + keySearch + '&o=0&f='+filter+'&pi=' + pageNumber)
-        fetch('/search?keySearch=' + keySearch + '&o=0&f='+activeButton+'&pi=' + pageNumber, {           method: 'GET',
-            headers: {'Content-Type': 'application/x-www-form-urlencoded'},
+        console.log('/search?keySearch=' + keySearch + '&o=0&f=' + activeButton + '&pi=' + pageNumber);
+        fetch('/search?keySearch=' + keySearch + '&o=0&f=' + activeButton + '&pi=' + pageNumber, {
+            method: 'GET',
+            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
         })
             .then(function(response) {
                 return response.json();
@@ -464,7 +467,7 @@ console.log('/search?keySearch=' + keySearch + '&o=0&f='+filter+'&pi=' + pageNum
                 console.log('Dữ liệu nhận được:', data);
                 data.list.forEach(function(product) {
                     var productHTML =
-                        '<div class="product_card" onclick=" goToProDetail(\'' + product.productID + '\')">' +
+                        '<div class="product_card" onclick="goToProDetail(\'' + product.productID + '\')">' +
                         '<div class="card_image">' +
                         '<img src="' + product.thumbnail + '" alt="product">' +
                         '</div>' +
@@ -479,37 +482,28 @@ console.log('/search?keySearch=' + keySearch + '&o=0&f='+filter+'&pi=' + pageNum
                         '<div class="card_bottom">' +
                         '<div class="card_vote">' +
                         '<i class="fa-solid fa-star"></i>' +
-                        '<p class="magin-right">(' + product.quanlitySell+ ')</p>' +
-
+                        '<p class="magin-right">(' + product.quanlitySell + ')</p>' +
                         '</div>' +
-                        '<div class="card_add-cart">' +
+                        // Thêm onclick vào nút giỏ hàng
+                        '<div class="card_add-cart" onclick="AddCart(\'' + product.productID + '\', event)">' +
                         '<i class="fa-solid fa-cart-arrow-down"></i>' +
                         '</div>' +
                         '</div>' +
                         '</div>';
 
                     productContainer.insertAdjacentHTML('beforeend', productHTML);
-
                 });
 
-                var updateNumberProduct = document.querySelectorAll('.product_card').length
-                if(updateNumberProduct%20 !=0){
-                    document.getElementById('see_more-product').style.display ='none'
-                    return
+                var updateNumberProduct = document.querySelectorAll('.product_card').length;
+                if (updateNumberProduct % 20 !== 0) {
+                    document.getElementById('see_more-product').style.display = 'none';
+                    return;
                 }
             })
-
-
-
-
-
-
-
             .catch(function(error) {
                 console.error('Lỗi:', error);
                 alert('Đã xảy ra lỗi, vui lòng thử lại.');
             });
-
     }
 
     // Hàm định dạng giá tiền
@@ -518,10 +512,7 @@ console.log('/search?keySearch=' + keySearch + '&o=0&f='+filter+'&pi=' + pageNum
     }
 
 </script>
-<script>
-
-
-</script>
+<script src="assets/js/addCart.js"></script>
 
 
 

@@ -12,47 +12,74 @@ import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
 
 import java.io.IOException;
+
 @WebServlet(name = "helloServlet", value = "/login")
 public class Login extends HttpServlet {
     private static final long serialVersionUID = 1L;
+
     public Login() {
         super();
     }
-    protected void doGet(HttpServletRequest request, HttpServletResponse response) throws IOException, ServletException {
+
+    public void doGet(HttpServletRequest request, HttpServletResponse response) throws IOException, ServletException {
         HttpSession session = request.getSession();
-        if (session.getAttribute("user") != null) {
-            response.sendRedirect("/profile");
-            return;
+        if(session.getAttribute("user") != null) {
+
+               response.sendRedirect("/profile");
+               return;
+
         }
+
+
+
         String email = request.getParameter("email");
         String password = request.getParameter("password");
-        if (email == null || password == null) {
-            response.sendRedirect("login.jsp");
+        if(email == null || password == null) {
+            response.sendRedirect("/login.jsp");
             return;
         }
-        UserDAO userDAO = new UserDAO();
-        User user = userDAO.findUserByEmail(email);
 
-        if (user != null) {
+        UserDAO userDAO = new UserDAO();
+        String url = null;
+        String message = null;
+
+        User user = userDAO.findUserByEmail(email);
+        if(user != null) {
             HashPasswords hashPasswords = new HashPasswords();
-            if (hashPasswords.checkPassword(password, user.getPassword())) {
+
+            if(hashPasswords.checkPassword(password, user.getPassword())) {
                 session.setAttribute("user", user);
                 if (user.getRoleID() == 1) {
                     response.sendRedirect("/");
+                    return;
                 } else {
                     response.sendRedirect("adminPage.jsp");
+                    return;
+
                 }
-                return;
-            } else {
-                request.setAttribute("message", "Tên đăng nhập hoặc mật khẩu sai");
+
+
             }
-        } else {
-            request.setAttribute("message", "Không tìm thấy người dùng");
+            else{
+                message= "Tên đăng nhập hoặc mật khẩu sai";
+                url = "login.jsp";
+            }
+
+
+
         }
-        RequestDispatcher rd = request.getRequestDispatcher("login.jsp");
+        else{
+            message= "Không tìm thấy người dùng";
+
+            url = "login.jsp";
+        }
+        request.setAttribute("message", message);
+        RequestDispatcher rd = request.getRequestDispatcher(url);
         rd.forward(request, response);
+
     }
     protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
         doGet(request, response);
     }
+
 }
