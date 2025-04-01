@@ -140,7 +140,7 @@ public class EditProductAdmin extends HttpServlet {
             HttpSession session = request.getSession(true);
             User user = (User) session.getAttribute("auth");
             System.out.println("Đường dẫn lưu ảnh2: " + realPa);
-            response.sendRedirect("ListProductAdmin");
+            response.sendRedirect("ListProductAdmin?success=1");
         }
 
 

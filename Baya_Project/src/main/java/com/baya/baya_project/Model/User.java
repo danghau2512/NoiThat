@@ -29,11 +29,13 @@ public class User implements Serializable {
     private int failPassword;
 
 
+
     public User(){
 
     }
 
     public User(int userID, String fullName, String email, String password, String phoneNumber, int roleID, LocalDateTime createAt, int statusID, LocalDateTime lockUntil, int failPassword) {
+
         this.userID = userID;
         this.fullName = fullName;
         this.email = email;
@@ -42,8 +44,10 @@ public class User implements Serializable {
         this.roleID = roleID;
         this.createAt = createAt;
         this.statusID = statusID;
+
         this.lockUntil = lockUntil;
         this.failPassword = failPassword;
+
     }
 
     public User(int userID, String fullName, String email, String password, String phoneNumber, int roleID, LocalDateTime createAt, int statusID) {
@@ -96,6 +100,13 @@ public class User implements Serializable {
     public void setPhoneNumber(String phoneNumber) {
         this.phoneNumber = phoneNumber;
     }
+    public int getStatusID() {
+        return statusID;
+    }
+    public String getDescription() {
+        return description;
+    }
+
 
     public int getRoleID() {
         return roleID;
@@ -113,8 +124,10 @@ public class User implements Serializable {
         this.createAt = createAt;
     }
 
+
     public int getStatusID() {
         return statusID;
+
     }
 
     public void setStatusID(int statusID) {

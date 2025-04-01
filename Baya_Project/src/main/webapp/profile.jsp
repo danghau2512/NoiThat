@@ -49,10 +49,18 @@
                     Lịch sử đơn hàng</a>
                 <p class="infor-account"><i class="fa-solid fa-address-card icon" style="cursor: pointer; color: #74C0FC;"></i>
                     Thông tin tài khoản</p>
+
+
+                <a class="order" href="contact"> <i class="fa-solid fa-money-bill-1-wave icon"
+                                                    style="color: #63E6BE;"></i> Liên hệ</a>
+
+
                 <c:choose>
                     <c:when test="${user != null}">
+
                         <div style="color: rgb(42, 131, 233);  margin-top: 20px; margin-bottom: 20px; border-radius: 5px; height: 40px; width: 100%; text-align: center; align-content: center; border:1px solid rgb(42, 131, 233); right: 0; top: 0; cursor: pointer; ">
                             <a type="submit"   href="/forget" style="  background-color: #fff; color: rgb(42, 131, 233)">Thay đổi mật khẩu</a>
+
 
                         </div>
                     </c:when>

@@ -85,6 +85,7 @@
                                     result += html;
                                 }
 
+
                                 // document.getElementById('search_recom').insertAdjacentHTML('beforeend', result);
                                 document.getElementById('search_recom').innerHTML = result;
                             })
@@ -167,7 +168,7 @@
 
 
     </div>
-    <div class="modal" id="modal">
+    <div class="modal" id="modal" style="display: none">
         <div class="modal_overlay" onclick="closeCategory()">
 
         </div>

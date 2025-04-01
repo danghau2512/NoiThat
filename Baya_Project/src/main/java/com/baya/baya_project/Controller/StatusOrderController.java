@@ -1,17 +1,12 @@
 package com.baya.baya_project.Controller;
 
-import com.baya.baya_project.Dao.ProductDao;
-import com.baya.baya_project.Model.Cart;
 import com.baya.baya_project.Model.Order;
-import com.baya.baya_project.Model.Product;
 import com.baya.baya_project.Model.User;
 import com.baya.baya_project.service.OrderService;
 import com.google.gson.Gson;
 import jakarta.servlet.*;
 import jakarta.servlet.http.*;
 import jakarta.servlet.annotation.*;
-import org.json.JSONArray;
-import org.json.JSONObject;
 
 import java.io.IOException;
 import java.util.List;
@@ -29,10 +24,14 @@ public class  StatusOrderController extends HttpServlet {
         }
 
         String status = request.getParameter("status");
-        System.out.println(status);
+        String date = request.getParameter("date");
+        String methodPayment = request.getParameter("methodPayment");
+
+
+        System.out.println(status+" "+date+" "+methodPayment);
 
         OrderService orderService = new OrderService();
-        List<Order> rs = orderService.getOrderByUserIDAndStatus(user.getUserID(),status);
+        List<Order> rs = orderService.getOrderByFilter(user.getUserID(),status,date,Integer.valueOf(methodPayment));
         response.setContentType("application/json");
         response.setCharacterEncoding("UTF-8");
 

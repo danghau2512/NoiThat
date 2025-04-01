@@ -244,13 +244,11 @@
         })
             .then(response => response.json())
             .then(data => {
-                if(!data.islogin){
+                if(data.error){
                     notyf.error(data.message)
                 }
 
                 if(data.success) {
-
-
 
                     const reviewSection = document.querySelector('.reviews-section');
                     let stars = '';

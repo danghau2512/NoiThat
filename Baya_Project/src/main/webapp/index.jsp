@@ -255,7 +255,7 @@
                   <p class="magin-right">(${productSell.quanlitySell})</p>
 
                 </div>
-                <div class="card_add-cart">
+                <div class="card_add-cart" onclick="AddCart('${productSell.productID}',event)">
                   <i class="fa-solid fa-cart-arrow-down">
 
                   </i>
@@ -303,11 +303,9 @@
                   <p class="magin-right">(${product.quanlitySell})</p>
 
                 </div>
-                <div class="card_add-cart">
+                <div class="card_add-cart" onclick="AddCart('${product.productID}',event)">
                   <i class="fa-solid fa-cart-arrow-down">
-
                   </i>
-
                 </div>
 
               </div>
@@ -519,6 +517,10 @@
 </div>
 </script>
 
+<script src="./main.js"></script>
+<script src="./assets/js/addCart.js"></script>
+
+
 <script src="./assets/js/sliderBanner.js"></script>
 
 
@@ -533,30 +535,6 @@
 
     }
 
-
-
-
-  function AddCart(id,event){
-    event.stopPropagation();
-
-    fetch('/cart-handler', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-      body: 'action=add&quatity=1&productId='+id
-    })
-            .then(response => {
-              return response.json();
-            })
-            .then(data => {
-
-              const notyf = new Notyf();
-              notyf.success(`Thêm vào giỏ hàng thành công`);
-
-
-            })
-            .catch(error => console.error('Error:', error));
-
-  }
 </script>
 <script>
 
