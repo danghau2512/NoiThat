@@ -214,9 +214,10 @@
    if($('#vnpay').prop('checked')){
       url+="?method=vnpay"
    }else if($('#momo').prop('checked')){
-     url+="?method=momo"
-   } else {
+     url=""
      url+="momo"
+   } else {
+     url+="?method=cod"
    }
 
    window.location.href= url;
