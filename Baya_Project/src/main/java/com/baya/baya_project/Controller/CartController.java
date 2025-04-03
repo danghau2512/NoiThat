@@ -10,7 +10,8 @@ import jakarta.servlet.annotation.*;
 import java.io.IOException;
 
 @WebServlet(name = "cart", value = "/cart")
-public class CartController extends HttpServlet {
+public class
+CartController extends HttpServlet {
 
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {

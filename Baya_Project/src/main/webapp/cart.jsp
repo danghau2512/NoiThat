@@ -309,14 +309,22 @@
 
 
 <script>
-    checkSize(${sessionScope.cart.cartSize()})
-
-    function checkSize(count){
-        if(count == 0) {
+    checkSize()
+    function getTotalPrice() {
+        let total = $('.total-price-checkout').text();
+        return parseInt(total);
+    }
+    function checkSize(){
+        if(getTotalPrice() == 0) {
              $('#btn-checkout').css({
                  opacity : 0.5,
                  cursor : 'default'
              }).prop('disabled',true)
+        }else {
+            $('#btn-checkout').css({
+                opacity : 1,
+                cursor : 'pointerenter'
+            }).prop('disabled',false)
         }
     }
 
@@ -350,6 +358,8 @@
                 productItem.find('.total-price').text(new Intl.NumberFormat('vi-VN').format(data.totalPriceCartItem) + " đ")
 
                 document.getElementById('id-total-price-checkout').textContent = new Intl.NumberFormat('vi-VN').format(data.totalPriceCart) + " đ"
+                checkSize()
+
             })
             .catch(error => console.error('Error:', error));
     }
@@ -371,6 +381,8 @@
                 productItem.remove();
                 document.getElementById("cart-size").textContent = data.sizeCart + " sản phẩm";
                 document.getElementById('id-total-price-checkout').textContent = new Intl.NumberFormat('vi-VN').format(data.totalPriceCart) + " đ"
+                checkSize()
+
             })
             .catch(error => console.error('Error:', error));
     }
@@ -395,9 +407,8 @@
             })
             .then(data => {
                 let total = new Intl.NumberFormat('vi-VN').format(data.totalPriceCart)+ " đ"
-
-
                 $('#id-total-price-checkout').text(total)
+                checkSize()
             })
             .catch(error => console.error('Error:', error));
 

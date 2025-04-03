@@ -30,13 +30,18 @@ public class InforOrderController extends HttpServlet {
         session.removeAttribute("note");
         session.removeAttribute("name");
         session.removeAttribute("email");
-        session.removeAttribute("cart");
         Cart cart = (Cart) session.getAttribute("oldCart");
 
-        if(cart!=null){
+        if(cart!=null) {
             session.setAttribute("cart",cart);
             session.removeAttribute("oldCart");
+        }else{
+            Cart cartNew= (Cart) session.getAttribute("cart");
+            cartNew.removeItemIsChoose();
+            session.setAttribute("cart",cartNew);
         }
+
+
 
         response.sendRedirect("home");
 

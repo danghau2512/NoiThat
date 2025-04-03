@@ -123,7 +123,7 @@
 
                 <div class="col-md-5 order-summary">
                     <h4 class="bold">Giỏ hàng</h4>
-                    <c:forEach var="c" items="${sessionScope.cart.getAllCartItems()}">
+                    <c:forEach var="c" items="${sessionScope.cart.itemCartIsChooseIncart()}">
                         <div class="product-item">
 
                             <img src="${c.thumbnail}" alt="Product Image">

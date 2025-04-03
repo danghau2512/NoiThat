@@ -40,7 +40,7 @@ public class OrderService {
         order.setDiscount(cart.getDiscount());
         List<OrderDetail> details = new ArrayList<>();
 
-        cart.getAllCartItems().forEach(item ->{
+        cart.itemCartIsChooseIncart().forEach(item ->{
             details.add(new OrderDetail(0,item.getProductId(),item.getName(), item.getPrice(), item.getDiscountDefault(), item.getThumbnail(), item.getQuantity(),item.totalPriceCartItem()));
                 });
         order.setItems(details);

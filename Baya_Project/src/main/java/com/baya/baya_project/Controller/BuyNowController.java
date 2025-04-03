@@ -39,7 +39,7 @@ public class BuyNowController extends HttpServlet {
         session.setAttribute("oldCart", cart);
 
         Cart buyNowCart = new Cart();
-        buyNowCart.addCartItem(product, 1);
+        buyNowCart.addCartItemIsChoose(product, 1);
         session.setAttribute("cart", buyNowCart);
         response.sendRedirect(getServletContext().getContextPath() + "/infor-payment");
     }
