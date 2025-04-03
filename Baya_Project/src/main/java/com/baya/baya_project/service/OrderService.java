@@ -102,22 +102,16 @@ public class OrderService {
                        startDate = java.sql.Date.valueOf(LocalDate.now());
                        endDate = java.sql.Date.valueOf(LocalDate.now());
                        break;
-                   case "month" :
-                       YearMonth thisMonth = YearMonth.now();
-                       startDate = java.sql.Date.valueOf(thisMonth.atDay(1));
-                       endDate = java.sql.Date.valueOf(thisMonth.atEndOfMonth());
+                   case "month":
+                       LocalDate today = LocalDate.now();
+                       startDate = java.sql.Date.valueOf(today.withDayOfMonth(1));
+                       endDate = java.sql.Date.valueOf(today.withDayOfMonth(today.lengthOfMonth()));
                        break;
 
-                   case "year" :
-                       YearMonth thisYear = YearMonth.now();
-
-                       startDate = java.sql.Date.valueOf(thisYear.atDay(1));
-                       if(thisYear.isLeapYear()){
-                           endDate = java.sql.Date.valueOf(thisYear.atDay(366));
-                       }else{
-                           endDate = java.sql.Date.valueOf(thisYear.atDay(365));
-                       }
-
+                   case "year":
+                       int currentYear = LocalDate.now().getYear();
+                       startDate = java.sql.Date.valueOf(LocalDate.of(currentYear, 1, 1));
+                       endDate = java.sql.Date.valueOf(LocalDate.of(currentYear, 12, 31));
                        break;
                }
            }

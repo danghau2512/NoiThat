@@ -44,15 +44,14 @@
 
 <body>
 
-<%
-    String isSuccess = request.getAttribute("isSuccess") !=null ? request.getAttribute("isSuccess").toString() : "";
-
-%>
 
 <c:set var="isSuccess" value="${requestScope.isSuccess}" />
 
+
 <c:if test="${not empty isSuccess}">
    <script>
+       alert('${isSuccess}')
+
        function notify(){
 
            const notyf = new Notyf();
@@ -61,7 +60,13 @@
        notify()
    </script>
 
-    <% request.removeAttribute("isSuccess");%>
+    <%
+        request.removeAttribute("isSuccess");
+
+    %>
+
+    <c:set var="isSuccess" value="" />
+
 </c:if>
 
 
@@ -223,6 +228,10 @@
         }
 
     }
+
+
+
+
 </script>
 <script src="./assets/js/handlerReloadForm.js"></script>
 
