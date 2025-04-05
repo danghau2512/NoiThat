@@ -26,18 +26,6 @@ public class ActivateTokensRegister extends HttpServlet {
             response.sendRedirect("/errorTokens");
             return;
         } else {
-//
-//            if (result != null) {
-//                UserDAO dao = new UserDAO();
-//                if (dao.updateStatus(result, IS_ACTIVE) > 0) {
-//                    type = 1;
-//                    response.sendRedirect("/successTokens");
-//                    return;
-//                }
-//            } else {
-//                response.sendRedirect("/errorTokens");
-//                return;
-//            }
             LocalDateTime now = LocalDateTime.now();
             HttpSession session = request.getSession();
             if (userDAO.checkStatus(email) == IS_ACTIVE) {
