@@ -104,6 +104,7 @@ client_id=1107088940891688
             <a href="/forgetPassword.jsp" class="forget-password">
                 <p>Quên mật khẩu?</p>
             </a>
+            <div class="g-recaptcha" data-sitekey="6Lcg_gorAAAAALw4HqIHqcriQY0NuEMNla5jU6pv" data-callback="onCaptcha"></div>
             <button class="btn_submit-form">Đăng nhập</button>
 
             <div class="form_links">
@@ -116,7 +117,26 @@ client_id=1107088940891688
 
 
 </div>
+<script src="https://www.google.com/recaptcha/api.js" async defer></script>
+<script>
+    async function onCaptcha(token) {
+        await fetch('/handlerCaptcha?respone='+token)
+            .then(function (response) {
+                return response.json();
+            })
+            .then(function (data) {
+                console.log(data)
+                result = data["result"].toString()
+                console.log(result)
+            })
+            .catch(function (error) {
+                console.error('Lỗi:', error);
+                alert('Đã xảy ra lỗi, vui lòng thử lại.');
+            });
 
+        return result;
+    }
+</script>
 <script>
 
     function checkForm() {
