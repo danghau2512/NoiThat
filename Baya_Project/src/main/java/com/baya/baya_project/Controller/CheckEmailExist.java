@@ -14,7 +14,7 @@ public class CheckEmailExist extends HttpServlet {
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
         String email = request.getParameter("email");
         UserDAO dao = new UserDAO();
-        boolean result = dao.checkEmail(email)?true:false;
+        boolean result = dao.checkEmail(email);
 
         JSONObject jsonObject = new JSONObject();
         jsonObject.put("result", result);

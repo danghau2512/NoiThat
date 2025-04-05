@@ -40,4 +40,8 @@ public class CaptchaGoogle {
         return jsonObject.getBoolean("success");
 
     }
+
+    public static void main(String[] args) throws IOException {
+        System.out.println(new CaptchaGoogle().getCaptcha("AauSC8ChPqbD5aOkGMRPqbXP1z4r2M1K3hgL9XQQXwdDywU0V"));
+    }
 }

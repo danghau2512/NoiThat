@@ -119,14 +119,16 @@ client_id=1107088940891688
 </div>
 <script src="https://www.google.com/recaptcha/api.js" async defer></script>
 <script>
+    let isCaptchaVerified = false;
     async function onCaptcha(token) {
+
         await fetch('/handlerCaptcha?respone='+token)
             .then(function (response) {
                 return response.json();
             })
             .then(function (data) {
                 console.log(data)
-                result = data["result"].toString()
+             return  isCaptchaVerified = data["result"].toString()
                 console.log(result)
             })
             .catch(function (error) {
@@ -157,7 +159,11 @@ client_id=1107088940891688
             document.getElementById('error_text').innerHTML = 'Email không hợp lệ';
             return false
         }
-
+        if(isCaptchaVerified == false){
+            document.getElementById('block_error').style.display = 'flex';
+            document.getElementById('error_text').innerHTML = 'Captcha chưa thành công';
+            return false
+        }
         else {
 
             return true;
