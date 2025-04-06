@@ -67,7 +67,7 @@
             </a>
         </li>
         <li class="sidebar-item">
-            <a href="activityLogAdmin.jsp" class="sidebar-link d-flex gap-3">
+            <a href="/logs" class="sidebar-link d-flex gap-3">
                 <i class="fa-solid fa-clock-rotate-left"></i>
                 <div>Nhật Ký Hoạt Động</div>
             </a>

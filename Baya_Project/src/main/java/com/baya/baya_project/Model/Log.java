@@ -1,19 +1,21 @@
 package com.baya.baya_project.Model;
 
-import java.util.Date;
+import java.time.LocalDateTime;
 
 public class Log {
-    private int logID;
+    private Integer logID;
     private String label;
     private Integer userID;
-    private Date time;
+    private LocalDateTime time;
     private String location;
     private String beforeData;
     private String afterData;
 
-    public Log() {}
+    public Log() {
 
-    public Log(Integer logID, String label, int userID, Date time, String location, String beforeData, String afterData) {
+    }
+
+    public Log(Integer logID, String label, Integer userID, LocalDateTime time, String location, String beforeData, String afterData) {
         this.logID = logID;
         this.label = label;
         this.userID = userID;
@@ -24,7 +26,7 @@ public class Log {
     }
 
 
-    public Log(String label, Integer userID, Date time, String location, String beforeData, String afterData) {
+    public Log(String label, Integer userID, LocalDateTime time, String location, String beforeData, String afterData) {
         this.label = label;
         this.userID = userID;
         this.time = time;
@@ -53,15 +55,15 @@ public class Log {
         return userID;
     }
 
-    public void setUserID(int userID) {
+    public void setUserID(Integer userID) {
         this.userID = userID;
     }
 
-    public Date getTime() {
+    public LocalDateTime getTime() {
         return time;
     }
 
-    public void setTime(Date time) {
+    public void setTime(LocalDateTime time) {
         this.time = time;
     }
 
@@ -88,4 +90,16 @@ public class Log {
     public void setAfterData(String afterData) {
         this.afterData = afterData;
     }
+    @Override
+    public String toString() {
+        return "Log{" +
+                "logID=" + logID +
+                ", label='" + label + '\'' +
+                ", userID=" + userID +
+                ", location='" + location + '\'' +
+                ", beforeData='" + beforeData + '\'' +
+                ", afterData='" + afterData + '\'' +
+                '}';
+    }
+
 }
