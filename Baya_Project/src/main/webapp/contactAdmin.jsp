@@ -106,9 +106,9 @@
                 <i class="fa-solid ${contact.status == 'pending' ? 'fa-reply' : 'fa-eye'}"></i>
               </button>
 
-                <button class="btn btn-danger btn-sm">
-                  <i class="fa-solid fa-trash"></i>
-                </button>
+              <button class="btn btn-danger btn-sm btn-delete" data-bs-toggle="modal" data-bs-target="#contactModal" data-userid="${contact.contactID}">
+                <i class="fa-solid fa-trash"></i>
+              </button>
             </td>
 
           </tr>
@@ -144,9 +144,8 @@
 </div>
 
 
-<!-- Phần modal popup thông báo xác nhận xóa -->
 <!-- Modal xác nhận xóa -->
-<div class="modal fade" id="deleteModal" tabindex="-1" aria-labelledby="deleteModalLabel" aria-hidden="true">
+<div class="modal fade" id="contactModal" tabindex="-1" aria-labelledby="deleteModalLabel" aria-hidden="true">
   <div class="modal-dialog">
     <div class="modal-content">
       <div class="modal-header">
@@ -154,11 +153,15 @@
         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
       </div>
       <div class="modal-body">
-        Bạn có chắc chắn muốn xóa đơn hàng này không?
+        Bạn có chắc chắn muốn xóa thông tin phản hồi này không?
       </div>
       <div class="modal-footer">
         <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Không</button>
-        <button type="button" class="btn btn-danger" id="confirmDeleteBtn">Đồng Ý</button>
+        <form action="${pageContext.request.contextPath}/contactAd" method="post" style="display:inline;">
+          <input type="hidden" name="action" value="delete"/>
+          <input type="hidden" name="id" id="contactIdToDelete"/>
+          <button type="submit" class="btn btn-danger">Đồng ý</button>
+        </form>
       </div>
     </div>
   </div>
@@ -254,7 +257,15 @@
       }
     });
   }
-
+  // Xóa phàn hồi
+  document.addEventListener("DOMContentLoaded", function () {
+    const contactModal = document.getElementById('contactModal');
+    contactModal.addEventListener('show.bs.modal', function (event) {
+      let button = event.relatedTarget;
+      let contactId = button.getAttribute('data-userid');
+      document.getElementById('contactIdToDelete').value = contactId;
+    });
+  });
 </script>
 
 <script>
