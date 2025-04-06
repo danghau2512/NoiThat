@@ -67,6 +67,12 @@
             </a>
         </li>
         <li class="sidebar-item">
+            <a href="/contactAd" class="sidebar-link d-flex gap-3">
+                <i class="fa-solid fa-envelope"></i>
+                <div>Quản lí liên hệ</div>
+            </a>
+        </li>
+        <li class="sidebar-item">
             <a href="/logs" class="sidebar-link d-flex gap-3">
                 <i class="fa-solid fa-clock-rotate-left"></i>
                 <div>Nhật Ký Hoạt Động</div>
