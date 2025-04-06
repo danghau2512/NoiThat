@@ -20,6 +20,9 @@
   <link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap5.min.css">
   <script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap5.min.js"></script>
   <link rel="stylesheet" href="assets/css/layout/styleAdmin.css">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.6/dist/umd/popper.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
   <style>
     <jsp:include page="SharedViews/block_error.jsp" />
   </style>
@@ -98,15 +101,16 @@
               </c:if>
             </td>
             <td>
-              <button class="btn btn-primary btn-sm" onclick="replyContact('${contact.contactID}', '${contact.email}')">
-                <i class="fa-solid fa-reply"></i>
+              <button class="btn btn-sm ${contact.status == 'pending' ? 'btn-primary' : 'btn-info'}"
+                      onclick="replyContact('${contact.contactID}', '${contact.email}', '${contact.status}', '${contact.replyMessage}')">
+                <i class="fa-solid ${contact.status == 'pending' ? 'fa-reply' : 'fa-eye'}"></i>
               </button>
-              <a href="/deleteContact?id=${contact.contactID}">
+
                 <button class="btn btn-danger btn-sm">
                   <i class="fa-solid fa-trash"></i>
                 </button>
-              </a>
             </td>
+
           </tr>
         </c:forEach>
         </tbody>
@@ -187,14 +191,72 @@
     </div>
   </div>
 </div>
+<div class="toast-container position-fixed top-0 end-0 p-3">
+  <div id="successToast" class="toast" style="display: none; min-width: 300px;">
+    <div class="toast-header">
+      <strong class="me-auto">Thông báo</strong>
+      <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Close"></button>
+    </div>
+    <div class="toast-body" id="toastMessage"></div>
+  </div>
+</div>
 
 <!-- Thêm Popper.js và Bootstrap JS Bundle cho các tính năng JavaScript của Bootstrap -->
 <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.6/dist/umd/popper.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 <script src="assets/js/scriptAdmin.js"></script>
 <script>
+  function replyContact(contactID, email, status, replyMessage) {
+    const emailInput = document.getElementById("customerEmail");
+    const replyTextarea = document.getElementById("replyMessage");
+    const contactIdInput = document.getElementById("contactId");
+    const sendBtn = document.querySelector("#replyModal .btn-success");
+
+    contactIdInput.value = contactID;
+    emailInput.value = email;
+
+    if (status === 'replied') {
+      replyTextarea.value = replyMessage;
+      replyTextarea.setAttribute("readonly", true);
+      sendBtn.style.display = "none";
+    } else {
+      replyTextarea.value = "";
+      replyTextarea.removeAttribute("readonly");
+      sendBtn.style.display = "inline-block";
+    }
+
+    const replyModal = new bootstrap.Modal(document.getElementById('replyModal'));
+    replyModal.show();
+  }
+  function sendReply() {
+    const contactId = document.getElementById("contactId").value;
+    const email = document.getElementById("customerEmail").value;
+    const replyMessage = document.getElementById("replyMessage").value;
+
+    if (replyMessage.trim() === "") {
+      alert("Vui lòng nhập nội dung phản hồi!");
+      return;
+    }
+    $.ajax({
+      url: "/replyContact",
+      type: "POST",
+      data: {
+        contactId: contactId,
+        email: email,
+        replyMessage: replyMessage
+      },
+      success: function (response) {
+        alert("Phản hồi đã được gửi!");
+        location.reload();
+      },
+      error: function () {
+        alert("Đã xảy ra lỗi khi gửi phản hồi!");
+      }
+    });
+  }
 
 </script>
+
 <script>
   $(document).ready(function () {
     $('#contactList').DataTable();

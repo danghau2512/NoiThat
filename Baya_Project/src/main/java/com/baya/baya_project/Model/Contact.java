@@ -12,7 +12,7 @@ public class Contact {
     private Timestamp replyTime;
     private String status;
     private int userID;
-
+   private String replyMessage;
     public Contact() {}
 
     public Contact(String fullname, long phoneNumber, String email, String message,  int userID) {
@@ -20,9 +20,6 @@ public class Contact {
         this.phoneNumber = phoneNumber;
         this.email = email;
         this.message = message;
-        this.sentTime = sentTime;
-        this.replyTime = replyTime;
-        this.status = status;
         this.userID = userID;
     }
 
@@ -96,5 +93,13 @@ public class Contact {
 
     public void setUserID(int userID) {
         this.userID = userID;
+    }
+
+    public String getReplyMessage() {
+        return replyMessage;
+    }
+
+    public void setReplyMessage(String replyMessage) {
+        this.replyMessage = replyMessage;
     }
 }

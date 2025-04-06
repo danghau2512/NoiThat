@@ -36,19 +36,30 @@ public class ContactDao implements DaoInterface<Contact>{
     public int insert(Contact contact) {
         return jdbi.withHandle(handle -> {
             return handle.createUpdate(
-                    "insert into contact(fullname,phoneNumber,email,message,userID) values(?,?,?,?,?)"
-            ).bind(0,contact.getFullname())
-                    .bind(1,contact.getPhoneNumber())
-                    .bind(2,contact.getEmail())
-                    .bind(3,contact.getMessage())
-                    .bind(4,contact.getUserID()).execute();
+                            "INSERT INTO contact (fullname, phoneNumber, email, message, sentTime, userID) VALUES (?, ?, ?, ?, ?, ?)"
+                    )
+                    .bind(0, contact.getFullname())
+                    .bind(1, contact.getPhoneNumber())
+                    .bind(2, contact.getEmail())
+                    .bind(3, contact.getMessage())
+                    .bind(4, contact.getSentTime())
+                    .bind(5, contact.getUserID())
+                    .execute();
         });
     }
 
     @Override
     public int update(Contact contact) {
-        return 0;
+        return jdbi.withHandle(handle ->
+                handle.createUpdate("UPDATE contact SET status = :status, replyMessage = :replyMessage, replyTime = :replyTime WHERE contactID = :contactID")
+                        .bind("status", contact.getStatus())
+                        .bind("replyMessage", contact.getReplyMessage())
+                        .bind("replyTime", contact.getReplyTime())
+                        .bind("contactID", contact.getContactID())
+                        .execute()
+        );
     }
+
 
     @Override
     public int delete(String id) {
