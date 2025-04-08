@@ -4,7 +4,7 @@ import javax.crypto.Mac;
 import javax.crypto.spec.SecretKeySpec;
 
 public class MomoUtils {
-    public static final String REDIRECT_URL = "http://localhost:8080/CheckoutMoMo";
+    public static final String REDIRECT_URL = "http://localhost:8080/status-momo";
     public static final String IPN_URL = "http://localhost:8080/";
 
     public static String hmacSHA256(String data, String key) {

@@ -32,7 +32,18 @@ public class OrderService {
         order.setOrderStatusID(1);
         order.setOrderStatusName("Đang xử lí");
         order.setPaymentName(method);
-        order.setPaymentID(method.equals("cod")?1:2);
+        int idPayment=0;
+        if(method.equalsIgnoreCase("cod")){
+            idPayment = 1;
+        }else if(method.equalsIgnoreCase("vnpay")){
+            idPayment = 2;
+
+        }else{
+            idPayment = 3;
+
+        }
+        order.setPaymentID(idPayment);
+
 
         order.setDeliveredDate(null);
         order.setTotalPrice(cart.totalPriceCartItemInCart());
