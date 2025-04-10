@@ -358,12 +358,10 @@
             });
           });
         });
-        //CLick đóng form
         $(".btn-close, .btn-secondary").click(function () {
           $("#editUserModal").modal("hide");
         });
       });
-      // Xóa user
       document.addEventListener("DOMContentLoaded", function () {
         const userModal = document.getElementById('userModal');
         userModal.addEventListener('show.bs.modal', function (event) {
@@ -557,6 +555,22 @@
       }
     });
   });
+
+    document.addEventListener("DOMContentLoaded", function () {
+    const userRows = document.querySelectorAll("tr[id^='userRow_']");
+
+    userRows.forEach(function(row) {
+    const userStatus = row.querySelector("[id^='userStatus_']").innerText.trim();
+    const deleteButton = row.querySelector(".btn-delete");
+
+    if (userStatus === "Đã xóa") {
+    deleteButton.style.opacity = "0.5";
+    deleteButton.style.pointerEvents = "none";
+  }
+  });
+  });
+
+
 </script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
