@@ -29,6 +29,14 @@ public class ProductDao implements DaoInterface<Product> {
         });
     }
 
+    public List<Product> selectAllProducts() {
+        return jdbi.withHandle(ha -> {
+            return ha.createQuery("SELECT  productID, name,  price, discountDefault, createAt\n" +
+                    "FROM products\n"
+            ).mapToBean(Product.class).list();
+        });
+    }
+
     public List<Product> sort(String keyword, int idFilter, int numberProducts) {
         String orderBy = filterProd(idFilter);
         return jdbi.withHandle(ha -> {

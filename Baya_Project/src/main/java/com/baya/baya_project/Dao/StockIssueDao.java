@@ -42,12 +42,13 @@ public class StockIssueDao implements DaoInterface<StockIssue>
     @Override
     public int insert(StockIssue stockIssue) {
         return jdbi.withHandle(handle ->
-                handle.createUpdate("INSERT INTO stock_issues (userID, orderID, issue_date, note) " +
-                                "VALUES (:userID, :orderID, :issueDate, :note)")
+                handle.createUpdate("INSERT INTO stock_issues (userID, orderID, issue_date, note,issue_type) " +
+                                "VALUES (:userID, :orderID, :issueDate, :note,:issue_type)")
                         .bind("userID", stockIssue.getAdmin_id())
                         .bind("orderID", stockIssue.getOrder_id())
                         .bind("issueDate", stockIssue.getIssue_date() == null ? LocalDateTime.now() : stockIssue.getIssue_date())
                         .bind("note", stockIssue.getNote())
+                        .bind("issue_type",stockIssue.getIssue_type())
                         .execute()
         );    }
 
@@ -55,14 +56,17 @@ public class StockIssueDao implements DaoInterface<StockIssue>
     public int update(StockIssue stockIssue) {
         return jdbi.withHandle(handle ->
                 handle.createUpdate("UPDATE stock_issues SET userID = :userID, orderID = :orderID, " +
-                                "issue_date = :issueDate, note = :note WHERE id = :id")
+                                "issue_date = :issueDate, note = :note , issue_type= :issue_type" +
+                                " WHERE id = :id")
                         .bind("userID", stockIssue.getAdmin_id())
                         .bind("orderID", stockIssue.getOrder_id())
                         .bind("issueDate", stockIssue.getIssue_date() == null ? LocalDateTime.now() : stockIssue.getIssue_date())
                         .bind("note", stockIssue.getNote())
+                        .bind("issue_type",stockIssue.getIssue_type())
                         .bind("id", stockIssue.getId())
                         .execute()
-        );    }
+        );
+    }
 
     @Override
     public int delete(String id) {
@@ -75,6 +79,6 @@ public class StockIssueDao implements DaoInterface<StockIssue>
 
     public static void main(String[] args) {
         StockIssueDao dao = new StockIssueDao();
-        System.out.println(dao.delete("1"));
+        System.out.println(dao.selectAll());
     }
 }

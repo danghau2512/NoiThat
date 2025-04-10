@@ -40,10 +40,11 @@ public class StockReceiptDao implements  DaoInterface<StockReceipt>{
     public int insert(StockReceipt stockReceipt) {
         return jdbi.withHandle(handle ->
                 handle.createUpdate(
-                        "INSERT INTO stock_receipts (userID,note) VALUES (:userID, :note)"
+                        "INSERT INTO stock_receipts (userID,note,receipt_type) VALUES (:userID, :note,:type)"
                         )
                         .bind("userID", stockReceipt.getAdmin_id())
                         .bind("note", stockReceipt.getNote())
+                        .bind("type",stockReceipt.getReceipt_type())
                         .execute()
         );
     }
@@ -58,11 +59,13 @@ public class StockReceiptDao implements  DaoInterface<StockReceipt>{
                                 "userID = :userID, " +
                                 "receipt_date = :receiptDate, " +
                                 "note = :note " +
+                                "receipt_type = :receipt_type " +
                                 "WHERE id = :id")
                         .bind("userID", stockReceipt.getAdmin_id())
                         .bind("receiptDate", stockReceipt.getReceipt_date())
                         .bind("note", stockReceipt.getNote())
                         .bind("id", stockReceipt.getId())
+                        .bind("receipt_type",stockReceipt.getReceipt_type())
                         .execute()
         );
     }
@@ -82,7 +85,7 @@ public class StockReceiptDao implements  DaoInterface<StockReceipt>{
 
     public static void main(String[] args) {
         StockReceiptDao dao = new StockReceiptDao();
-        System.out.println(dao.update(new StockReceipt(2,3, LocalDateTime.now(),"đơn hàng cập nhật ")));
 
+        System.out.println(dao.insert(new StockReceipt(3,"khách hàng trả về do hàng lỗi","trả từ khách hàng")));
     }
 }

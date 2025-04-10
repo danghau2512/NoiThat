@@ -8,22 +8,26 @@ public class StockIssue {
     private Integer orderID;
     private LocalDateTime issue_date;
     private String note;
+    private String issue_type;
+
 
     public StockIssue() {}
 
-    public StockIssue(int id, int admin_id, Integer order_id, String note) {
+    public StockIssue(int id, int admin_id, Integer order_id, String note, String issue_type) {
         this.id = id;
         this.userID = admin_id;
         this.orderID = order_id;
         this.issue_date = LocalDateTime.now();
         this.note = note;
+        this.issue_type = issue_type;
     }
 
 
-    public StockIssue(int admin_id, Integer order_id, String note) {
+    public StockIssue(int admin_id, Integer order_id, String note, String issue_type) {
         this.userID = admin_id;
         this.orderID = order_id;
         this.note = note;
+        this.issue_type = issue_type;
     }
 
     public int getId() {
@@ -64,5 +68,13 @@ public class StockIssue {
 
     public void setNote(String note) {
         this.note = note;
+    }
+
+    public String getIssue_type() {
+        return issue_type;
+    }
+
+    public void setIssue_type(String issue_type) {
+        this.issue_type = issue_type;
     }
 }
