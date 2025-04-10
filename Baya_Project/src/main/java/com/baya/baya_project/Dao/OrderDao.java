@@ -520,6 +520,7 @@ public class OrderDao implements DaoInterface<Order> {
     }
 
     public List<Order> selectByStatusDateAndMethodPayment(int userID, Integer statusID, Date startDate, Date endDate, int methodPaymentID) {
+        System.out.println(userID+" "+statusID+" "+startDate.toString()+" "+endDate.toString()+" "+methodPaymentID);
         return jdbi.withHandle(handle ->
                 handle.createQuery("SELECT \n" +
                                 "    o.orderID,\n" +

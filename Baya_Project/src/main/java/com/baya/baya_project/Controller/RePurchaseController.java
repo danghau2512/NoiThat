@@ -42,7 +42,7 @@ public class RePurchaseController extends HttpServlet {
 
         Cart buyNowCart = new Cart();
         for (Product product : products) {
-            buyNowCart.addCartItem(product,1);
+            buyNowCart.addCartItemIsChoose(product,1);
         }
         session.setAttribute("cart", buyNowCart);
         response.sendRedirect(getServletContext().getContextPath() + "/infor-payment");
