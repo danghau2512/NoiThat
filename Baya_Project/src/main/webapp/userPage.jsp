@@ -177,7 +177,25 @@
                   <c:otherwise>Người dùng</c:otherwise>
                 </c:choose>
               </td>
-              <td id="userStatus_${user.userID}">${user.description}</td>
+              <td id="userStatus_${user.userID}">
+                <c:choose>
+                  <c:when test="${user.description == 'Đã xóa'}">
+                    <span class="badge bg-secondary">Đã xóa</span>
+                  </c:when>
+                  <c:when test="${user.description == 'Đang hoạt động'}">
+                    <span class="badge bg-success">Đang hoạt động</span>
+                  </c:when>
+                  <c:when test="${user.description == 'Bị khóa'}">
+                    <span class="badge bg-danger">Bị khóa</span>
+                  </c:when>
+                  <c:when test="${user.description == 'Đang chờ kích hoạt'}">
+                    <span class="badge bg-warning text-dark">Đang chờ kích hoạt</span>
+                  </c:when>
+                  <c:otherwise>
+                    <span class="badge bg-light text-dark">${user.description}</span>
+                  </c:otherwise>
+                </c:choose>
+              </td>
               <td>
                 <button class="btn btn-warning btn-sm btn-edit"
                         data-id="${user.userID}"

@@ -11,17 +11,13 @@ import java.util.Properties;
 public class JavaMail {
 
     public  void sendEmail(String toEmail, String subject, String body) {
-
         final String fromEmail = "tailam164@gmail.com";
         final String password = "bdnpbtgnmmelluak";
-
         Properties props = new Properties();
         props.put("mail.smtp.host", "smtp.gmail.com");
         props.put("mail.smtp.port", "587");
         props.put("mail.smtp.auth", "true");
         props.put("mail.smtp.starttls.enable", "true");
-
-
         Session session = Session.getInstance(props, new Authenticator() {
             protected PasswordAuthentication getPasswordAuthentication() {
                 return new PasswordAuthentication(fromEmail, password);

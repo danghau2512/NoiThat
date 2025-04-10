@@ -16,16 +16,16 @@ public class LogDao implements DaoInterface<Log>{
     @Override
     public List<Log> selectAll() {
         return jdbi.withHandle(handle -> {
-            return handle.createQuery("SELECT * from FROM logs")
-                    .mapToBean(Log.class).list();
-        });
+                    return handle.createQuery("SELECT * FROM logs ")
+                            .mapToBean(Log.class).list();
+                }
+        );
     }
 
     @Override
     public Log selectById(String id) {
         return null;
     }
-
     @Override
     public Log selectById(int id) {
         return jdbi.withHandle(ha -> {
@@ -34,12 +34,11 @@ public class LogDao implements DaoInterface<Log>{
                     orElse(null);
         });
     }
-
     @Override
     public int insert(Log log) {
         return jdbi.withHandle(
                 handler ->{
-                  return  handler.createUpdate("Insert Into logs(label,userID,time,location,beforeData,afterData)values(?,?,?,?,?,?)")
+                    return  handler.createUpdate("Insert Into logs(label,userID,time,location,beforeData,afterData)values(?,?,?,?,?,?)")
                             .bind(0,log.getLabel())
                             .bind(1,log.getUserID() == null ? 0 : log.getUserID())
                             .bind(2,log.getTime())
@@ -53,14 +52,25 @@ public class LogDao implements DaoInterface<Log>{
 
     @Override
     public int update(Log log) {
-        return 0;
+        return jdbi.withHandle(handle -> {
+            return handle.createUpdate("UPDATE logs SET label = :label, userID = :userID,  " +
+                            "location = :location, beforeData = :beforeData, afterData = :afterData " +
+                            "WHERE logID = :logID")
+                    .bind("logID", log.getLogID())
+                    .bind("label", log.getLabel())
+                    .bind("userID", log.getUserID())
+                    .bind("location", log.getLocation())
+                    .bind("beforeData", log.getBeforeData())
+                    .bind("afterData", log.getAfterData())
+                    .execute();
+        });
     }
 
-    @Override
     public int delete(String id) {
-        return jdbi.withHandle(handle ->
-                handle.createUpdate("DELETE FROM logs WHERE logID = ? ")
-                        .bind(0, id)
-                        .execute());
+        return jdbi.withHandle(handle -> {
+            return handle.createUpdate("DELETE FROM logs WHERE logID = ?")
+                    .bind(0, id)
+                    .execute();
+        });
     }
 }
