@@ -17,6 +17,11 @@ public class StockReceipt {
         this.note = note;
     }
 
+    public StockReceipt(int admin_id, String note) {
+        this.userID = admin_id;
+        this.note = note;
+    }
+
     public int getId() {
         return id;
     }
@@ -47,6 +52,16 @@ public class StockReceipt {
 
     public void setNote(String note) {
         this.note = note;
+    }
+
+    @Override
+    public String toString() {
+        return "StockReceipt{" +
+                "id=" + id +
+                ", userID=" + userID +
+                ", receipt_date=" + receipt_date +
+                ", note='" + note + '\'' +
+                '}';
     }
 }
 

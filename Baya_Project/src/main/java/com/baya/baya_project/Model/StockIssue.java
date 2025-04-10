@@ -5,17 +5,24 @@ import java.time.LocalDateTime;
 public class StockIssue {
     private int id;
     private int userID;
-    private int orderID;
+    private Integer orderID;
     private LocalDateTime issue_date;
     private String note;
 
     public StockIssue() {}
 
-    public StockIssue(int id, int admin_id, int order_id, LocalDateTime issue_date, String note) {
+    public StockIssue(int id, int admin_id, Integer order_id, String note) {
         this.id = id;
         this.userID = admin_id;
         this.orderID = order_id;
-        this.issue_date = issue_date;
+        this.issue_date = LocalDateTime.now();
+        this.note = note;
+    }
+
+
+    public StockIssue(int admin_id, Integer order_id, String note) {
+        this.userID = admin_id;
+        this.orderID = order_id;
         this.note = note;
     }
 
@@ -35,7 +42,7 @@ public class StockIssue {
         this.userID = admin_id;
     }
 
-    public int getOrder_id() {
+    public Integer getOrder_id() {
         return orderID;
     }
 
