@@ -47,11 +47,22 @@
             </a>
         </li>
 
-        <!-- databstoggle: collapse như bảng điều khiển để chỉ định mở/đóng phần tử khác
-            collapsed: ẩn menu con
-            collapse: đặt ở menu con để ẩn nó, khi ấp vào lớp này sẽ xóa để hiển thị ra
-            data-bs-parent="#sidebar": nó quy định chỉ có 1 menu được mở ở trong sidebar nếu mở 1 cái all cái đóng lại.
-            -->
+
+        <li class="sidebar-item">
+            <a href="stockReceiptAdmin.jsp" class="sidebar-link d-flex gap-3">
+                <i class="fa-solid fa-file-import"></i>
+                <div>Quản lí Nhập Kho</div>
+            </a>
+        </li>
+
+        <li class="sidebar-item">
+            <a href="" class="sidebar-link d-flex gap-3">
+                <i class="fa-solid fa-file-export"></i>
+                <div>Quản lí Xuất kho</div>
+            </a>
+        </li>
+
+
 
         </li>
         <li class="sidebar-item">

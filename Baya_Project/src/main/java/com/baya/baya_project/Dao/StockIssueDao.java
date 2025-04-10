@@ -75,8 +75,6 @@ public class StockIssueDao implements DaoInterface<StockIssue>
 
     public static void main(String[] args) {
         StockIssueDao dao = new StockIssueDao();
-//        System.out.println(dao.insert(new StockIssue(3,null,"tra hang bi loi")));
         System.out.println(dao.delete("1"));
-//        System.out.println(dao.update(new StockIssue(1,3,null,"tra hang lan 2")));
     }
 }
