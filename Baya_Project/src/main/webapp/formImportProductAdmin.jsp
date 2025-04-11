@@ -7,6 +7,8 @@
 --%>
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
 <%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c" %>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/notyf@3/notyf.min.css">
+<script src="https://cdn.jsdelivr.net/npm/notyf@3/notyf.min.js"></script>
 
 <!DOCTYPE html>
 <html>
@@ -170,15 +172,20 @@
             },
             body: JSON.stringify(payload)
         })
-            .then(res => res.text())
+            .then(res => res.json())
             .then(data => {
-                alert("Nhập kho thành công!");
-                console.log(data);
+                if (data.success) {
+                    const notyf =  Notyf()
+                    notyf.success(data.message);
+
+                    $("#itemTableBody").empty();
+                    $("#productId").val("");
+                    $("#quantity").val("1");
+                    $('#note').val('');
+                } else {
+                    notyf.error(data.message);
+                }
             })
-            .catch(error => {
-                console.error("Lỗi:", error);
-                alert("Có lỗi xảy ra khi nhập kho.");
-            });
 
     });
 

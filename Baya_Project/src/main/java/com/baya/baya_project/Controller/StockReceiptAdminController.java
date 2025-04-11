@@ -12,6 +12,7 @@ import org.json.JSONObject;
 
 import java.io.BufferedReader;
 import java.io.IOException;
+import java.io.PrintWriter;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
@@ -33,22 +34,26 @@ public class StockReceiptAdminController extends HttpServlet {
         request.setCharacterEncoding("UTF-8");
         response.setContentType("text/plain; charset=UTF-8");
 
+        response.setContentType("application/json");
+        PrintWriter out = response.getWriter();
+
         // Đọc JSON
-        StringBuilder sb = new StringBuilder();
-        String line;
-        BufferedReader reader = request.getReader();
-        while ((line = reader.readLine()) != null) {
-            sb.append(line);
-        }
+       try{
+           StringBuilder sb = new StringBuilder();
+           String line;
+           BufferedReader reader = request.getReader();
+           while ((line = reader.readLine()) != null) {
+               sb.append(line);
+           }
 
 
 
 
-        // Parse JSON
-        JSONObject json = new JSONObject(sb.toString());
-        String receiptType = json.getString("receiptType");
-        String note = json.getString("note");
-        JSONArray items = json.getJSONArray("items");
+           // Parse JSON
+           JSONObject json = new JSONObject(sb.toString());
+           String receiptType = json.getString("receiptType");
+           String note = json.getString("note");
+           JSONArray items = json.getJSONArray("items");
 
 //        User user = (User) request.getSession(true).getAttribute("user");
 //
@@ -56,26 +61,32 @@ public class StockReceiptAdminController extends HttpServlet {
 //            response.sendRedirect("login.jsp");
 //        }
 
-        StockReceipt receipt = new StockReceipt(3, note, receiptType);
-        List<StockReceiptDetail> details = new ArrayList<>();
+           StockReceipt receipt = new StockReceipt(3, note, receiptType);
+           List<StockReceiptDetail> details = new ArrayList<>();
 
-        for (int i = 0; i < items.length(); i++) {
-            JSONObject item = items.getJSONObject(i);
-            System.out.println(item);
-            String productId = item.getString("productId");
-            int quantity = item.getInt("quantity");
-            double price = item.getDouble("price");
-            StockReceiptDetail detail = new StockReceiptDetail(
-                    productId, quantity, price*quantity);
-            details.add(detail);
-        }
+           for (int i = 0; i < items.length(); i++) {
+               JSONObject item = items.getJSONObject(i);
+               System.out.println(item);
+               String productId = item.getString("productId");
+               int quantity = item.getInt("quantity");
+               double price = item.getDouble("price");
+               StockReceiptDetail detail = new StockReceiptDetail(
+                       productId, quantity, price*quantity);
+               details.add(detail);
+           }
 
-        receipt.setItems(details);
-        StockReceiptService service = new StockReceiptService();
-        service.addStockReceipt(receipt);
-        System.out.println(receiptType);
-        System.out.println(note);
-        System.out.println(items.toString());
+           receipt.setItems(details);
+           StockReceiptService service = new StockReceiptService();
+           service.addStockReceipt(receipt);
+           System.out.println(receiptType);
+           System.out.println(note);
+           System.out.println(items.toString());
 
+           out.write("{\"success\": true, \"message\": \"Nhập kho thành công!\"}");
+
+       } catch (Exception e) {
+           out.write("{\"success\": false, \"message\": \"Lỗi khi nhập kho!\"}");
+
+       }
     }
 }
