@@ -1,15 +1,18 @@
 package com.baya.baya_project.Controller;
 
 import com.baya.baya_project.Dao.ProductDao;
-import com.baya.baya_project.Model.Cart;
-import com.baya.baya_project.Model.Product;
+import com.baya.baya_project.Model.*;
+import com.baya.baya_project.service.StockReceiptService;
+import com.google.gson.JsonObject;
 import jakarta.servlet.*;
 import jakarta.servlet.http.*;
 import jakarta.servlet.annotation.*;
+import org.json.JSONArray;
 import org.json.JSONObject;
 
 import java.io.BufferedReader;
 import java.io.IOException;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -27,47 +30,52 @@ public class StockReceiptAdminController extends HttpServlet {
 
     @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-        HttpSession session = request.getSession(true);
-        Cart cart = (Cart) session.getAttribute("cart");
-        System.out.println("start");
+        request.setCharacterEncoding("UTF-8");
+        response.setContentType("text/plain; charset=UTF-8");
 
-        if (cart == null) {
-            cart = new Cart();
-            session.setAttribute("cart", cart);
-        }
-
-
-        String rs="";
+        // Đọc JSON
+        StringBuilder sb = new StringBuilder();
         String line;
-        try {
-            BufferedReader reader = request.getReader();
-            while ((line = reader.readLine()) != null) {
-                rs+=line;
-            }
-        } catch (IOException e) {
-            e.printStackTrace();
+        BufferedReader reader = request.getReader();
+        while ((line = reader.readLine()) != null) {
+            sb.append(line);
         }
 
 
-        JSONObject bodyJson = new JSONObject(rs);
-        int fee = bodyJson.getInt("fee");
 
 
-        JSONObject jsonObject = new JSONObject();
-        if (cart != null) {
-            cart.setFee(fee);
-            session.setAttribute("cart", cart);
-            jsonObject.put("success", true);
-            jsonObject.put("totalPrice", cart.totalPriceCart());
+        // Parse JSON
+        JSONObject json = new JSONObject(sb.toString());
+        String receiptType = json.getString("receiptType");
+        String note = json.getString("note");
+        JSONArray items = json.getJSONArray("items");
 
+//        User user = (User) request.getSession(true).getAttribute("user");
+//
+//        if(user == null || user.getRoleID() != 0) {
+//            response.sendRedirect("login.jsp");
+//        }
 
+        StockReceipt receipt = new StockReceipt(3, note, receiptType);
+        List<StockReceiptDetail> details = new ArrayList<>();
+
+        for (int i = 0; i < items.length(); i++) {
+            JSONObject item = items.getJSONObject(i);
+            System.out.println(item);
+            String productId = item.getString("productId");
+            int quantity = item.getInt("quantity");
+            double price = item.getDouble("price");
+            StockReceiptDetail detail = new StockReceiptDetail(
+                    productId, quantity, price*quantity);
+            details.add(detail);
         }
 
-        // Gửi phản hồi
-        response.setContentType("application/json");
-        response.getWriter().write(jsonObject.toString());
+        receipt.setItems(details);
+        StockReceiptService service = new StockReceiptService();
+        service.addStockReceipt(receipt);
+        System.out.println(receiptType);
+        System.out.println(note);
+        System.out.println(items.toString());
+
     }
-
-
-
 }

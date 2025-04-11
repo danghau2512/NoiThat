@@ -2,6 +2,7 @@ package com.baya.baya_project.Dao;
 
 import com.baya.baya_project.Model.Category;
 import com.baya.baya_project.Model.StockReceipt;
+import com.baya.baya_project.Model.StockReceiptDetail;
 import org.jdbi.v3.core.Jdbi;
 
 import java.time.LocalDateTime;
@@ -38,15 +39,35 @@ public class StockReceiptDao implements  DaoInterface<StockReceipt>{
 
     @Override
     public int insert(StockReceipt stockReceipt) {
-        return jdbi.withHandle(handle ->
+        int id =  jdbi.withHandle(handle ->
                 handle.createUpdate(
                         "INSERT INTO stock_receipts (userID,note,receipt_type) VALUES (:userID, :note,:type)"
                         )
                         .bind("userID", stockReceipt.getAdmin_id())
                         .bind("note", stockReceipt.getNote())
                         .bind("type",stockReceipt.getReceipt_type())
-                        .execute()
-        );
+                        .executeAndReturnGeneratedKeys("receipt_id")
+                        .mapTo(int.class)
+                        .one());
+
+        for (StockReceiptDetail detail : stockReceipt.getItems()){
+            detail.setReceipt_id(id);
+            jdbi.withHandle(handle -> {
+                   return handle.createUpdate("""
+            INSERT INTO stock_receipt_details (receiptID, productID, quantity, unit_price)
+            VALUES (:receiptID, :productID, :quantity, :unit_price) """)
+                            .bind("receiptID", detail.getReceipt_id())
+                            .bind("productID", detail.getProduct_id())
+                            .bind("quantity", detail.getQuantity())
+                            .bind("unit_price", detail.getUnit_price())
+                            .execute();
+
+            });
+        }
+        System.out.println("reid : "+id);
+
+        return id;
+
     }
 
     @Override

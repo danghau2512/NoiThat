@@ -1,6 +1,8 @@
 package com.baya.baya_project.Model;
 
 import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
 
 public class StockReceipt {
     private int id;
@@ -8,6 +10,7 @@ public class StockReceipt {
     private LocalDateTime receipt_date;
     private String note;
     private String receipt_type;
+    private List<StockReceiptDetail> items = new ArrayList<>();
 
 
     public StockReceipt() {}
@@ -71,6 +74,15 @@ public class StockReceipt {
 
     public void setReceipt_type(String receipt_type) {
         this.receipt_type = receipt_type;
+    }
+
+
+    public List<StockReceiptDetail> getItems() {
+        return items;
+    }
+
+    public void setItems(List<StockReceiptDetail> items) {
+        this.items = items;
     }
 
     @Override

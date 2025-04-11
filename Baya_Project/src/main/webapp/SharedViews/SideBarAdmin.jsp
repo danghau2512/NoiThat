@@ -49,7 +49,7 @@
 
 
         <li class="sidebar-item">
-            <a href="stockReceiptAdmin.jsp" class="sidebar-link d-flex gap-3">
+            <a href="/stock-receipt-admin" class="sidebar-link d-flex gap-3">
                 <i class="fa-solid fa-file-import"></i>
                 <div>Quản lí Nhập Kho</div>
             </a>
