@@ -26,12 +26,15 @@
 
     <%--    <link rel="preconnect" href="https://fonts.gstatic.com">--%>
     <link rel="shortcut icon" href="img/icons/icon-48x48.png"/>
-
+    <link href="https://cdn.lineicons.com/4.0/lineicons.css" rel="stylesheet"/>
     <link rel="canonical" href="https://demo-basic.adminkit.io/"/>
     <%--    <link rel="stylesheet" href="assets/css/layout/styleAdmin.css">--%>
     <title>AdminKit Demo - Bootstrap 5 Admin Template</title>
 
     <link href="./assets/css/boostrap/app.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
     <%--    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">--%>
 </head>
 <style>
@@ -40,7 +43,81 @@
         font-weight: normal;
         font-size: 16px;
 
+    }
+    .modal {
+        align-items: center;
+        justify-content: center;
 
+    }
+    .modal-dialog {
+        max-width: 500px;
+    }
+
+    .modal-content {
+        border-radius: 12px;
+        padding: 20px;
+    }
+
+    .modal-header {
+        text-align: center;
+        border-bottom: none;
+    }
+
+    .modal-title {
+        font-size: 20px;
+        text-align: center;
+        font-weight: bold;
+        color: rgba(0, 0, 0, 0.88);
+        width: 100%;
+    }
+
+    .mb-3 {
+        margin-bottom: 15px;
+    }
+
+    .form-label {
+        font-weight: 600;
+        color: #616161;
+        display: block;
+    }
+
+    .form-control {
+        border-radius: 8px;
+        padding: 10px;
+        font-size: 14px;
+        border: 1px solid #ccc;
+    }
+    .form-control:focus {
+        border-color: #007bff;
+        box-shadow: 0 0 5px rgba(0, 123, 255, 0.3);
+    }
+    .btn-primary {
+        background-color: #007bff;
+        border-radius: 8px;
+        padding: 10px;
+        font-size: 16px;
+        text-align: center;
+        width: 100%;
+    }
+    .btn-close {
+        position: absolute;
+        right: 35px;
+        top: 30px;
+    }
+    .small-popup {
+        width: 320px !important;
+        font-size: 14px !important;
+        padding: 15px !important;
+    }
+    .d-flex .btn-print {
+        margin-top: -55px;
+        display: flex;
+        height: 33px;
+        width: 60px;
+        gap: 6px;
+        align-items: center;
+        justify-content: center;
+        margin-left: 10px;
     }
 </style>
 <body>
@@ -48,8 +125,9 @@
 <div class="wrapper">
 
     <jsp:include page="/SharedViews/SideBarAdmin.jsp"/>
-    <div class="container" style="margin: 0 !important; width: 100%">
+    <div class="container  users-container" style="margin: 0 !important; width: 100%">
         <div class="main">
+
             <nav class="navbar navbar-expand navbar-light navbar-bg">
                 <a class="sidebar-toggle js-sidebar-toggle">
                     <i class="hamburger align-self-center"></i>
@@ -244,45 +322,52 @@
 
                     <h1 class="h3 mb-3"><strong>QUẢN LÍ THÀNH VIÊN</strong> QUẢN TRỊ</h1>
 
-                   <div class="row">
-                       <div class="col-12 col-lg-12 col-xxl-12 d-flex">
-                           <div class="card flex-fill">
-                               <div class="card-header">
+                    <div class="row">
+                        <div class="col-12 col-lg-12 col-xxl-12 d-flex">
+                            <div class="card flex-fill">
+                                <div class="card-header">
 
-                                   <h5 class="card-title mb-0">Sản phẩm bán chạy</h5>
-                               </div>
-                               <table class="table table-hover my-0" style="font-size: 14px">
-                                   <thead>
-                                   <tr>
-                                       <th style="width: 10%">STT</th>
-                                       <th class="d-none d-md-table-cell">Tên tài khoản</th>
-                                       <th class="d-none d-md-table-cell">Email</th>
-                                       <th class="d-none d-md-table-cell">Các chức năng</th>
-                                       <th style="width: 5%">Sửa</th>
-                                       <th style="width: 5%">Xóa</th>
-
-
-                                   </tr>
-                                   </thead>
-                                   <tbody>
-
-                                   <tr>
+                                    <h5 class="card-title mb-0">Sản phẩm bán chạy</h5>
+                                </div>
+                                <table class="table table-hover my-0" style="font-size: 14px">
+                                    <thead>
+                                    <tr>
+                                        <th style="width: 10%">STT</th>
+                                        <th class="d-none d-md-table-cell">Tên tài khoản</th>
+                                        <th class="d-none d-md-table-cell">Email</th>
+                                        <th class="d-none d-md-table-cell">Các chức năng</th>
+                                        <th style="width: 5%">Sửa</th>
+                                        <th style="width: 5%">Xóa</th>
 
 
-                                       <td class="d-none d-md-table-cell ">20</td>
-                                       <td class="d-none d-md-table-cell ">Tai 2k8</td>
-                                       <td class="d-none d-md-table-cell ">duck@gmail.com</td>
-                                       <td class="d-none d-md-table-cell " >
-                                           <div  class="btn btn-outline-info">Info</div>
-                                       </td>
-                                   </tr>
+                                    </tr>
+                                    </thead>
+                                    <tbody>
 
-                                   </tbody>
-                               </table>
-                           </div>
-                       </div>
-                   </div>
+                                    <tr>
 
+
+                                        <td class="d-none d-md-table-cell ">20</td>
+                                        <td class="d-none d-md-table-cell ">Tai 2k8</td>
+                                        <td class="d-none d-md-table-cell ">duck@gmail.com</td>
+                                        <td class="d-none d-md-table-cell ">
+                                            <div class="btn btn-outline-danger">Info</div>
+                                        </td>
+                                        <td class="d-none d-md-table-cell ">
+                                            <button class="btn btn-outline-warning btn-edit" data-toggle="modal"  data-target="#editUserModal"><i
+                                                    class="fa-solid fa-pen-to-square"></i></button>
+                                        </td>
+                                        <td class="d-none d-md-table-cell ">
+                                            <button class="btn btn-outline-danger"><i class="fa-solid fa-trash"
+                                                                                      aria-hidden="true"></i></button>
+                                        </td>
+                                    </tr>
+
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
 
 
                 </div>
@@ -294,23 +379,36 @@
 </div>
 
 <script src="./assets/js/app.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.6/dist/umd/popper.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 
+<script src="assets/js/scriptAdmin.js"></script>
 
-
-
-<script>
-    document.addEventListener("DOMContentLoaded", function () {
-        var date = new Date(Date.now() - 5 * 24 * 60 * 60 * 1000);
-        var defaultDate = date.getUTCFullYear() + "-" + (date.getUTCMonth() + 1) + "-" + date.getUTCDate();
-        document.getElementById("datetimepicker-dashboard").flatpickr({
-            inline: true,
-            prevArrow: "<span title=\"Previous month\">&laquo;</span>",
-            nextArrow: "<span title=\"Next month\">&raquo;</span>",
-            defaultDate: defaultDate
-        });
-    });
-</script>
-
+<div class="modal fade" id="editCategoryModal" tabindex="-1" aria-labelledby="editCategoryModalLabel" aria-hidden="true" data-bs-backdrop="static" data-bs-keyboard="false">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="editCategoryModalLabel">Chỉnh Sửa Danh Mục</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form id="editCategoryForm">
+                    <div class="mb-3">
+                        <label for="editCategoryID" class="form-label">Mã Danh Mục</label>
+                        <input type="text" class="form-control" id="editCategoryID" readonly>
+                    </div>
+                    <div class="mb-3">
+                        <label for="editCategoryName" class="form-label">Tên Danh Mục</label>
+                        <input type="text" class="form-control" id="editCategoryName" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Cập Nhật</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
 </body>
 
 </html>
