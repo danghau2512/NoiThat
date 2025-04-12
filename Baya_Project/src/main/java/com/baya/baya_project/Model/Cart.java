@@ -13,6 +13,8 @@ public class Cart {
 
     }
 
+
+
     public void addCartItem(Product p, int quantity) {
         if (carts.containsKey(p.getProductID())) {
             CartItem item = carts.get(p.getProductID());
@@ -24,6 +26,20 @@ public class Cart {
             carts.put(p.getProductID(), newItem);
         }
     }
+
+
+    public void addCartItemIsChoose(Product p, int quantity) {
+        if (carts.containsKey(p.getProductID())) {
+            CartItem item = carts.get(p.getProductID());
+            item.setQuantity(item.getQuantity() + quantity);
+        } else {
+            CartItem newItem = new CartItem(p.getProductID(), p.getName(), p.getPrice(),
+                    p.getDiscountDefault(), p.getThumbnail(), quantity);
+            newItem.setChoose(true);
+            carts.put(p.getProductID(), newItem);
+        }
+    }
+
 
     public void updateQuantity(String productId, int quantity) {
         if (carts != null && carts.containsKey(productId)) {
@@ -45,6 +61,12 @@ public class Cart {
                 .sum();
     }
 
+
+    public List<CartItem> itemCartIsChooseIncart() {
+        return carts.values().stream()
+                .filter(CartItem::isChoose).toList();
+    }
+
     public int totalPriceCartAddFee() {
         return totalPriceCartItemInCart() + getFee();
     }
@@ -64,6 +86,19 @@ public class Cart {
     public int cartSize() {
         return carts.size();
     }
+
+    public int itemIsChoosedInCart() {
+        System.out.println("start");
+        int count = 0;
+        for (CartItem item : carts.values()) {
+            if (item.isChoose()) {
+                count++;
+            }
+        }
+        return count;
+
+    }
+
 
     public void clearCart() {
         carts.clear();
@@ -101,9 +136,14 @@ public class Cart {
     }
 
     public void setChooseItem(String id, boolean check) {
+        System.out.println(id+ " "+check);
         if (carts.containsKey(id)) {
             carts.get(id).setChoose(check);
         }
+    }
+
+    public void removeItemIsChoose() {
+        carts.values().removeIf(CartItem::isChoose);
     }
 }
 

@@ -59,7 +59,7 @@
       </tr>
       </thead>
       <tbody>
-     <c:forEach var="i" items="${sessionScope.cart.getAllCartItems()}">
+     <c:forEach var="i" items="${sessionScope.cart.itemCartIsChooseIncart()}">
        <tr>
          <td>${i.name}</td>
          <td>${i.quantity}</td>

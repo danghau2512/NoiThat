@@ -20,6 +20,7 @@
   <link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap5.min.css">
   <script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap5.min.js"></script>
   <link rel="stylesheet" href="assets/css/layout/styleAdmin.css">
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
   <style>
     <jsp:include page="SharedViews/block_error.jsp" />
   </style>
@@ -33,11 +34,8 @@
     <div class="row">
       <nav aria-label="breadcrumb" class="orders-breadcrumb">
         <ul class="breadcrumb">
-          <li class="breadcrumb-item"><a href="adminPage.html"><i class="fa-solid fa-house "
-                                                                  style="margin:2px ;"></i>Tổng Quan</a></li>
-
-          <li class="breadcrumb-item active" aria-current="page"> <i class="fa-solid fa-newspaper"
-                                                                     style="margin:2px ;"></i>Nhật ký hoạt động</li>
+          <li class="breadcrumb-item"><a href="adminPage.jsp"><i class="fa-solid fa-house " style="margin:2px ;"></i>Tổng Quan</a></li>
+          <li class="breadcrumb-item active" aria-current="page"> <i class="fa-solid fa-newspaper" style="margin:2px ;"></i>Nhật ký hoạt động</li>
         </ul>
       </nav>
     </div>
@@ -66,7 +64,6 @@
           <th>STT</th>
           <th>Nhãn</th>
           <th>ID người dùng</th>
-          <th>Thời gian</th>
           <th>Thao tác</th>
           <th>Dữ liệu trước</th>
           <th>Dữ liệu sau</th>
@@ -74,35 +71,24 @@
         </tr>
         </thead>
         <tbody>
-        <!-- Dữ liệu giả -->
-        <c:set  var="count" value="0"></c:set>
-        <c:forEach items="${listNews}" var="items">
-          <c:set  var="count" value="${count+1}"></c:set>
-
-          <tr>
-            <td>${count}</td>
-            <td>${items.title}</td>
-
-            <td><img src="${items.thumbnail}" alt="Image"
-                     style="width: 50px; height: 50px;"></td>
+        <c:set var="count" value="0" />
+        <c:forEach items="${logList}" var="log">
+          <c:set var="count" value="${count + 1}" />
+          <tr id="userRow_${log.logID}">
+            <td >${count}</td>
+            <td id="logLabel_${log.logID}">${log.label}</td>
+            <td id="logUserID_${log.logID}">${log.userID}</td>
+            <td id="logLocation_${log.logID}">${log.location}</td>
+            <td id="logBeforeData_${log.logID}">${log.beforeData}</td>
+            <td id="logAfterData_${log.logID}">${log.afterData}</td>
             <td>
-              <c:choose>
-                <c:when test="${items.newsTypeID ==1}">Bài viết bình thường</c:when>
-                <c:when test="${items.newsTypeID ==2}">Bài viết Quảng cáo</c:when>
-                <c:otherwise>
-                  Không xác định
-                </c:otherwise>
-              </c:choose>
-            </td>
+              <button class="btn btn-warning btn-sm btn-edit" data-id="${log.logID}">
+                <i class="fa-solid fa-pen-to-square"></i>
+              </button>
 
-            <td> </td>
-
-            <td>
-
-              <a href="article?id=${items.newsID}"><button class="btn btn-warning btn-sm"><i
-                      class="fa-solid fa-pen-to-square"></i></button></a>
-              <a href="/removeArticle?id=${items.newsID}">  <button class="btn btn-danger btn-sm btn-delete"><i
-                      class="fa-solid fa-trash"></i></button> </a>
+              <button class="btn btn-danger btn-sm btn-delete" data-bs-toggle="modal" data-bs-target="#deleteModal" data-userid="${log.logID}">
+                <i class="fa-solid fa-trash"></i>
+              </button>
             </td>
           </tr>
         </c:forEach>
@@ -136,8 +122,109 @@
 </div>
 </div>
 
+<!-- Modal chỉnh sửa user -->
+<div class="modal fade" id="editLogModal" tabindex="-1" role="dialog">
+  <div class="modal-dialog modal-dialog-centered" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Thông tin nhật ký</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <form id="editLogForm">
+          <!-- Thêm input ẩn cho logID -->
+          <input type="hidden" id="editLogID">
+          <div class="form-group">
+            <label class="form-label">ID người dùng</label>
+            <input type="number" id="editUserID" class="form-control input-custom" placeholder="Nhập ID người dùng" readonly>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Nhãn</label>
+            <input type="text" id="editLabel" class="form-control input-custom" placeholder="Nhập nhãn" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Thao tác</label>
+            <input type="text" id="editLocation" class="form-control input-custom" placeholder="Nhập thao tác" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Dữ liệu trước</label>
+            <input type="text" id="editBeforeData" class="form-control input-custom" placeholder="Nhập dữ liệu trước" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Dữ liệu sau</label>
+            <input type="text" id="editAfterData" class="form-control input-custom" placeholder="Nhập dữ liệu sau" required>
+          </div>
+          <button type="submit" class="btn btn-primary w-100 mt-3">Cập nhật</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+<style>
+  .modal-dialog {
+    max-width: 500px;
+  }
 
-<!-- Phần modal popup thông báo xác nhận xóa -->
+  .modal-content {
+    border-radius: 12px;
+    padding: 20px;
+  }
+
+  .modal-header {
+    text-align: center;
+    border-bottom: none;
+  }
+
+  .modal-title {
+    font-size: 20px;
+    text-align: center;
+    font-weight: bold;
+    color: rgba(0, 0, 0, 0.88);
+    width: 100%;
+  }
+
+  .form-group {
+    margin-bottom: 15px;
+  }
+
+  .form-label {
+    font-weight: 600;
+    color: #616161;
+    display: block;
+  }
+
+  .form-control {
+    border-radius: 8px;
+    padding: 10px;
+    font-size: 14px;
+    border: 1px solid #ccc;
+  }
+  .form-control:focus {
+    border-color: #007bff;
+    box-shadow: 0 0 5px rgba(0, 123, 255, 0.3);
+  }
+  .btn-primary {
+    background-color: #007bff;
+    border-radius: 8px;
+    padding: 10px;
+    font-size: 16px;
+  }
+  .btn-close {
+    position: absolute;
+    right: 35px;
+    top: 30px;
+  }
+  .d-flex .btn-print{
+    margin-top: -50px;
+    display: flex;
+    height: 33px;
+    gap: 6px;
+    width: 60px;
+    align-items: center;
+    justify-content: center;
+    margin-left: 10px;
+  }
+</style>
 <!-- Modal xác nhận xóa -->
 <div class="modal fade" id="deleteModal" tabindex="-1" aria-labelledby="deleteModalLabel" aria-hidden="true">
   <div class="modal-dialog">
@@ -147,41 +234,149 @@
         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
       </div>
       <div class="modal-body">
-        Bạn có chắc chắn muốn xóa đơn hàng này không?
+        Bạn có chắc chắn muốn xóa nhật ký này không?
       </div>
       <div class="modal-footer">
         <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Không</button>
-        <button type="button" class="btn btn-danger" id="confirmDeleteBtn">Đồng Ý</button>
+        <form action="${pageContext.request.contextPath}/logs" method="post" style="display:inline;">
+          <input type="hidden" name="action" value="delete"/>
+          <input type="hidden" name="id" id="logIdToDelete"/>
+          <button type="submit" class="btn btn-danger">Đồng ý</button>
+        </form>
       </div>
     </div>
   </div>
 </div>
-<!-- Phần modal popup thông báo xác nhận đơn hàng -->
-<!-- Modal xác nhận đơn hàng -->
-<div class="modal fade" id="confirmOrderModal" tabindex="-1" aria-labelledby="confirmOrderModalLabel"
-     aria-hidden="true">
-  <div class="modal-dialog">
-    <div class="modal-content">
-      <div class="modal-header">
-        <h5 class="modal-title" id="confirmOrderModalLabel">Xác Nhận Đơn Hàng</h5>
-        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-      </div>
-      <div class="modal-body">
-        Bạn có chắc chắn muốn xác nhận đơn hàng này không?
-      </div>
-      <div class="modal-footer">
-        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Hủy</button>
-        <button type="button" class="btn btn-success" id="confirmOrderBtn">Xác Nhận</button>
-      </div>
-    </div>
-  </div>
-</div>
+
 <!-- Thêm Popper.js và Bootstrap JS Bundle cho các tính năng JavaScript của Bootstrap -->
 <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.6/dist/umd/popper.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 <script src="assets/js/scriptAdmin.js"></script>
-<script>
 
+<script>
+  $(document).ready(function () {
+    $(document).on("click", ".btn-edit", function () {
+      var logID = $(this).data("id");
+      $.ajax({
+        url: "/getLogById",
+        type: "GET",
+        data: { logID: logID },
+        dataType: "json",
+        success: function (log) {
+          if (log.error) {
+            Swal.fire({
+              title: "Lỗi!",
+              text: log.error,
+              icon: "error",
+              confirmButtonText: "Thử lại"
+            });
+            return;
+          }
+          // Điền dữ liệu vào modal
+          $("#editLogID").val(log.logID);
+          $("#editLabel").val(log.label);
+          $("#editLocation").val(log.location);
+          $("#editBeforeData").val(log.beforeData);
+          $("#editAfterData").val(log.afterData);
+          $("#editUserID").val(log.userID);
+          $("#editLogModal").modal("show");
+        },
+        error: function () {
+          Swal.fire({
+            title: "Lỗi!",
+            text: "Không thể tải dữ liệu nhật ký!",
+            icon: "error",
+            confirmButtonText: "Thử lại"
+          });
+        }
+      });
+    });
+
+    // Cập nhật nhật ký
+    $("#editLogForm").submit(function (e) {
+      e.preventDefault();
+
+      // Lấy dữ liệu từ form
+      var logData = {
+        logID: $("#editLogID").val(),
+        label: $("#editLabel").val(),
+        location: $("#editLocation").val(),
+        beforeData: $("#editBeforeData").val(),
+        afterData: $("#editAfterData").val(),
+        userID: $("#editUserID").val()
+      };
+      if (!logData.label || !logData.location || !logData.beforeData || !logData.afterData) {
+        Swal.fire({
+          title: "Lỗi!",
+          text: "Vui lòng điền đầy đủ thông tin nhật ký.",
+          icon: "warning",
+          confirmButtonText: "OK"
+        });
+        return;
+      }
+
+      console.log("Sending Log Data: ", logData);
+
+      $.ajax({
+        url: "/editLog",
+        type: "POST",
+        contentType: "application/json",
+        data: JSON.stringify(logData),
+        dataType: "json",
+        success: function (response) {
+          if (response.success) {
+            $("#editLogModal").modal("hide");
+            setTimeout(() => {
+              Swal.fire({
+                title: "Cập nhật thành công!",
+                text: "Thông tin nhật ký đã được cập nhật.",
+                icon: "success",
+                confirmButtonText: "OK",
+                allowOutsideClick: false,
+                allowEscapeKey: false
+              }).then(() => {
+                $("#logLabel_" + logData.logID).text(logData.label);
+                $("#logLocation_" + logData.logID).text(logData.location);
+                $("#logBeforeData_" + logData.logID).text(logData.beforeData);
+                $("#logAfterData_" + logData.logID).text(logData.afterData);
+                $("#logUserID_" + logData.logID).text(logData.userID);
+              });
+            }, 300);
+          } else {
+            Swal.fire({
+              title: "Lỗi!",
+              text: response.error,
+              icon: "error",
+              confirmButtonText: "Thử lại"
+            });
+          }
+        },
+        error: function () {
+          Swal.fire({
+            title: "Lỗi!",
+            text: "Có lỗi xảy ra khi cập nhật nhật ký!",
+            icon: "error",
+            confirmButtonText: "Thử lại"
+          });
+        }
+      });
+    });
+
+    // Đóng modal
+    $(".btn-close, .btn-secondary").click(function () {
+      $("#editLogModal").modal("hide");
+    });
+  });
+
+  // Xóa user
+  document.addEventListener("DOMContentLoaded", function () {
+    const deleteModal = document.getElementById('deleteModal');
+    deleteModal.addEventListener('show.bs.modal', function (event) {
+      let button = event.relatedTarget;
+      let logId = button.getAttribute('data-userid');
+      document.getElementById('logIdToDelete').value = logId;
+    });
+  });
 </script>
 <script>
   $(document).ready(function () {
