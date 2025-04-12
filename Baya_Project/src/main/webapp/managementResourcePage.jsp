@@ -51,7 +51,80 @@
         font-size: 16px;
 
     }
+    .modal {
+        align-items: center;
+        justify-content: center;
+    }
+    .modal-dialog {
+        max-width: 800px;
+    }
 
+    .modal-content {
+        border-radius: 12px;
+        padding: 20px;
+    }
+
+    .modal-header {
+        text-align: center;
+        border-bottom: none;
+    }
+
+    .modal-title {
+        font-size: 20px;
+        text-align: center;
+        font-weight: bold;
+        color: rgba(0, 0, 0, 0.88);
+        width: 100%;
+    }
+
+    .mb-3 {
+        margin-bottom: 15px;
+    }
+
+    .form-label {
+        font-weight: 600;
+        color: #616161;
+        display: block;
+    }
+
+    .form-control {
+        border-radius: 8px;
+        padding: 10px;
+        font-size: 14px;
+        border: 1px solid #ccc;
+    }
+    .form-control:focus {
+        border-color: #007bff;
+        box-shadow: 0 0 5px rgba(0, 123, 255, 0.3);
+    }
+    .btn-primary {
+        background-color: #007bff;
+        border-radius: 8px;
+        padding: 10px;
+        font-size: 16px;
+        text-align: center;
+        width: 100%;
+    }
+    .btn-close {
+        position: absolute;
+        right: 35px;
+        top: 30px;
+    }
+    .small-popup {
+        width: 320px !important;
+        font-size: 14px !important;
+        padding: 15px !important;
+    }
+    .d-flex .btn-print {
+        margin-top: -55px;
+        display: flex;
+        height: 33px;
+        width: 60px;
+        gap: 6px;
+        align-items: center;
+        justify-content: center;
+        margin-left: 10px;
+    }
 </style>
 <body>
 
@@ -302,8 +375,6 @@
 
                 </div>
             </main>
-
-
         </div>
     </div>
 </div>
@@ -314,7 +385,55 @@
 
 <div class="modal fade" id="editUserModal" tabindex="-1" aria-labelledby="openModalLabel" aria-hidden="true">
     <div class="modal-dialog">
+
         <div class="modal-content">
+            <h5 class="modal-title" >Chỉnh sửa thông tin quyền quản trị</h5>
+            <div class="form-group row pt-2 pb-2 " >
+                <label for="inputPassword" class="col-sm-2 col-form-label fw-semibold">Tên quyền: </label>
+                <div class="col-sm-5">
+                    <input type="text" class="form-control" id="inputPassword">
+                </div>
+                <div class="row align-items-center pt-2 pb-2">
+                    <div class="col-4 fw-semibold">Quản lý liên hệ</div>
+                    <div class="col form-check ms-4">
+                        <input class="form-check-input" type="checkbox" id="xem">
+                        <label class="form-check-label" for="xem">Xem</label>
+                    </div>
+                    <div class="col form-check ms-4">
+                        <input class="form-check-input" type="checkbox" id="them">
+                        <label class="form-check-label" for="them">Thêm</label>
+                    </div>
+                    <div class="col form-check ms-4">
+                        <input class="form-check-input" type="checkbox" id="sua">
+                        <label class="form-check-label" for="sua">Sửa</label>
+                    </div>
+                    <div class="col form-check ms-4">
+                        <input class="form-check-input" type="checkbox" id="xoa">
+                        <label class="form-check-label" for="xoa">Xóa</label>
+                    </div>
+                </div>
+                <div class="row align-items-center pt-2 pb-2">
+                    <div class="col-4 fw-semibold">Quản lý liên hệ</div>
+                    <div class="col form-check ms-4">
+                        <input class="form-check-input" type="checkbox" >
+                        <label class="form-check-label" for="xem">Xem</label>
+                    </div>
+                    <div class="col form-check ms-4">
+                        <input class="form-check-input" type="checkbox" >
+                        <label class="form-check-label" for="them">Thêm</label>
+                    </div>
+                    <div class="col form-check ms-4">
+                        <input class="form-check-input" type="checkbox" >
+                        <label class="form-check-label" for="sua">Sửa</label>
+                    </div>
+                    <div class="col form-check ms-4">
+                        <input class="form-check-input" type="checkbox" >
+                        <label class="form-check-label" for="xoa">Xóa</label>
+                    </div>
+                </div>
+            </div>
+
+
 
             <div class="modal-footer">
                 <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Hủy</button>
@@ -328,6 +447,11 @@
     <div class="modal-dialog">
         <div class="modal-content">
 
+                <h5 class="modal-title" id="openModalLabel">Xác nhận xóa người dùng</h5>
+
+            <div class="modal-body">
+                Bạn có chắc chắn xóa người dùng này?
+            </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Hủy</button>
                 <button type="button" class="btn btn-danger" id="confirm-open">Đồng ý</button>
