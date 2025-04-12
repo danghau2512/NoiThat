@@ -30,11 +30,11 @@
     <link rel="canonical" href="https://demo-basic.adminkit.io/"/>
     <%--    <link rel="stylesheet" href="assets/css/layout/styleAdmin.css">--%>
     <title>AdminKit Demo - Bootstrap 5 Admin Template</title>
-
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
     <link href="./assets/css/boostrap/app.css" rel="stylesheet">
-    <script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.slim.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+<%--    <script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.slim.min.js"></script>--%>
+<%--    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js"></script>--%>
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
     <%--    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">--%>
 </head>
 <style>
@@ -44,81 +44,7 @@
         font-size: 16px;
 
     }
-    .modal {
-        align-items: center;
-        justify-content: center;
 
-    }
-    .modal-dialog {
-        max-width: 500px;
-    }
-
-    .modal-content {
-        border-radius: 12px;
-        padding: 20px;
-    }
-
-    .modal-header {
-        text-align: center;
-        border-bottom: none;
-    }
-
-    .modal-title {
-        font-size: 20px;
-        text-align: center;
-        font-weight: bold;
-        color: rgba(0, 0, 0, 0.88);
-        width: 100%;
-    }
-
-    .mb-3 {
-        margin-bottom: 15px;
-    }
-
-    .form-label {
-        font-weight: 600;
-        color: #616161;
-        display: block;
-    }
-
-    .form-control {
-        border-radius: 8px;
-        padding: 10px;
-        font-size: 14px;
-        border: 1px solid #ccc;
-    }
-    .form-control:focus {
-        border-color: #007bff;
-        box-shadow: 0 0 5px rgba(0, 123, 255, 0.3);
-    }
-    .btn-primary {
-        background-color: #007bff;
-        border-radius: 8px;
-        padding: 10px;
-        font-size: 16px;
-        text-align: center;
-        width: 100%;
-    }
-    .btn-close {
-        position: absolute;
-        right: 35px;
-        top: 30px;
-    }
-    .small-popup {
-        width: 320px !important;
-        font-size: 14px !important;
-        padding: 15px !important;
-    }
-    .d-flex .btn-print {
-        margin-top: -55px;
-        display: flex;
-        height: 33px;
-        width: 60px;
-        gap: 6px;
-        align-items: center;
-        justify-content: center;
-        margin-left: 10px;
-    }
 </style>
 <body>
 
@@ -353,12 +279,13 @@
                                         <td class="d-none d-md-table-cell ">
                                             <div class="btn btn-outline-danger">Info</div>
                                         </td>
+<%--                                        $(".btn-edit").click(function () {--%>
                                         <td class="d-none d-md-table-cell ">
-                                            <button class="btn btn-outline-warning btn-edit" data-toggle="modal"  data-target="#editUserModal"><i
+                                            <button class="btn btn-outline-warning " id="btn-edit" data-toggle="modal"  ><i
                                                     class="fa-solid fa-pen-to-square"></i></button>
                                         </td>
                                         <td class="d-none d-md-table-cell ">
-                                            <button class="btn btn-outline-danger"><i class="fa-solid fa-trash"
+                                            <button class="btn btn-outline-danger" id="btn-delete"><i class="fa-solid fa-trash"
                                                                                       aria-hidden="true"></i></button>
                                         </td>
                                     </tr>
@@ -379,36 +306,61 @@
 </div>
 
 <script src="./assets/js/app.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.6/dist/umd/popper.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 
 <script src="assets/js/scriptAdmin.js"></script>
 
-<div class="modal fade" id="editCategoryModal" tabindex="-1" aria-labelledby="editCategoryModalLabel" aria-hidden="true" data-bs-backdrop="static" data-bs-keyboard="false">
+<div class="modal fade" id="editUserModal" tabindex="-1" aria-labelledby="openModalLabel" aria-hidden="true">
     <div class="modal-dialog">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title" id="editCategoryModalLabel">Chỉnh Sửa Danh Mục</h5>
+                <h5 class="modal-title" >Xác nhận xóa người dùng</h5>
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <div class="modal-body">
-                <form id="editCategoryForm">
-                    <div class="mb-3">
-                        <label for="editCategoryID" class="form-label">Mã Danh Mục</label>
-                        <input type="text" class="form-control" id="editCategoryID" readonly>
-                    </div>
-                    <div class="mb-3">
-                        <label for="editCategoryName" class="form-label">Tên Danh Mục</label>
-                        <input type="text" class="form-control" id="editCategoryName" required>
-                    </div>
-                    <button type="submit" class="btn btn-primary">Cập Nhật</button>
-                </form>
+                Bạn có chắc chắn xóa người dùng này?
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Hủy</button>
+                <button type="button" class="btn btn-danger" >Đồng ý</button>
             </div>
         </div>
     </div>
 </div>
+
+<div class="modal fade" id="openModal" tabindex="-1" aria-labelledby="openModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="openModalLabel">Xác nhận xóa ngươi dùng</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                Bạn có chắc chắn xóa người dùng này?
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Hủy</button>
+                <button type="button" class="btn btn-danger" id="confirm-open">Đồng ý</button>
+            </div>
+        </div>
+    </div>
+</div>
+<script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+<script>
+    $(document).ready(function () {
+        $("#btn-edit").click(function () {
+
+            $("#editUserModal").modal("show");
+        });
+    });
+    $(document).ready(function () {
+        $("#btn-delete").click(function () {
+
+            $("#openModal").modal("show");
+        });
+    });
+
+</script>
 </body>
 
 </html>
