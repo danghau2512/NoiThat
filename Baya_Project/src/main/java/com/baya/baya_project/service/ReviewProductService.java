@@ -11,6 +11,7 @@ import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
+import static com.baya.baya_project.Dao.JDBIConnector.jdbi;
 
 public class ReviewProductService {
 
@@ -47,6 +48,20 @@ public class ReviewProductService {
 
 
         return dao.insert(reviewProduct) > 0 ? reviewProduct : null;
+    }
+    public int delete(int reviewId) {
+        return jdbi.withHandle(handle -> {
+            return handle.createUpdate("DELETE FROM product_reviews WHERE reviewID = ?")
+                    .bind(0, reviewId)
+                    .execute();
+        });
+    }
+    public int hide(int reviewId) {
+        return jdbi.withHandle(handle -> {
+            return handle.createUpdate("UPDATE product_reviews SET hidden = 1 WHERE reviewID = ?")
+                    .bind(0, reviewId)
+                    .execute();
+        });
     }
 
     public static void main(String[] args) {

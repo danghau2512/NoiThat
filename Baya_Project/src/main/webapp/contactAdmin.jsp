@@ -102,7 +102,7 @@
             <td>
               <button class="btn btn-sm ${contact.status == 'pending' ? 'btn-primary' : 'btn-info'}"
                       onclick="replyContact('${contact.contactID}', '${contact.email}', '${contact.status}', '${contact.replyMessage}')">
-                <i class="fa-solid ${contact.status == 'pending' ? 'fa-reply' : 'fa-eye'}"></i>
+                <i class="fa-solid ${contact.status == 'pending' ? 'fa-reply' : 'fa-circle-info'}"></i>
               </button>
 
               <button class="btn btn-danger btn-sm btn-delete" data-bs-toggle="modal" data-bs-target="#contactModal" data-userid="${contact.contactID}">

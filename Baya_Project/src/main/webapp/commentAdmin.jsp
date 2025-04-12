@@ -91,6 +91,36 @@
                         <td >${com.comment}</td>
                         <td >${com.createdAt}</td>
                         <td>
+                            <button class="btn btn-danger btn-sm btn-action"
+                                    data-bs-toggle="modal"
+                                    data-bs-target="#commentModal"
+                                    data-id="${com.reviewID}"
+                                    data-action="delete"
+                                    data-message="Bạn có chắc chắn muốn xóa bình luận này?">
+                                <i class="fa-solid fa-trash"></i>
+                            </button>
+                            <c:choose>
+                                <c:when test="${com.hidden == 1}">
+                                    <button class="btn btn-success btn-sm btn-action"
+                                            data-bs-toggle="modal"
+                                            data-bs-target="#commentModal"
+                                            data-id="${com.reviewID}"
+                                            data-action="unhide"
+                                            data-message="Bạn có chắc chắn muốn hiển thị lại bình luận này?">
+                                        <i class="fa-solid fa-eye-slash"></i>
+                                    </button>
+                                </c:when>
+                                <c:otherwise>
+                                    <button class="btn btn-warning btn-sm btn-action"
+                                            data-bs-toggle="modal"
+                                            data-bs-target="#commentModal"
+                                            data-id="${com.reviewID}"
+                                            data-action="hide"
+                                            data-message="Bạn có chắc chắn muốn ẩn bình luận này?">
+                                        <i class="fa-solid fa-eye"></i>
+                                    </button>
+                                </c:otherwise>
+                            </c:choose>
 
                         </td>
                     </tr>
@@ -141,6 +171,26 @@
 <script src="assets/js/scriptAdmin.js"></script>
 
 <script>
+    //
+    document.addEventListener('DOMContentLoaded', function () {
+        const actionButtons = document.querySelectorAll('.btn-action');
+        const modalMessage = document.getElementById('commentModalMessage');
+        const modalId = document.getElementById('commentModalId');
+        const modalAction = document.getElementById('commentModalAction');
+
+        actionButtons.forEach(button => {
+            button.addEventListener('click', function () {
+                const action = this.getAttribute('data-action');
+                const id = this.getAttribute('data-id');
+                const message = this.getAttribute('data-message');
+
+                modalAction.value = action;
+                modalId.value = id;
+                modalMessage.textContent = message;
+            });
+        });
+    });
+
     // in
     $(document).ready(function () {
         let dataTable = $('#list').DataTable();

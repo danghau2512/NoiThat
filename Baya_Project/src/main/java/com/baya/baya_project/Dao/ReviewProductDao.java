@@ -36,7 +36,7 @@ public class ReviewProductDao implements DaoInterface <ReviewProduct>{
 
         return jdbi.withHandle(handle -> {
             return handle.createQuery(
-                            "SELECT pr.reviewID,pr.productID,pr.userID,pr.`comment`,pr.createdAt,pr.rating,u.fullName,p.name,p.quanlitySell from product_reviews pr JOIN users u ON PR.userID=U.userID JOIN products p ON p.productID=pr.productID\n" +
+                            "SELECT pr.reviewID,pr.productID,pr.userID,pr.hidden,pr.`comment`,pr.createdAt,pr.rating,u.fullName,p.name,p.quanlitySell from product_reviews pr JOIN users u ON PR.userID=U.userID JOIN products p ON p.productID=pr.productID\n" +
                                     "WHERE pr.productID = ?"
                     ).
                     bind(0, id).
@@ -76,8 +76,8 @@ public class ReviewProductDao implements DaoInterface <ReviewProduct>{
 
         return jdbi.withHandle(handle -> {
             return handle.createQuery(
-                    "SELECT pr.reviewID,pr.productID,pr.userID,pr.`comment`,pr.createdAt,pr.rating,u.fullName,p.name,p.quanlitySell from product_reviews pr JOIN users u ON PR.userID=U.userID JOIN products p ON p.productID=pr.productID\n" +
-                            "WHERE pr.productID = ?"
+                    "SELECT pr.reviewID,pr.productID,pr.hidden,pr.userID,pr.`comment`,pr.createdAt,pr.rating,u.fullName,p.name,p.quanlitySell from product_reviews pr JOIN users u ON PR.userID=U.userID JOIN products p ON p.productID=pr.productID\n" +
+                            "WHERE pr.productID = ? AND pr.hidden = 0"
             ).
             bind(0, productId).
         map(new ReviewProductRowMapper()).list();
@@ -92,8 +92,8 @@ public class ReviewProductDao implements DaoInterface <ReviewProduct>{
     public List<ReviewProduct> selectByStar(String productId, int rating) {
         return jdbi.withHandle(handle -> {
             return handle.createQuery(
-                            "SELECT pr.reviewID,pr.productID,pr.userID,pr.`comment`,pr.createdAt,pr.rating,u.fullName,p.name,p.quanlitySell from product_reviews pr JOIN users u ON PR.userID=U.userID JOIN products p ON p.productID=pr.productID\n" +
-                                    "WHERE pr.productID = ? AND rating = ?"
+                            "SELECT pr.reviewID,pr.productID,pr.hidden,pr.userID,pr.`comment`,pr.createdAt,pr.rating,u.fullName,p.name,p.quanlitySell from product_reviews pr JOIN users u ON PR.userID=U.userID JOIN products p ON p.productID=pr.productID\n" +
+                                    "WHERE pr.productID = ? AND rating = ? AND pr.hidden = 0"
                     ).
                     bind(0, productId).
                     bind(1, rating).

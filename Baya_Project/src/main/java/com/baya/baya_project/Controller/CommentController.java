@@ -26,5 +26,28 @@ public class CommentController extends HttpServlet {
         request.setAttribute("comlist", comlist);
         request.getRequestDispatcher("commentAdmin.jsp").forward(request, response);
     }
+    @Override
+    protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+        ReviewProductService reviewProductService = new ReviewProductService();
+        String action = request.getParameter("action");
+
+        try {
+            int id = Integer.parseInt(request.getParameter("id"));
+
+            if ("delete".equals(action)) {
+                reviewProductService.delete(id);
+                request.setAttribute("message", "Xóa review thành công.");
+            } else if ("hide".equals(action)) {
+                reviewProductService.hide(id);
+                request.setAttribute("message", "Đã ẩn review thành công.");
+            } else {
+                request.setAttribute("message", "Hành động không hợp lệ.");
+            }
+        } catch (Exception e) {
+            request.setAttribute("message", "Đã xảy ra lỗi: " + e.getMessage());
+        }
+
+        doGet(request, response);
+    }
 
 }
