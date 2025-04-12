@@ -21,6 +21,8 @@
   <script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap5.min.js"></script>
   <link rel="stylesheet" href="assets/css/layout/styleAdmin.css">
   <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
   <style>
     <jsp:include page="SharedViews/block_error.jsp" />
   </style>
@@ -86,7 +88,7 @@
                 <i class="fa-solid fa-pen-to-square"></i>
               </button>
 
-              <button class="btn btn-danger btn-sm btn-delete" data-bs-toggle="modal" data-bs-target="#deleteModal" data-userid="${log.logID}">
+              <button class="btn btn-danger btn-sm btn-delete" data-bs-toggle="modal" data-bs-target="#logModal" data-userid="${log.logID}">
                 <i class="fa-solid fa-trash"></i>
               </button>
             </td>
@@ -95,6 +97,11 @@
 
         </tbody>
       </table>
+      <div class="d-flex justify-content-start mt-3">
+        <button class="btn btn-primary btn-print">
+          <i class="fa-solid fa-print"></i> In
+        </button>
+      </div>
     </div>
   </div>
   <div class="row pagination-container">
@@ -226,7 +233,7 @@
   }
 </style>
 <!-- Modal xác nhận xóa -->
-<div class="modal fade" id="deleteModal" tabindex="-1" aria-labelledby="deleteModalLabel" aria-hidden="true">
+<div class="modal fade" id="logModal" tabindex="-1" aria-labelledby="deleteModalLabel" aria-hidden="true">
   <div class="modal-dialog">
     <div class="modal-content">
       <div class="modal-header">
@@ -234,7 +241,7 @@
         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
       </div>
       <div class="modal-body">
-        Bạn có chắc chắn muốn xóa nhật ký này không?
+        Bạn có chắc chắn muốn xóa nhật kí này không?
       </div>
       <div class="modal-footer">
         <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Không</button>
@@ -368,15 +375,53 @@
     });
   });
 
-  // Xóa user
+  // Xóa
   document.addEventListener("DOMContentLoaded", function () {
-    const deleteModal = document.getElementById('deleteModal');
-    deleteModal.addEventListener('show.bs.modal', function (event) {
+    const logModal = document.getElementById('logModal');
+    logModal.addEventListener('show.bs.modal', function (event) {
       let button = event.relatedTarget;
       let logId = button.getAttribute('data-userid');
       document.getElementById('logIdToDelete').value = logId;
     });
   });
+  $(document).ready(function () {
+    let dataTable = $('#list').DataTable();
+
+    $(".btn-print").click(function () {
+      dataTable.page.len(-1).draw();
+
+      $("#list th:nth-child(7), #list td:nth-child(7)").hide();
+
+      const tableContent = document.querySelector("#list");
+
+      html2canvas(tableContent, { scale: 2 }).then(canvas => {
+        const imgData = canvas.toDataURL("image/png");
+        const { jsPDF } = window.jspdf;
+        let pdf = new jsPDF('l', 'mm', 'a4');
+
+        let imgWidth = 290;
+        let imgHeight = (canvas.height * imgWidth) / canvas.width;
+
+        const pageHeight = pdf.internal.pageSize.height;
+
+        let currentHeight = 0;
+
+        while (currentHeight < canvas.height) {
+          pdf.addImage(imgData, 'PNG', 10, 10 - currentHeight, imgWidth, imgHeight);
+
+          currentHeight += pageHeight;
+
+          if (currentHeight < canvas.height) {
+            pdf.addPage();
+          }
+        }
+        pdf.save("DanhSachLiênHệ.pdf");
+        $("#list th:nth-child(7), #list td:nth-child(7)").show();
+        dataTable.page.len(10).draw();
+      });
+    });
+  });
+
 </script>
 <script>
   $(document).ready(function () {

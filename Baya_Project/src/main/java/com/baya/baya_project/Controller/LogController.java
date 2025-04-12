@@ -8,7 +8,6 @@ import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
-import java.io.PrintWriter;
 import java.io.IOException;
 import java.util.List;
 
@@ -36,12 +35,12 @@ public class LogController extends HttpServlet {
             try {
                 int id = Integer.parseInt(request.getParameter("id"));
                 logService.delete(id);
+                request.setAttribute("message", "Xóa log thành công.");
             } catch (Exception e) {
-                response.setContentType("application/json");
-                response.setCharacterEncoding("UTF-8");
-                PrintWriter out = response.getWriter();
+                request.setAttribute("message", "Đã xảy ra lỗi khi xóa log: " + e.getMessage());
             }
         }
+        doGet(request, response);
     }
 
 }

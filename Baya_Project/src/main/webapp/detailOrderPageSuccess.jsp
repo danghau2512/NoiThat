@@ -15,6 +15,9 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/js/fontawesome.min.js">
     <script src="https://kit.fontawesome.com/68512d5542.js" crossorigin="anonymous"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
 
     <link rel="stylesheet" href="assets/css/layout/styleAdmin.css">
 </head>
@@ -168,6 +171,10 @@
 
                 </div>
             </div>
+
+            <button class="btn btn-primary btn-print">
+                <i class="fa-solid fa-print"></i> In
+            </button>
             <div class="row footer-adduser">
 
             </div>
@@ -175,6 +182,7 @@
         <!-- end adduser-container -->
 
     </div>
+
 
     <!-- Phần modal popup thông báo xác nhận thêm người dùng -->
     <div class="modal fade" id="add-modal" tabindex="-1" aria-labelledby="addModalLabel" aria-hidden="true">
@@ -194,6 +202,48 @@
             </div>
         </div>
     </div>
+    <script>
+        document.querySelector(".btn-print").addEventListener("click", async function () {
+            const { jsPDF } = window.jspdf;
+
+            const printButton = document.querySelector(".btn-print");
+            printButton.style.display = "none";
+
+            const originalContainer = document.querySelector('.adduser-container');
+            const clone = originalContainer.cloneNode(true);
+
+            const firstRow = clone.querySelector('.row');
+            if (firstRow) firstRow.remove();
+
+            const tempDiv = document.createElement('div');
+            tempDiv.style.position = 'absolute';
+            tempDiv.style.left = '-9999px';
+            tempDiv.style.top = '0';
+            tempDiv.appendChild(clone);
+            document.body.appendChild(tempDiv);
+
+            await html2canvas(clone, {
+                scale: 2,
+                useCORS: true
+            }).then(canvas => {
+                const imgData = canvas.toDataURL('image/png');
+                const pdf = new jsPDF('p', 'mm', 'a4');
+
+                const pdfWidth = pdf.internal.pageSize.getWidth();
+                const imgProps = pdf.getImageProperties(imgData);
+                const imgRatio = imgProps.height / imgProps.width;
+                const imgHeight = pdfWidth * imgRatio;
+
+                pdf.addImage(imgData, 'PNG', 0, 0, pdfWidth, imgHeight);
+                pdf.save('chi-tiet-hoa-don.pdf');
+            });
+
+            document.body.removeChild(tempDiv);
+            printButton.style.display = "inline-block";
+        });
+    </script>
+
+
 
     <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.6/dist/umd/popper.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>

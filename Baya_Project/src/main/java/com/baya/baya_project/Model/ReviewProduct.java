@@ -14,9 +14,11 @@ public class ReviewProduct {
     String comment;
     Date createdAt;
     String formatCreatedAt;
+    int hidden;
 
-
-    public ReviewProduct(int reviewID, String productID, String name, int quanlitySell, int userID, String fullName, int rating, String comment, Date createAt) {
+    public ReviewProduct(int reviewID, String productID, String name, int quanlitySell,
+                         int userID, String fullName, int rating, String comment,
+                         Date createdAt, int hidden) {
         this.reviewID = reviewID;
         this.productID = productID;
         this.name = name;
@@ -25,21 +27,21 @@ public class ReviewProduct {
         this.fullName = fullName;
         this.rating = rating;
         this.comment = comment;
-        this.createdAt = createAt;
-        this.formatCreatedAt= this.formatCreateAt();
+        this.createdAt = createdAt;
+        this.hidden = hidden;
+        this.formatCreatedAt = this.formatCreateAt();
     }
 
-    public ReviewProduct(String productID, int userID, Date createAt, String comment, int rating) {
+    public ReviewProduct(String productID, int userID, Date createdAt, String comment, int rating) {
         this.productID = productID;
         this.userID = userID;
-        this.createdAt = createAt;
+        this.createdAt = createdAt;
         this.comment = comment;
         this.rating = rating;
-        this.formatCreatedAt= this.formatCreateAt();
+        this.formatCreatedAt = this.formatCreateAt();
     }
 
     public ReviewProduct() {
-
     }
 
     public int getReviewID() {
@@ -114,6 +116,22 @@ public class ReviewProduct {
         this.quanlitySell = quanlitySell;
     }
 
+    public String getFormatCreatedAt() {
+        return formatCreatedAt;
+    }
+
+    public void setFormatCreatedAt(String formatCreatedAt) {
+        this.formatCreatedAt = formatCreatedAt;
+    }
+
+    public int getHidden() {
+        return hidden;
+    }
+
+    public void setHidden(int hidden) {
+        this.hidden = hidden;
+    }
+
     public String formatCreateAt() {
         Date currentDate = new Date();
         long diffInMillies = currentDate.getTime() - createdAt.getTime();
@@ -122,7 +140,6 @@ public class ReviewProduct {
         if (daysDiff == 0) {
             return "hôm nay";
         } else {
-
             return daysDiff + " ngày trước";
         }
     }
@@ -138,7 +155,8 @@ public class ReviewProduct {
                 ", fullName='" + fullName + '\'' +
                 ", rating=" + rating +
                 ", comment='" + comment + '\'' +
-                ", createAt=" + createdAt +
+                ", createdAt=" + createdAt +
+                ", hidden=" + hidden +
                 '}';
     }
 }

@@ -1603,7 +1603,7 @@ ul.dandev_attach_view li input {
     display: none;
 }
 .btn-print{
-    margin-top: 20px;
+    margin-top: -52px;
     display: flex;
     height: 33px;
     gap: 6px;

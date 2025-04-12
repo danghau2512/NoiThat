@@ -23,6 +23,8 @@
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
   <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.6/dist/umd/popper.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
   <style>
     <jsp:include page="SharedViews/block_error.jsp" />
   </style>
@@ -36,11 +38,8 @@
     <div class="row">
       <nav aria-label="breadcrumb" class="orders-breadcrumb">
         <ul class="breadcrumb">
-          <li class="breadcrumb-item"><a href="adminPage.html"><i class="fa-solid fa-house "
-                                                                  style="margin:2px ;"></i>Tổng Quan</a></li>
-
-          <li class="breadcrumb-item active" aria-current="page"> <i class="fa-solid fa-newspaper"
-                                                                     style="margin:2px ;"></i>Quản lý liên hệ</li>
+          <li class="breadcrumb-item"><a href="adminPage.jsp"><i class="fa-solid fa-house " style="margin:2px ;"></i>Tổng Quan</a></li>
+          <li class="breadcrumb-item active" aria-current="page"> <i class="fa-solid fa-newspaper" style="margin:2px ;"></i>Quản lý liên hệ</li>
         </ul>
       </nav>
     </div>
@@ -103,7 +102,7 @@
             <td>
               <button class="btn btn-sm ${contact.status == 'pending' ? 'btn-primary' : 'btn-info'}"
                       onclick="replyContact('${contact.contactID}', '${contact.email}', '${contact.status}', '${contact.replyMessage}')">
-                <i class="fa-solid ${contact.status == 'pending' ? 'fa-reply' : 'fa-eye'}"></i>
+                <i class="fa-solid ${contact.status == 'pending' ? 'fa-reply' : 'fa-circle-info'}"></i>
               </button>
 
               <button class="btn btn-danger btn-sm btn-delete" data-bs-toggle="modal" data-bs-target="#contactModal" data-userid="${contact.contactID}">
@@ -115,6 +114,11 @@
         </c:forEach>
         </tbody>
       </table>
+      <div class="d-flex justify-content-start mt-3">
+        <button class="btn btn-primary btn-print">
+          <i class="fa-solid fa-print"></i> In
+        </button>
+      </div>
 
     </div>
   </div>
@@ -264,6 +268,24 @@
       let button = event.relatedTarget;
       let contactId = button.getAttribute('data-userid');
       document.getElementById('contactIdToDelete').value = contactId;
+    });
+  });
+  $(document).ready(function () {
+    let dataTable = $('#contactList').DataTable();
+    $(".btn-print").click(function () {
+      dataTable.page.len(-1).draw();
+      $("#contactList th:nth-child(8), #contactList td:nth-child(8)").hide();
+      html2canvas(document.querySelector("#contactList")).then(canvas => {
+        const imgData = canvas.toDataURL("image/png");
+        const {jsPDF} = window.jspdf;
+        let pdf = new jsPDF('l', 'mm', 'a4');
+        let imgWidth = 290;
+        let imgHeight = (canvas.height * imgWidth) / canvas.width;
+        pdf.addImage(imgData, 'PNG', 10, 10, imgWidth, imgHeight);
+        pdf.save("DanhSachLiênHệ.pdf");
+        $("#contactList th:nth-child(8), #contactList td:nth-child(8)").show();
+        dataTable.page.len(10).draw();
+      });
     });
   });
 </script>

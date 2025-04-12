@@ -20,6 +20,7 @@ public class ReviewProductRowMapper implements RowMapper<ReviewProduct> {
         rp.setRating(rs.getInt("rating"));
         rp.setFullName(rs.getString("fullName"));
         rp.setName(rs.getString("name"));
+        rp.setHidden(rs.getInt("hidden"));
         rp.setQuanlitySell(rs.getInt("quanlitySell"));
 
 
