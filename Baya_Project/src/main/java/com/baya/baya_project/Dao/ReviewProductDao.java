@@ -17,7 +17,12 @@ public class ReviewProductDao implements DaoInterface <ReviewProduct>{
     @Override
     public List<ReviewProduct> selectAll() {
         return jdbi.withHandle(ha -> {
-            return ha.createQuery("se").map(new ReviewProductRowMapper()).list();
+            return ha.createQuery(
+                    "SELECT p.reviewID, p.productID, p.hidden, u.userID, u.fullName, p.rating, p.comment, p.createdAt, pr.name, pr.quanlitySell " +
+                            "FROM product_reviews p " +
+                            "JOIN users u ON p.userID = u.userID " +
+                            "JOIN products pr ON pr.productID = p.productID"
+            ).map(new ReviewProductRowMapper()).list();
         });
     }
 
