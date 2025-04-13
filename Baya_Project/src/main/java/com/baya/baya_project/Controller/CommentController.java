@@ -40,6 +40,9 @@ public class CommentController extends HttpServlet {
             } else if ("hide".equals(action)) {
                 reviewProductService.hide(id);
                 request.setAttribute("message", "Đã ẩn review thành công.");
+            } else if ("unhide".equals(action)) {
+                reviewProductService.unhide(id);
+                request.setAttribute("message", "Đã phục hồi review thành công.");
             } else {
                 request.setAttribute("message", "Hành động không hợp lệ.");
             }

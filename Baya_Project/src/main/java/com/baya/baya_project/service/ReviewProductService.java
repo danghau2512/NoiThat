@@ -63,6 +63,14 @@ public class ReviewProductService {
                     .execute();
         });
     }
+    public int unhide(int reviewId) {
+        return jdbi.withHandle(handle -> {
+            return handle.createUpdate("UPDATE product_reviews SET hidden = 0 WHERE reviewID = ?")
+                    .bind(0, reviewId)
+                    .execute();
+        });
+    }
+
 
     public static void main(String[] args) {
         System.out.println(new ReviewProductService().checkUserPurchasedProduct("MHCBCDD02.BK5",11));

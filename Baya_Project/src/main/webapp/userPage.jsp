@@ -203,27 +203,55 @@
                   <i class="fa-solid fa-pen-to-square"></i>
                 </button>
 
-                <button class="btn btn-danger btn-sm btn-delete" data-bs-toggle="modal" data-bs-target="#userModal" data-userid="${user.userID}">
+                <button class="btn btn-danger btn-sm btn-delete"
+                        data-bs-toggle="modal"
+                        data-bs-target="#userModal"
+                        data-userid="${user.userID}"
+                        data-action="delete"
+                        data-message="Bạn có chắc chắn muốn xóa người dùng này không?">
                   <i class="fa-solid fa-trash"></i>
                 </button>
+
+                <c:choose>
+                  <c:when test="${user.banned == 1}">
+                    <button class="btn btn-primary btn-sm px-2 py-1 btn-ban-comment custom-light-blue"
+                            data-bs-toggle="modal"
+                            data-bs-target="#userModal"
+                            data-userid="${user.userID}"
+                            data-action="unban_comment"
+                            data-message="Bạn có chắc chắn muốn bỏ cấm người dùng này bình luận/đánh giá?">
+                      <i class="fa-solid fa-comment-slash"></i>
+                    </button>
+                  </c:when>
+                  <c:otherwise>
+                    <button class="btn btn-primary btn-sm px-2 py-1 btn-ban-comment custom-light-blue"
+                            data-bs-toggle="modal"
+                            data-bs-target="#userModal"
+                            data-userid="${user.userID}"
+                            data-action="ban_comment"
+                            data-message="Bạn có chắc chắn muốn cấm người dùng này bình luận/đánh giá?">
+                      <i class="fa-solid fa-comment"></i>
+                    </button>
+                  </c:otherwise>
+                </c:choose>
+
               </td>
             </tr>
             <!-- Modal xác nhận xóa -->
-            <div class="modal fade" id="userModal" tabindex="-1" aria-labelledby="deleteModalLabel" aria-hidden="true">
+            <div class="modal fade" id="userModal" tabindex="-1" aria-labelledby="userModalLabel" aria-hidden="true">
               <div class="modal-dialog">
                 <div class="modal-content">
                   <div class="modal-header">
-                    <h5 class="modal-title" style="color: #2b2b2b" id="deleteModalLabel">Xác Nhận Xóa</h5>
+                    <h5 class="modal-title" style="color: #2b2b2b" id="userModalLabel">Xác Nhận</h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                   </div>
-                  <div class="modal-body" style="color: #2b2b2b">
-                    Bạn có chắc chắn muốn xóa người dùng này không?
+                  <div class="modal-body" id="modalMessage" style="color: #2b2b2b">
                   </div>
                   <div class="modal-footer">
                     <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Không</button>
-                    <form action="${pageContext.request.contextPath}/userPage" method="post" style="display:inline;">
-                      <input type="hidden" name="action" value="delete"/>
-                      <input type="hidden" name="id" id="userIdToDelete"/>
+                    <form id="modalForm" action="${pageContext.request.contextPath}/userPage" method="post" style="display:inline;">
+                      <input type="hidden" name="action" id="modalAction" value=""/>
+                      <input type="hidden" name="id" id="modalUserId"/>
                       <button type="submit" class="btn btn-danger">Đồng ý</button>
                     </form>
                   </div>
@@ -362,13 +390,19 @@
           $("#editUserModal").modal("hide");
         });
       });
-      document.addEventListener("DOMContentLoaded", function () {
+        document.addEventListener("DOMContentLoaded", function () {
         const userModal = document.getElementById('userModal');
+
         userModal.addEventListener('show.bs.modal', function (event) {
-          let button = event.relatedTarget;
-          let userId = button.getAttribute('data-userid');
-          document.getElementById('userIdToDelete').value = userId;
-        });
+        const button = event.relatedTarget;
+        const userId = button.getAttribute('data-userid');
+        const action = button.getAttribute('data-action');
+        const message = button.getAttribute('data-message');
+
+        document.getElementById('modalUserId').value = userId;
+        document.getElementById('modalAction').value = action;
+        document.getElementById('modalMessage').textContent = message;
+      });
       });
     </script>
     <style>
@@ -562,10 +596,13 @@
     userRows.forEach(function(row) {
     const userStatus = row.querySelector("[id^='userStatus_']").innerText.trim();
     const deleteButton = row.querySelector(".btn-delete");
+      const banButton = row.querySelector(".btn-ban-comment");
 
     if (userStatus === "Đã xóa") {
     deleteButton.style.opacity = "0.5";
     deleteButton.style.pointerEvents = "none";
+      banButton.style.opacity = "0.5";
+      banButton.style.pointerEvents = "none";
   }
   });
   });

@@ -51,6 +51,20 @@ public class UserAdminService {
                     .list(); // Trả về danh sách UserRole
         });
     }
+    public int banned(int userID) {
+        return jdbi.withHandle(handle -> {
+            return handle.createUpdate("UPDATE users SET banned = 1 WHERE userID = ?")
+                    .bind(0, userID)
+                    .execute();
+        });
+    }
+    public int Unbanned(int userID) {
+        return jdbi.withHandle(handle -> {
+            return handle.createUpdate("UPDATE users SET banned = 0 WHERE userID = ?")
+                    .bind(0, userID)
+                    .execute();
+        });
+    }
     public static int insertUser(User user) {
         return jdbi.withHandle(handle -> {
             return handle.createUpdate("INSERT INTO users (userID, fullName, email, password, phoneNumber, roleID, createAt) " +
