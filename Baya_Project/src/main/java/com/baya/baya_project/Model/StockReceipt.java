@@ -1,25 +1,39 @@
 package com.baya.baya_project.Model;
 
 import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
 
 public class StockReceipt {
     private int id;
     private int userID;
     private LocalDateTime receipt_date;
     private String note;
+    private String receipt_type;
+    private List<StockReceiptDetail> items = new ArrayList<>();
+
 
     public StockReceipt() {}
 
-    public StockReceipt(int id, int admin_id, LocalDateTime receipt_date, String note) {
+    public StockReceipt(int id, int userID, String note, String receipt_type) {
         this.id = id;
-        this.userID = admin_id;
-        this.receipt_date = receipt_date;
+        this.userID = userID;
         this.note = note;
+        this.receipt_type = receipt_type;
     }
 
-    public StockReceipt(int admin_id, String note) {
-        this.userID = admin_id;
+    public StockReceipt(int userID, LocalDateTime receipt_date, String note, String receipt_type) {
+        this.userID = userID;
+        this.receipt_date = receipt_date;
         this.note = note;
+        this.receipt_type = receipt_type;
+    }
+
+    public StockReceipt(int userID, String note, String receipt_type) {
+        this.userID = userID;
+        this.receipt_date = LocalDateTime.now();
+        this.note = note;
+        this.receipt_type = receipt_type;
     }
 
     public int getId() {
@@ -54,6 +68,23 @@ public class StockReceipt {
         this.note = note;
     }
 
+    public String getReceipt_type() {
+        return receipt_type;
+    }
+
+    public void setReceipt_type(String receipt_type) {
+        this.receipt_type = receipt_type;
+    }
+
+
+    public List<StockReceiptDetail> getItems() {
+        return items;
+    }
+
+    public void setItems(List<StockReceiptDetail> items) {
+        this.items = items;
+    }
+
     @Override
     public String toString() {
         return "StockReceipt{" +
@@ -61,6 +92,8 @@ public class StockReceipt {
                 ", userID=" + userID +
                 ", receipt_date=" + receipt_date +
                 ", note='" + note + '\'' +
+                ", type='" + receipt_type + '\'' +
+
                 '}';
     }
 }

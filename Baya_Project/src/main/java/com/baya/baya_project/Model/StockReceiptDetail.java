@@ -4,18 +4,26 @@ import java.math.BigDecimal;
 
 public class StockReceiptDetail {
     private int receiptID;
-    private int productID;
+    private String productID;
     private int quantity;
     private double unit_price;
 
     public StockReceiptDetail() {}
 
-    public StockReceiptDetail(int receipt_id, int product_id, int quantity, double unit_price) {
+    public StockReceiptDetail(int receipt_id, String product_id, int quantity, double unit_price) {
         this.receiptID = receipt_id;
         this.productID = product_id;
         this.quantity = quantity;
         this.unit_price = unit_price;
     }
+
+    public StockReceiptDetail( String product_id, int quantity, double unit_price) {
+        this.productID = product_id;
+        this.quantity = quantity;
+        this.unit_price = unit_price;
+    }
+
+
 
     public int getReceipt_id() {
         return receiptID;
@@ -25,11 +33,11 @@ public class StockReceiptDetail {
         this.receiptID = receipt_id;
     }
 
-    public int getProduct_id() {
+    public String getProduct_id() {
         return productID;
     }
 
-    public void setProduct_id(int product_id) {
+    public void setProduct_id(String product_id) {
         this.productID = product_id;
     }
 
@@ -47,5 +55,21 @@ public class StockReceiptDetail {
 
     public void setUnit_price(double unit_price) {
         this.unit_price = unit_price;
+    }
+
+    public int getReceiptID() {
+        return receiptID;
+    }
+
+    public void setReceiptID(int receiptID) {
+        this.receiptID = receiptID;
+    }
+
+    public String getProductID() {
+        return productID;
+    }
+
+    public void setProductID(String productID) {
+        this.productID = productID;
     }
 }
