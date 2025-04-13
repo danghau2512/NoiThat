@@ -87,6 +87,7 @@ client_id=1107088940891688
                   </c:choose>
 
                 </c:when>
+
                 <c:otherwise>
                     <div class="block_error" id="block_error">
                         <p id="error_text"  style="color: #dd2f2c"></p>
@@ -140,9 +141,7 @@ client_id=1107088940891688
     }
 </script>
 <script>
-
     function checkForm() {
-
         var password = document.getElementById('password').value;
 
         var email = document.getElementById('email').value;

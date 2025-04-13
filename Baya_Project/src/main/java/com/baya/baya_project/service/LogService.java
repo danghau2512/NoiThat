@@ -24,7 +24,6 @@ public class LogService {
         Log log = new Log("warning", userID, LocalDateTime.now(), location, beforeData, afterData);
         logDao.insert(log);
     }
-
     public void danger(Integer userID, String location, String beforeData, String afterData) {
         Log log = new Log("danger", userID, LocalDateTime.now(), location, beforeData, afterData);
         logDao.insert(log);

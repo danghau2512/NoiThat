@@ -26,7 +26,7 @@ public class Login extends HttpServlet {
 
     public void doGet(HttpServletRequest request, HttpServletResponse response) throws IOException, ServletException {
         HttpSession session = request.getSession();
-
+        LogService log = new LogService();
         if (session.getAttribute("user") != null) {
             response.sendRedirect("profile");
             return;
@@ -57,6 +57,7 @@ public class Login extends HttpServlet {
             if (userDAO.checkStatus(email) == 2) {
                 message = "Tài khoản này hiện đang bị khóa, hãy nhập tài khoản khác";
                 url = "login.jsp";
+                log.warning(user.getUserID(), "Đăng nhập", "Tài khoản bị khóa", "Vẫn đăng nhập lại khi tài khoản bị khóa");
 
             } else if (lockUntil != null && lockUntil.isAfter(LocalDateTime.now())) {
                 long minutesDifference = Duration.between(LocalDateTime.now(), lockUntil).toMinutes();
@@ -69,8 +70,10 @@ public class Login extends HttpServlet {
 
                 if (user.getRoleID() == 1) {
                     response.sendRedirect("/");
+                    log.infor(user.getUserID(), "Đăng nhập", "Chưa đăng nhập", "Đăng nhập thành công");
                     return;
                 } else {
+                    log.infor(user.getUserID(), "Đăng nhập", "Chưa đăng nhập", "Đăng nhập thành công");
 
                     response.sendRedirect("/adminPage.jsp");
                     return;
@@ -86,6 +89,8 @@ public class Login extends HttpServlet {
                     message = "Tài khoản chỉ còn 1 lần nhập sai nữa";
                 } else if (failPassword == 4) {
                     message = "Bạn đã bị khóa tài khoản trong 15 phút";
+                    log.warning(user.getUserID(), "Đăng nhập", "Thực hiện đăng nhập", "Bị khóa tài khoản trong 15 phút");
+
                     int updatFailPassword = userDAO.updateLockUntil(LocalDateTime.now().plusMinutes(15), email);
                 }
 
