@@ -1612,3 +1612,13 @@ ul.dandev_attach_view li input {
     justify-content: center;
     margin-left: 7px;
 }
+.btn-print-pro{
+    margin-top: 20px;
+    display: flex;
+    height: 33px;
+    gap: 6px;
+    width: 60px;
+    align-items: center;
+    justify-content: center;
+    margin-left: 7px;
+}

@@ -18,7 +18,7 @@ public class HashPasswords {
     public static void main(String[] args) {
         HashPasswords hp = new HashPasswords();
 
-        System.out.println(hp.hashPassword("thanhtaipham1134567"));
+        System.out.println(hp.hashPassword("nguyenvanvang25122004"));
 //         System.out.println(  hp.checkPassword("thanhtaipham113456", "$2a$10$gcXK.Q4Wr7Rne/kjZ0MuL.v2i5OQnqJFE8RW1YTA/0ReutHISHEF.")
 //       );
 

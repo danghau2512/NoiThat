@@ -21,6 +21,20 @@ public class LogDao implements DaoInterface<Log>{
                 }
         );
     }
+    public List<Log> selectByRole(int roleID) {
+        return jdbi.withHandle(handle ->
+                handle.createQuery(
+                                "SELECT l.* " +
+                                        "FROM logs l " +
+                                        "JOIN users u ON l.userID = u.userID " +
+                                        "WHERE u.roleID = :roleID"
+                        )
+                        .bind("roleID", roleID)
+                        .mapToBean(Log.class)
+                        .list()
+        );
+    }
+
 
     @Override
     public Log selectById(String id) {

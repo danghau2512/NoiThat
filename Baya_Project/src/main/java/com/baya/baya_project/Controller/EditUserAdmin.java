@@ -1,6 +1,7 @@
 package com.baya.baya_project.Controller;
 
 import com.baya.baya_project.Model.User;
+import com.baya.baya_project.service.LogService;
 import com.baya.baya_project.service.UserAdminService;
 import com.google.gson.*;
 import jakarta.servlet.*;
@@ -10,23 +11,25 @@ import jakarta.servlet.annotation.*;
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.lang.reflect.Type;
-import java.time.LocalDateTime  ;
+import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 
 @WebServlet(name = "EditUser", value = "/editUser")
 public class EditUserAdmin extends HttpServlet {
 
     private static final Gson gson = new GsonBuilder()
-            .registerTypeAdapter(LocalDateTime.class, new LocalDateTimeAdapter()) // Hỗ trợ LocalDateTime
+            .registerTypeAdapter(LocalDateTime.class, new LocalDateTimeAdapter())
             .setPrettyPrinting()
             .create();
+
+    private final LogService logService = new LogService();
 
     @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
         response.setContentType("application/json");
         response.setCharacterEncoding("UTF-8");
 
-        try (BufferedReader reader = request.getReader()) { // Đóng reader tự động
+        try (BufferedReader reader = request.getReader()) {
             StringBuilder sb = new StringBuilder();
             String line;
             while ((line = reader.readLine()) != null) {
@@ -35,7 +38,6 @@ public class EditUserAdmin extends HttpServlet {
 
             User updatedUser = gson.fromJson(sb.toString(), User.class);
 
-            // Kiểm tra dữ liệu hợp lệ
             if (updatedUser == null ||
                     updatedUser.getFullName() == null || updatedUser.getFullName().trim().isEmpty() ||
                     updatedUser.getEmail() == null || updatedUser.getEmail().trim().isEmpty() ||
@@ -45,8 +47,16 @@ public class EditUserAdmin extends HttpServlet {
                 return;
             }
 
+            User oldUser = UserAdminService.getUserById(updatedUser.getUserID());
+
             UserAdminService.updateUser(updatedUser);
-           
+
+            logService.infor(
+                    updatedUser.getUserID(),
+                    "Trang quản lí người dùng",
+                    gson.toJson(oldUser),
+                    gson.toJson(updatedUser)
+            );
 
             JsonObject jsonResponse = new JsonObject();
             jsonResponse.addProperty("success", true);
@@ -67,7 +77,6 @@ public class EditUserAdmin extends HttpServlet {
         response.getWriter().write(gson.toJson(errorResponse));
     }
 
-    // Adapter hỗ trợ LocalDateTime khi dùng Gson
     private static class LocalDateTimeAdapter implements JsonSerializer<LocalDateTime>, JsonDeserializer<LocalDateTime> {
         private static final DateTimeFormatter formatter = DateTimeFormatter.ISO_LOCAL_DATE_TIME;
 

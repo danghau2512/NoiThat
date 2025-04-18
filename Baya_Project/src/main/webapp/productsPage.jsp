@@ -197,7 +197,7 @@
       </div>
       <div class="row pagination-container">
         <div class="col-md-6 pagination-left">
-          <button class="btn btn-primary btn-print">
+          <button class="btn btn-primary btn-print-pro">
             <i class="fa-solid fa-print me-2"></i> In
           </button>
         </div>

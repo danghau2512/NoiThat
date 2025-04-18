@@ -43,6 +43,17 @@
     </div>
     <div class="row table-container">
       <div class="col-12">
+        <div class="row mb-3">
+        <div class="col-md-4 d-flex align-items-center">
+          <select class="form-select" id="roleFilter" onchange="filterLogsByRole()">
+            <option value="all" ${selectedRole == null || selectedRole == 'all' ? 'selected' : ''}>Tất cả</option>
+            <option value="1" ${selectedRole == '1' ? 'selected' : ''}>Người dùng</option>
+            <option value="0" ${selectedRole == '0' ? 'selected' : ''}>Admin</option>
+          </select>
+        </div>
+      </div>
+
+
         <c:choose>
           <c:when test="${message!=null}">
 
@@ -421,6 +432,14 @@
       });
     });
   });
+  function filterLogsByRole() {
+    var roleID = document.getElementById("roleFilter").value;  // Lấy giá trị đã chọn
+    var url = "/logs?role=" + roleID;  // Xây dựng URL với tham số role
+
+    // Gửi yêu cầu tới servlet
+    window.location.href = url;  // Chuyển hướng trang web đến URL mới
+  }
+
 
 </script>
 <script>
