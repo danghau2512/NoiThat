@@ -70,7 +70,7 @@ public class StockReceiptDao implements  DaoInterface<StockReceipt>{
 
                 int newQty = currentQty + detail.getQuantity();
 
-                dao.insert(new Inventory(detail.getProduct_id(),newQty));
+                dao.update(new Inventory(detail.getProduct_id(),newQty));
 
                 handle.createUpdate("""
                 INSERT INTO inventory_history (productID, change_type, related_id, quantity_change, new_quantity, changed_by, note)

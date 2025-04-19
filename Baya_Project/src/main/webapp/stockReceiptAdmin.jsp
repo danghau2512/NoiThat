@@ -14,11 +14,13 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"
           integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/js/fontawesome.min.js">
+    <script rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/js/fontawesome.min.js"></script>
     <script src="https://kit.fontawesome.com/68512d5542.js" crossorigin="anonymous"></script>
 
     <link rel="stylesheet" href="assets/css/layout/styleAdmin.css">
     <link rel="stylesheet" href="assets/css/pages/stockReceiptAdmin.css">
+    <link href="https://cdn.datatables.net/2.2.1/css/dataTables.bootstrap5.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
 
     <title>Báo cáo kho</title>
 
@@ -48,10 +50,9 @@
             <button type="submit">Tìm kiếm</button>
         </div>
 
-        <table>
+        <table id="receipt_table">
             <thead>
             <tr>
-                <th style="width: 5%;">STT</th>
                 <th style="width: 10%;">Mã phiếu</th>
                 <th style="width: 10%;">Loại phiếu</th>
                 <th style="width: 15%">Ngày tạo</th>
@@ -91,7 +92,29 @@
         </div>
     </div>
 </div>
+<script src="https://code.jquery.com/jquery-3.7.1.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.datatables.net/2.2.1/js/dataTables.js"></script>
+<script src="https://cdn.datatables.net/2.2.1/js/dataTables.bootstrap5.js"></script>
 
+<script>
+        $(document).ready(function () {
+            let table = $('#receipt_table').DataTable({
+                "ajax": "load-receipt-stock",
+                "columns": [
+                    {"data": "id"},
+                    {"data": "receipt_type"},
+                    {"data": "receipt_date"},
+                    {"data": "note"}
+                ],
+                "initComplete": function () {
+                    console.log("✅ DataTable đã khởi tạo");
+                }
+            })});
+
+
+
+</script>
 
 </body>
 </html>

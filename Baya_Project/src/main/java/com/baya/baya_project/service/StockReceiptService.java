@@ -18,4 +18,8 @@ public class StockReceiptService {
     public boolean addStockReceipt(StockReceipt stockReceipt) {
             return dao.insert(stockReceipt) != 0;
     }
+
+    public List<StockReceipt> getAll() {
+        return dao.selectAll();
+    }
 }

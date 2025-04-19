@@ -158,6 +158,11 @@
                 price: price
             });
         });
+        if ( items.size == 0 || select.isEmpty()) {
+            const notyf = new Notyf();
+            notyf.error(`Vui lòng nhập đầy đủ thông tin`);
+            return
+        }
 
         const payload = {
             receiptType: receiptType,
@@ -174,8 +179,9 @@
         })
             .then(res => res.json())
             .then(data => {
+                const notyf =  Notyf()
+
                 if (data.success) {
-                    const notyf =  Notyf()
                     notyf.success(data.message);
 
                     $("#itemTableBody").empty();
