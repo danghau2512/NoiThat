@@ -34,12 +34,25 @@ public class StockReceiptDao implements  DaoInterface<StockReceipt>{
 
     @Override
     public StockReceipt selectById(int id) {
-        return jdbi.withHandle(ha -> {
-            return ha.createQuery("SELECT * FROM stock_receipts WHERE id = :id"
-                    )
-                    .bind("id", id).mapToBean(StockReceipt.class).findFirst().orElse(null);
+        return jdbi.withHandle(handle -> {
+            StockReceipt receipt = handle.createQuery("SELECT * FROM stock_receipts WHERE id = :id")
+                    .bind("id", id)
+                    .mapToBean(StockReceipt.class)
+                    .findFirst()
+                    .orElse(null);
+
+            if (receipt != null) {
+                List<StockReceiptDetail> details = handle.createQuery("SELECT * FROM stock_receipt_details WHERE receiptID = :id")
+                        .bind("id", id)
+                        .mapToBean(StockReceiptDetail.class)
+                        .list();
+                receipt.setItems(details);
+            }
+
+            return receipt;
         });
     }
+
 
     public int insert(StockReceipt stockReceipt) {
         return jdbi.inTransaction(handle -> {

@@ -26,16 +26,23 @@ public class LoadReceiptController extends HttpServlet {
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
         response.setContentType("application/json");
         response.setCharacterEncoding("UTF-8");
+        String action = request.getParameter("action");
+
 
         StockReceiptService stockReceiptService = new StockReceiptService();
-        List<StockReceipt> receipts = stockReceiptService.getAll();
-
-        // Tạo JSON object có field "data" chứa list receipt
         JsonObject result = new JsonObject();
 
+        if(action.equalsIgnoreCase("all")) {
 
+        List<StockReceipt> receipts = stockReceiptService.getAll();
         JsonElement jsonElement = gson.toJsonTree(receipts);
-        result.add("data", jsonElement); // DataTables yêu cầu trường "data"
+        result.add("data", jsonElement);
+        }else{
+            StockReceipt receipt= stockReceiptService.getById(Integer.valueOf(request.getParameter("id")));
+            JsonElement jsonElement = gson.toJsonTree(receipt);
+            result.add("data", jsonElement);
+
+        }
 
         System.out.println(gson.toJson(result));
         response.getWriter().write(gson.toJson(result));

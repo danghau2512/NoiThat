@@ -107,8 +107,8 @@
             </button>
         </div>
 
-        <div class="modal-body">
-            <jsp:include page="stock_receipt_detail.jsp" />
+        <div class="modal-body" id="receipt-detail-container">
+             <jsp:include page="stock_receipt_detail.jsp" />
 
         </div>
 
@@ -123,7 +123,7 @@
 <script>
         $(document).ready(function () {
             let table = $('#receipt_table').DataTable({
-                "ajax": "load-receipt-stock",
+                "ajax": "load-receipt-stock?action=all",
                 "columns": [
                     {"data": "id"},
                     {"data": "receipt_type"},
@@ -140,17 +140,51 @@
                     }
                 ],
                 "initComplete": function () {
-                    console.log("✅ DataTable đã khởi tạo");
+                    console.log(" DataTable đã khởi tạo");
                 }
             })});
         $('#receipt_table tbody').on('click', '.view-btn', function () {
             const id = $(this).data('id');
-            console.log("Xem phiếu có ID:", id);
+            loadReceipt(id);
+
         });
 
 
 </script>
+<script>
+    function loadReceipt(id){
 
+        fetch("load-receipt-stock?action=detail&id="+id, {
+            method: "GET",
+            headers: {
+                "Content-Type": "application/json"
+            }
+        })
+            .then(res => res.json())
+            .then(data => {
+                let receipt = data.data;
+
+                $('#title').text('Chi tiết phiếu kho '+receipt.id)
+                $('#receipt-id').text(receipt.id);
+                $('#receipt-type').text(receipt.receipt_type);
+                $('#receipt-date').text(receipt.receipt_date || 'N/A');
+                $('#receipt-note').text(receipt.note);
+
+                let tbody = $('#receipt-detail-body');
+                tbody.empty();
+                receipt.items.forEach(item => {
+                    let row = '<tr>' +
+                        '<td>' + item.productID + '</td>' +
+                        '<td>' + item.quantity + '</td>' +
+                        '<td>' + item.unit_price.toLocaleString() + 'đ</td>' +
+                        '</tr>';
+                    tbody.append(row);
+                });
+
+            })
+
+    }
+</script>
 </body>
 </html>
 

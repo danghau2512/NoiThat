@@ -22,4 +22,8 @@ public class StockReceiptService {
     public List<StockReceipt> getAll() {
         return dao.selectAll();
     }
+
+    public StockReceipt getById(int id) {
+        return dao.selectById(id);
+    }
 }
