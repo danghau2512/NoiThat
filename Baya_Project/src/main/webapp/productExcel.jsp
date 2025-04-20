@@ -101,7 +101,18 @@
             <td>${product.stock}</td>
             <td>${product.price}</td>
             <td>
-              <button class="btn btn-success btn-sm rounded-circle add-btn" title="Thêm">
+              <button class="btn btn-success btn-sm rounded-circle add-btn" title="Thêm"
+                      data-id="${product.code}"
+                      data-name="${product.name}"
+                      data-price="${product.price}"
+                      data-stock="${product.stock}"
+                      data-description="${product.description}"
+                      data-standard="${product.standard}"
+                      data-material="${product.material}"
+                      data-size="${product.size}"
+                      data-origin="${product.origin}"
+                      data-thumbnail="${product.image}"
+                      data-related-images="${product.relatedImageLinks}">
                 <i class="fas fa-plus"></i>
               </button>
             </td>
@@ -210,6 +221,60 @@
   $(document).ready(function () {
     $('#productList').DataTable();
   });
+
+  $(document).ready(function () {
+    $(".add-btn").on("click", function () {
+      const data = {
+        code: $(this).data("id"),
+        name: $(this).data("name"),
+        price: $(this).data("price"),
+        stock: $(this).data("stock"),
+        description: $(this).data("description"),
+        standard: $(this).data("standard"),
+        material: $(this).data("material"),
+        size: $(this).data("size"),
+        origin: $(this).data("origin"),
+        image: $(this).data("thumbnail"),
+        relatedImages: $(this).data("related-images") ?
+                $(this).data("related-images").replace(/\[|\]/g, "").split(",").map(s => s.trim()) : []
+      };
+
+      $.ajax({
+        url: "AddProductServlet",
+        type: "POST",
+        contentType: "application/json",
+        data: JSON.stringify(data),
+        success: function (response) {
+          Swal.fire({
+            icon: 'success',
+            title: 'Thêm sản phẩm thành công!',
+            text: 'Sản phẩm đã được thêm vào cơ sở dữ liệu.',
+            confirmButtonText: 'OK'
+          }).then(() => {
+            loadProductList();
+          });
+        },
+        error: function (xhr) {
+          if (xhr.status === 409) {
+            Swal.fire({
+              icon: 'warning',
+              title: 'Mã sản phẩm đã tồn tại!',
+              text: 'Vui lòng kiểm tra lại mã sản phẩm.',
+              confirmButtonText: 'OK'
+            });
+          } else {
+            Swal.fire({
+              icon: 'error',
+              title: 'Có lỗi xảy ra!',
+              text: 'Không thể thêm sản phẩm vào cơ sở dữ liệu.',
+              confirmButtonText: 'OK'
+            });
+          }
+        }
+      });
+    });
+  });
+
 
 </script>
 </body>
