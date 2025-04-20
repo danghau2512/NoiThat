@@ -17,6 +17,9 @@
   <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <style>
+    <jsp:include page="SharedViews/block_error.jsp" />
+  </style>
 </head>
 
 <body>
@@ -101,15 +104,30 @@
 
       </div>
     </div>
-    <!-- Hai nút thêm và xem sản phẩm đã xóa -->
     <div class="row button-center-container">
       <div class="col-md-6 button-left">
-        <button class="btn btn-light btn-primary" id="btn-add"><a href="addProductPage.jsp" style="color: #fff;">Thêm
-          Sản Phẩm</a></button>
-      </div>
-      <div class="col-md-6 button-right d-flex justify-content-end align-items-end">
+        <form action="ImportExcelProduct" method="post" enctype="multipart/form-data" id="excelImportForm">
+          <input type="file" name="excelFile" id="excelFile" style="display: none;" accept=".xls,.xlsx">
+          <button type="button" class="btn btn-success">
+            <i class="fa-solid fa-file-excel me-2"></i>Import Excel
+          </button>
+        </form>
       </div>
     </div>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        document.querySelector(".btn-success").addEventListener("click", function () {
+          console.log("Button clicked");
+          document.getElementById('excelFile').click();
+        });
+
+        document.getElementById("excelFile").addEventListener("change", function () {
+          console.log("File selected");
+          document.getElementById("excelImportForm").submit();
+        });
+      });
+    </script>
 
     <!-- phần danh sách sản phẩm -->
     <div class="row table-container">
@@ -197,7 +215,7 @@
     </div>
     <div class="row pagination-container">
       <div class="col-md-6 pagination-left">
-        <button class="btn btn-primary btn-print-pro">
+        <button class="btn btn-primary btn-print33">
           <i class="fa-solid fa-print me-2"></i> In
         </button>
       </div>
@@ -277,7 +295,7 @@
     });
   }
   document.querySelector(".btn-print").addEventListener("click", function () {
-    const { jsPDF } = window.jspdf;
+    const {jsPDF} = window.jspdf;
     const table = document.querySelector("#listProducts");
     const hiddenColumns = document.querySelectorAll("#listProducts td:nth-child(9), #listProducts th:nth-child(9)");
     hiddenColumns.forEach(cell => cell.style.display = "none");
@@ -310,6 +328,7 @@
     });
   });
 
+
 </script>
 <!-- Thêm Popper.js và Bootstrap JS Bundle cho các tính năng JavaScript của Bootstrap -->
 <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.6/dist/umd/popper.min.js"></script>
@@ -318,3 +337,4 @@
 </body>
 
 </html>
+
