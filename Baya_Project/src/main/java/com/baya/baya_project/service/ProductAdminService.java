@@ -346,6 +346,91 @@ public static List<Category> getListCategory() {
             }
         });
     }
+    public boolean insertFullProduct(ProductExcel product) {
+        return jdbi.withHandle(handle -> {
+            // Kiểm tra xem mã sản phẩm đã tồn tại hay chưa
+            String checkSql = "SELECT COUNT(*) FROM products WHERE productID = ?";
+            int count = handle.createQuery(checkSql)
+                    .bind(0, product.getCode())
+                    .mapTo(Integer.class)
+                    .one();
+
+            if (count > 0) {
+                System.err.println(">>> Mã sản phẩm đã tồn tại: " + product.getCode());
+                throw new IllegalStateException("Product code already exists.");
+            }
+
+            try {
+                handle.begin();
+
+                String thumbnail = product.getImage();
+                if (thumbnail == null || thumbnail.trim().isEmpty()) {
+                    thumbnail = "default_image.jpg";
+                }
+
+                String sqlProduct = "INSERT INTO products (productID, name, price, description, thumbnail, createAt, quanlityStock, quanlitySell) " +
+                        "VALUES (?, ?, ?, ?, ?, NOW(), ?, ?)";
+
+                int affectedProduct = handle.createUpdate(sqlProduct)
+                        .bind(0, product.getCode())
+                        .bind(1, product.getName())
+                        .bind(2, product.getPrice())
+                        .bind(3, product.getDescription())
+                        .bind(4, thumbnail)
+                        .bind(5, product.getStock())
+                        .bind(6, 0)
+                        .execute();
+
+                if (affectedProduct == 0) {
+                    throw new RuntimeException("Không thêm được sản phẩm.");
+                }
+
+                String sqlSpec = "INSERT INTO specifications (specificationID, dimensions, material, original, standard, productID) " +
+                        "VALUES (?, ?, ?, ?, ?, ?)";
+
+                int affectedSpec = handle.createUpdate(sqlSpec)
+                        .bind(0, product.getCode())
+                        .bind(1, product.getSize())
+                        .bind(2, product.getMaterial())
+                        .bind(3, product.getOrigin())
+                        .bind(4, product.getStandard())
+                        .bind(5, product.getCode())
+                        .execute();
+
+                if (affectedSpec == 0) {
+                    throw new RuntimeException("Không thêm được thông số kỹ thuật.");
+                }
+
+                if (product.getRelatedImages() != null && !product.getRelatedImages().isEmpty()) {
+                    String sqlSubImage = "INSERT INTO subimages (image, createDate, productID) VALUES (?, NOW(), ?)";
+                    for (String imageUrl : product.getRelatedImages()) {
+                        int affectedSubImage = handle.createUpdate(sqlSubImage)
+                                .bind(0, imageUrl)
+                                .bind(1, product.getCode())
+                                .execute();
+
+                        if (affectedSubImage == 0) {
+                            throw new RuntimeException("Không thêm được ảnh phụ: " + imageUrl);
+                        }
+                    }
+                }
+
+                handle.commit();
+                return true;
+
+            } catch (Exception e) {
+                try {
+                    handle.rollback();
+                } catch (Exception rollbackEx) {
+                    System.err.println("Lỗi khi rollback: " + rollbackEx.getMessage());
+                }
+                e.printStackTrace();
+                return false;
+            }
+        });
+    }
+
+
 
     public static void main(String[] args) {
         ProductAdminService productAdminService = new ProductAdminService();

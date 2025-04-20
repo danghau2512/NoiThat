@@ -19,13 +19,26 @@ public class LogController extends HttpServlet {
     public void init() throws ServletException {
         logDao = new LogDao();
     }
-
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-        List<Log> logList = logDao.selectAll();
+        String roleParam = request.getParameter("role");
+        List<Log> logList;
+        if (roleParam != null && !roleParam.equals("all")) {
+            try {
+                int roleID = Integer.parseInt(roleParam);
+                logList = logDao.selectByRole(roleID);
+            } catch (NumberFormatException e) {
+                logList = logDao.selectAll();
+            }
+        } else {
+            logList = logDao.selectAll();
+        }
+
         request.setAttribute("logList", logList);
+        request.setAttribute("selectedRole", roleParam);
         request.getRequestDispatcher("activityLogAdmin.jsp").forward(request, response);
     }
+
     @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
         LogService logService = new LogService();

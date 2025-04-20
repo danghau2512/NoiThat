@@ -12,11 +12,7 @@ import java.util.List;
 import static com.baya.baya_project.Dao.JDBIConnector.jdbi;
 
 public class UserAdminService {
-    UserDAO userDAO;
-    public UserAdminService() {
-        userDAO = new UserDAO();
-    }
-    // lấy danh sách người dùng
+    private static final UserDAO userDAO = new UserDAO();
 
     public static User selectByID(int id) {
         User user = jdbi.withHandle(ha -> {
@@ -34,6 +30,9 @@ public class UserAdminService {
                             "FROM role").
                             mapToBean(Role.class).list();
         });
+    }
+    public static User getUserById(int userId) {
+        return userDAO.getUserById(userId);
     }
     public static List<User> selectAll() {
 

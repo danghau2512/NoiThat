@@ -258,7 +258,15 @@ public class UserDAO implements DaoInterface<User> {
                     .orElse(null);
         });
     }
-
+    public User getUserById(int userId) {
+        return idbi.withHandle(handle ->
+                handle.createQuery("SELECT * FROM users WHERE userID = ?")
+                        .bind(0, userId)
+                        .mapToBean(User.class)
+                        .findOne()
+                        .orElse(null)
+        );
+    }
     public static void main(String[] args) {
         User user = new User();
 
