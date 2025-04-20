@@ -32,7 +32,7 @@
 
 
     <div class="container">
-        <h2>📋 Báo cáo</h2>
+        <h2> Báo cáo</h2>
 
         <div class="toolbar">
             <button type="button"
@@ -42,12 +42,11 @@
         <div class="filters" action="report" method="get">
 
 
-            <input type="date" name="date" value=""/>
+            <input type="date" name="date" id="min-date" value=""/>
 
 
-            <input type="date" name="date" value=""/>
+            <input type="date" name="date" id="max-date" value=""/>
 
-            <button type="submit">Tìm kiếm</button>
         </div>
 
         <table id="receipt_table">
@@ -121,40 +120,41 @@
 <script src="https://cdn.datatables.net/2.2.1/js/dataTables.bootstrap5.js"></script>
 
 <script>
-        $(document).ready(function () {
-            let table = $('#receipt_table').DataTable({
-                "ajax": "load-receipt-stock?action=all",
-                "columns": [
-                    {"data": "id"},
-                    {"data": "receipt_type"},
-                    {"data": "receipt_date"},
-                    {"data": "note"},
-                    {
-                        "data": null,
-                        "render": function (data, type, row, meta) {
-                            console.log(row.id)
-                            return '<button class="btn btn-primary btn-sm view-btn" data-bs-toggle="modal" data-bs-target="#nhapKhoChiTietModal" data-id="' + row.id + '">\
-                <i class="fas fa-eye"></i> Xem\
-            </button>';
-                        }
+    let table;
+    let fisrt = true;
+
+    $(document).ready(function () {
+        // 1. Khởi tạo DataTable
+        table = $('#receipt_table').DataTable({
+            "ajax": "load-receipt-stock?action=all",
+            "columns": [
+                { "data": "id" },
+                { "data": "receipt_type" },
+                { "data": "receipt_date" },
+                { "data": "note" },
+                {
+                    "data": null,
+                    "render": function (data, type, row, meta) {
+                        return '<button class="btn btn-primary btn-sm view-btn" data-bs-toggle="modal" data-bs-target="#nhapKhoChiTietModal" data-id="' + row.id + '">\
+                            <i class="fas fa-eye"></i> Xem\
+                        </button>';
                     }
-                ],
-                "initComplete": function () {
-                    console.log(" DataTable đã khởi tạo");
                 }
-            })});
+            ]
+        });
+
         $('#receipt_table tbody').on('click', '.view-btn', function () {
             const id = $(this).data('id');
             loadReceipt(id);
-
         });
 
+        $('#min-date, #max-date').on('change keyup', function () {
+            table.draw();
+        });
+    });
 
-</script>
-<script>
-    function loadReceipt(id){
-
-        fetch("load-receipt-stock?action=detail&id="+id, {
+    function loadReceipt(id) {
+        fetch("load-receipt-stock?action=detail&id=" + id, {
             method: "GET",
             headers: {
                 "Content-Type": "application/json"
@@ -164,7 +164,7 @@
             .then(data => {
                 let receipt = data.data;
 
-                $('#title').text('Chi tiết phiếu kho '+receipt.id)
+                $('#title').text('Chi tiết phiếu kho ' + receipt.id);
                 $('#receipt-id').text(receipt.id);
                 $('#receipt-type').text(receipt.receipt_type);
                 $('#receipt-date').text(receipt.receipt_date || 'N/A');
@@ -172,6 +172,7 @@
 
                 let tbody = $('#receipt-detail-body');
                 tbody.empty();
+
                 receipt.items.forEach(item => {
                     let row = '<tr>' +
                         '<td>' + item.productID + '</td>' +
@@ -180,11 +181,31 @@
                         '</tr>';
                     tbody.append(row);
                 });
-
-            })
-
+            });
     }
+
+    $.fn.dataTable.ext.search.push(
+        function (settings, data, dataIndex) {
+
+            let min = $('#min-date').val();
+            let max = $('#max-date').val();
+            let dateCreate = data[2];
+
+            if (dateCreate == null) return false;
+
+            let date = new Date(dateCreate);
+            let minDate = min ? new Date(min) : null;
+            let maxDate = max ? new Date(max) : null;
+            if(minDate == null || maxDate ==null) return true ;
+
+            if ((date >= minDate) && (date <= maxDate)) return true;
+
+
+            return false;
+        }
+    );
 </script>
+
 </body>
 </html>
 

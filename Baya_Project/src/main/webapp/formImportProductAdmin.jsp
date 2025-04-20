@@ -7,8 +7,7 @@
 --%>
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
 <%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c" %>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/notyf@3/notyf.min.css">
-<script src="https://cdn.jsdelivr.net/npm/notyf@3/notyf.min.js"></script>
+
 
 <!DOCTYPE html>
 <html>
@@ -110,6 +109,7 @@
             }
 
 
+
             const total = quantity * price;
 
             var newRow = "<tr>" +
@@ -158,9 +158,10 @@
                 price: price
             });
         });
-        if ( items.size == 0 || select.isEmpty()) {
-            const notyf = new Notyf();
-            notyf.error(`Vui lòng nhập đầy đủ thông tin`);
+        const notyf = new Notyf();
+
+        if ( items.length == 0 ) {
+            notyf.error(`Vui lòng chọn sản trước khi nhập`);
             return
         }
 
@@ -179,7 +180,6 @@
         })
             .then(res => res.json())
             .then(data => {
-                const notyf =  Notyf()
 
                 if (data.success) {
                     notyf.success(data.message);
