@@ -2,6 +2,7 @@ package com.baya.baya_project.Controller;
 
 import com.baya.baya_project.Model.ProductAdminCateDTO;
 import com.baya.baya_project.service.ProductAdminService;
+import com.baya.baya_project.service.LogService;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
@@ -15,6 +16,7 @@ import java.util.List;
 
 @WebServlet(name = "ListProductAdmin", value = "/ListProductAdmin")
 public class ListProductAdminController extends HttpServlet {
+    private LogService logService = new LogService();
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 
@@ -66,16 +68,24 @@ public class ListProductAdminController extends HttpServlet {
     protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
         ProductAdminService productAdminService = new ProductAdminService();
         String action = request.getParameter("action");
+
         if ("delete".equals(action)) {
             try {
                 String id = request.getParameter("id");
                 productAdminService.deleteProduct(id);
-                request.setAttribute("message", "Xóa sản phẩm thành công thành công.");
+
+                int userID = (int) request.getSession().getAttribute("userID");
+                logService.infor(userID, "Xóa sản phẩm", "Product ID: " + id, "Đã xóa sản phẩm với ID: " + id);
+
+                request.setAttribute("message", "Xóa sản phẩm thành công.");
             } catch (Exception e) {
+                int userID = (int) request.getSession().getAttribute("userID");
+                logService.warning(userID, "Lỗi khi xóa sản phẩm", "", "Lỗi: " + e.getMessage());
+
                 request.setAttribute("message", "Đã xảy ra lỗi khi xóa sản phẩm: " + e.getMessage());
             }
         }
+
         response.sendRedirect(request.getContextPath() + "/ListProductAdmin");
     }
-
 }

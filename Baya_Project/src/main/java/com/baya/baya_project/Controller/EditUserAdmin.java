@@ -28,6 +28,8 @@ public class EditUserAdmin extends HttpServlet {
     protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
         response.setContentType("application/json");
         response.setCharacterEncoding("UTF-8");
+        HttpSession session = request.getSession();
+        User admin = (User) session.getAttribute("user");
 
         try (BufferedReader reader = request.getReader()) {
             StringBuilder sb = new StringBuilder();
@@ -51,11 +53,13 @@ public class EditUserAdmin extends HttpServlet {
 
             UserAdminService.updateUser(updatedUser);
 
+            String changes = getChanges(oldUser, updatedUser);
+
             logService.infor(
-                    updatedUser.getUserID(),
+                    admin.getUserID(),
                     "Trang quản lí người dùng",
-                    gson.toJson(oldUser),
-                    gson.toJson(updatedUser)
+                    "Đang thực hiện cập nhật người dùng ID: " + updatedUser.getUserID(),
+                    changes
             );
 
             JsonObject jsonResponse = new JsonObject();
@@ -91,4 +95,24 @@ public class EditUserAdmin extends HttpServlet {
             return LocalDateTime.parse(json.getAsString(), formatter);
         }
     }
+    private String getChanges(User oldUser, User newUser) {
+        StringBuilder changes = new StringBuilder();
+
+        if (!equals(oldUser.getFullName(), newUser.getFullName())) {
+            changes.append("fullName: ").append(oldUser.getFullName()).append(" -> ").append(newUser.getFullName()).append("; ");
+        }
+        if (!equals(oldUser.getEmail(), newUser.getEmail())) {
+            changes.append("email: ").append(oldUser.getEmail()).append(" -> ").append(newUser.getEmail()).append("; ");
+        }
+        if (!equals(oldUser.getPhoneNumber(), newUser.getPhoneNumber())) {
+            changes.append("phoneNumber: ").append(oldUser.getPhoneNumber()).append(" -> ").append(newUser.getPhoneNumber()).append("; ");
+        }
+
+        return changes.length() > 0 ? changes.toString() : "Không có gì thay đổi.";
+    }
+
+    private boolean equals(String a, String b) {
+        return (a == null && b == null) || (a != null && a.equals(b));
+    }
+
 }

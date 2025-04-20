@@ -56,8 +56,8 @@ public class AddProductAdmin extends HttpServlet {
 //            DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd'T'HH:mm:ss");
 //            LocalDateTime createAt = LocalDateTime.parse(dateTimeStr, formatter);
             LocalDateTime createAuto = LocalDateTime.now();
-           int douPrice  = Integer.parseInt(price);
-           int quanlityInt  = Integer.parseInt(quanlity);
+            int douPrice  = Integer.parseInt(price);
+            int quanlityInt  = Integer.parseInt(quanlity);
 
 
             //đường dẫn lưu trư thư mục hình ảnh
@@ -92,7 +92,7 @@ public class AddProductAdmin extends HttpServlet {
                     }
 
                 }
-                }
+            }
 
 //            String imageStatus = (img == null || img.isEmpty()) ? "Khong có ảnh" : img;
             // lấy ảnh ở vị trí đầu list làm thumbnail
@@ -109,12 +109,10 @@ public class AddProductAdmin extends HttpServlet {
             User user = (User) session.getAttribute("auth");
             System.out.println("Đường dẫn lưu ảnh2: " + realPa);
             response.sendRedirect("ListProductAdmin");
-            }
-
-
-
         }
+
+
 
     }
 
-
+}
