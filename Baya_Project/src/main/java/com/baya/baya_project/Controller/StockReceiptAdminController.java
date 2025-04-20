@@ -22,6 +22,12 @@ public class StockReceiptAdminController extends HttpServlet {
 
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+        User user = (User) request.getSession(true).getAttribute("user");
+
+        if(user == null || user.getRoleID() != 0) {
+            response.sendRedirect("login");
+            return;
+        }
         ProductDao productDao = new ProductDao();
         List<Product> products = productDao.selectAllProducts();
         request.setAttribute("products", products);
@@ -55,13 +61,15 @@ public class StockReceiptAdminController extends HttpServlet {
            String note = json.getString("note");
            JSONArray items = json.getJSONArray("items");
 
-//        User user = (User) request.getSession(true).getAttribute("user");
-//
-//        if(user == null || user.getRoleID() != 0) {
-//            response.sendRedirect("login.jsp");
-//        }
+        User user = (User) request.getSession(true).getAttribute("user");
 
-           StockReceipt receipt = new StockReceipt(3, note, receiptType);
+        if(user == null || user.getRoleID() != 0) {
+            response.sendRedirect("login");
+            return;
+
+        }
+
+           StockReceipt receipt = new StockReceipt(user.getUserID(), note, receiptType);
            List<StockReceiptDetail> details = new ArrayList<>();
 
            for (int i = 0; i < items.length(); i++) {
@@ -77,12 +85,17 @@ public class StockReceiptAdminController extends HttpServlet {
 
            receipt.setItems(details);
            StockReceiptService service = new StockReceiptService();
-           service.addStockReceipt(receipt);
+           boolean check = service.addStockReceipt(receipt);
            System.out.println(receiptType);
            System.out.println(note);
            System.out.println(items.toString());
+if(check){
+    out.write("{\"success\": true, \"message\": \"Nhập kho thành công!\"}");
 
-           out.write("{\"success\": true, \"message\": \"Nhập kho thành công!\"}");
+}else{
+    out.write("{\"success\": false, \"message\": \"Lỗi khi nhập kho!\"}");
+
+}
 
        } catch (Exception e) {
            out.write("{\"success\": false, \"message\": \"Lỗi khi nhập kho!\"}");
