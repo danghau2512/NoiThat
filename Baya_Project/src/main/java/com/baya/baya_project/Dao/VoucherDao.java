@@ -69,10 +69,7 @@ public class VoucherDao implements DaoInterface<Voucher> {
     public int insert(Voucher voucher) {
 
         return jdbi.withHandle(handle -> {
-            String sql = """
-                INSERT INTO voucher (code, name, description, typeID, voucherPercent, voucherCash, maximumValue, minOrderValue, startDate, endDate)
-                VALUES (:code, :name, :description, :typeID, :voucherPercent, :voucherCash, :maximumValue, :minOrderValue, :startDate, :endDate)
-            """;
+            String sql = "INSERT INTO voucher (code, name, description, typeID, voucherPercent, voucherCash, maximumValue, minOrderValue, startDate, endDate)VALUES (:code, :name, :description, :typeID, :voucherPercent, :voucherCash, :maximumValue, :minOrderValue, :startDate, :endDate)";
 
             return handle.createUpdate(sql)
                     .bind("code", voucher.getCode())
