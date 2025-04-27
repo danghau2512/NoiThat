@@ -454,12 +454,11 @@
                             </div>
 
                             <div class="col-xl-4 col-xxl-4 d-flex">
-                                <select class="form-select mb-3">
-                                    <option selected="">Open this select menu</option>
-                                    <option>Hôm nay</option>
-                                    <option>Tuần này</option>
-                                    <option>Tháng này</option>
-                                    <option>Năm này</option>
+                                <select class="form-select mb-3" id="filterSelect">
+                                    <option value="today">Hôm nay</option>
+                                    <option value="week">Tuần này</option>
+                                    <option value="month">Tháng này</option>
+                                    <option value="year">Năm nay</option>
                                 </select>
                             </div>
                         </div>
@@ -481,29 +480,62 @@
                             <div class="col-4 col-lg-4 col-xxl-4 d-flex">
                                 <div class="card flex-fill">
                                     <div class="card-header">
-
                                         <h5 class="card-title mb-0">Sản phẩm bán chạy</h5>
                                     </div>
                                     <table class="table table-hover my-0" style="font-size: 14px">
                                         <thead>
                                         <tr>
                                             <th style="width: 70%">Tên sản phẩm</th>
-
-                                            <th class="d-none d-md-table-cell">Đã bán</th>
+                                            <th class="d-none d-md-table-cell text-md-center">Đã bán</th>
                                         </tr>
                                         </thead>
-                                        <tbody>
-
-                                        <tr>
-                                            <td>Project Phoenix</td>
-
-                                            <td class="d-none d-md-table-cell text-md-center">20</td>
-                                        </tr>
-
+                                        <tbody id="bestSellingProducts">
                                         </tbody>
                                     </table>
+
+                                    <script>
+                                        document.getElementById('filterSelect').addEventListener('change', function() {
+                                            var filter = this.value;
+
+                                            fetch('/top-products?filter=' + filter)
+                                                .then(response => response.json())
+                                                .then(data => {
+                                                    console.log('Fetched data:', data);
+
+                                                    var tableBody = document.getElementById('bestSellingProducts');
+
+                                                    tableBody.innerHTML = '';
+
+                                                    if (data && Array.isArray(data) && data.length > 0) {
+                                                        data.forEach(item => {
+                                                            console.log('Product:', item.name, '| Sold:', item.totalSold);
+
+                                                            var row = `
+                                                                <tr>
+                                                    <td>${item.name}</td>
+                                                    <td class="d-none d-md-table-cell text-md-center">${item.totalSold}</td>
+                                                    </tr>
+                                                       `;
+
+                                                            tableBody.insertAdjacentHTML('beforeend', row);
+                                                        });
+                                                    } else {
+                                                        tableBody.innerHTML = '<tr><td colspan="2" class="text-center">Không có sản phẩm bán chạy nào</td></tr>';
+                                                    }
+                                                })
+                                                .catch(error => {
+                                                    console.error('Error fetching data:', error);
+                                                    var tableBody = document.getElementById('bestSellingProducts');
+                                                    tableBody.innerHTML = '<tr><td colspan="2" class="text-center text-danger">Không thể tải dữ liệu</td></tr>';
+                                                });
+                                        });
+
+                                        // Trigger filter change on page load to fetch initial data
+                                        document.getElementById('filterSelect').dispatchEvent(new Event('change'));
+                                    </script>
                                 </div>
                             </div>
+
                         </div>
 
 

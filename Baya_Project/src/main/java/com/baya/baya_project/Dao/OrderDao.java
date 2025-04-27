@@ -4,6 +4,7 @@ import com.baya.baya_project.Dao.mapper.OrderListRowMapper;
 import com.baya.baya_project.Dao.mapper.OrderRowMapper;
 import com.baya.baya_project.Model.Order;
 import com.baya.baya_project.Model.OrderDetail;
+import com.baya.baya_project.Model.ProductBestSeller;
 import org.jdbi.v3.core.Jdbi;
 
 import java.util.ArrayList;
@@ -569,6 +570,31 @@ public class OrderDao implements DaoInterface<Order> {
                         .map(new OrderListRowMapper())
                         .findOne().orElse(new ArrayList<>()));
     }
+
+    public List<ProductBestSeller> getTopProducts(Date startDate, Date endDate) {
+        return jdbi.withHandle(handle -> handle.createQuery(
+                        "SELECT " +
+                                "p.productID AS productID, " +
+                                "p.name AS name, " +
+                                "SUM(od.quantity) AS totalSold " +
+                                "FROM order_detail od " +
+                                "JOIN products p ON od.productID = p.productID " +
+                                "JOIN orders o ON od.orderID = o.orderID " +
+                                "WHERE o.createAt BETWEEN :startDate AND :endDate " +
+                                "GROUP BY p.productID, p.name " +
+                                "ORDER BY totalSold DESC " +
+                                "LIMIT 5"
+                )
+                .bind("startDate", new java.sql.Date(startDate.getTime()))
+                .bind("endDate", new java.sql.Date(endDate.getTime()))
+                .map((rs, ctx) -> new ProductBestSeller(
+                        rs.getString("productID"),
+                        rs.getString("name"),
+                        rs.getInt("totalSold")
+                ))
+                .list());
+    }
+
 
 
 }
