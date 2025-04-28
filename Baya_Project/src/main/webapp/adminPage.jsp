@@ -455,7 +455,6 @@
 
                             <div class="col-xl-4 col-xxl-4 d-flex">
                                 <select class="form-select mb-3" id="filterSelect">
-                                    <option value="today">Hôm nay</option>
                                     <option value="week">Tuần này</option>
                                     <option value="month">Tháng này</option>
                                     <option value="year">Năm nay</option>
@@ -468,7 +467,7 @@
                                 <div class="card flex-fill w-100">
                                     <div class="card-header">
 
-                                        <h5 class="card-title mb-0">Doanh thu</h5>
+                                        <h5 class="card-title mb-0" style="font-weight: bold; color: black;" >Doanh thu </h5>
                                     </div>
                                     <div class="card-body py-3">
                                         <div class="chart chart-sm">
@@ -480,9 +479,13 @@
                             <div class="col-4 col-lg-4 col-xxl-4 d-flex">
                                 <div class="card flex-fill">
                                     <div class="card-header">
-                                        <h5 class="card-title mb-0">Sản phẩm bán chạy</h5>
+                                        <select id="filterProductSelect" class="form-select mb-3" style="font-weight: bold; color: black;">
+                                            <option value="top-seller">Sản phẩm bán chạy</option>
+                                            <option value="non-seller">Sản phẩm không bán chạy</option>
+                                        </select>
                                     </div>
-                                    <table class="table table-hover my-0" style="font-size: 14px">
+                                    <div style="max-height: 400px; overflow-y: auto;">
+                                        <table class="table table-hover my-0" style="font-size: 14px">
                                         <thead>
                                         <tr>
                                             <th style="width: 70%">Tên sản phẩm</th>
@@ -492,35 +495,42 @@
                                         <tbody id="bestSellingProducts">
                                         </tbody>
                                     </table>
-
                                     <script>
-                                        document.getElementById('filterSelect').addEventListener('change', function() {
-                                            var filter = this.value;
+                                        function loadProducts() {
+                                            var filter = document.getElementById('filterSelect').value;
+                                            var productType = document.getElementById('filterProductSelect').value;
 
-                                            fetch('/top-products?filter=' + filter)
+                                            let url = '/top-products?productType=' + productType;
+                                            if (productType === 'top-seller') {
+                                                url += '&filter=' + filter;
+                                            }
+
+                                            fetch(url)
                                                 .then(response => response.json())
                                                 .then(data => {
                                                     console.log('Fetched data:', data);
 
                                                     var tableBody = document.getElementById('bestSellingProducts');
-
                                                     tableBody.innerHTML = '';
 
                                                     if (data && Array.isArray(data) && data.length > 0) {
                                                         data.forEach(item => {
-                                                            console.log('Product:', item.name, '| Sold:', item.totalSold);
+                                                            var row = document.createElement('tr');
 
-                                                            var row = `
-                                                                <tr>
-                                                    <td>${item.name}</td>
-                                                    <td class="d-none d-md-table-cell text-md-center">${item.totalSold}</td>
-                                                    </tr>
-                                                       `;
+                                                            var cell1 = document.createElement('td');
+                                                            cell1.textContent = item.name;
 
-                                                            tableBody.insertAdjacentHTML('beforeend', row);
+                                                            var cell2 = document.createElement('td');
+                                                            cell2.textContent = item.totalSold;
+                                                            cell2.classList.add('text-center');
+
+                                                            row.appendChild(cell1);
+                                                            row.appendChild(cell2);
+
+                                                            tableBody.appendChild(row);
                                                         });
                                                     } else {
-                                                        tableBody.innerHTML = '<tr><td colspan="2" class="text-center">Không có sản phẩm bán chạy nào</td></tr>';
+                                                        tableBody.innerHTML = '<tr><td colspan="2" class="text-center">Không có sản phẩm nào</td></tr>';
                                                     }
                                                 })
                                                 .catch(error => {
@@ -528,13 +538,32 @@
                                                     var tableBody = document.getElementById('bestSellingProducts');
                                                     tableBody.innerHTML = '<tr><td colspan="2" class="text-center text-danger">Không thể tải dữ liệu</td></tr>';
                                                 });
+                                        }
+
+                                        document.getElementById('filterSelect').addEventListener('change', function() {
+                                            loadProducts();
                                         });
 
-                                        // Trigger filter change on page load to fetch initial data
-                                        document.getElementById('filterSelect').dispatchEvent(new Event('change'));
+                                        document.getElementById('filterProductSelect').addEventListener('change', function() {
+                                            var productType = this.value;
+                                            var filterSelect = document.getElementById('filterSelect');
+
+                                            if (productType === 'non-seller') {
+                                                filterSelect.disabled = true;
+                                            } else {
+                                                filterSelect.disabled = false;
+                                            }
+
+                                            loadProducts();
+                                        });
+
+                                        document.addEventListener('DOMContentLoaded', function() {
+                                            loadProducts();
+                                        });
                                     </script>
                                 </div>
                             </div>
+                        </div>
 
                         </div>
 
@@ -558,68 +587,44 @@
         var gradient = ctx.createLinearGradient(0, 0, 0, 225);
         gradient.addColorStop(0, "rgba(215, 227, 244, 1)");
         gradient.addColorStop(1, "rgba(215, 227, 244, 0)");
-        // Line chart
-        new Chart(document.getElementById("chartjs-dashboard-line"), {
-            type: "line",
-            data: {
-                labels: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
-                datasets: [{
-                    label: "Sales ($)",
-                    fill: true,
-                    backgroundColor: gradient,
-                    borderColor: window.theme.primary,
-                    data: [
-                        2115,
-                        1562,
-                        1584,
-                        1892,
-                        1587,
-                        1923,
-                        2566,
-                        2448,
-                        2805,
-                        3438,
-                        2917,
-                        3327
-                    ]
-                }]
-            },
-            options: {
-                maintainAspectRatio: false,
-                legend: {
-                    display: false
-                },
-                tooltips: {
-                    intersect: false
-                },
-                hover: {
-                    intersect: true
-                },
-                plugins: {
-                    filler: {
-                        propagate: false
+
+        fetch('/revenue')
+            .then(response => response.json())
+            .then(data => {
+                new Chart(ctx, {
+                    type: "line",
+                    data: {
+                        labels: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+                        datasets: [{
+                            label: "Doanh thu ($)",
+                            fill: true,
+                            backgroundColor: gradient,
+                            borderColor: window.theme.primary || "#4e73df",
+                            data: data,
+                            borderWidth: 2,
+                            tension: 0.4
+                        }]
+                    },
+                    options: {
+                        maintainAspectRatio: false,
+                        responsive: true,
+                        legend: { display: false },
+                        tooltips: { intersect: false },
+                        scales: {
+                            x: { reverse: false, grid: { display: false } },
+                            y: {
+                                ticks: {
+                                    stepSize: 500,
+                                    beginAtZero: true,
+                                    callback: function(value) { return '$' + value.toLocaleString(); }
+                                },
+                                grid: { color: "rgba(0,0,0,0.1)" }
+                            }
+                        }
                     }
-                },
-                scales: {
-                    xAxes: [{
-                        reverse: true,
-                        gridLines: {
-                            color: "rgba(0,0,0,0.0)"
-                        }
-                    }],
-                    yAxes: [{
-                        ticks: {
-                            stepSize: 1000
-                        },
-                        display: true,
-                        borderDash: [3, 3],
-                        gridLines: {
-                            color: "rgba(0,0,0,0.0)"
-                        }
-                    }]
-                }
-            }
-        });
+                });
+            })
+            .catch(error => console.error('Error fetching revenue data:', error));
     });
 </script>
 <script>

@@ -7,7 +7,9 @@ import com.baya.baya_project.Model.OrderDetail;
 import com.baya.baya_project.Model.ProductBestSeller;
 import org.jdbi.v3.core.Jdbi;
 
+import java.math.BigDecimal;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.Date;
 import java.util.List;
 import java.util.concurrent.atomic.AtomicInteger;
@@ -593,6 +595,43 @@ public class OrderDao implements DaoInterface<Order> {
                         rs.getInt("totalSold")
                 ))
                 .list());
+    }
+    public List<ProductBestSeller> getNonSellingProducts(Date startDate, Date endDate) {
+        return jdbi.withHandle(handle -> handle.createQuery(
+                        "SELECT p.productID, p.name, 0 AS totalSold " +
+                                "FROM products p " +
+                                "WHERE p.productID NOT IN (" +
+                                "  SELECT DISTINCT od.productID " +
+                                "  FROM order_detail od " +
+                                "  JOIN orders o ON od.orderID = o.orderID " +
+                                "  WHERE o.createAt BETWEEN :startDate AND :endDate" +
+                                ")"
+                )
+                .bind("startDate", startDate)
+                .bind("endDate", endDate)
+                .map((rs, ctx) -> new ProductBestSeller(
+                        rs.getString("productID"),
+                        rs.getString("name"),
+                        rs.getInt("totalSold")
+                ))
+                .list());
+    }
+    public List<Integer> getMonthlyRevenue() {
+        return jdbi.withHandle(handle -> {
+            List<Integer> revenues = new ArrayList<>(Collections.nCopies(12, 0));
+
+            String query = "SELECT MONTH(createAt) AS month, SUM(totalPrice) AS total_revenue " +
+                    "FROM orders WHERE YEAR(createAt) = YEAR(CURDATE()) GROUP BY MONTH(createAt)";
+            handle.createQuery(query)
+                    .mapToMap()
+                    .forEach(row -> {
+                        int month = (Integer) row.get("month") - 1;
+                        BigDecimal totalRevenueBigDecimal = (BigDecimal) row.get("total_revenue");
+                        int totalRevenue = totalRevenueBigDecimal.intValue();
+                        revenues.set(month, totalRevenue);
+                    });
+            return revenues;
+        });
     }
 
 
