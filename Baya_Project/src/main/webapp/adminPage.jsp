@@ -1,5 +1,5 @@
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
-<!DOCTYPE html>
+<!DOCTYPE html
 <html lang="en">
 
 <head>
@@ -342,14 +342,15 @@
                             </div>
 
                             <div class="col-xl-4 col-xxl-4 d-flex">
-                                <select class="form-select mb-3">
-                                    <option selected="">Open this select menu</option>
-                                    <option>Hôm nay</option>
-                                    <option>Tuần này</option>
-                                    <option>Tháng này</option>
-                                    <option>Năm này</option>
+                                <select id="orderFilter" class="form-select mb-3">
+                                    <option selected disabled>Chọn thời gian lọc</option>
+                                    <option value="today">Hôm nay</option>
+                                    <option value="week">Tuần này</option>
+                                    <option value="month">Tháng này</option>
+                                    <option value="year">Năm này</option>
                                 </select>
                             </div>
+
                         </div>
                         <div class="row">
                             <div class="col-xl-6 col-xxl-6 d-flex">
@@ -359,8 +360,10 @@
                                             <div class="card">
                                                 <div class="card-body">
                                                     <div class="row">
+
+
                                                         <div class="col mt-0">
-                                                            <h5 class="card-title">Số lượng đã bán</h5>
+                                                            <h5 class="card-title">Tổng đơn hàng</h5>
                                                         </div>
 
                                                         <div class="col-auto">
@@ -422,20 +425,40 @@
                                                 <div class="card-body">
                                                     <div class="row">
                                                         <div class="col mt-0">
-                                                            <h5 class="card-title">Số lượng đơn hàng</h5>
+                                                            <h5 class="card-title mb-1">Tổng đơn hàng</h5>
                                                         </div>
 
-                                                        <div class="col-auto">
+                                                        <div class="col-auto d-flex align-items-start gap-2">
                                                             <div class="stat text-primary">
-                                                                <i class="align-middle"
-                                                                   data-feather="shopping-cart"></i>
+                                                                <i class="align-middle" data-feather="shopping-cart"></i>
+                                                            </div>
+
+                                                            <div class="info-icon position-relative">
+                                                                <i class="align-middle text-muted" data-feather="info" style="cursor: pointer;"></i>
+
+                                                                <div class="custom-tooltip">
+                                                                    <div class="fw-bold mb-2">📋 Chi tiết đơn hàng</div>
+                                                                    <div class="d-flex justify-content-between align-items-center mb-1">
+                                                                        <span>🟡 Đang xử lý</span> <span class="badge bg-warning text-dark" id="processingCount">0</span>
+                                                                    </div>
+                                                                    <div class="d-flex justify-content-between align-items-center mb-1">
+                                                                        <span>🚚 Đang vận chuyển</span> <span class="badge bg-info text-dark" id="shippingCount">0</span>
+                                                                    </div>
+                                                                    <div class="d-flex justify-content-between align-items-center mb-1">
+                                                                        <span>✅ Hoàn thành</span> <span class="badge bg-success" id="completedCount">0</span>
+                                                                    </div>
+                                                                    <div class="d-flex justify-content-between align-items-center">
+                                                                        <span>❌ Đã hủy</span> <span class="badge bg-danger" id="cancelledCount">0</span>
+                                                                    </div>
+                                                                </div>
                                                             </div>
                                                         </div>
                                                     </div>
-                                                    <h1 class="mt-1 mb-3">64</h1>
+                                                    <h1 class="mt-1 mb-3" id="totalOrdersCount">0</h1>
+
                                                     <div class="mb-0">
-                                                        <span class="text-success">5.25%</span>
-                                                        <span class="text-muted">So với cùng kì</span>
+                                                        <span class="text-success">+0%</span>
+                                                        <span class="text-muted">So với cùng kỳ</span>
                                                     </div>
                                                 </div>
                                             </div>
@@ -444,7 +467,63 @@
                                 </div>
                             </div>
                         </div>
+                        <script>
+                            document.addEventListener('DOMContentLoaded', function () {
+                                const selectFilter = document.querySelector('#orderFilter');
+                                const totalOrderElement = document.querySelector('#totalOrdersCount');
+                                const cardTitle = document.querySelector('.card-title');
 
+                                selectFilter.addEventListener('change', function () {
+                                    const selectedFilter = this.value;
+                                    console.log("Selected filter:", selectedFilter);
+                                    if (!["today", "week", "month", "year"].includes(selectedFilter)) {
+                                        console.warn("Invalid filter selected.");
+                                        return;
+                                    }
+                                    fetchOrderData(selectedFilter);
+                                });
+
+                                function fetchOrderData(selectedFilter) {
+
+                                    const url = "/order-status-summary?filter=" + selectedFilter;
+                                    console.log("Fetching data from URL:", url);
+
+                                    fetch(url)
+                                        .then(response => {
+                                            console.log("Response status:", response.status);
+                                            if (!response.ok) {
+                                                throw new Error("Failed to fetch data");
+                                            }
+                                            return response.json();
+                                        })
+                                        .then(data => {
+                                            console.log("Fetched data:", data);
+                                            const total = data.reduce((acc, item) => acc + item.count, 0);
+                                            updateUI(data, total);
+                                        })
+                                        .catch(err => {
+                                            console.error("Error fetching order data:", err);
+                                        });
+                                }
+
+                                function updateUI(data, total) {
+                                    cardTitle.textContent = "Số lượng đơn hàng";
+                                    totalOrderElement.textContent = total;
+
+                                    data.forEach(item => {
+                                        const map = {
+                                            "Đang xử lí": "processingCount",
+                                            "Đang vận chuyển": "shippingCount",
+                                            "Hoàn thành": "completedCount",
+                                            "Đã hủy": "cancelledCount"
+                                        };
+                                        if (map[item.statusName]) {
+                                            document.getElementById(map[item.statusName]).textContent = item.count;
+                                        }
+                                    });
+                                }
+                            });
+                        </script>
                     </div>
                     <div class="row">
 
@@ -501,6 +580,7 @@
                                             var productType = document.getElementById('filterProductSelect').value;
 
                                             let url = '/top-products?productType=' + productType;
+
                                             if (productType === 'top-seller') {
                                                 url += '&filter=' + filter;
                                             }

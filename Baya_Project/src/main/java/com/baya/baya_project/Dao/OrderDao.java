@@ -4,6 +4,7 @@ import com.baya.baya_project.Dao.mapper.OrderListRowMapper;
 import com.baya.baya_project.Dao.mapper.OrderRowMapper;
 import com.baya.baya_project.Model.Order;
 import com.baya.baya_project.Model.OrderDetail;
+import com.baya.baya_project.Model.OrderStatusSummary;
 import com.baya.baya_project.Model.ProductBestSeller;
 import org.jdbi.v3.core.Jdbi;
 
@@ -616,6 +617,26 @@ public class OrderDao implements DaoInterface<Order> {
                 ))
                 .list());
     }
+
+    public List<OrderStatusSummary> getOrderStatusSummary(Date startDate, Date endDate) {
+        return jdbi.withHandle(handle ->
+                handle.createQuery(
+                                "SELECT os.orderStatusName AS statusName, COUNT(*) AS count " +
+                                        "FROM orders o " +
+                                        "JOIN order_status os ON o.orderStatusID = os.orderStatusID " +
+                                        "WHERE o.createAt BETWEEN :startDate AND :endDate " +
+                                        "GROUP BY os.orderStatusName"
+                        )
+                        .bind("startDate", startDate)
+                        .bind("endDate", endDate)
+                        .map((rs, ctx) -> new OrderStatusSummary(
+                                rs.getString("statusName"),
+                                rs.getInt("count")
+                        ))
+                        .list()
+        );
+    }
+
     public List<Integer> getMonthlyRevenue() {
         return jdbi.withHandle(handle -> {
             List<Integer> revenues = new ArrayList<>(Collections.nCopies(12, 0));
