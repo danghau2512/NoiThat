@@ -16,12 +16,12 @@ public class LoginGoogleHandler extends HttpServlet {
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
         LogService log = new LogService();
         String code = request.getParameter("code");
-//
-//        GoogleDTO googleDTO = new GoogleDTO();
-//
-//        String accessToken = googleDTO.getToken(code);
-//        GoogleDTO user = googleDTO.getUserInfo(accessToken);
-//        System.out.println(user);
+        String error = request.getParameter("error");
+        if (error != null) {
+            response.sendRedirect("/login");
+            return;
+        }
+
         GoogleDTO googleDTO = new GoogleDTO();
         String tokens = googleDTO.getToken(code);
         System.out.println(tokens);

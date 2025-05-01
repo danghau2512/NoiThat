@@ -1,5 +1,6 @@
 package com.baya.baya_project.Controller;
 
+import com.mysql.cj.result.Row;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.MultipartConfig;
 import jakarta.servlet.annotation.WebServlet;
@@ -37,7 +38,7 @@ public class ImportExcelProduct extends HttpServlet {
             Sheet sheet = workbook.getSheetAt(0);
 
             for (int i = 1; i <= sheet.getLastRowNum(); i++) {
-                Row row = sheet.getRow(i);
+                Row row = (Row) sheet.getRow(i);
                 if (row == null) continue;
 
                 ProductExcel product = new ProductExcel();

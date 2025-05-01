@@ -18,8 +18,15 @@ public class LoginFacebookHandler extends HttpServlet {
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
         HttpSession session = request.getSession();
         LogService log = new LogService();
+        String error = request.getParameter("error");
+        if (error != null) {
+            // Người dùng nhấn "Cancel" hoặc từ chối cấp quyền
+            response.sendRedirect("/login");
+            return;
+        }
+
         String code = request.getParameter("code");
-        System.out.println("code"+code);
+
         FacebookDTO dto = new FacebookDTO();
         String tokens = dto.getToken(code);
         System.out.println(tokens);
@@ -51,9 +58,6 @@ public class LoginFacebookHandler extends HttpServlet {
                   request.setAttribute("type", type);
                   url = "resultRegister.jsp";
               }
-//              User user = dao.findUserByEmail(acc.getEmail());
-//              session.setAttribute("user", user);
-//              url = "/";
 
           }
         }
