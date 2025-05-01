@@ -414,10 +414,10 @@
                                                             </div>
                                                         </div>
                                                     </div>
-                                                    <h1 class="mt-1 mb-3">$21.300</h1>
+                                                    <h1 class="mt-1 mb-3" id="totalRevenue">0đ</h1>
                                                     <div class="mb-0">
-                                                        <span class="text-success">5.25%</span>
-                                                        <span class="text-muted">So với cùng kì</span>
+                                                        <span class="text-success-order" id="percentChangeRevenue">0%</span>
+                                                        <span class="text-muted-toltal">So với cùng kì</span>
                                                     </div>
                                                 </div>
                                             </div>
@@ -457,9 +457,11 @@
                                                     <h1 class="mt-1 mb-3" id="totalOrdersCount">0</h1>
 
                                                     <div class="mb-0">
-                                                        <span class="text-success">+0%</span>
-                                                        <span class="text-muted">So với cùng kỳ</span>
+                                                        <span class="text-success-order" id="percentChangeOrder">+0%</span>
+                                                        <span class="text-muted-order">So với cùng kỳ</span>
                                                     </div>
+
+
                                                 </div>
                                             </div>
                                         </div>
@@ -467,63 +469,7 @@
                                 </div>
                             </div>
                         </div>
-                        <script>
-                            document.addEventListener('DOMContentLoaded', function () {
-                                const selectFilter = document.querySelector('#orderFilter');
-                                const totalOrderElement = document.querySelector('#totalOrdersCount');
-                                const cardTitle = document.querySelector('.card-title');
 
-                                selectFilter.addEventListener('change', function () {
-                                    const selectedFilter = this.value;
-                                    console.log("Selected filter:", selectedFilter);
-                                    if (!["today", "week", "month", "year"].includes(selectedFilter)) {
-                                        console.warn("Invalid filter selected.");
-                                        return;
-                                    }
-                                    fetchOrderData(selectedFilter);
-                                });
-
-                                function fetchOrderData(selectedFilter) {
-
-                                    const url = "/order-status-summary?filter=" + selectedFilter;
-                                    console.log("Fetching data from URL:", url);
-
-                                    fetch(url)
-                                        .then(response => {
-                                            console.log("Response status:", response.status);
-                                            if (!response.ok) {
-                                                throw new Error("Failed to fetch data");
-                                            }
-                                            return response.json();
-                                        })
-                                        .then(data => {
-                                            console.log("Fetched data:", data);
-                                            const total = data.reduce((acc, item) => acc + item.count, 0);
-                                            updateUI(data, total);
-                                        })
-                                        .catch(err => {
-                                            console.error("Error fetching order data:", err);
-                                        });
-                                }
-
-                                function updateUI(data, total) {
-                                    cardTitle.textContent = "Số lượng đơn hàng";
-                                    totalOrderElement.textContent = total;
-
-                                    data.forEach(item => {
-                                        const map = {
-                                            "Đang xử lí": "processingCount",
-                                            "Đang vận chuyển": "shippingCount",
-                                            "Hoàn thành": "completedCount",
-                                            "Đã hủy": "cancelledCount"
-                                        };
-                                        if (map[item.statusName]) {
-                                            document.getElementById(map[item.statusName]).textContent = item.count;
-                                        }
-                                    });
-                                }
-                            });
-                        </script>
                     </div>
                     <div class="row">
 
@@ -857,6 +803,148 @@
             defaultDate: defaultDate
         });
     });
+</script>
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const selectFilter = document.querySelector('#orderFilter');
+        const totalOrderElement = document.querySelector('#totalOrdersCount');
+        const totalRevenueElement = document.querySelector('#totalRevenue');
+        const cardTitle = document.querySelector('.card-title');
+        const changeRateElement = document.querySelector('#percentChangeOrder');
+        const changeRateElementRevenue = document.querySelector('#percentChangeRevenue');
+        const comparisonTextElement_1 = document.querySelector('.text-muted-order');
+        const comparisonTextElement_2 = document.querySelector('.text-muted-toltal');
+
+        selectFilter.addEventListener('change', function () {
+            const selectedFilter = this.value;
+            if (!["today", "week", "month", "year"].includes(selectedFilter)) {
+                console.warn("Invalid filter selected.");
+                return;
+            }
+            fetchOrderData(selectedFilter);
+        });
+
+        function fetchOrderData(selectedFilter) {
+            const orderUrl = "/order-status-summary?filter=" + selectedFilter;
+            const revenueUrl = "/revenueOrder?filter=" + selectedFilter;
+
+            Promise.all([
+                fetch(orderUrl).then(response => response.json()),
+                fetch(revenueUrl).then(response => response.json())
+            ])
+                .then(([orderData, revenueData]) => {
+                    const totalOrders = orderData.current.reduce((acc, item) => acc + item.count, 0);
+                    const percentChangeOrder = parseFloat(orderData.percentChange);
+
+                    const totalRevenue = revenueData.revenue;
+                    const percentChangeRevenue = parseFloat(revenueData.percentChangeRevenue);
+
+                    updateUI(orderData, totalOrders, percentChangeOrder, totalRevenue, percentChangeRevenue, selectedFilter);
+                })
+                .catch(err => console.error("Error fetching order data:", err));
+        }
+
+        function updateUI(orderData, totalOrders, percentChangeOrder, totalRevenue, percentChangeRevenue, selectedFilter) {
+            cardTitle.textContent = "Số lượng đơn hàng";
+            if (totalOrderElement) {
+                totalOrderElement.textContent = totalOrders;
+            }
+
+            if (totalRevenueElement) {
+                const formattedRevenue = parseFloat(totalRevenue).toLocaleString("vi-VN", {
+                    style: "currency",
+                    currency: "VND"
+                });
+                totalRevenueElement.textContent = formattedRevenue;
+            }
+            let percentTextOrder = '0%';
+            if (typeof percentChangeOrder === 'number' && !isNaN(percentChangeOrder)) {
+                const formattedOrder = Math.abs(percentChangeOrder).toFixed(2);
+                if (percentChangeOrder > 0) {
+                    changeRateElement.classList.remove('text-danger');
+                    changeRateElement.classList.add('text-success');
+                    percentTextOrder = `+` + formattedOrder + `%`;
+                } else if (percentChangeOrder < 0) {
+                    changeRateElement.classList.remove('text-success');
+                    changeRateElement.classList.add('text-danger');
+                    percentTextOrder = `-` + formattedOrder + `%`;
+                } else {
+                    changeRateElement.classList.remove('text-success', 'text-danger');
+                }
+            }
+
+            if (changeRateElement) {
+                changeRateElement.textContent = percentTextOrder;
+            }
+
+            let percentTextRevenue = '0%';
+            if (typeof percentChangeRevenue === 'number' && !isNaN(percentChangeRevenue)) {
+                const formattedRevenue = Math.abs(percentChangeRevenue).toFixed(2);
+                if (percentChangeRevenue > 0) {
+                    changeRateElementRevenue.classList.remove('text-danger');
+                    changeRateElementRevenue.classList.add('text-success');
+                    percentTextRevenue = `+` + formattedRevenue + `%`;
+                } else if (percentChangeRevenue < 0) {
+                    changeRateElementRevenue.classList.remove('text-success');
+                    changeRateElementRevenue.classList.add('text-danger');
+                    percentTextRevenue = `-` + formattedRevenue + `%`;
+                } else {
+                    changeRateElementRevenue.classList.remove('text-success', 'text-danger');
+                }
+            }
+
+            if (changeRateElementRevenue) {
+                changeRateElementRevenue.textContent = percentTextRevenue;
+            }
+
+            const statusIds = {
+                "processingCount": 0,
+                "shippingCount": 0,
+                "completedCount": 0,
+                "cancelledCount": 0
+            };
+            for (const id in statusIds) {
+                const el = document.getElementById(id);
+                if (el) el.textContent = 0;
+            }
+
+            const statusMap = {
+                "Đang xử lí": "processingCount",
+                "Đang vận chuyển": "shippingCount",
+                "Hoàn thành": "completedCount",
+                "Đã hủy": "cancelledCount"
+            };
+
+            orderData.current.forEach(item => {
+                const elementId = statusMap[item.statusName];
+                if (elementId) {
+                    const el = document.getElementById(elementId);
+                    if (el) el.textContent = item.count;
+                }
+            });
+
+            if (comparisonTextElement_1 && comparisonTextElement_2) {
+                let textCompare = "So với cùng kỳ";
+                switch (selectedFilter) {
+                    case 'today':
+                        textCompare = 'So với hôm qua';
+                        break;
+                    case 'week':
+                        textCompare = 'So với tuần trước';
+                        break;
+                    case 'month':
+                        textCompare = 'So với tháng trước';
+                        break;
+                    case 'year':
+                        textCompare = 'So với năm trước';
+                        break;
+                }
+                comparisonTextElement_1.textContent = textCompare;
+                comparisonTextElement_2.textContent = textCompare;
+            }
+        }
+    });
+
 </script>
 
 </body>

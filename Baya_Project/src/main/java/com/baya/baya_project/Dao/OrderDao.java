@@ -641,21 +641,37 @@ public class OrderDao implements DaoInterface<Order> {
         return jdbi.withHandle(handle -> {
             List<Integer> revenues = new ArrayList<>(Collections.nCopies(12, 0));
 
-            String query = "SELECT MONTH(createAt) AS month, SUM(totalPrice) AS total_revenue " +
-                    "FROM orders WHERE YEAR(createAt) = YEAR(CURDATE()) GROUP BY MONTH(createAt)";
+            String query = "SELECT MONTH(deliveredDate) AS month, SUM(totalPrice) AS total_revenue " +
+                    "FROM orders " +
+                    "WHERE YEAR(deliveredDate) = YEAR(CURDATE()) AND orderStatusID = 3 " +
+                    "GROUP BY MONTH(deliveredDate)";
+
             handle.createQuery(query)
                     .mapToMap()
                     .forEach(row -> {
-                        int month = (Integer) row.get("month") - 1;
+                        int month = ((Number) row.get("month")).intValue() - 1;
                         BigDecimal totalRevenueBigDecimal = (BigDecimal) row.get("total_revenue");
                         int totalRevenue = totalRevenueBigDecimal.intValue();
                         revenues.set(month, totalRevenue);
                     });
+
             return revenues;
         });
     }
-
-
+    public BigDecimal getTotalRevenueByDateRange(Date startDate, Date endDate) {
+        return jdbi.withHandle(handle ->
+                handle.createQuery(
+                                "SELECT COALESCE(SUM(totalPrice), 0) AS totalRevenue " +
+                                        "FROM orders " +
+                                        "WHERE deliveredDate BETWEEN :startDate AND :endDate " +
+                                        "AND orderStatusID = 3"
+                        )
+                        .bind("startDate", startDate)
+                        .bind("endDate", endDate)
+                        .mapTo(BigDecimal.class)
+                        .one()
+        );
+    }
 
 }
 
