@@ -56,7 +56,7 @@
 
         </div>
 
-        <table id="receipt_table">
+        <table id="issue_table">
             <thead>
             <tr>
                 <th style="width: 10%;">Mã phiếu</th>
@@ -108,6 +108,37 @@
 <script src="https://cdn.datatables.net/2.2.1/js/dataTables.bootstrap5.js"></script>
 
 
+
+<script>
+
+    let table;
+    let fisrt = true;
+
+    $(document).ready(function () {
+
+
+        table = $('#issue_table').DataTable({
+            "ajax": "load-issue-stock?action=all",
+            "columns": [
+                {"data": "id"},
+                {"data": "issue_type"},
+                {"data": "issue_date"},
+                {"data": "note"},
+                {
+                    "data": null,
+                    "render": function (data, type, row, meta) {
+                        return '<button class="btn btn-primary btn-sm view-btn" data-bs-toggle="modal" data-bs-target="#xuatKhoChiTietModal" data-id="' + row.id + '">\
+                            <i class="fas fa-eye"></i> Xem\
+                        </button>';
+                    }
+                }
+            ]
+        });
+
+    })
+
+
+</script>
 </body>
 </html>
 

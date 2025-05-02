@@ -97,4 +97,16 @@ public class StockIssue {
     public void setIssue_type(String issue_type) {
         this.issue_type = issue_type;
     }
+
+    public void setUserID(int userID) {
+        this.userID = userID;
+    }
+
+    public Integer getOrderID() {
+        return orderID;
+    }
+
+    public void setOrderID(Integer orderID) {
+        this.orderID = orderID;
+    }
 }
