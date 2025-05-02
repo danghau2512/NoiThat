@@ -42,6 +42,9 @@
     <%--    <script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.slim.min.js"></script>--%>
     <%--    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js"></script>--%>
     <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+    <!-- DataTables CSS -->
+    <link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/jquery.dataTables.min.css">
+
     <%--    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">--%>
 </head>
 <style>
@@ -51,10 +54,12 @@
         font-size: 16px;
 
     }
+
     .modal {
         align-items: center;
         justify-content: center;
     }
+
     .modal-dialog {
         max-width: 800px;
     }
@@ -93,10 +98,12 @@
         font-size: 14px;
         border: 1px solid #ccc;
     }
+
     .form-control:focus {
         border-color: #007bff;
         box-shadow: 0 0 5px rgba(0, 123, 255, 0.3);
     }
+
     .btn-primary {
         background-color: #007bff;
         border-radius: 8px;
@@ -105,16 +112,19 @@
         text-align: center;
         width: 100%;
     }
+
     .btn-close {
         position: absolute;
         right: 35px;
         top: 30px;
     }
+
     .small-popup {
         width: 320px !important;
         font-size: 14px !important;
         padding: 15px !important;
     }
+
     .d-flex .btn-print {
         margin-top: -55px;
         display: flex;
@@ -326,22 +336,19 @@
             <main class="content">
                 <div class="container-fluid p-0">
 
-                    <h1 class="h3 mb-3"><strong>QUẢN LÍ NHÓM TÀI NGUYÊN</strong></h1>
+                    <h1 class="h3 mb-3"><strong>QUẢN LÍ Resource</strong></h1>
 
                     <div class="row">
                         <div class="col-12 col-lg-12 col-xxl-12 d-flex">
                             <div class="card flex-fill">
-                                <div class="card-header">
 
-<%--                                    <h5 class="card-title mb-0">Sản phẩm bán chạy</h5>--%>
-                                </div>
-                                <table class="table table-hover my-0" style="font-size: 14px">
-                                    <thead>
+                                <table class="table table-hover pt-2 mt-3 table-bordered table-striped"
+                                       style="font-size: 14px" id="myTable">
+                                    <thead class="table-dark">
                                     <tr>
                                         <th style="width: 10%">STT</th>
-                                        <th class="d-none d-md-table-cell">Tên quyền</th>
+                                        <th class="d-none d-md-table-cell">Tên Resource</th>
 
-                                        <th style="width: 5%">Sửa</th>
                                         <th style="width: 5%">Xóa</th>
 
 
@@ -355,14 +362,10 @@
                                         <td class="d-none d-md-table-cell ">20</td>
                                         <td class="d-none d-md-table-cell ">Quản trị Page</td>
 
-                                        <%--                                        $(".btn-edit").click(function () {--%>
                                         <td class="d-none d-md-table-cell ">
-                                            <button class="btn btn-outline-warning " id="btn-edit" data-toggle="modal"  ><i
-                                                    class="fa-solid fa-pen-to-square"></i></button>
-                                        </td>
-                                        <td class="d-none d-md-table-cell ">
-                                            <button class="btn btn-outline-danger" id="btn-delete"><i class="fa-solid fa-trash"
-                                                                                                      aria-hidden="true"></i></button>
+                                            <button class="btn btn-outline-danger" id="btn-delete"><i
+                                                    class="fa-solid fa-trash"
+                                                    aria-hidden="true"></i></button>
                                         </td>
                                     </tr>
 
@@ -379,78 +382,17 @@
     </div>
 </div>
 
-<script src="./assets/js/app.js"></script>
-
-<script src="assets/js/scriptAdmin.js"></script>
-
-<div class="modal fade" id="editUserModal" tabindex="-1" aria-labelledby="openModalLabel" aria-hidden="true">
-    <div class="modal-dialog">
-
-        <div class="modal-content">
-            <h5 class="modal-title" >Chỉnh sửa thông tin quyền quản trị</h5>
-            <div class="form-group row pt-2 pb-2 " >
-                <label for="inputPassword" class="col-sm-2 col-form-label fw-semibold">Tên quyền: </label>
-                <div class="col-sm-5">
-                    <input type="text" class="form-control" id="inputPassword">
-                </div>
-                <div class="row align-items-center pt-2 pb-2">
-                    <div class="col-4 fw-semibold">Quản lý liên hệ</div>
-                    <div class="col form-check ms-4">
-                        <input class="form-check-input" type="checkbox" id="xem">
-                        <label class="form-check-label" for="xem">Xem</label>
-                    </div>
-                    <div class="col form-check ms-4">
-                        <input class="form-check-input" type="checkbox" id="them">
-                        <label class="form-check-label" for="them">Thêm</label>
-                    </div>
-                    <div class="col form-check ms-4">
-                        <input class="form-check-input" type="checkbox" id="sua">
-                        <label class="form-check-label" for="sua">Sửa</label>
-                    </div>
-                    <div class="col form-check ms-4">
-                        <input class="form-check-input" type="checkbox" id="xoa">
-                        <label class="form-check-label" for="xoa">Xóa</label>
-                    </div>
-                </div>
-                <div class="row align-items-center pt-2 pb-2">
-                    <div class="col-4 fw-semibold">Quản lý liên hệ</div>
-                    <div class="col form-check ms-4">
-                        <input class="form-check-input" type="checkbox" >
-                        <label class="form-check-label" for="xem">Xem</label>
-                    </div>
-                    <div class="col form-check ms-4">
-                        <input class="form-check-input" type="checkbox" >
-                        <label class="form-check-label" for="them">Thêm</label>
-                    </div>
-                    <div class="col form-check ms-4">
-                        <input class="form-check-input" type="checkbox" >
-                        <label class="form-check-label" for="sua">Sửa</label>
-                    </div>
-                    <div class="col form-check ms-4">
-                        <input class="form-check-input" type="checkbox" >
-                        <label class="form-check-label" for="xoa">Xóa</label>
-                    </div>
-                </div>
-            </div>
 
 
-
-            <div class="modal-footer">
-                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Hủy</button>
-                <button type="button" class="btn btn-danger" >Đồng ý</button>
-            </div>
-        </div>
-    </div>
-</div>
 
 <div class="modal fade" id="openModal" tabindex="-1" aria-labelledby="openModalLabel" aria-hidden="true">
     <div class="modal-dialog">
         <div class="modal-content">
 
-                <h5 class="modal-title" id="openModalLabel">Xác nhận xóa người dùng</h5>
+            <h5 class="modal-title" id="openModalLabel">Xác nhận xóa Resource</h5>
 
             <div class="modal-body">
-                Bạn có chắc chắn xóa người dùng này?
+                Bạn có chắc chắn xóa Resource?
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Hủy</button>
@@ -475,7 +417,22 @@
         });
     });
 
+
 </script>
+<!-- jQuery -->
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+<!-- DataTables JS -->
+<script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+<script>
+    $(document).ready(function () {
+        $('#myTable').DataTable();
+    });
+</script>
+
+<script src="./assets/js/app.js"></script>
+
+<script src="assets/js/scriptAdmin.js"></script>
 </body>
 
 </html>

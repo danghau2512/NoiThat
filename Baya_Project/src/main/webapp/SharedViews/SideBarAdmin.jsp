@@ -47,6 +47,24 @@
             </a>
         </li>
 
+        <li class="nav-item">
+            <a class="nav-link" data-bs-toggle="collapse" href="#form-elements" aria-expanded="false" aria-controls="form-elements">
+                <i class="icon-columns menu-icon"></i>
+                <span class="menu-title">Quản lí người dùng</span>
+                <i class="menu-arrow"></i>
+            </a>
+            <div class="collapse" id="form-elements">
+                <ul class="nav flex-column sub-menu">
+                    <li class="nav-item"><a class="nav-link" href="./pages/forms/basic_elements.html">Basic Elements</a></li>
+                    <li class="nav-item"><a class="nav-link" href="./pages/forms/advanced_elements.html">Advanced Elements</a>
+                    </li>
+                    <li class="nav-item"><a class="nav-link" href="./pages/forms/validation.html">Validation</a></li>
+                    <li class="nav-item"><a class="nav-link" href="./pages/forms/wizard.html">Wizard</a></li>
+                </ul>
+            </div>
+        </li>
+
+
 
         <li class="sidebar-item">
             <a href="/stock-receipt-admin" class="sidebar-link d-flex gap-3">
