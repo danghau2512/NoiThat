@@ -37,13 +37,28 @@ public class StockIssueDao implements DaoInterface<StockIssue>
 
     @Override
     public StockIssue selectById(int id) {
-        return jdbi.withHandle(handle ->
-                handle.createQuery("SELECT * FROM stock_issues WHERE id = :id")
+        return jdbi.withHandle(handle -> {
+
+            StockIssue issue = handle.createQuery("SELECT * FROM stock_issues WHERE id = :id")
+                    .bind("id", id)
+                    .mapToBean(StockIssue.class)
+                    .findOne()
+                    .orElse(null);
+
+
+            if (issue != null) {
+                List<StockIssueDetail> details = handle.createQuery("SELECT * FROM stock_issue_details WHERE issueID = :id")
                         .bind("id", id)
-                        .mapToBean(StockIssue.class)
-                        .findOne()
-                        .orElse(null)
-        );    }
+                        .mapToBean(StockIssueDetail.class)
+                        .list();
+                issue.setItems(details);
+            }
+
+            return issue;
+        });
+
+    }
+
 
     @Override
     public int insert(StockIssue stockIssue) {

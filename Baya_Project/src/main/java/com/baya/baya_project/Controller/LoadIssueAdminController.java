@@ -28,13 +28,18 @@ public class LoadIssueAdminController extends HttpServlet {
         String action = request.getParameter("action");
 
 
-        StockService stockReceiptService = new StockService();
+        StockService service = new StockService();
         JsonObject result = new JsonObject();
 
         if(action.equalsIgnoreCase("all")) {
 
-            List<StockIssue> issues = stockReceiptService.getAllStockIssue();
+            List<StockIssue> issues = service.getAllStockIssue();
             JsonElement jsonElement = gson.toJsonTree(issues);
+            result.add("data", jsonElement);
+        }else{
+
+            StockIssue issue= service.getByIssueId(Integer.valueOf(request.getParameter("id")));
+            JsonElement jsonElement = gson.toJsonTree(issue);
             result.add("data", jsonElement);
 
         }

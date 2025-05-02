@@ -40,4 +40,8 @@ public class StockService {
         }
     }
 
+    public StockIssue getByIssueId(int id) {
+
+        return stockIssueDao.selectById(id);
+    }
 }

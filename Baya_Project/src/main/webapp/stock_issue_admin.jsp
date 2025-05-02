@@ -101,6 +101,27 @@
     </div>
 </div>
 
+<div class="modal fade" id="xuatKhoChiTietModal" tabindex="-1" role="dialog" aria-labelledby="xuatKhoChiTietModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <h5 class="modal-title" id="xuatKhoChitietModalLabel">Phiếu xuất kho</h5>
+                <button type="button" class="close" data-bs-dismiss="modal" aria-label="Đóng">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+
+            <div class="modal-body" id="receipt-detail-container">
+                <jsp:include page="stock_detail.jsp" />
+
+            </div>
+
+        </div>
+    </div>
+</div>
+
+
 
 <script src="https://code.jquery.com/jquery-3.7.1.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
@@ -135,9 +156,45 @@
             ]
         });
 
+        $('#issue_table tbody').on('click', '.view-btn', function () {
+            const id = $(this).data('id');
+            loadIssue(id);
+        });
+
     })
 
 
+
+    function loadIssue(id) {
+        fetch("load-issue-stock?action=detail&id=" + id, {
+            method: "GET",
+            headers: {
+                "Content-Type": "application/json"
+            }
+        })
+            .then(res => res.json())
+            .then(data => {
+
+                let issue = data.data;
+                $('#title').text('Chi tiết phiếu kho ' + issue.id);
+                $('#receipt-id').text(issue.id);
+                $('#receipt-type').text(issue.issue_type);
+                $('#receipt-date').text(issue.issue_date || 'N/A');
+                $('#receipt-note').text(issue.note);
+
+                let tbody = $('#receipt-detail-body');
+                tbody.empty();
+
+                issue.items.forEach(item => {
+                    let row = '<tr>' +
+                        '<td>' + item.productID + '</td>' +
+                        '<td>' + item.quantity + '</td>' +
+                        '<td>' + item.unit_price.toLocaleString() + 'đ</td>' +
+                        '</tr>';
+                    tbody.append(row);
+                });
+            });
+    }
 </script>
 </body>
 </html>
