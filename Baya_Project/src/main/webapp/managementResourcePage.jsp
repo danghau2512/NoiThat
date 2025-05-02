@@ -348,29 +348,27 @@
                                     </thead>
                                     <tbody>
 
-                                    <%--                                    <c:set var="count" value="0"/>--%>
-                                    <%--                                    <c:forEach items="${list}" var="item">--%>
-                                    <%--                                        <tr>--%>
-                                    <%--                                            <c:set var="count" value="${count + 1}"/>--%>
 
-                                    <%--                                            <td class="d-none d-md-table-cell ">${count}</td>--%>
-                                    <%--                                            <td class="d-none d-md-table-cell ">${item.featureName}</td>--%>
+                                    <tr>
 
-                                    <%--                                                &lt;%&ndash;                                        $(".btn-edit").click(function () {&ndash;%&gt;--%>
-                                    <%--                                            <td class="d-none d-md-table-cell ">--%>
-                                    <%--                                                <button class="btn btn-outline-warning btn-edit" data-toggle="modal"--%>
-                                    <%--                                                        data-id="${item.featureID}">--%>
-                                    <%--                                                    <i--%>
-                                    <%--                                                            class="fa-solid fa-pen-to-square"></i></button>--%>
-                                    <%--                                            </td>--%>
-                                    <%--                                            <td class="d-none d-md-table-cell ">--%>
-                                    <%--                                                <button class="btn btn-outline-danger btn-delete"--%>
-                                    <%--                                                        data-userid="${item.featureID}"><i--%>
-                                    <%--                                                        class="fa-solid fa-trash"--%>
-                                    <%--                                                        aria-hidden="true"></i></button>--%>
-                                    <%--                                            </td>--%>
-                                    <%--                                        </tr>--%>
-                                    <%--                                    </c:forEach>--%>
+                                        <td class="d-none d-md-table-cell ">1111</td>
+                                        <td class="d-none d-md-table-cell ">test thử</td>
+
+
+                                        <td class="d-none d-md-table-cell ">
+                                            <button class="btn btn-outline-warning btn-edit" data-toggle="modal"
+                                                    data-id="333">
+                                                <i
+                                                        class="fa-solid fa-pen-to-square"></i></button>
+                                        </td>
+                                        <td class="d-none d-md-table-cell ">
+                                            <button class="btn btn-outline-danger btn-delete"
+                                                    data-userid="333"><i
+                                                    class="fa-solid fa-trash"
+                                                    aria-hidden="true"></i></button>
+                                        </td>
+                                    </tr>
+
 
                                     </tbody>
                                 </table>
@@ -389,13 +387,13 @@
 <div class="modal fade" id="editModal" tabindex="-1" aria-labelledby="openModalLabel" aria-hidden="true">
     <div class="modal-dialog">
 
-        <form class="modal-content" action="/editResource" method="post">
-            <input type="hidden" id="featureID" name="featureID">
+        <div class="modal-content" action="/editResource" method="post">
+            <input type="hidden" id="featureID">
             <h5 class="modal-title">Chỉnh sửa thông tin</h5>
             <div class="form-group row pt-3 pb-3 ">
                 <label class="col-sm-6 col-form-label fw-semibold">Tên Resource: </label>
                 <div class="col-sm-5">
-                    <input type="text" class="form-control" id="featureName" name="featureName">
+                    <input type="text" class="form-control" id="featureName">
                 </div>
 
             </div>
@@ -403,9 +401,9 @@
 
             <div class="modal-footer">
                 <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Hủy</button>
-                <button type="submit" class="btn btn-danger">Đồng ý</button>
+                <button type="button" class="btn btn-danger btn_submit-edit">Đồng ý</button>
             </div>
-        </form>
+        </div>
     </div>
 </div>
 
@@ -426,49 +424,6 @@
 </div>
 <script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
 <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
-<script>
-    $(document).ready(function () {
-        $(".btn-edit").click(function () {
-            console.log("da nhan vao #btn-edit")
-
-            var featureID = $(this).data("id");
-            console.log(featureID)
-            $.ajax({
-                url: "/getResourceByID",
-                type: "GET",
-                data: {featureID: featureID},
-                dataType: "json",
-                success: function (response) {
-
-                    // Điền dữ liệu vào modal
-                    $("#featureID").val(response.featureID);
-                    $("#featureName").val(response.featureName);
-
-
-                    $("#editModal").modal("show");
-                },
-                error: function () {
-                    Swal.fire({
-                        title: "Lỗi!",
-                        text: "Không thể tải dữ liệu nhật ký!",
-                        icon: "error",
-                        confirmButtonText: "Thử lại"
-                    });
-                }
-            });
-
-        });
-    });
-
-    $(document).ready(function () {
-        $(".btn-delete").click(function () {
-
-            $("#openModal").modal("show");
-        });
-    });
-
-
-</script>
 
 <!-- jQuery -->
 <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
@@ -499,7 +454,7 @@
                                 console.log('type:', type);
                                 console.log('row:', row);
                                 return `
-                <button class="btn btn-outline-warning btn-edit" data-toggle="modal" data-id="`+data+`">
+                <button class="btn btn-outline-warning btn-edit" onclick="edit_btn(` + data + `)" data-toggle="modal" data-id="` + data + `">
                   <i class="fa-solid fa-pen-to-square"></i>
                 </button>`;
                             }
@@ -511,7 +466,7 @@
                             className: 'd-none d-md-table-cell text-center',
                             render: function (data, type, row) {
                                 return `
-                <button class="btn btn-outline-danger btn-delete" data-userid="${data}">
+                <button class="btn btn-outline-danger btn-delete" onclick="remove_btn(` + data + `)" data-userid="${data}">
                   <i class="fa-solid fa-trash" aria-hidden="true"></i>
                 </button>`;
                             }
@@ -523,6 +478,116 @@
 
     });
 </script>
+<script>
+    function swal_success() {
+        Swal.fire({
+            title: "Thành công",
+            text: "Dữ liệu đã cập nhập thành công",
+            icon: "success",
+            draggable: true,
+            confirmButtonText: "Quay về",
+            timer: 1500
+
+        });
+    }
+
+    function swal_error() {
+        Swal.fire({
+            title: "Lỗi!",
+            text: "Đã xảy ra lỗi",
+            icon: "error",
+            confirmButtonText: "Thử lại"
+        });
+    }
+
+    function remove_btn(featureID) {
+
+        $("#openModal").modal("show");
+
+    }
+
+    function edit_btn(featureID) {
+
+        console.log(featureID)
+        $.ajax({
+            url: "/getResourceByID",
+            type: "GET",
+            data: {featureID: featureID},
+            dataType: "json",
+            success: function (response) {
+
+
+                $("#featureID").val(response.featureID);
+                $("#featureName").val(response.featureName);
+
+
+            },
+            error: function () {
+                Swal.fire({
+                    title: "Lỗi!",
+                    text: "Đã xảy ra lỗi!",
+                    icon: "error",
+                    confirmButtonText: "Thử lại"
+                });
+            }
+        });
+        $("#editModal").modal("show");
+    }
+</script>
+<script>
+    $(document).ready(function () {
+        $(document).on("click", ".btn_submit-edit", function () {
+
+            var feature = {
+
+                featureID: $("#featureID").val(),
+                featureName: $("#featureName").val(),
+                type : "1"
+            }
+            var feature = {
+
+                featureID: 1,
+                featureName: "Quan li kho hang",
+                type : "1"
+            }
+
+
+            if (feature.featureName.length == 0) {
+
+                Swal.fire({
+                    title: "Lỗi!",
+                    text: "Trường thông tin không được bỏ trống!",
+                    icon: "error",
+                    confirmButtonText: "Thử lại"
+                });
+
+            }
+        else{
+                $.ajax({
+                    url: "/editNameResource",
+                    type: "POST",
+                    contentType: "application/json",
+                    data: JSON.stringify(feature),
+                    dataType: "json",
+                    success: function (response) {
+
+                    },
+                    error: function () {
+                        Swal.fire({
+                            title: "Lỗi!",
+                            text: "Có lỗi xảy ra!",
+                            icon: "error",
+                            confirmButtonText: "Thử lại"
+                        });
+                    }
+                });
+            }
+
+
+        })
+    });
+</script>
+
 
 
 <script src="./assets/js/app.js"></script>
