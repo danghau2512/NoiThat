@@ -12,6 +12,8 @@
   Time: 5:27 PM
   To change this template use File | Settings | File Templates.
 --%>
+<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
 <html>
 <head>
@@ -44,6 +46,11 @@
     <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
     <!-- DataTables CSS -->
     <link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/jquery.dataTables.min.css">
+    <!-- Thêm SweetAlert2 CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11.7.6/dist/sweetalert2.min.css">
+
+    <!-- Thêm SweetAlert2 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.7.6/dist/sweetalert2.min.js"></script>
 
     <%--    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">--%>
 </head>
@@ -350,7 +357,7 @@
                                     <thead class="table-dark">
                                     <tr>
                                         <th style="width: 10%">STT</th>
-                                        <th class="d-none d-md-table-cell">Tên quyền</th>
+                                        <th class="d-none d-md-table-cell">Tên Resource</th>
 
                                         <th style="width: 5%">Sửa</th>
                                         <th style="width: 5%">Xóa</th>
@@ -359,6 +366,7 @@
                                     </tr>
                                     </thead>
                                     <tbody>
+
                                     <c:set var="count" value="0" />
                                     <c:forEach items="${list}" var="item">
                                     <tr>
@@ -369,12 +377,12 @@
 
                                         <%--                                        $(".btn-edit").click(function () {--%>
                                         <td class="d-none d-md-table-cell ">
-                                            <button class="btn btn-outline-warning " id="btn-edit" data-toggle="modal">
+                                            <button class="btn btn-outline-warning btn-edit" data-toggle="modal" data-id="${item.featureID}">
                                                 <i
                                                         class="fa-solid fa-pen-to-square"></i></button>
                                         </td>
                                         <td class="d-none d-md-table-cell ">
-                                            <button class="btn btn-outline-danger" id="btn-delete"><i
+                                            <button class="btn btn-outline-danger btn-delete"  data-userid="${item.featureID}"><i
                                                     class="fa-solid fa-trash"
                                                     aria-hidden="true"></i></button>
                                         </td>
@@ -383,10 +391,10 @@
 
                                     </tbody>
                                 </table>
+
                             </div>
                         </div>
                     </div>
-
 
                 </div>
             </main>
@@ -395,15 +403,15 @@
 </div>
 
 
-<div class="modal fade" id="editUserModal" tabindex="-1" aria-labelledby="openModalLabel" aria-hidden="true">
+<div class="modal fade" id="editModal" tabindex="-1" aria-labelledby="openModalLabel" aria-hidden="true">
     <div class="modal-dialog">
-
+        <input type="hidden" id="featureID">
         <div class="modal-content">
             <h5 class="modal-title">Chỉnh sửa thông tin</h5>
             <div class="form-group row pt-3 pb-3 ">
-                <label for="inputPassword" class="col-sm-6 col-form-label fw-semibold">Tên quyền: </label>
+                <label class="col-sm-6 col-form-label fw-semibold">Tên Resource: </label>
                 <div class="col-sm-5">
-                    <input type="text" class="form-control" id="inputPassword">
+                    <input type="text" class="form-control" id="featureName">
                 </div>
 
             </div>
@@ -422,7 +430,6 @@
         <div class="modal-content">
 
             <h5 class="modal-title" id="openModalLabel">Xác nhận xóa người dùng</h5>
-
             <div class="modal-body">
                 Bạn có chắc chắn xóa người dùng này?
             </div>
@@ -437,13 +444,39 @@
 <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
 <script>
     $(document).ready(function () {
-        $("#btn-edit").click(function () {
+        $(".btn-edit").click(function () {
+            console.log("da nhan vao #btn-edit")
 
-            $("#editUserModal").modal("show");
+            var featureID = $(this).data("id");
+            console.log(featureID)
+            $.ajax({
+                url: "/getResourceByID",
+                type: "GET",
+                data: { featureID: featureID },
+                dataType: "json",
+                success: function (response) {
+
+                    // Điền dữ liệu vào modal
+                    $("#featureID").val(response.featureID);
+                    $("#featureName").val(response.featureName);
+
+
+                    $("#editModal").modal("show");
+                },
+                error: function () {
+                    Swal.fire({
+                        title: "Lỗi!",
+                        text: "Không thể tải dữ liệu nhật ký!",
+                        icon: "error",
+                        confirmButtonText: "Thử lại"
+                    });
+                }
+            });
+
         });
     });
     $(document).ready(function () {
-        $("#btn-delete").click(function () {
+        $(".btn-delete").click(function () {
 
             $("#openModal").modal("show");
         });

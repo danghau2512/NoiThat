@@ -19,14 +19,19 @@ public class ResourceDao {
             ).mapToBean(Resource.class).list();
         });
     }
+    public Resource selectResourceById(int id) {
+        return jdbi.withHandle(ha -> {
+            return ha.createQuery("SELECT featureID,featureName\n" +
+                    "FROM features\n" +
+                    "WHERE featureID = ?"
+            ).bind(0, id).mapToBean(Resource.class).findOne().orElse(null);
+        });
+    }
 
 
     public static void main(String[] args) {
         ResourceDao dao = new ResourceDao();
-        List<Resource> resources = dao.selectAllResource();
-        for (Resource resource : resources) {
-            System.out.println(resource);
-        }
+        System.out.println(dao.selectResourceById(1));
 
     }
 
