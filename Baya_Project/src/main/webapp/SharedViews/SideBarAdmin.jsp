@@ -56,7 +56,7 @@
         </li>
 
         <li class="sidebar-item">
-            <a href="" class="sidebar-link d-flex gap-3">
+            <a href="stock_issue_admin.jsp" class="sidebar-link d-flex gap-3">
                 <i class="fa-solid fa-file-export"></i>
                 <div>Quản lí Xuất kho</div>
             </a>
