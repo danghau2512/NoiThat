@@ -13,9 +13,12 @@ public class StockIssueDao implements DaoInterface<StockIssue>
 {
 
     private Jdbi jdbi;
+    private InventoryDao dao;
+
     public StockIssueDao () {
 
         jdbi = JDBIConnector.getJdbi();
+        dao = new InventoryDao();
     }
 
     @Override
@@ -69,13 +72,25 @@ public class StockIssueDao implements DaoInterface<StockIssue>
                             .bind("unit_price", detail.getUnit_price())
                             .execute();
 
+                    int newQua =  dao.selectById(detail.getProduct_id()).getQuantity() - detail.getQuantity() ;
+                    dao.update(new Inventory(detail.getProduct_id(),newQua));
 
+                    handle.createUpdate("INSERT INTO inventory_history (productID, change_type, related_id, quantity_change, new_quantity, changed_by, note) VALUES (:productID, 'issue', :related_id, :quantity_change, :new_quantity, :changed_by, :note)")
+                            .bind("productID", detail.getProduct_id())
+                            .bind("related_id", Id)
+                            .bind("quantity_change", detail.getQuantity())
+                            .bind("new_quantity", newQua)
+                            .bind("changed_by", stockIssue.getAdmin_id())
+                            .bind("note", stockIssue.getNote())
+                            .execute();
                 }
+
 
                 return Id;
 
             }catch(Exception e){
-                handle.rollback();               throw e;
+                handle.rollback();
+                throw e;
             }
         });
 

@@ -133,6 +133,7 @@
 
             $("#productId").val("");
             $("#quantity").val("1");
+            $('#note').val("")
         });
 
         $("#itemTableBody").on("click", ".btn-delete", function () {
@@ -158,12 +159,19 @@
                 price: price
             });
         });
+        const quantity = parseInt($("#quantity").val());
+
         const notyf = new Notyf();
 
+        if(quantity<=0){
+            notyf.error(`Vui lòng nhập số lượng phù hợp`);
+
+        }
         if ( items.length == 0 ) {
-            notyf.error(`Vui lòng chọn sản trước khi nhập`);
+            notyf.error(`Vui lòng chọn sản trước khi xuất kho`);
             return
         }
+
 
         const payload = {
             receiptType: receiptType,
@@ -180,7 +188,18 @@
         })
             .then(res => res.json())
             .then(data => {
-                alert(data)
+
+                if (data.success) {
+                    notyf.success(data.message);
+
+                    $("#itemTableBody").empty();
+                    $("#productId").val("");
+                    $("#quantity").val("1");
+                    $('#note').val('');
+                } else {
+                    notyf.error(data.message);
+                }
+
             })
 
     });

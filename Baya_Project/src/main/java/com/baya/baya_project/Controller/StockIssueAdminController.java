@@ -83,15 +83,15 @@ public class StockIssueAdminController extends HttpServlet {
             System.out.println(note);
             System.out.println(items.toString());
             if(check){
-                out.write("{\"success\": true, \"message\": \"Nhập kho thành công!\"}");
+                out.write("{\"success\": true, \"message\": \"Xuất kho thành công!\"}");
 
             }else{
-                out.write("{\"success\": false, \"message\": \"Lỗi khi nhập kho!\"}");
+                out.write("{\"success\": false, \"message\": \"Lỗi khi xuất kho!\"}");
 
             }
 
         } catch (Exception e) {
-            out.write("{\"success\": false, \"message\": \"Lỗi khi nhập kho!\"}");
+            out.write("{\"success\": false, \"message\": \"Lỗi khi xuất kho!\"}");
 
         }
     }

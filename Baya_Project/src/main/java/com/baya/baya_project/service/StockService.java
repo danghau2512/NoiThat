@@ -29,7 +29,11 @@ public class StockService {
     }
 
     public boolean addStockIssue(StockIssue stockReceipt) {
-        return stockIssueDao.insert(stockReceipt) != 0;
+        try{
+            return stockIssueDao.insert(stockReceipt) != 0;
+        }catch(Exception e){
+            return false;
+        }
     }
 
 }
