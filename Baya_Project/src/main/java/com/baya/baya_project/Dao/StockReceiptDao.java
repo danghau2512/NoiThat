@@ -66,14 +66,12 @@ public class StockReceiptDao implements  DaoInterface<StockReceipt>{
                       .executeAndReturnGeneratedKeys("receipt_id")
                       .mapTo(int.class)
                       .one();
+              stockReceipt.setId(receiptId);
 
               for (StockReceiptDetail detail : stockReceipt.getItems()) {
                   detail.setReceipt_id(receiptId);
 
-                  handle.createUpdate("""
-                INSERT INTO stock_receipt_details (receiptID, productID, quantity, unit_price)
-                VALUES (:receiptID, :productID, :quantity, :unit_price)
-            """)
+                  handle.createUpdate("INSERT INTO stock_receipt_details (receiptID, productID, quantity, unit_price)VALUES (:receiptID, :productID, :quantity, :unit_price)")
                           .bind("receiptID", detail.getReceipt_id())
                           .bind("productID", detail.getProduct_id())
                           .bind("quantity", detail.getQuantity())
@@ -84,10 +82,7 @@ public class StockReceiptDao implements  DaoInterface<StockReceipt>{
                 int newQua = detail.getQuantity()+dao.selectById(detail.getProduct_id()).getQuantity();
                 dao.update(new Inventory(detail.getProduct_id(),newQua));
 
-                  handle.createUpdate("""
-                INSERT INTO inventory_history (productID, change_type, related_id, quantity_change, new_quantity, changed_by, note)
-                VALUES (:productID, 'receipt', :related_id, :quantity_change, :new_quantity, :changed_by, :note)
-            """)
+                  handle.createUpdate("INSERT INTO inventory_history (productID, change_type, related_id, quantity_change, new_quantity, changed_by, note) VALUES (:productID, 'receipt', :related_id, :quantity_change, :new_quantity, :changed_by, :note)")
                           .bind("productID", detail.getProduct_id())
                           .bind("related_id", receiptId)
                           .bind("quantity_change", detail.getQuantity())
