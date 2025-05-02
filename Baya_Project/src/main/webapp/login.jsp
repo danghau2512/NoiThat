@@ -28,7 +28,7 @@
 
     <style>
 
-    <jsp:include page="SharedViews/block_error.jsp" />
+        <jsp:include page="SharedViews/block_error.jsp" />
 
     </style>
 </head>
@@ -36,7 +36,7 @@
 <body>
 
 
-<jsp:include page="SharedViews/header.jsp" />
+<jsp:include page="SharedViews/header.jsp"/>
 <div class="body_home">
     <div class="form">
         <div class="block_img">
@@ -44,7 +44,7 @@
             <h1>Đăng nhập</h1>
         </div>
 
-         <div class="block_login">
+        <div class="block_login">
             <a href="https://accounts.google.com/o/oauth2/auth?scope=email profile openid
 
 &redirect_uri=http://localhost:8080/loginGoogleHandler
@@ -67,30 +67,31 @@ client_id=1107088940891688
         </div>
         <div class="block_line-through">
 
-<%--            <p>hoặc</p>--%>
+            <%--            <p>hoặc</p>--%>
             <hr>
         </div>
         <form class="block_main" action="/login" method="post" onsubmit="return checkForm()">
             <c:choose>
                 <c:when test="${message!=null}">
-                  <c:choose>
-                      <c:when test="${message eq 'Đăng kí thành công'}">
-                          <div class="block_error" id="block_error" style="display: block; background-color: rgb(66, 186, 150) !important;">
-                              <p style="color: #fff">${message}</p>
-                          </div>
-                      </c:when>
-                     <c:otherwise>
-                         <div class="block_error" id="block_error" style="display: block">
-                             <p >${message}</p>
-                         </div>
-                     </c:otherwise>
-                  </c:choose>
+                    <c:choose>
+                        <c:when test="${message eq 'Đăng kí thành công'}">
+                            <div class="block_error" id="block_error"
+                                 style="display: block; background-color: rgb(66, 186, 150) !important;">
+                                <p style="color: #fff">${message}</p>
+                            </div>
+                        </c:when>
+                        <c:otherwise>
+                            <div class="block_error" id="block_error" style="display: block">
+                                <p>${message}</p>
+                            </div>
+                        </c:otherwise>
+                    </c:choose>
 
                 </c:when>
 
                 <c:otherwise>
                     <div class="block_error" id="block_error">
-                        <p id="error_text"  style="color: #dd2f2c"></p>
+                        <p id="error_text" style="color: #dd2f2c"></p>
                     </div>
                 </c:otherwise>
             </c:choose>
@@ -105,7 +106,8 @@ client_id=1107088940891688
             <a href="/forgetPassword.jsp" class="forget-password">
                 <p>Quên mật khẩu?</p>
             </a>
-            <div class="g-recaptcha" data-sitekey="6Lcg_gorAAAAALw4HqIHqcriQY0NuEMNla5jU6pv" data-callback="onCaptcha"></div>
+            <div class="g-recaptcha" data-sitekey="6Lcg_gorAAAAALw4HqIHqcriQY0NuEMNla5jU6pv"
+                 data-callback="onCaptcha"></div>
             <button class="btn_submit-form">Đăng nhập</button>
 
             <div class="form_links">
@@ -121,15 +123,16 @@ client_id=1107088940891688
 <script src="https://www.google.com/recaptcha/api.js" async defer></script>
 <script>
     let isCaptchaVerified = false;
+
     async function onCaptcha(token) {
 
-        await fetch('/handlerCaptcha?respone='+token)
+        await fetch('/handlerCaptcha?respone=' + token)
             .then(function (response) {
                 return response.json();
             })
             .then(function (data) {
                 console.log(data)
-             return  isCaptchaVerified = data["result"].toString()
+                return isCaptchaVerified = data["result"].toString()
                 console.log(result)
             })
             .catch(function (error) {
@@ -146,7 +149,7 @@ client_id=1107088940891688
 
         var email = document.getElementById('email').value;
 
-        if (!email.trim() || !password.trim() ) {
+        if (!email.trim() || !password.trim()) {
             document.getElementById('block_error').style.display = 'flex'
             document.getElementById('error_text').innerHTML = 'Các trường dữ liệu không được bỏ trống'
             return false;
@@ -158,20 +161,14 @@ client_id=1107088940891688
             document.getElementById('error_text').innerHTML = 'Email không hợp lệ';
             return false
         }
-        if(isCaptchaVerified == false){
+        if (isCaptchaVerified == false) {
             document.getElementById('block_error').style.display = 'flex';
             document.getElementById('error_text').innerHTML = 'Captcha chưa thành công';
             return false
-        }
-        else {
+        } else {
 
             return true;
         }
-
-
-
-
-
 
     }
 </script>

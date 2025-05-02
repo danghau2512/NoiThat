@@ -61,10 +61,13 @@
     }
 
     .modal-dialog {
+        display: flex;
         max-width: 800px;
     }
 
     .modal-content {
+        margin: auto;
+        width: 600px;
         border-radius: 12px;
         padding: 20px;
     }
@@ -347,27 +350,36 @@
                                     <thead class="table-dark">
                                     <tr>
                                         <th style="width: 10%">STT</th>
-                                        <th class="d-none d-md-table-cell">Tên Resource</th>
+                                        <th class="d-none d-md-table-cell">Tên quyền</th>
 
+                                        <th style="width: 5%">Sửa</th>
                                         <th style="width: 5%">Xóa</th>
 
 
                                     </tr>
                                     </thead>
                                     <tbody>
-
+                                    <c:set var="count" value="0" />
+                                    <c:forEach items="${list}" var="item">
                                     <tr>
+                                        <c:set var="count" value="${count + 1}" />
 
+                                        <td class="d-none d-md-table-cell ">${count}</td>
+                                        <td class="d-none d-md-table-cell ">${item.featureName}</td>
 
-                                        <td class="d-none d-md-table-cell ">20</td>
-                                        <td class="d-none d-md-table-cell ">Quản trị Page</td>
-
+                                        <%--                                        $(".btn-edit").click(function () {--%>
+                                        <td class="d-none d-md-table-cell ">
+                                            <button class="btn btn-outline-warning " id="btn-edit" data-toggle="modal">
+                                                <i
+                                                        class="fa-solid fa-pen-to-square"></i></button>
+                                        </td>
                                         <td class="d-none d-md-table-cell ">
                                             <button class="btn btn-outline-danger" id="btn-delete"><i
                                                     class="fa-solid fa-trash"
                                                     aria-hidden="true"></i></button>
                                         </td>
                                     </tr>
+                                    </c:forEach>
 
                                     </tbody>
                                 </table>
@@ -383,16 +395,36 @@
 </div>
 
 
+<div class="modal fade" id="editUserModal" tabindex="-1" aria-labelledby="openModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
 
+        <div class="modal-content">
+            <h5 class="modal-title">Chỉnh sửa thông tin</h5>
+            <div class="form-group row pt-3 pb-3 ">
+                <label for="inputPassword" class="col-sm-6 col-form-label fw-semibold">Tên quyền: </label>
+                <div class="col-sm-5">
+                    <input type="text" class="form-control" id="inputPassword">
+                </div>
+
+            </div>
+
+
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Hủy</button>
+                <button type="button" class="btn btn-danger">Đồng ý</button>
+            </div>
+        </div>
+    </div>
+</div>
 
 <div class="modal fade" id="openModal" tabindex="-1" aria-labelledby="openModalLabel" aria-hidden="true">
     <div class="modal-dialog">
         <div class="modal-content">
 
-            <h5 class="modal-title" id="openModalLabel">Xác nhận xóa Resource</h5>
+            <h5 class="modal-title" id="openModalLabel">Xác nhận xóa người dùng</h5>
 
             <div class="modal-body">
-                Bạn có chắc chắn xóa Resource?
+                Bạn có chắc chắn xóa người dùng này?
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Hủy</button>
@@ -419,6 +451,7 @@
 
 
 </script>
+
 <!-- jQuery -->
 <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 
@@ -429,6 +462,31 @@
         $('#myTable').DataTable();
     });
 </script>
+
+<%--<script>--%>
+<%--    document.addEventListener("DOMContentLoaded", function () {--%>
+<%--        // Gọi API--%>
+<%--        fetch("/loadAllResource")--%>
+<%--            .then(response => response.json())--%>
+<%--            .then(data => {--%>
+<%--                console.log(data.list)--%>
+<%--                if ( $.fn.DataTable.isDataTable('#myTable') ) {--%>
+<%--                    $('#myTable').DataTable().clear().destroy();--%>
+<%--                }--%>
+<%--                $('#myTable').DataTable({--%>
+
+<%--                    data: data.list,--%>
+<%--                    columns: [--%>
+<%--                        {data: 'featureID'},--%>
+<%--                        {data: 'featureName'},--%>
+<%--                    ]--%>
+<%--                });--%>
+<%--            })--%>
+<%--            .catch(error => {--%>
+<%--                console.error("Lỗi khi fetch dữ liệu:", error);--%>
+<%--            });--%>
+<%--    });--%>
+<%--</script>--%>
 
 <script src="./assets/js/app.js"></script>
 
