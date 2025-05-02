@@ -43,7 +43,7 @@
 
         <div class="toolbar">
             <button type="button"
-                    data-bs-toggle="modal" data-bs-target="#nhapKhoModal">📥 Xuất kho</button>
+                    data-bs-toggle="modal" data-bs-target="#xuatKhoModal">📥 Xuất kho</button>
         </div>
 
         <div class="filters" action="report" method="get">
@@ -82,19 +82,19 @@
 
 </div>
 
-<div class="modal fade" id="nhapKhoModal" tabindex="-1" role="dialog" aria-labelledby="nhapKhoModalLabel" aria-hidden="true">
+<div class="modal fade" id="xuatKhoModal" tabindex="-1" role="dialog" aria-labelledby="xuatKhoModalLabel" aria-hidden="true">
     <div class="modal-dialog modal-lg" role="document">
         <div class="modal-content">
 
             <div class="modal-header">
-                <h5 class="modal-title" id="nhapKhoModalLabel">Phiếu nhập kho</h5>
+                <h5 class="modal-title" id="xuatKhoModalLabel">Phiếu Xuất kho</h5>
                 <button type="button" class="close" data-bs-dismiss="modal" aria-label="Đóng">
                     <span aria-hidden="true">&times;</span>
                 </button>
             </div>
 
             <div class="modal-body">
-                <jsp:include page="formImportProductAdmin.jsp" />
+                <jsp:include page="import_issue_detail_admin.jsp" />
             </div>
 
         </div>
@@ -102,25 +102,6 @@
 </div>
 
 
-<div class="modal fade" id="nhapKhoChiTietModal" tabindex="-1" role="dialog" aria-labelledby="nhapKhoChiTietModalLabel" aria-hidden="true">
-    <div class="modal-dialog modal-lg" role="document">
-        <div class="modal-content">
-
-            <div class="modal-header">
-                <h5 class="modal-title" id="nhapKhoChitietModalLabel">Phiếu nhập kho</h5>
-                <button type="button" class="close" data-bs-dismiss="modal" aria-label="Đóng">
-                    <span aria-hidden="true">&times;</span>
-                </button>
-            </div>
-
-            <div class="modal-body" id="receipt-detail-container">
-                <jsp:include page="stock_receipt_detail.jsp" />
-
-            </div>
-
-        </div>
-    </div>
-</div>
 <script src="https://code.jquery.com/jquery-3.7.1.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
 <script src="https://cdn.datatables.net/2.2.1/js/dataTables.js"></script>
