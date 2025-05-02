@@ -124,7 +124,6 @@
     let fisrt = true;
 
     $(document).ready(function () {
-        // 1. Khởi tạo DataTable
         table = $('#receipt_table').DataTable({
             "ajax": "load-receipt-stock?action=all",
             "columns": [

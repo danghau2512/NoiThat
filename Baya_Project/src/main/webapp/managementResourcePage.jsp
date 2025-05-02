@@ -1,25 +1,6 @@
-<%--
-  Created by IntelliJ IDEA.
-  User: PHAMTAI
-  Date: 4/12/2025
-  Time: 9:41 PM
-  To change this template use File | Settings | File Templates.
---%>
-<%--
-  Created by IntelliJ IDEA.
-  User: PHAMTAI
-  Date: 4/12/2025
-  Time: 5:27 PM
-  To change this template use File | Settings | File Templates.
---%>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 
-<%@ page contentType="text/html;charset=UTF-8" language="java" %>
-<html>
-<head>
-    <title>Quản lí chức năng</title>
-</head>
-<body>
+
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
 <!DOCTYPE html>
 <html lang="en">
@@ -367,27 +348,29 @@
                                     </thead>
                                     <tbody>
 
-                                    <c:set var="count" value="0" />
-                                    <c:forEach items="${list}" var="item">
-                                    <tr>
-                                        <c:set var="count" value="${count + 1}" />
+                                    <%--                                    <c:set var="count" value="0"/>--%>
+                                    <%--                                    <c:forEach items="${list}" var="item">--%>
+                                    <%--                                        <tr>--%>
+                                    <%--                                            <c:set var="count" value="${count + 1}"/>--%>
 
-                                        <td class="d-none d-md-table-cell ">${count}</td>
-                                        <td class="d-none d-md-table-cell ">${item.featureName}</td>
+                                    <%--                                            <td class="d-none d-md-table-cell ">${count}</td>--%>
+                                    <%--                                            <td class="d-none d-md-table-cell ">${item.featureName}</td>--%>
 
-                                        <%--                                        $(".btn-edit").click(function () {--%>
-                                        <td class="d-none d-md-table-cell ">
-                                            <button class="btn btn-outline-warning btn-edit" data-toggle="modal" data-id="${item.featureID}">
-                                                <i
-                                                        class="fa-solid fa-pen-to-square"></i></button>
-                                        </td>
-                                        <td class="d-none d-md-table-cell ">
-                                            <button class="btn btn-outline-danger btn-delete"  data-userid="${item.featureID}"><i
-                                                    class="fa-solid fa-trash"
-                                                    aria-hidden="true"></i></button>
-                                        </td>
-                                    </tr>
-                                    </c:forEach>
+                                    <%--                                                &lt;%&ndash;                                        $(".btn-edit").click(function () {&ndash;%&gt;--%>
+                                    <%--                                            <td class="d-none d-md-table-cell ">--%>
+                                    <%--                                                <button class="btn btn-outline-warning btn-edit" data-toggle="modal"--%>
+                                    <%--                                                        data-id="${item.featureID}">--%>
+                                    <%--                                                    <i--%>
+                                    <%--                                                            class="fa-solid fa-pen-to-square"></i></button>--%>
+                                    <%--                                            </td>--%>
+                                    <%--                                            <td class="d-none d-md-table-cell ">--%>
+                                    <%--                                                <button class="btn btn-outline-danger btn-delete"--%>
+                                    <%--                                                        data-userid="${item.featureID}"><i--%>
+                                    <%--                                                        class="fa-solid fa-trash"--%>
+                                    <%--                                                        aria-hidden="true"></i></button>--%>
+                                    <%--                                            </td>--%>
+                                    <%--                                        </tr>--%>
+                                    <%--                                    </c:forEach>--%>
 
                                     </tbody>
                                 </table>
@@ -405,13 +388,14 @@
 
 <div class="modal fade" id="editModal" tabindex="-1" aria-labelledby="openModalLabel" aria-hidden="true">
     <div class="modal-dialog">
-        <input type="hidden" id="featureID">
-        <div class="modal-content">
+
+        <form class="modal-content" action="/editResource" method="post">
+            <input type="hidden" id="featureID" name="featureID">
             <h5 class="modal-title">Chỉnh sửa thông tin</h5>
             <div class="form-group row pt-3 pb-3 ">
                 <label class="col-sm-6 col-form-label fw-semibold">Tên Resource: </label>
                 <div class="col-sm-5">
-                    <input type="text" class="form-control" id="featureName">
+                    <input type="text" class="form-control" id="featureName" name="featureName">
                 </div>
 
             </div>
@@ -419,14 +403,14 @@
 
             <div class="modal-footer">
                 <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Hủy</button>
-                <button type="button" class="btn btn-danger">Đồng ý</button>
+                <button type="submit" class="btn btn-danger">Đồng ý</button>
             </div>
-        </div>
+        </form>
     </div>
 </div>
 
 <div class="modal fade" id="openModal" tabindex="-1" aria-labelledby="openModalLabel" aria-hidden="true">
-    <div class="modal-dialog">
+    <form class="modal-dialog">
         <div class="modal-content">
 
             <h5 class="modal-title" id="openModalLabel">Xác nhận xóa người dùng</h5>
@@ -435,10 +419,10 @@
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Hủy</button>
-                <button type="button" class="btn btn-danger" id="confirm-open">Đồng ý</button>
+                <button type="submit" class="btn btn-danger" id="confirm-open">Đồng ý</button>
             </div>
         </div>
-    </div>
+    </form>
 </div>
 <script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
 <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
@@ -452,7 +436,7 @@
             $.ajax({
                 url: "/getResourceByID",
                 type: "GET",
-                data: { featureID: featureID },
+                data: {featureID: featureID},
                 dataType: "json",
                 success: function (response) {
 
@@ -475,6 +459,7 @@
 
         });
     });
+
     $(document).ready(function () {
         $(".btn-delete").click(function () {
 
@@ -492,34 +477,53 @@
 <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
 <script>
     $(document).ready(function () {
-        $('#myTable').DataTable();
+
+        fetch('/managementResource')
+            .then(response => response.json())
+            .then(data => {
+                console.log(data)
+
+
+                $('#myTable').DataTable({
+
+                    data: data.list,
+
+                    columns: [
+                        {data: 'featureID'},
+                        {data: 'featureName'},
+                        {
+                            data: 'featureID',
+
+                            render: function (data, type, row) {
+                                console.log('data:', data);
+                                console.log('type:', type);
+                                console.log('row:', row);
+                                return `
+                <button class="btn btn-outline-warning btn-edit" data-toggle="modal" data-id="`+data+`">
+                  <i class="fa-solid fa-pen-to-square"></i>
+                </button>`;
+                            }
+                        },
+                        {
+
+                            data: 'featureID',
+                            title: 'Xóa',
+                            className: 'd-none d-md-table-cell text-center',
+                            render: function (data, type, row) {
+                                return `
+                <button class="btn btn-outline-danger btn-delete" data-userid="${data}">
+                  <i class="fa-solid fa-trash" aria-hidden="true"></i>
+                </button>`;
+                            }
+                        }
+
+                    ]
+                });
+            })
+
     });
 </script>
 
-<%--<script>--%>
-<%--    document.addEventListener("DOMContentLoaded", function () {--%>
-<%--        // Gọi API--%>
-<%--        fetch("/loadAllResource")--%>
-<%--            .then(response => response.json())--%>
-<%--            .then(data => {--%>
-<%--                console.log(data.list)--%>
-<%--                if ( $.fn.DataTable.isDataTable('#myTable') ) {--%>
-<%--                    $('#myTable').DataTable().clear().destroy();--%>
-<%--                }--%>
-<%--                $('#myTable').DataTable({--%>
-
-<%--                    data: data.list,--%>
-<%--                    columns: [--%>
-<%--                        {data: 'featureID'},--%>
-<%--                        {data: 'featureName'},--%>
-<%--                    ]--%>
-<%--                });--%>
-<%--            })--%>
-<%--            .catch(error => {--%>
-<%--                console.error("Lỗi khi fetch dữ liệu:", error);--%>
-<%--            });--%>
-<%--    });--%>
-<%--</script>--%>
 
 <script src="./assets/js/app.js"></script>
 

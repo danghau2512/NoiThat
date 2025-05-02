@@ -24,10 +24,10 @@ public class StockReceiptAdminController extends HttpServlet {
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
         User user = (User) request.getSession(true).getAttribute("user");
 
-        if(user == null || user.getRoleID() != 0) {
-            response.sendRedirect("login");
-            return;
-        }
+//        if(user == null || user.getRoleID() != 0) {
+//            response.sendRedirect("login");
+//            return;
+//        }
         ProductDao productDao = new ProductDao();
         List<Product> products = productDao.selectAllProducts();
         request.setAttribute("products", products);
@@ -61,15 +61,15 @@ public class StockReceiptAdminController extends HttpServlet {
            String note = json.getString("note");
            JSONArray items = json.getJSONArray("items");
 
-        User user = (User) request.getSession(true).getAttribute("user");
+//        User user = (User) request.getSession(true).getAttribute("user");
 
-        if(user == null || user.getRoleID() != 0) {
-            response.sendRedirect("login");
-            return;
+//        if(user == null || user.getRoleID() != 0) {
+//            response.sendRedirect("login");
+//            return;
+//
+//        }
 
-        }
-
-           StockReceipt receipt = new StockReceipt(user.getUserID(), note, receiptType);
+           StockReceipt receipt = new StockReceipt(11, note, receiptType);
            List<StockReceiptDetail> details = new ArrayList<>();
 
            for (int i = 0; i < items.length(); i++) {
