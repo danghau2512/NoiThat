@@ -91,12 +91,102 @@
         </div>
     </form>
 </div>
-
 <script>
+    $(document).ready(function () {
+        $('#btn-add-item').click(function () {
+            const select = $('#productId');
+            const selectOption = select.find("option:selected");
+            const id = selectOption.val()
+            const name = selectOption.text()
+            const price =  selectOption.data("price")
+            const quantity = parseInt($("#quantity").val());
+
+
+            if (!id || isNaN(quantity) || isNaN(price) || quantity <= 0 || price <= 0) {
+                const notyf = new Notyf();
+                notyf.error(`Vui lòng nhập tên và số lượng phù hợp`);
+                return
+            }
+
+
+
+            const total = quantity * price;
+
+            var newRow = "<tr>" +
+                "<td>" +
+                "<input type='hidden' name='productIds' value='" + id + "'>" +
+                name +
+                "</td>" +
+                "<td>" +
+                "<input type='hidden' name='quantities' value='" + quantity + "'>" +
+                quantity +
+                "</td>" +
+                "<td>" +
+                "<input type='hidden' name='prices' value='" + price + "'>" +
+                price.toLocaleString() + " đ" +
+                "</td>" +
+                "<td>" + total.toLocaleString() + " đ</td>" +
+                "<td><button type='button' class='btn btn-danger btn-delete'>Xóa</button></td>" +
+                "</tr>";
+
+            $("#itemTableBody").append(newRow);
+
+            $("#productId").val("");
+            $("#quantity").val("1");
+        });
+
+        $("#itemTableBody").on("click", ".btn-delete", function () {
+            $(this).closest("tr").remove();
+        });
+    });
+
+
+    $("#btnSubmit").click(function () {
+        const select = $('#receiptType');
+        const selectOption = select.find("option:selected");
+        const receiptType = selectOption.val()
+        const note = $('#note').val()
+        let items = [];
+        $("#itemTableBody tr").each(function () {
+            const productId = $(this).find("input[name='productIds']").val();
+            const quantity = $(this).find("input[name='quantities']").val();
+            const price = $(this).find("input[name='prices']").val();
+
+            items.push({
+                productId: productId,
+                quantity: quantity,
+                price: price
+            });
+        });
+        const notyf = new Notyf();
+
+        if ( items.length == 0 ) {
+            notyf.error(`Vui lòng chọn sản trước khi nhập`);
+            return
+        }
+
+        const payload = {
+            receiptType: receiptType,
+            note: note,
+            items: items
+        };
+
+        fetch("stock-issue-admin", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(payload)
+        })
+            .then(res => res.json())
+            .then(data => {
+                alert(data)
+            })
+
+    });
 
 
 </script>
-
 
 </body>
 </html>

@@ -1,9 +1,7 @@
 package com.baya.baya_project.Controller;
 
 import com.baya.baya_project.Model.StockReceipt;
-import com.baya.baya_project.Model.User;
-import com.baya.baya_project.service.OrderService;
-import com.baya.baya_project.service.StockReceiptService;
+import com.baya.baya_project.service.StockService;
 import com.google.gson.*;
 import jakarta.servlet.*;
 import jakarta.servlet.http.*;
@@ -28,7 +26,7 @@ public class LoadReceiptController extends HttpServlet {
         String action = request.getParameter("action");
 
 
-        StockReceiptService stockReceiptService = new StockReceiptService();
+        StockService stockReceiptService = new StockService();
         JsonObject result = new JsonObject();
 
         if(action.equalsIgnoreCase("all")) {

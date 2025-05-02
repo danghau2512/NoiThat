@@ -1,18 +1,19 @@
 package com.baya.baya_project.service;
 
-import com.baya.baya_project.Dao.ReviewProductDao;
+import com.baya.baya_project.Dao.StockIssueDao;
 import com.baya.baya_project.Dao.StockReceiptDao;
-import com.baya.baya_project.Model.ReviewProduct;
+import com.baya.baya_project.Model.StockIssue;
 import com.baya.baya_project.Model.StockReceipt;
 
-import java.util.ArrayList;
 import java.util.List;
 
-public class StockReceiptService {
+public class StockService {
 
     StockReceiptDao dao;
-    public StockReceiptService() {
+    StockIssueDao stockIssueDao;
+    public StockService() {
         dao = new StockReceiptDao();
+        stockIssueDao = new StockIssueDao();
     }
 
     public boolean addStockReceipt(StockReceipt stockReceipt) {
@@ -26,4 +27,9 @@ public class StockReceiptService {
     public StockReceipt getById(int id) {
         return dao.selectById(id);
     }
+
+    public boolean addStockIssue(StockIssue stockReceipt) {
+        return stockIssueDao.insert(stockReceipt) != 0;
+    }
+
 }

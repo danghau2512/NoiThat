@@ -1,6 +1,7 @@
 package com.baya.baya_project.Model;
 
 import java.time.LocalDateTime;
+import java.util.List;
 
 public class StockIssue {
     private int id;
@@ -9,6 +10,7 @@ public class StockIssue {
     private LocalDateTime issue_date;
     private String note;
     private String issue_type;
+    private List<StockIssueDetail> items;
 
 
     public StockIssue() {}
@@ -28,6 +30,12 @@ public class StockIssue {
         this.orderID = order_id;
         this.note = note;
         this.issue_type = issue_type;
+    }
+
+    public StockIssue(int userID, String note, String receiptType) {
+        this.userID = userID;
+        this.note = note;
+        this.issue_type = receiptType;
     }
 
     public int getId() {
@@ -72,6 +80,18 @@ public class StockIssue {
 
     public String getIssue_type() {
         return issue_type;
+    }
+
+    public int getUserID() {
+        return userID;
+    }
+
+    public List<StockIssueDetail> getItems() {
+        return items;
+    }
+
+    public void setItems(List<StockIssueDetail> items) {
+        this.items = items;
     }
 
     public void setIssue_type(String issue_type) {
