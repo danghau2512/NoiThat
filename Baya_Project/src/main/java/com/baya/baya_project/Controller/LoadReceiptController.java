@@ -1,9 +1,7 @@
 package com.baya.baya_project.Controller;
 
 import com.baya.baya_project.Model.StockReceipt;
-import com.baya.baya_project.Model.User;
-import com.baya.baya_project.service.OrderService;
-import com.baya.baya_project.service.StockReceiptService;
+import com.baya.baya_project.service.StockService;
 import com.google.gson.*;
 import jakarta.servlet.*;
 import jakarta.servlet.http.*;
@@ -18,7 +16,7 @@ import java.util.List;
 @WebServlet(name = "LoadReceipt", value = "/load-receipt-stock")
 public class LoadReceiptController extends HttpServlet {
     private static final Gson gson = new GsonBuilder()
-            .registerTypeAdapter(LocalDateTime.class, new LocalTimeAdapter()) // Custom Adapter for LocalDateTime
+            .registerTypeAdapter(LocalDateTime.class, new LocalTimeAdapter())
             .setPrettyPrinting()
             .create();
     @Override
@@ -28,7 +26,7 @@ public class LoadReceiptController extends HttpServlet {
         String action = request.getParameter("action");
 
 
-        StockReceiptService stockReceiptService = new StockReceiptService();
+        StockService stockReceiptService = new StockService();
         JsonObject result = new JsonObject();
 
         if(action.equalsIgnoreCase("all")) {
@@ -53,7 +51,7 @@ public class LoadReceiptController extends HttpServlet {
     }
 
     public static class LocalTimeAdapter implements JsonSerializer<LocalDateTime> {
-        private static final DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd'T'HH:mm:ss");
+        private static final DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd");
 
         @Override
         public JsonElement serialize(LocalDateTime src, Type typeOfSrc, JsonSerializationContext context) {

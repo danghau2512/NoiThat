@@ -107,7 +107,7 @@
         </div>
 
         <div class="modal-body" id="receipt-detail-container">
-             <jsp:include page="stock_receipt_detail.jsp" />
+             <jsp:include page="stock_detail.jsp" />
 
         </div>
 

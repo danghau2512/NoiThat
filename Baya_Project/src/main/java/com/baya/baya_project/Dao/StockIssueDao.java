@@ -1,6 +1,9 @@
 package com.baya.baya_project.Dao;
 
+import com.baya.baya_project.Model.Inventory;
 import com.baya.baya_project.Model.StockIssue;
+import com.baya.baya_project.Model.StockIssueDetail;
+import com.baya.baya_project.Model.StockReceiptDetail;
 import org.jdbi.v3.core.Jdbi;
 
 import java.time.LocalDateTime;
@@ -10,9 +13,12 @@ public class StockIssueDao implements DaoInterface<StockIssue>
 {
 
     private Jdbi jdbi;
+    private InventoryDao dao;
+
     public StockIssueDao () {
 
         jdbi = JDBIConnector.getJdbi();
+        dao = new InventoryDao();
     }
 
     @Override
@@ -31,26 +37,79 @@ public class StockIssueDao implements DaoInterface<StockIssue>
 
     @Override
     public StockIssue selectById(int id) {
-        return jdbi.withHandle(handle ->
-                handle.createQuery("SELECT * FROM stock_issues WHERE id = :id")
+        return jdbi.withHandle(handle -> {
+
+            StockIssue issue = handle.createQuery("SELECT * FROM stock_issues WHERE id = :id")
+                    .bind("id", id)
+                    .mapToBean(StockIssue.class)
+                    .findOne()
+                    .orElse(null);
+
+
+            if (issue != null) {
+                List<StockIssueDetail> details = handle.createQuery("SELECT * FROM stock_issue_details WHERE issueID = :id")
                         .bind("id", id)
-                        .mapToBean(StockIssue.class)
-                        .findOne()
-                        .orElse(null)
-        );    }
+                        .mapToBean(StockIssueDetail.class)
+                        .list();
+                issue.setItems(details);
+            }
+
+            return issue;
+        });
+
+    }
+
 
     @Override
     public int insert(StockIssue stockIssue) {
-        return jdbi.withHandle(handle ->
-                handle.createUpdate("INSERT INTO stock_issues (userID, orderID, issue_date, note,issue_type) " +
-                                "VALUES (:userID, :orderID, :issueDate, :note,:issue_type)")
+
+        return jdbi.inTransaction(handle -> {
+            try{
+                int Id = handle.createUpdate(
+                                "INSERT INTO stock_issues (userID, note, issue_type) VALUES (:userID, :note, :type)"
+                        )
                         .bind("userID", stockIssue.getAdmin_id())
-                        .bind("orderID", stockIssue.getOrder_id())
-                        .bind("issueDate", stockIssue.getIssue_date() == null ? LocalDateTime.now() : stockIssue.getIssue_date())
                         .bind("note", stockIssue.getNote())
-                        .bind("issue_type",stockIssue.getIssue_type())
-                        .execute()
-        );    }
+                        .bind("type", stockIssue.getIssue_type())
+                        .executeAndReturnGeneratedKeys("id")
+                        .mapTo(int.class)
+                        .one();
+
+                stockIssue.setId(Id);
+
+                for (StockIssueDetail detail : stockIssue.getItems()) {
+                    detail.setIssue_id(Id);
+
+                    handle.createUpdate("INSERT INTO stock_issue_details (issueID, productID, quantity, unit_price)VALUES (:issueID, :productID, :quantity, :unit_price)")
+                            .bind("issueID", detail.getIssue_id())
+                            .bind("productID", detail.getProduct_id())
+                            .bind("quantity", detail.getQuantity())
+                            .bind("unit_price", detail.getUnit_price())
+                            .execute();
+
+                    int newQua =  dao.selectById(detail.getProduct_id()).getQuantity() - detail.getQuantity() ;
+                    dao.update(new Inventory(detail.getProduct_id(),newQua));
+
+                    handle.createUpdate("INSERT INTO inventory_history (productID, change_type, related_id, quantity_change, new_quantity, changed_by, note) VALUES (:productID, 'issue', :related_id, :quantity_change, :new_quantity, :changed_by, :note)")
+                            .bind("productID", detail.getProduct_id())
+                            .bind("related_id", Id)
+                            .bind("quantity_change", detail.getQuantity())
+                            .bind("new_quantity", newQua)
+                            .bind("changed_by", stockIssue.getAdmin_id())
+                            .bind("note", stockIssue.getNote())
+                            .execute();
+                }
+
+
+                return Id;
+
+            }catch(Exception e){
+                handle.rollback();
+                throw e;
+            }
+        });
+
+    }
 
     @Override
     public int update(StockIssue stockIssue) {
