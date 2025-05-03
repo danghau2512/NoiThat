@@ -703,7 +703,6 @@
                     return
                 }
             })
-
             .catch(function (error) {
                 console.error('Lỗi:', error);
                 alert('Đã xảy ra lỗi, vui lòng thử lại.');

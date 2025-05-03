@@ -1,23 +1,6 @@
-<%--
-  Created by IntelliJ IDEA.
-  User: PHAMTAI
-  Date: 4/12/2025
-  Time: 9:41 PM
-  To change this template use File | Settings | File Templates.
---%>
-<%--
-  Created by IntelliJ IDEA.
-  User: PHAMTAI
-  Date: 4/12/2025
-  Time: 5:27 PM
-  To change this template use File | Settings | File Templates.
---%>
-<%@ page contentType="text/html;charset=UTF-8" language="java" %>
-<html>
-<head>
-    <title>Quản lí chức năng</title>
-</head>
-<body>
+<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+
+
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
 <!DOCTYPE html>
 <html lang="en">
@@ -42,6 +25,14 @@
     <%--    <script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.slim.min.js"></script>--%>
     <%--    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js"></script>--%>
     <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+    <!-- DataTables CSS -->
+    <link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/jquery.dataTables.min.css">
+    <!-- Thêm SweetAlert2 CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11.7.6/dist/sweetalert2.min.css">
+
+    <!-- Thêm SweetAlert2 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.7.6/dist/sweetalert2.min.js"></script>
+
     <%--    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">--%>
 </head>
 <style>
@@ -51,15 +42,20 @@
         font-size: 16px;
 
     }
+
     .modal {
         align-items: center;
         justify-content: center;
     }
+
     .modal-dialog {
+        display: flex;
         max-width: 800px;
     }
 
     .modal-content {
+        margin: auto;
+        width: 600px;
         border-radius: 12px;
         padding: 20px;
     }
@@ -93,10 +89,12 @@
         font-size: 14px;
         border: 1px solid #ccc;
     }
+
     .form-control:focus {
         border-color: #007bff;
         box-shadow: 0 0 5px rgba(0, 123, 255, 0.3);
     }
+
     .btn-primary {
         background-color: #007bff;
         border-radius: 8px;
@@ -105,16 +103,19 @@
         text-align: center;
         width: 100%;
     }
+
     .btn-close {
         position: absolute;
         right: 35px;
         top: 30px;
     }
+
     .small-popup {
         width: 320px !important;
         font-size: 14px !important;
         padding: 15px !important;
     }
+
     .d-flex .btn-print {
         margin-top: -55px;
         display: flex;
@@ -326,20 +327,24 @@
             <main class="content">
                 <div class="container-fluid p-0">
 
-                    <h1 class="h3 mb-3"><strong>QUẢN LÍ NHÓM TÀI NGUYÊN</strong></h1>
+                    <h1 class="h3 mb-3"><strong>QUẢN LÍ Resource</strong></h1>
+                    <div  class="row">
+                        <div class="col-lg-2 mb-2">
 
+                            <button class="btn mb-1 btn-outline-info btn_new-resource"><i class="fa-solid fa-plus" ></i> Thêm mới</button>
+                        </div>
+
+                    </div>
                     <div class="row">
                         <div class="col-12 col-lg-12 col-xxl-12 d-flex">
                             <div class="card flex-fill">
-                                <div class="card-header">
 
-<%--                                    <h5 class="card-title mb-0">Sản phẩm bán chạy</h5>--%>
-                                </div>
-                                <table class="table table-hover my-0" style="font-size: 14px">
-                                    <thead>
+                                <table class="table table-hover pt-2 mt-3 table-bordered table-striped"
+                                       style="font-size: 14px" id="myTable">
+                                    <thead class="table-dark">
                                     <tr>
                                         <th style="width: 10%">STT</th>
-                                        <th class="d-none d-md-table-cell">Tên quyền</th>
+                                        <th class="d-none d-md-table-cell">Tên Resource</th>
 
                                         <th style="width: 5%">Sửa</th>
                                         <th style="width: 5%">Xóa</th>
@@ -349,29 +354,12 @@
                                     </thead>
                                     <tbody>
 
-                                    <tr>
-
-
-                                        <td class="d-none d-md-table-cell ">20</td>
-                                        <td class="d-none d-md-table-cell ">Quản trị Page</td>
-
-                                        <%--                                        $(".btn-edit").click(function () {--%>
-                                        <td class="d-none d-md-table-cell ">
-                                            <button class="btn btn-outline-warning " id="btn-edit" data-toggle="modal"  ><i
-                                                    class="fa-solid fa-pen-to-square"></i></button>
-                                        </td>
-                                        <td class="d-none d-md-table-cell ">
-                                            <button class="btn btn-outline-danger" id="btn-delete"><i class="fa-solid fa-trash"
-                                                                                                      aria-hidden="true"></i></button>
-                                        </td>
-                                    </tr>
-
                                     </tbody>
                                 </table>
+
                             </div>
                         </div>
                     </div>
-
 
                 </div>
             </main>
@@ -379,65 +367,47 @@
     </div>
 </div>
 
-<script src="./assets/js/app.js"></script>
 
-<script src="assets/js/scriptAdmin.js"></script>
-
-<div class="modal fade" id="editUserModal" tabindex="-1" aria-labelledby="openModalLabel" aria-hidden="true">
+<div class="modal fade" id="editModal" tabindex="-1" aria-labelledby="openModalLabel" aria-hidden="true">
     <div class="modal-dialog">
 
-        <div class="modal-content">
-            <h5 class="modal-title" >Chỉnh sửa thông tin quyền quản trị</h5>
-            <div class="form-group row pt-2 pb-2 " >
-                <label for="inputPassword" class="col-sm-2 col-form-label fw-semibold">Tên quyền: </label>
+        <div class="modal-content" action="/editResource" method="post">
+            <input type="hidden" id="featureID">
+            <h5 class="modal-title">Chỉnh sửa thông tin</h5>
+            <div class="form-group row pt-3 pb-3 ">
+                <label class="col-sm-6 col-form-label fw-semibold">Tên Resource: </label>
                 <div class="col-sm-5">
-                    <input type="text" class="form-control" id="inputPassword">
+                    <input type="text" class="form-control" id="featureName">
                 </div>
-                <div class="row align-items-center pt-2 pb-2">
-                    <div class="col-4 fw-semibold">Quản lý liên hệ</div>
-                    <div class="col form-check ms-4">
-                        <input class="form-check-input" type="checkbox" id="xem">
-                        <label class="form-check-label" for="xem">Xem</label>
-                    </div>
-                    <div class="col form-check ms-4">
-                        <input class="form-check-input" type="checkbox" id="them">
-                        <label class="form-check-label" for="them">Thêm</label>
-                    </div>
-                    <div class="col form-check ms-4">
-                        <input class="form-check-input" type="checkbox" id="sua">
-                        <label class="form-check-label" for="sua">Sửa</label>
-                    </div>
-                    <div class="col form-check ms-4">
-                        <input class="form-check-input" type="checkbox" id="xoa">
-                        <label class="form-check-label" for="xoa">Xóa</label>
-                    </div>
-                </div>
-                <div class="row align-items-center pt-2 pb-2">
-                    <div class="col-4 fw-semibold">Quản lý liên hệ</div>
-                    <div class="col form-check ms-4">
-                        <input class="form-check-input" type="checkbox" >
-                        <label class="form-check-label" for="xem">Xem</label>
-                    </div>
-                    <div class="col form-check ms-4">
-                        <input class="form-check-input" type="checkbox" >
-                        <label class="form-check-label" for="them">Thêm</label>
-                    </div>
-                    <div class="col form-check ms-4">
-                        <input class="form-check-input" type="checkbox" >
-                        <label class="form-check-label" for="sua">Sửa</label>
-                    </div>
-                    <div class="col form-check ms-4">
-                        <input class="form-check-input" type="checkbox" >
-                        <label class="form-check-label" for="xoa">Xóa</label>
-                    </div>
-                </div>
-            </div>
 
+            </div>
 
 
             <div class="modal-footer">
                 <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Hủy</button>
-                <button type="button" class="btn btn-danger" >Đồng ý</button>
+                <button type="button" class="btn btn-danger btn_submit-edit" >Đồng ý</button>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="modal fade" id="newModal" tabindex="-1" aria-labelledby="openModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+
+        <div class="modal-content" method="post">
+
+            <h5 class="modal-title">Thêm mới</h5>
+            <div class="form-group row pt-3 pb-3 ">
+                <label class="col-sm-6 col-form-label fw-semibold">Tên Resource: </label>
+                <div class="col-sm-5">
+                    <input type="text" class="form-control" id="newFeatureName">
+                </div>
+
+            </div>
+
+
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Hủy</button>
+                <button type="button" class="btn btn-danger btn_submit-new" >Đồng ý</button>
             </div>
         </div>
     </div>
@@ -446,36 +416,319 @@
 <div class="modal fade" id="openModal" tabindex="-1" aria-labelledby="openModalLabel" aria-hidden="true">
     <div class="modal-dialog">
         <div class="modal-content">
-
-                <h5 class="modal-title" id="openModalLabel">Xác nhận xóa người dùng</h5>
-
+            <input type="hidden" id="featureID_remove">
+            <h5 class="modal-title" id="openModalLabel">Xác nhận xóa</h5>
             <div class="modal-body">
-                Bạn có chắc chắn xóa người dùng này?
+                Bạn có chắc chắn xóa Resource này?
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Hủy</button>
-                <button type="button" class="btn btn-danger" id="confirm-open">Đồng ý</button>
+                <button type="submit" class="btn btn-danger confirm_remove-btn" id="confirm-open">Đồng ý</button>
             </div>
         </div>
     </div>
 </div>
 <script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
 <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+
+<!-- jQuery -->
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+<!-- DataTables JS -->
+<script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
 <script>
+    let table
     $(document).ready(function () {
-        $("#btn-edit").click(function () {
 
-            $("#editUserModal").modal("show");
-        });
+        fetch('/managementResource')
+            .then(response => response.json())
+            .then(data => {
+                console.log(data)
+
+
+                table =      $('#myTable').DataTable({
+
+                    data: data.list,
+
+                    columns: [
+                        {data: 'featureID'},
+                        {data: 'featureName'},
+                        {
+                            data: 'featureID',
+
+                            render: function (data, type, row) {
+                                console.log('data:', data);
+                                console.log('type:', type);
+                                console.log('row:', row);
+                                return `
+                <button class="btn btn-outline-warning btn-edit" onclick="edit_btn(` + data + `)" data-toggle="modal" data-id="` + data + `">
+                  <i class="fa-solid fa-pen-to-square"></i>
+                </button>`;
+                            }
+                        },
+                        {
+
+                            data: 'featureID',
+                            title: 'Xóa',
+                            className: 'd-none d-md-table-cell text-center',
+                            render: function (data, type, row) {
+                                return `
+                <button class="btn btn-outline-danger btn-delete" onclick="remove_btn(` + data + `)" data-userid="${data}">
+                  <i class="fa-solid fa-trash" aria-hidden="true"></i>
+                </button>`;
+                            }
+                        }
+
+                    ]
+                });
+            })
+
     });
-    $(document).ready(function () {
-        $("#btn-delete").click(function () {
-
-            $("#openModal").modal("show");
-        });
-    });
-
 </script>
+
+<script>
+
+    function swal_success(message) {
+        Swal.fire({
+            title: "Thành công",
+            text: message,
+            icon: "success",
+            draggable: true,
+            confirmButtonText: "Quay về",
+            timer: 1500
+
+        });
+    }
+
+    function swal_error() {
+        Swal.fire({
+            title: "Lỗi!",
+            text: "Đã xảy ra lỗi",
+            icon: "error",
+            confirmButtonText: "Thử lại"
+        });
+    }
+
+    function remove_btn(featureID) {
+        console.log("chay vao remove")
+        $("#openModal").modal("show");
+        $("#featureID_remove").val(featureID)
+        console.log(   "hihi")
+        id = document.getElementById("featureID_remove").value
+        console.log("da chon voi"+id)
+
+    }
+
+    function edit_btn(featureID) {
+
+        console.log(featureID)
+        $.ajax({
+            url: "/getResourceByID",
+            type: "GET",
+            data: {featureID: featureID},
+            dataType: "json",
+            success: function (response) {
+
+
+                $("#featureID").val(response.featureID);
+                $("#featureName").val(response.featureName);
+
+
+            },
+            error: function () {
+                Swal.fire({
+                    title: "Lỗi!",
+                    text: "Đã xảy ra lỗi!",
+                    icon: "error",
+                    confirmButtonText: "Thử lại"
+                });
+            }
+        });
+        $("#editModal").modal("show");
+    }
+</script>
+<script>
+    //thêm mới
+
+
+    $(document).ready(function (){
+        $(document).on("click", ".btn_new-resource", function () {
+            $("#newModal").modal("show");
+            $("#newFeatureName").val("")
+        })
+    })
+    //xóa
+    $(document).ready(function (){
+        $(document).on("click", ".confirm_remove-btn", function () {
+            console.log("da chay vao function")
+            var feature = {
+                featureID: $("#featureID_remove").val(),
+            }
+            $.ajax({
+                url: "/removeResource",
+                type: "POST",
+                contentType: "application/json",
+                data: JSON.stringify(feature),
+                dataType: "json",
+                success: function (response) {
+                    if (response.success) {
+                        $("#openModal").modal("hide");
+                        swal_success("Đã xóa thành công");
+                        fetch('/managementResource')
+                            .then(response => response.json())
+                            .then(data => {
+                                table.clear();
+                                table.rows.add(data.list);
+                                table.draw();
+                            });
+
+                    }
+                    else {
+                        swal_error();
+                    }
+                },
+                error: function (xhr) {
+                    var res = JSON.parse(xhr.responseText);
+                    console.log(res)
+                    console.log(res.success)
+                    Swal.fire({
+                        title: "Lỗi!",
+                        text: res.message || "Có lỗi xảy ra!",
+                        icon: "error",
+                        confirmButtonText: "Thử lại"
+                    });
+                }
+            });
+
+        })
+    })
+    //thêm mới nhấn đồng ý
+    $(document).ready(function () {
+        $(document).on("click", ".btn_submit-new", function () {
+            var feature = {
+                featureName: $("#newFeatureName").val()
+
+            }
+            if (feature.featureName.length == 0) {
+
+                Swal.fire({
+                    title: "Lỗi!",
+                    text: "Trường thông tin không được bỏ trống!",
+                    icon: "error",
+                    confirmButtonText: "Thử lại"
+                });
+
+            }else{
+                $.ajax({
+                    url: "/newResource",
+                    type: "POST",
+                    contentType: "application/json",
+                    data: JSON.stringify(feature),
+                    dataType: "json",
+                    success: function (response) {
+                        if (response.success) {
+                            $("#newModal").modal("hide");
+                            swal_success("Tạo mới thành công");
+                            fetch('/managementResource')
+                                .then(response => response.json())
+                                .then(data => {
+                                    table.clear();
+                                    table.rows.add(data.list);
+                                    table.draw();
+                                });
+
+                        }
+                        else {
+                            swal_error();
+                        }
+                    },
+                    error: function (xhr) {
+                        var res = JSON.parse(xhr.responseText);
+                        console.log(res)
+                        console.log(res.success)
+                        Swal.fire({
+                            title: "Lỗi!",
+                            text: res.message || "Có lỗi xảy ra!",
+                            icon: "error",
+                            confirmButtonText: "Thử lại"
+                        });
+                    }
+                });
+
+            }
+        })
+    })
+    //sửa
+
+    $(document).ready(function () {
+        $(document).on("click", ".btn_submit-edit", function () {
+
+            var feature = {
+                featureID: $("#featureID").val(),
+                featureName: $("#featureName").val()
+
+            }
+
+
+
+            if (feature.featureName.length == 0) {
+
+                Swal.fire({
+                    title: "Lỗi!",
+                    text: "Trường thông tin không được bỏ trống!",
+                    icon: "error",
+                    confirmButtonText: "Thử lại"
+                });
+
+            }
+        else{
+                $.ajax({
+                    url: "/editNameResource",
+                    type: "POST",
+                    contentType: "application/json",
+                    data: JSON.stringify(feature),
+                    dataType: "json",
+                    success: function (response) {
+                        if (response.success) {
+                            $("#editModal").modal("hide");
+                            swal_success("Dữ liệu đã cập nhập thành công");
+                            fetch('/managementResource')
+                                .then(response => response.json())
+                                .then(data => {
+                                    table.clear();
+                                    table.rows.add(data.list);
+                                    table.draw();
+                                });
+
+                        }
+                        else {
+                           swal_error();
+                        }
+                    },
+                    error: function (xhr) {
+                        var res = JSON.parse(xhr.responseText);
+                        console.log(res)
+                        console.log(res.success)
+                        Swal.fire({
+                            title: "Lỗi!",
+                            text: res.message || "Có lỗi xảy ra!",
+                            icon: "error",
+                            confirmButtonText: "Thử lại"
+                        });
+                    }
+                });
+            }
+
+
+        })
+    });
+</script>
+
+
+
+<script src="./assets/js/app.js"></script>
+
+<script src="assets/js/scriptAdmin.js"></script>
 </body>
 
 </html>
