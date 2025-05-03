@@ -328,7 +328,13 @@
                 <div class="container-fluid p-0">
 
                     <h1 class="h3 mb-3"><strong>QUẢN LÍ Resource</strong></h1>
+                    <div  class="row">
+                        <div class="col-lg-2 mb-2">
 
+                            <button class="btn mb-1 btn-outline-info btn_new-resource"><i class="fa-solid fa-plus" ></i> Thêm mới</button>
+                        </div>
+
+                    </div>
                     <div class="row">
                         <div class="col-12 col-lg-12 col-xxl-12 d-flex">
                             <div class="card flex-fill">
@@ -347,28 +353,6 @@
                                     </tr>
                                     </thead>
                                     <tbody>
-
-
-                                    <tr>
-
-                                        <td class="d-none d-md-table-cell ">1111</td>
-                                        <td class="d-none d-md-table-cell ">test thử</td>
-
-
-                                        <td class="d-none d-md-table-cell ">
-                                            <button class="btn btn-outline-warning btn-edit" data-toggle="modal"
-                                                    data-id="333">
-                                                <i
-                                                        class="fa-solid fa-pen-to-square"></i></button>
-                                        </td>
-                                        <td class="d-none d-md-table-cell ">
-                                            <button class="btn btn-outline-danger btn-delete"
-                                                    data-userid="333"><i
-                                                    class="fa-solid fa-trash"
-                                                    aria-hidden="true"></i></button>
-                                        </td>
-                                    </tr>
-
 
                                     </tbody>
                                 </table>
@@ -402,6 +386,28 @@
             <div class="modal-footer">
                 <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Hủy</button>
                 <button type="button" class="btn btn-danger btn_submit-edit" >Đồng ý</button>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="modal fade" id="newModal" tabindex="-1" aria-labelledby="openModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+
+        <div class="modal-content" method="post">
+
+            <h5 class="modal-title">Thêm mới</h5>
+            <div class="form-group row pt-3 pb-3 ">
+                <label class="col-sm-6 col-form-label fw-semibold">Tên Resource: </label>
+                <div class="col-sm-5">
+                    <input type="text" class="form-control" id="newFeatureName">
+                </div>
+
+            </div>
+
+
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Hủy</button>
+                <button type="button" class="btn btn-danger btn_submit-new" >Đồng ý</button>
             </div>
         </div>
     </div>
@@ -481,6 +487,7 @@
 </script>
 
 <script>
+
     function swal_success(message) {
         Swal.fire({
             title: "Thành công",
@@ -541,6 +548,15 @@
     }
 </script>
 <script>
+    //thêm mới
+
+
+    $(document).ready(function (){
+        $(document).on("click", ".btn_new-resource", function () {
+            $("#newModal").modal("show");
+            $("#newFeatureName").val("")
+        })
+    })
     //xóa
     $(document).ready(function (){
         $(document).on("click", ".confirm_remove-btn", function () {
@@ -586,7 +602,64 @@
 
         })
     })
+    //thêm mới nhấn đồng ý
+    $(document).ready(function () {
+        $(document).on("click", ".btn_submit-new", function () {
+            var feature = {
+                featureName: $("#newFeatureName").val()
+
+            }
+            if (feature.featureName.length == 0) {
+
+                Swal.fire({
+                    title: "Lỗi!",
+                    text: "Trường thông tin không được bỏ trống!",
+                    icon: "error",
+                    confirmButtonText: "Thử lại"
+                });
+
+            }else{
+                $.ajax({
+                    url: "/newResource",
+                    type: "POST",
+                    contentType: "application/json",
+                    data: JSON.stringify(feature),
+                    dataType: "json",
+                    success: function (response) {
+                        if (response.success) {
+                            $("#newModal").modal("hide");
+                            swal_success("Tạo mới thành công");
+                            fetch('/managementResource')
+                                .then(response => response.json())
+                                .then(data => {
+                                    table.clear();
+                                    table.rows.add(data.list);
+                                    table.draw();
+                                });
+
+                        }
+                        else {
+                            swal_error();
+                        }
+                    },
+                    error: function (xhr) {
+                        var res = JSON.parse(xhr.responseText);
+                        console.log(res)
+                        console.log(res.success)
+                        Swal.fire({
+                            title: "Lỗi!",
+                            text: res.message || "Có lỗi xảy ra!",
+                            icon: "error",
+                            confirmButtonText: "Thử lại"
+                        });
+                    }
+                });
+
+            }
+        })
+    })
     //sửa
+
     $(document).ready(function () {
         $(document).on("click", ".btn_submit-edit", function () {
 

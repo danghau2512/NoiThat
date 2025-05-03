@@ -1,5 +1,6 @@
 package com.baya.baya_project.Dao;
 
+import com.baya.baya_project.Model.Category;
 import com.baya.baya_project.Model.Product;
 import com.baya.baya_project.Model.Resource;
 import org.jdbi.v3.core.Jdbi;
@@ -18,6 +19,14 @@ public class ResourceDao {
                     "FROM features"
             ).mapToBean(Resource.class).list();
         });
+    }
+    public int insert(String name) {
+        return jdbi.withHandle(handle ->
+                handle.createUpdate("INSERT INTO features (featureName) VALUES (?)")
+                        .bind(0,name)
+
+                        .execute()
+        );
     }
     public Resource selectResourceById(int id) {
         return jdbi.withHandle(ha -> {

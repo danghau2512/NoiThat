@@ -36,10 +36,11 @@ public class RemoveResourceAdmin extends HttpServlet {
 
             if(dao.delete(featureID)>0){
                 ResponseStatus.successResponse(response);
+                return;
 
 
             }else{
-                ResponseStatus.sendErrorResponse(response, HttpServletResponse.SC_INTERNAL_SERVER_ERROR, "Lỗi khi xóa.");
+                ResponseStatus.sendErrorResponse(response, HttpServletResponse.SC_INTERNAL_SERVER_ERROR, "Đã xảy ra lỗi khi xóa.");
 
             }
 

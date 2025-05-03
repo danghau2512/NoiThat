@@ -81,7 +81,7 @@ public class EditNameResource extends HttpServlet {
             }
         } catch (Exception e) {
             e.printStackTrace();
-            ResponseStatus.sendErrorResponse(response, HttpServletResponse.SC_INTERNAL_SERVER_ERROR, "Lỗi hệ thống: " + e.getMessage());
+            ResponseStatus.sendErrorResponse(response, HttpServletResponse.SC_INTERNAL_SERVER_ERROR, "Lỗi hệ thống: " );
         }
 
 
