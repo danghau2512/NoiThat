@@ -1,17 +1,4 @@
-<%--
-  Created by IntelliJ IDEA.
-  User: PHAMTAI
-  Date: 4/12/2025
-  Time: 9:41 PM
-  To change this template use File | Settings | File Templates.
---%>
-<%--
-  Created by IntelliJ IDEA.
-  User: PHAMTAI
-  Date: 4/12/2025
-  Time: 5:27 PM
-  To change this template use File | Settings | File Templates.
---%>
+
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
 <html>
 <head>
@@ -31,7 +18,7 @@
     <meta name="keywords"
           content="adminkit, bootstrap, bootstrap 5, admin, dashboard, template, responsive, css, sass, html, theme, front-end, ui kit, web">
 
-    <%--    <link rel="preconnect" href="https://fonts.gstatic.com">--%>
+
     <link rel="shortcut icon" href="img/icons/icon-48x48.png"/>
     <link href="https://cdn.lineicons.com/4.0/lineicons.css" rel="stylesheet"/>
     <link rel="canonical" href="https://demo-basic.adminkit.io/"/>
@@ -337,7 +324,13 @@
                 <div class="container-fluid p-0">
 
                     <h1 class="h3 mb-3"><strong>QUẢN LÍ NHÓM TÀI NGUYÊN</strong></h1>
+                    <div class="row">
+                        <div class="col-lg-2 mb-2">
 
+                            <button class="btn mb-1 btn-outline-info btn_new"><i class="fa-solid fa-plus"></i> Thêm mới</button>
+                        </div>
+
+                    </div>
                     <div class="row">
                         <div class="col-12 col-lg-12 col-xxl-12 d-flex">
                             <div class="card flex-fill">
@@ -419,6 +412,27 @@
                         <label class="form-check-label" for="xoa">Xóa</label>
                     </div>
                 </div>
+
+            </div>
+
+
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Hủy</button>
+                <button type="button" class="btn btn-danger">Đồng ý</button>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="modal fade" id="newModal" tabindex="-1" aria-labelledby="openModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+
+        <div class="modal-content">
+            <h5 class="modal-title">Chỉnh sửa thông tin quyền quản trị</h5>
+            <div class="form-group row pt-2 pb-2 ">
+                <label for="inputPassword" class="col-sm-2 col-form-label fw-semibold">Tên quyền: </label>
+                <div class="col-sm-5">
+                    <input type="text" class="form-control" id="nameRole">
+                </div>
                 <div class="row align-items-center pt-2 pb-2">
                     <div class="col-4 fw-semibold">Quản lý liên hệ</div>
                     <div class="col form-check ms-4">
@@ -438,6 +452,7 @@
                         <label class="form-check-label" for="xoa">Xóa</label>
                     </div>
                 </div>
+
             </div>
 
 
@@ -478,6 +493,13 @@
         $("#btn-delete").click(function () {
 
             $("#openModal").modal("show");
+        });
+    });
+    // them moi
+    $(document).ready(function () {
+        $(".btn_new").click(function () {
+
+            $("#newModal").modal("show");
         });
     });
 
