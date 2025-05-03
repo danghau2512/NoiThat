@@ -2,7 +2,7 @@ package com.baya.baya_project.Controller;
 
 import com.baya.baya_project.Dao.ResourceDao;
 import com.baya.baya_project.Model.Resource;
-import com.baya.baya_project.service.ErrorResponse;
+import com.baya.baya_project.service.ResponseStatus;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import com.google.gson.JsonObject;
@@ -60,10 +60,10 @@ public class EditNameResource extends HttpServlet {
             System.out.println("exist là:"+ exists);
 
             if (resource == null) {
-                ErrorResponse.sendErrorResponse(response, HttpServletResponse.SC_BAD_REQUEST, "Không tìm thấy Resoure đó");
+                ResponseStatus.sendErrorResponse(response, HttpServletResponse.SC_BAD_REQUEST, "Không tìm thấy Resoure đó");
                 return;
             } else if (exists) {
-                ErrorResponse.sendErrorResponse(response, HttpServletResponse.SC_INTERNAL_SERVER_ERROR, "Tên Resoure đã tồn tại. Vui lòng đặt tên khác");
+                ResponseStatus.sendErrorResponse(response, HttpServletResponse.SC_INTERNAL_SERVER_ERROR, "Tên Resoure đã tồn tại. Vui lòng đặt tên khác");
                 return;
             } else {
 
@@ -75,13 +75,13 @@ public class EditNameResource extends HttpServlet {
                     response.getWriter().write(gson.toJson(jsonResponse));
                 } else {
 
-                    ErrorResponse.sendErrorResponse(response, HttpServletResponse.SC_INTERNAL_SERVER_ERROR, "Lỗi khi cập nhật dữ liệu.");
+                    ResponseStatus.sendErrorResponse(response, HttpServletResponse.SC_INTERNAL_SERVER_ERROR, "Lỗi khi cập nhật dữ liệu.");
 
                 }
             }
         } catch (Exception e) {
             e.printStackTrace();
-            ErrorResponse.sendErrorResponse(response, HttpServletResponse.SC_INTERNAL_SERVER_ERROR, "Lỗi hệ thống: " + e.getMessage());
+            ResponseStatus.sendErrorResponse(response, HttpServletResponse.SC_INTERNAL_SERVER_ERROR, "Lỗi hệ thống: " + e.getMessage());
         }
 
 

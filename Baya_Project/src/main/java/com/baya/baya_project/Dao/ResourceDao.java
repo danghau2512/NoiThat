@@ -27,6 +27,16 @@ public class ResourceDao {
             ).bind(0, id).mapToBean(Resource.class).findOne().orElse(null);
         });
     }
+    public int delete(int id) {
+        return jdbi.withHandle(handle ->
+                handle.createUpdate("DELETE FROM features WHERE featureID = ?")
+                        .bind(0, id)
+                        .execute()
+        );
+    }
+
+
+
     public Resource selectResourceByName(String name) {
         return jdbi.withHandle(ha -> {
             return ha.createQuery("SELECT featureID,featureName\n" +
@@ -47,7 +57,7 @@ public class ResourceDao {
 
     public static void main(String[] args) {
         ResourceDao dao = new ResourceDao();
-        System.out.println(dao.updateResource(new Resource(1, "Quản lí sản phẩm 1")));
+        System.out.println(dao.delete(8));
 
     }
 

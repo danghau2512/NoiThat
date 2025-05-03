@@ -401,26 +401,26 @@
 
             <div class="modal-footer">
                 <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Hủy</button>
-                <button type="button" class="btn btn-danger btn_submit-edit">Đồng ý</button>
+                <button type="button" class="btn btn-danger btn_submit-edit" >Đồng ý</button>
             </div>
         </div>
     </div>
 </div>
 
 <div class="modal fade" id="openModal" tabindex="-1" aria-labelledby="openModalLabel" aria-hidden="true">
-    <form class="modal-dialog">
+    <div class="modal-dialog">
         <div class="modal-content">
-
-            <h5 class="modal-title" id="openModalLabel">Xác nhận xóa người dùng</h5>
+            <input type="hidden" id="featureID_remove">
+            <h5 class="modal-title" id="openModalLabel">Xác nhận xóa</h5>
             <div class="modal-body">
-                Bạn có chắc chắn xóa người dùng này?
+                Bạn có chắc chắn xóa Resource này?
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Hủy</button>
-                <button type="submit" class="btn btn-danger" id="confirm-open">Đồng ý</button>
+                <button type="submit" class="btn btn-danger confirm_remove-btn" id="confirm-open">Đồng ý</button>
             </div>
         </div>
-    </form>
+    </div>
 </div>
 <script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
 <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
@@ -440,7 +440,7 @@
                 console.log(data)
 
 
-          table =      $('#myTable').DataTable({
+                table =      $('#myTable').DataTable({
 
                     data: data.list,
 
@@ -479,11 +479,12 @@
 
     });
 </script>
+
 <script>
-    function swal_success() {
+    function swal_success(message) {
         Swal.fire({
             title: "Thành công",
-            text: "Dữ liệu đã cập nhập thành công",
+            text: message,
             icon: "success",
             draggable: true,
             confirmButtonText: "Quay về",
@@ -502,8 +503,12 @@
     }
 
     function remove_btn(featureID) {
-
+        console.log("chay vao remove")
         $("#openModal").modal("show");
+        $("#featureID_remove").val(featureID)
+        console.log(   "hihi")
+        id = document.getElementById("featureID_remove").value
+        console.log("da chon voi"+id)
 
     }
 
@@ -536,6 +541,52 @@
     }
 </script>
 <script>
+    //xóa
+    $(document).ready(function (){
+        $(document).on("click", ".confirm_remove-btn", function () {
+            console.log("da chay vao function")
+            var feature = {
+                featureID: $("#featureID_remove").val(),
+            }
+            $.ajax({
+                url: "/removeResource",
+                type: "POST",
+                contentType: "application/json",
+                data: JSON.stringify(feature),
+                dataType: "json",
+                success: function (response) {
+                    if (response.success) {
+                        $("#openModal").modal("hide");
+                        swal_success("Đã xóa thành công");
+                        fetch('/managementResource')
+                            .then(response => response.json())
+                            .then(data => {
+                                table.clear();
+                                table.rows.add(data.list);
+                                table.draw();
+                            });
+
+                    }
+                    else {
+                        swal_error();
+                    }
+                },
+                error: function (xhr) {
+                    var res = JSON.parse(xhr.responseText);
+                    console.log(res)
+                    console.log(res.success)
+                    Swal.fire({
+                        title: "Lỗi!",
+                        text: res.message || "Có lỗi xảy ra!",
+                        icon: "error",
+                        confirmButtonText: "Thử lại"
+                    });
+                }
+            });
+
+        })
+    })
+    //sửa
     $(document).ready(function () {
         $(document).on("click", ".btn_submit-edit", function () {
 
@@ -567,19 +618,27 @@
                     success: function (response) {
                         if (response.success) {
                             $("#editModal").modal("hide");
-                            swal_success();
-                            table.clear();
-
+                            swal_success("Dữ liệu đã cập nhập thành công");
+                            fetch('/managementResource')
+                                .then(response => response.json())
+                                .then(data => {
+                                    table.clear();
+                                    table.rows.add(data.list);
+                                    table.draw();
+                                });
 
                         }
                         else {
                            swal_error();
                         }
                     },
-                    error: function () {
+                    error: function (xhr) {
+                        var res = JSON.parse(xhr.responseText);
+                        console.log(res)
+                        console.log(res.success)
                         Swal.fire({
                             title: "Lỗi!",
-                            text: "Có lỗi xảy ra!",
+                            text: res.message || "Có lỗi xảy ra!",
                             icon: "error",
                             confirmButtonText: "Thử lại"
                         });
