@@ -27,11 +27,27 @@ public class ResourceDao {
             ).bind(0, id).mapToBean(Resource.class).findOne().orElse(null);
         });
     }
+    public Resource selectResourceByName(String name) {
+        return jdbi.withHandle(ha -> {
+            return ha.createQuery("SELECT featureID,featureName\n" +
+                    "FROM features\n" +
+                    "WHERE featureName = ?"
+            ).bind(0, name).mapToBean(Resource.class).findOne().orElse(null);
+        });
+    }
+    public int updateResource(Resource resource) {
+        return jdbi.withHandle(handle ->
+                handle.createUpdate("UPDATE features SET featureName = ? WHERE featureID = ?")
+                        .bind(0, resource.getFeatureName())
+                        .bind(1, resource.getFeatureID())
+                        .execute()
+        );
+    }
 
 
     public static void main(String[] args) {
         ResourceDao dao = new ResourceDao();
-        System.out.println(dao.selectResourceById(1));
+        System.out.println(dao.updateResource(new Resource(1, "Quản lí sản phẩm 1")));
 
     }
 

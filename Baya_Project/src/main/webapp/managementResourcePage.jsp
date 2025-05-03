@@ -431,6 +431,7 @@
 <!-- DataTables JS -->
 <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
 <script>
+    let table
     $(document).ready(function () {
 
         fetch('/managementResource')
@@ -439,7 +440,7 @@
                 console.log(data)
 
 
-                $('#myTable').DataTable({
+          table =      $('#myTable').DataTable({
 
                     data: data.list,
 
@@ -539,17 +540,11 @@
         $(document).on("click", ".btn_submit-edit", function () {
 
             var feature = {
-
                 featureID: $("#featureID").val(),
-                featureName: $("#featureName").val(),
-                type : "1"
-            }
-            var feature = {
+                featureName: $("#featureName").val()
 
-                featureID: 1,
-                featureName: "Quan li kho hang",
-                type : "1"
             }
+
 
 
             if (feature.featureName.length == 0) {
@@ -570,7 +565,16 @@
                     data: JSON.stringify(feature),
                     dataType: "json",
                     success: function (response) {
+                        if (response.success) {
+                            $("#editModal").modal("hide");
+                            swal_success();
+                            table.clear();
 
+
+                        }
+                        else {
+                           swal_error();
+                        }
                     },
                     error: function () {
                         Swal.fire({
