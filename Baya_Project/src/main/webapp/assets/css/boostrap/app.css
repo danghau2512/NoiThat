@@ -74,11 +74,6 @@ td {
     pointer-events: auto;
 }
 
-.text-success-order {
-    color: green;
-    font-weight: bold;
-}
-
 .text-muted-order {
     color: #6c757d;
     font-size: 0.9em;

@@ -20,6 +20,9 @@
 
     <link href="./assets/css/boostrap/app.css" rel="stylesheet">
     <%--    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">--%>
+    <style>
+        <jsp:include page="SharedViews/block_error.jsp" />
+    </style>
 </head>
 <style>
     body {
@@ -343,7 +346,6 @@
 
                             <div class="col-xl-4 col-xxl-4 d-flex">
                                 <select id="orderFilter" class="form-select mb-3">
-                                    <option selected disabled>Chọn thời gian lọc</option>
                                     <option value="today">Hôm nay</option>
                                     <option value="week">Tuần này</option>
                                     <option value="month">Tháng này</option>
@@ -360,30 +362,28 @@
                                             <div class="card">
                                                 <div class="card-body">
                                                     <div class="row">
-
-
                                                         <div class="col mt-0">
-                                                            <h5 class="card-title">Tổng đơn hàng</h5>
+                                                            <h5 class="card-title">Người dùng mới</h5>
                                                         </div>
-
                                                         <div class="col-auto">
                                                             <div class="stat text-primary">
-                                                                <i class="align-middle" data-feather="truck"></i>
+                                                                <i class="align-middle" data-feather="users"></i>
                                                             </div>
                                                         </div>
                                                     </div>
-                                                    <h1 class="mt-1 mb-3">2.382</h1>
+                                                    <h1 class="mt-1 mb-3" id="newUsersCount">0</h1>
                                                     <div class="mb-0">
-                                                        <span class="text-danger">-3.65%</span>
-                                                        <span class="text-muted">Since last week</span>
+                                                        <span id="percentChangeUsers" class="text-success-user">0%</span>
+                                                        <span class="text-muted-user" >So với cùng kì</span>
                                                     </div>
                                                 </div>
                                             </div>
+
                                             <div class="card">
                                                 <div class="card-body">
                                                     <div class="row">
                                                         <div class="col mt-0">
-                                                            <h5 class="card-title">Visitors</h5>
+                                                            <h5 class="card-title">Người</h5>
                                                         </div>
 
                                                         <div class="col-auto">
@@ -416,7 +416,7 @@
                                                     </div>
                                                     <h1 class="mt-1 mb-3" id="totalRevenue">0đ</h1>
                                                     <div class="mb-0">
-                                                        <span class="text-success-order" id="percentChangeRevenue">0%</span>
+                                                        <span class="text-success-total" id="percentChangeRevenue">0%</span>
                                                         <span class="text-muted-toltal">So với cùng kì</span>
                                                     </div>
                                                 </div>
@@ -812,8 +812,11 @@
         const cardTitle = document.querySelector('.card-title');
         const changeRateElement = document.querySelector('#percentChangeOrder');
         const changeRateElementRevenue = document.querySelector('#percentChangeRevenue');
+        const changeRateElementUser = document.querySelector('#percentChangeUsers');
         const comparisonTextElement_1 = document.querySelector('.text-muted-order');
         const comparisonTextElement_2 = document.querySelector('.text-muted-toltal');
+        const comparisonTextElement_3 = document.querySelector('.text-muted-user');
+        const newUsersCountElement = document.querySelector('#newUsersCount');
 
         selectFilter.addEventListener('change', function () {
             const selectedFilter = this.value;
@@ -827,25 +830,29 @@
         function fetchOrderData(selectedFilter) {
             const orderUrl = "/order-status-summary?filter=" + selectedFilter;
             const revenueUrl = "/revenueOrder?filter=" + selectedFilter;
+            const userUrl = "/newUsersStats?filter=" + selectedFilter;
 
             Promise.all([
                 fetch(orderUrl).then(response => response.json()),
+                fetch(userUrl).then(response => response.json()),
                 fetch(revenueUrl).then(response => response.json())
             ])
-                .then(([orderData, revenueData]) => {
+                .then(([orderData, userData, revenueData]) => {
                     const totalOrders = orderData.current.reduce((acc, item) => acc + item.count, 0);
                     const percentChangeOrder = parseFloat(orderData.percentChange);
 
                     const totalRevenue = revenueData.revenue;
                     const percentChangeRevenue = parseFloat(revenueData.percentChangeRevenue);
 
-                    updateUI(orderData, totalOrders, percentChangeOrder, totalRevenue, percentChangeRevenue, selectedFilter);
+                    const newUsers = userData.newUsers;
+                    const percentChangeUsers = userData.percentChangeUsers;
+
+                    updateUI(orderData, totalOrders, percentChangeOrder, totalRevenue, percentChangeRevenue, newUsers, percentChangeUsers, selectedFilter);
                 })
                 .catch(err => console.error("Error fetching order data:", err));
         }
 
-        function updateUI(orderData, totalOrders, percentChangeOrder, totalRevenue, percentChangeRevenue, selectedFilter) {
-            cardTitle.textContent = "Số lượng đơn hàng";
+        function updateUI(orderData, totalOrders, percentChangeOrder, totalRevenue, percentChangeRevenue, newUsers, percentChangeUsers, selectedFilter) {
             if (totalOrderElement) {
                 totalOrderElement.textContent = totalOrders;
             }
@@ -857,6 +864,7 @@
                 });
                 totalRevenueElement.textContent = formattedRevenue;
             }
+
             let percentTextOrder = '0%';
             if (typeof percentChangeOrder === 'number' && !isNaN(percentChangeOrder)) {
                 const formattedOrder = Math.abs(percentChangeOrder).toFixed(2);
@@ -897,6 +905,31 @@
                 changeRateElementRevenue.textContent = percentTextRevenue;
             }
 
+            // Update new users data
+            if (newUsersCountElement) {
+                newUsersCountElement.textContent = newUsers;
+            }
+
+            let percentTextUsers = '0%';
+            if (typeof percentChangeUsers === 'number' && !isNaN(percentChangeUsers)) {
+                const formattedUsers = Math.abs(percentChangeUsers).toFixed(2);
+                if (percentChangeUsers > 0) {
+                    changeRateElementUser.classList.remove('text-danger');
+                    changeRateElementUser.classList.add('text-success');
+                    percentTextUsers = `+` + formattedUsers + `%`;
+                } else if (percentChangeUsers < 0) {
+                    changeRateElementUser.classList.remove('text-success');
+                    changeRateElementUser.classList.add('text-danger');
+                    percentTextUsers = `-` + formattedUsers + `%`;
+                } else {
+                    changeRateElementUser.classList.remove('text-success', 'text-danger');
+                }
+            }
+
+            if (changeRateElementUser) {
+                changeRateElementUser.textContent = percentTextUsers;
+            }
+
             const statusIds = {
                 "processingCount": 0,
                 "shippingCount": 0,
@@ -923,7 +956,7 @@
                 }
             });
 
-            if (comparisonTextElement_1 && comparisonTextElement_2) {
+            if (comparisonTextElement_1 && comparisonTextElement_2 && comparisonTextElement_2) {
                 let textCompare = "So với cùng kỳ";
                 switch (selectedFilter) {
                     case 'today':
@@ -941,6 +974,7 @@
                 }
                 comparisonTextElement_1.textContent = textCompare;
                 comparisonTextElement_2.textContent = textCompare;
+                comparisonTextElement_3.textContent = textCompare;
             }
         }
     });
