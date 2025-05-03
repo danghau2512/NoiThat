@@ -16,7 +16,7 @@ import java.util.List;
 @WebServlet(name = "LoadReceipt", value = "/load-receipt-stock")
 public class LoadReceiptController extends HttpServlet {
     private static final Gson gson = new GsonBuilder()
-            .registerTypeAdapter(LocalDateTime.class, new LocalTimeAdapter()) // Custom Adapter for LocalDateTime
+            .registerTypeAdapter(LocalDateTime.class, new LocalTimeAdapter())
             .setPrettyPrinting()
             .create();
     @Override
@@ -51,7 +51,7 @@ public class LoadReceiptController extends HttpServlet {
     }
 
     public static class LocalTimeAdapter implements JsonSerializer<LocalDateTime> {
-        private static final DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd'T'HH:mm:ss");
+        private static final DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd");
 
         @Override
         public JsonElement serialize(LocalDateTime src, Type typeOfSrc, JsonSerializationContext context) {

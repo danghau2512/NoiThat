@@ -39,7 +39,7 @@
 
 
     <div class="container">
-        <h2> Báo cáo</h2>
+        <h2 id="titleReport"> Báo cáo</h2>
 
         <div class="toolbar">
             <button type="button"
@@ -161,6 +161,8 @@
             loadIssue(id);
         });
 
+
+
     })
 
 
@@ -195,6 +197,32 @@
                 });
             });
     }
+
+
+    $.fn.dataTable.ext.search.push(
+        function (settings, data, dataIndex) {
+
+            let min = $('#min-date').val();
+            let max = $('#max-date').val();
+            let dateCreate = data[2];
+
+            if (dateCreate == null) return false;
+
+            let date = new Date(dateCreate);
+            let minDate = min ? new Date(min) : null;
+            let maxDate = max ? new Date(max) : null;
+            if(minDate == null || maxDate ==null) return true ;
+
+            if ((date >= minDate) && (date <= maxDate)) return true;
+
+
+            return false;
+        }
+    );
+
+    $('#min-date, #max-date').on('change keyup', function () {
+        table.draw();
+    });
 </script>
 </body>
 </html>
