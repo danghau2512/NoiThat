@@ -36,17 +36,39 @@ public class RoleDao {
             ).mapToBean(Roles.class).list();
         });
     }
+    public int deleteUserRoles(int roleID) {
+        return jdbi.withHandle(handle ->
+                handle.createUpdate("DELETE FROM user_role WHERE roleID = ?")
+                        .bind(0, roleID)
+                        .execute()
+        );
+    }
+    public boolean checkExistRoleFromRoleUser(int roleID) {
+        return jdbi.withHandle(ha -> {
+            return ha.createQuery("SELECT EXISTS (SELECT 1 FROM user_role WHERE roleID = ?)"
+            )  .bind(0, roleID)  .mapTo(boolean.class)
+                    .one();
+        });
+
+    }
     public boolean checkExist(String roleName) {
         int roleId = getRoleIdByName(roleName);
         System.out.println(roleId);
         return roleId != -1;
+    }
+    public int deleteRole(int roleID) {
+        return jdbi.withHandle(handle ->
+                handle.createUpdate("DELETE FROM roles WHERE roleID = ?")
+                        .bind(0, roleID)
+                        .execute()
+        );
     }
 
     public static void main(String[] args) {
         RoleDao roleDao = new RoleDao();
 //        System.out.println(roleDao.getRoleIdByName("admin"));
 //        System.out.println(roleDao.checkExist("adminn"));
-        System.out.println(roleDao.getAllRoles());
+        System.out.println(roleDao.checkExistRoleFromRoleUser(9));
     }
 
 }

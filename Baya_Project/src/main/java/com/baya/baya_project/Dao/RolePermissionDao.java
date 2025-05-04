@@ -16,6 +16,13 @@ public class RolePermissionDao {
                         .execute()
         );
     }
+    public int deleteRolePermission(int roleID) {
+        return jdbi.withHandle(handle ->
+                handle.createUpdate("DELETE FROM role_permission WHERE roleID = ?")
+                        .bind(0, roleID)
+                        .execute()
+        );
+    }
 
     public static void main(String[] args) {
         RolePermissionDao dao = new RolePermissionDao();

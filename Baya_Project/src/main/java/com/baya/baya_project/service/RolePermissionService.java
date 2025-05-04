@@ -37,6 +37,7 @@ public class RolePermissionService {
         }
         return result;
     }
+
     public HashMap<Integer, List<Integer>> loadMap( JSONObject json) {
         HashMap<Integer, List<Integer>> map = new HashMap<>();
         for (String key : json.keySet()) {

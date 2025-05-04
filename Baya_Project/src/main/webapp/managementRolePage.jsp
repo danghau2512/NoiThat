@@ -22,7 +22,7 @@
     <link href="https://cdn.lineicons.com/4.0/lineicons.css" rel="stylesheet"/>
     <link rel="canonical" href="https://demo-basic.adminkit.io/"/>
     <%--    <link rel="stylesheet" href="assets/css/layout/styleAdmin.css">--%>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Ladda/1.0.6/ladda-themeless.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Ladda/1.0.6/ladda-themeless.min.css"/>
     <title>AdminKit Demo - Bootstrap 5 Admin Template</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
     <link href="./assets/css/boostrap/app.css" rel="stylesheet">
@@ -40,6 +40,8 @@
     <%--    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">--%>
 </head>
 <style>
+
+
     body {
         font-family: "Arial", Helvetica, sans-serif;
         font-weight: normal;
@@ -356,24 +358,6 @@
                                     </thead>
                                     <tbody>
 
-                                    <tr>
-
-
-                                        <td class="d-none d-md-table-cell ">20</td>
-                                        <td class="d-none d-md-table-cell ">Quản trị Page</td>
-
-                                        <%--                                        $(".btn-edit").click(function () {--%>
-                                        <td class="d-none d-md-table-cell ">
-                                            <button class="btn btn-outline-warning " id="btn-edit" data-toggle="modal">
-                                                <i
-                                                        class="fa-solid fa-pen-to-square"></i></button>
-                                        </td>
-                                        <td class="d-none d-md-table-cell ">
-                                            <button class="btn btn-outline-danger" id="btn-delete"><i
-                                                    class="fa-solid fa-trash"
-                                                    aria-hidden="true"></i></button>
-                                        </td>
-                                    </tr>
 
                                     </tbody>
                                 </table>
@@ -462,15 +446,15 @@
 <div class="modal fade" id="openModal" tabindex="-1" aria-labelledby="openModalLabel" aria-hidden="true">
     <div class="modal-dialog">
         <div class="modal-content">
-
-            <h5 class="modal-title" id="openModalLabel">Xác nhận xóa người dùng</h5>
+            <input type="hidden" id="remove_role-id">
+            <h5 class="modal-title" id="openModalLabel">Xác nhận xóa</h5>
 
             <div class="modal-body">
-                Bạn có chắc chắn xóa người dùng này?
+                Bạn có chắc chắn xóa quyền này?
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Hủy</button>
-                <button type="button" class="btn btn-danger" id="confirm-open">Đồng ý</button>
+                <button type="button" class="btn btn-danger btn_remove-role" id="confirm-open">Đồng ý</button>
             </div>
         </div>
     </div>
@@ -540,6 +524,7 @@
 
         });
     });
+
     function swal_success(message) {
         Swal.fire({
             title: "Thành công",
@@ -556,9 +541,25 @@
 </script>
 <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 <script>
-    //kiem tra cac checkbox da chon
+
+    function openLoading() {
+        Swal.fire({
+            allowEscapeKey: false,
+            allowOutsideClick: false,
+            didOpen: () => {
+                Swal.showLoading();
+            },
+
+        })
+    }
+
+    function closeLoading() {
+        Swal.close();
+    }
 
     $('.btn_new-roles').on('click', function () {
+
+
         console.log("da vao function")
         const grouped = {};
 
@@ -573,20 +574,16 @@
             grouped[name].push(value);
         });
         const groupLength = Object.keys(grouped).length;
-        if($("#newNameRole").val().length ==0){
+        if ($("#newNameRole").val().length == 0) {
             error_swal("Không được bỏ trống tên quyền.")
-        }
-       else
-        if(groupLength ==0){
+        } else if (groupLength == 0) {
             error_swal("Chưa có CHECKBOX nào được chọn!")
-        }
-
-
-        else{
+        } else {
             roles = {
-                "roleName" : $("#newNameRole").val(),
+                "roleName": $("#newNameRole").val(),
                 "roleTick": JSON.stringify(grouped)
             }
+            openLoading()
             $.ajax({
                 url: "/newRole",
                 type: "POST",
@@ -596,14 +593,15 @@
                 success: function (response) {
                     if (response.success) {
                         $("#newModal").modal("hide");
+                        closeLoading()
                         swal_success("Tạo mới thành công");
-                        // fetch('/')
-                        //     .then(response => response.json())
-                        //     .then(data => {
-                        //         table.clear();
-                        //         table.rows.add(data.list);
-                        //         table.draw();
-                        //     });
+                        fetch('/managementRoles')
+                            .then(response => response.json())
+                            .then(data => {
+                                table.clear();
+                                table.rows.add(data.list);
+                                table.draw();
+                            });
 
                     } else {
                         swal_error();
@@ -630,10 +628,10 @@
 
 </script>
 <script>
-    function error_swal(message){
+    function error_swal(message) {
         Swal.fire({
             title: "Lỗi!",
-            text:  message,
+            text: message,
             icon: "error",
             confirmButtonText: "Thử lại"
         });
@@ -645,8 +643,10 @@
 <!-- DataTables JS -->
 <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
 <script>
+    let table
     $(document).ready(function () {
-        fetch('/managementResource')
+
+        fetch('/managementRoles')
             .then(response => response.json())
             .then(data => {
                 console.log(data)
@@ -657,10 +657,11 @@
                     data: data.list,
 
                     columns: [
-                        {data: 'featureID'},
-                        {data: 'featureName'},
+                        {data: 'roleID'},
+                        {data: 'roleName'},
                         {
-                            data: 'featureID',
+                            data: 'roleID',
+
                             render: function (data, type, row) {
                                 console.log('data:', data);
                                 console.log('type:', type);
@@ -673,12 +674,12 @@
                         },
                         {
 
-                            data: 'featureID',
+                            data: 'roleID',
                             title: 'Xóa',
                             className: 'd-none d-md-table-cell text-center',
                             render: function (data, type, row) {
                                 return `
-                <button class="btn btn-outline-danger btn-delete" onclick="remove_btn(` + data + `)" data-userid="${data}">
+                <button class="btn btn-outline-danger btn-delete" onclick="remove_btn(` + data + `)" >
                   <i class="fa-solid fa-trash" aria-hidden="true"></i>
                 </button>`;
                             }
@@ -689,10 +690,63 @@
             })
     });
 </script>
+<script>
+    //xoa
+    function remove_btn(data){
+        $("#remove_role-id").val(data)
+
+        $("#openModal").modal("show")
+    }
+    $(document).ready(function () {
+        $(document).on("click", ".btn_remove-role", function () {
+            console.log("da chay vao function")
+            console.log( "id:" +document.getElementById("remove_role-id").value)
+            var role = {
+                roleID:  $("#remove_role-id").val(),
+            }
+            console.log(role)
+            $.ajax({
+                url: "/removeRole",
+                type: "POST",
+                contentType: "application/json",
+                data: JSON.stringify(role),
+                dataType: "json",
+                success: function (response) {
+                    if (response.success) {
+                        $("#openModal").modal("hide");
+                        swal_success("Đã xóa thành công");
+                        fetch('/managementRoles')
+                            .then(response => response.json())
+                            .then(data => {
+                                table.clear();
+                                table.rows.add(data.list);
+                                table.draw();
+                            });
+
+                    } else {
+                        swal_error();
+                    }
+                },
+                error: function (xhr) {
+                    var res = JSON.parse(xhr.responseText);
+                    console.log(res)
+                    console.log(res.success)
+                    Swal.fire({
+                        title: "Lỗi!",
+                        text: res.message || "Có lỗi xảy ra!",
+                        icon: "error",
+                        confirmButtonText: "Thử lại"
+                    });
+                }
+            });
+
+        })
+    })
+</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/spin.js/2.3.2/spin.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Ladda/1.0.6/ladda.min.js"></script>
 <script src="./assets/js/app.js"></script>
-
+<div class="loader"></div>
 <script src="assets/js/scriptAdmin.js"></script>
 </body>
 
