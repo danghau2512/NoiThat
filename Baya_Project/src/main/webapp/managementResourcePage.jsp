@@ -328,10 +328,12 @@
                 <div class="container-fluid p-0">
 
                     <h1 class="h3 mb-3"><strong>QUẢN LÍ Resource</strong></h1>
-                    <div  class="row">
+                    <div class="row">
                         <div class="col-lg-2 mb-2">
 
-                            <button class="btn mb-1 btn-outline-info btn_new-resource"><i class="fa-solid fa-plus" ></i> Thêm mới</button>
+                            <button class="btn mb-1 btn-outline-info btn_new-resource"><i class="fa-solid fa-plus"></i>
+                                Thêm mới
+                            </button>
                         </div>
 
                     </div>
@@ -385,7 +387,7 @@
 
             <div class="modal-footer">
                 <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Hủy</button>
-                <button type="button" class="btn btn-danger btn_submit-edit" >Đồng ý</button>
+                <button type="button" class="btn btn-danger btn_submit-edit">Đồng ý</button>
             </div>
         </div>
     </div>
@@ -407,7 +409,7 @@
 
             <div class="modal-footer">
                 <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Hủy</button>
-                <button type="button" class="btn btn-danger btn_submit-new" >Đồng ý</button>
+                <button type="button" class="btn btn-danger btn_submit-new">Đồng ý</button>
             </div>
         </div>
     </div>
@@ -446,7 +448,7 @@
                 console.log(data)
 
 
-                table =      $('#myTable').DataTable({
+                table = $('#myTable').DataTable({
 
                     data: data.list,
 
@@ -513,9 +515,9 @@
         console.log("chay vao remove")
         $("#openModal").modal("show");
         $("#featureID_remove").val(featureID)
-        console.log(   "hihi")
+        console.log("hihi")
         id = document.getElementById("featureID_remove").value
-        console.log("da chon voi"+id)
+        console.log("da chon voi" + id)
 
     }
 
@@ -551,14 +553,14 @@
     //thêm mới
 
 
-    $(document).ready(function (){
+    $(document).ready(function () {
         $(document).on("click", ".btn_new-resource", function () {
             $("#newModal").modal("show");
             $("#newFeatureName").val("")
         })
     })
     //xóa
-    $(document).ready(function (){
+    $(document).ready(function () {
         $(document).on("click", ".confirm_remove-btn", function () {
             console.log("da chay vao function")
             var feature = {
@@ -582,8 +584,7 @@
                                 table.draw();
                             });
 
-                    }
-                    else {
+                    } else {
                         swal_error();
                     }
                 },
@@ -618,7 +619,7 @@
                     confirmButtonText: "Thử lại"
                 });
 
-            }else{
+            } else {
                 $.ajax({
                     url: "/newResource",
                     type: "POST",
@@ -637,8 +638,7 @@
                                     table.draw();
                                 });
 
-                        }
-                        else {
+                        } else {
                             swal_error();
                         }
                     },
@@ -670,7 +670,6 @@
             }
 
 
-
             if (feature.featureName.length == 0) {
 
                 Swal.fire({
@@ -680,8 +679,7 @@
                     confirmButtonText: "Thử lại"
                 });
 
-            }
-        else{
+            } else {
                 $.ajax({
                     url: "/editNameResource",
                     type: "POST",
@@ -700,9 +698,8 @@
                                     table.draw();
                                 });
 
-                        }
-                        else {
-                           swal_error();
+                        } else {
+                            swal_error();
                         }
                     },
                     error: function (xhr) {
@@ -723,7 +720,6 @@
         })
     });
 </script>
-
 
 
 <script src="./assets/js/app.js"></script>
