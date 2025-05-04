@@ -11,10 +11,15 @@ public class RolePermissionDao {
 
     public int insert(int roleID, int permissionID) {
         return jdbi.withHandle(handle ->
-                handle.createUpdate("INSERT INTO role_permisstion (roleID,actionID ) VALUES (?, ?)")
+                handle.createUpdate("INSERT INTO role_permission (roleID,permissionID ) VALUES (?, ?)")
                         .bind(0,roleID) .bind(1,permissionID)
                         .execute()
         );
+    }
+
+    public static void main(String[] args) {
+        RolePermissionDao dao = new RolePermissionDao();
+        System.out.println(dao.insert(1,22));
     }
 
 

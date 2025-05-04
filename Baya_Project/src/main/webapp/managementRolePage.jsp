@@ -22,6 +22,7 @@
     <link href="https://cdn.lineicons.com/4.0/lineicons.css" rel="stylesheet"/>
     <link rel="canonical" href="https://demo-basic.adminkit.io/"/>
     <%--    <link rel="stylesheet" href="assets/css/layout/styleAdmin.css">--%>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Ladda/1.0.6/ladda-themeless.min.css" />
     <title>AdminKit Demo - Bootstrap 5 Admin Template</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
     <link href="./assets/css/boostrap/app.css" rel="stylesheet">
@@ -30,6 +31,11 @@
     <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
     <!-- DataTables CSS -->
     <link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/jquery.dataTables.min.css">
+    <!-- Thêm SweetAlert2 CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11.7.6/dist/sweetalert2.min.css">
+
+    <!-- Thêm SweetAlert2 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.7.6/dist/sweetalert2.min.js"></script>
 
     <%--    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">--%>
 </head>
@@ -447,7 +453,7 @@
 
             <div class="modal-footer">
                 <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Hủy</button>
-                <button type="button" class="btn btn-danger btn_new-role">Đồng ý</button>
+                <button type="button" class="btn btn-danger btn_new-roles">Đồng ý</button>
             </div>
         </div>
     </div>
@@ -534,13 +540,26 @@
 
         });
     });
+    function swal_success(message) {
+        Swal.fire({
+            title: "Thành công",
+            text: message,
+            icon: "success",
+            draggable: true,
+            confirmButtonText: "Quay về",
+            timer: 1500
+
+        });
+    }
 
 
 </script>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 <script>
     //kiem tra cac checkbox da chon
 
-    $('.btn_new-role').on('click', function () {
+    $('.btn_new-roles').on('click', function () {
+        console.log("da vao function")
         const grouped = {};
 
         $('input[type="checkbox"]:checked').each(function () {
@@ -555,7 +574,7 @@
         });
         const groupLength = Object.keys(grouped).length;
         if($("#newNameRole").val().length ==0){
-            error_swal("Không được bỏ trống tên Role.")
+            error_swal("Không được bỏ trống tên quyền.")
         }
        else
         if(groupLength ==0){
@@ -564,7 +583,7 @@
 
 
         else{
-            role = {
+            roles = {
                 "roleName" : $("#newNameRole").val(),
                 "roleTick": JSON.stringify(grouped)
             }
@@ -572,7 +591,7 @@
                 url: "/newRole",
                 type: "POST",
                 contentType: "application/json",
-                data: JSON.stringify(role),
+                data: JSON.stringify(roles),
                 dataType: "json",
                 success: function (response) {
                     if (response.success) {
@@ -602,6 +621,7 @@
                     });
                 }
             });
+
         }
 
         console.log("Kết quả nhóm theo name:", grouped);
@@ -626,10 +646,51 @@
 <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
 <script>
     $(document).ready(function () {
-        $('#myTable').DataTable();
+        fetch('/managementResource')
+            .then(response => response.json())
+            .then(data => {
+                console.log(data)
+
+
+                table = $('#myTable').DataTable({
+
+                    data: data.list,
+
+                    columns: [
+                        {data: 'featureID'},
+                        {data: 'featureName'},
+                        {
+                            data: 'featureID',
+                            render: function (data, type, row) {
+                                console.log('data:', data);
+                                console.log('type:', type);
+                                console.log('row:', row);
+                                return `
+                <button class="btn btn-outline-warning btn-edit" onclick="edit_btn(` + data + `)" data-toggle="modal" data-id="` + data + `">
+                  <i class="fa-solid fa-pen-to-square"></i>
+                </button>`;
+                            }
+                        },
+                        {
+
+                            data: 'featureID',
+                            title: 'Xóa',
+                            className: 'd-none d-md-table-cell text-center',
+                            render: function (data, type, row) {
+                                return `
+                <button class="btn btn-outline-danger btn-delete" onclick="remove_btn(` + data + `)" data-userid="${data}">
+                  <i class="fa-solid fa-trash" aria-hidden="true"></i>
+                </button>`;
+                            }
+                        }
+
+                    ]
+                });
+            })
     });
 </script>
-
+<script src="https://cdnjs.cloudflare.com/ajax/libs/spin.js/2.3.2/spin.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Ladda/1.0.6/ladda.min.js"></script>
 <script src="./assets/js/app.js"></script>
 
 <script src="assets/js/scriptAdmin.js"></script>

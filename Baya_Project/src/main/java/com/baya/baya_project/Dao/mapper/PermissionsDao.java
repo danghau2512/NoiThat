@@ -9,6 +9,16 @@ public class PermissionsDao {
     public PermissionsDao() {
         jdbi = JDBIConnector.getJdbi();
     }
+    public int getPermissionID(int featureID, int actionID) {
+        return jdbi.withHandle(ha -> {
+            return ha.createQuery("SELECT permissionID\n" +
+                    "FROM permissions\n" +
+                    "WHERE featureID = ? and actionID = ?"
+            ).bind(0, featureID).bind(1, actionID).mapTo(Integer.class).findOne().orElse(-1);
+        });
+
+
+    }
     public int insert(int featureID, int actionID){
         return jdbi.withHandle(handle ->
                 handle.createUpdate("INSERT INTO permissions (featureID, actionID) VALUES (?, ?)")

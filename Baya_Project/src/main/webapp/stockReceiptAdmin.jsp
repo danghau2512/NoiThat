@@ -75,8 +75,8 @@
 
 </div>
 
-<div class="modal fade" id="nhapKhoModal" tabindex="-1" role="dialog" aria-labelledby="nhapKhoModalLabel" aria-hidden="true">
-    <div class="modal-dialog modal-lg" role="document">
+<div class="modal fade" id="nhapKhoModal" tabindex="-1" roles="dialog" aria-labelledby="nhapKhoModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg" roles="document">
         <div class="modal-content">
 
             <div class="modal-header">
@@ -95,8 +95,8 @@
 </div>
 
 
-<div class="modal fade" id="nhapKhoChiTietModal" tabindex="-1" role="dialog" aria-labelledby="nhapKhoChiTietModalLabel" aria-hidden="true">
-<div class="modal-dialog modal-lg" role="document">
+<div class="modal fade" id="nhapKhoChiTietModal" tabindex="-1" roles="dialog" aria-labelledby="nhapKhoChiTietModalLabel" aria-hidden="true">
+<div class="modal-dialog modal-lg" roles="document">
     <div class="modal-content">
 
         <div class="modal-header">

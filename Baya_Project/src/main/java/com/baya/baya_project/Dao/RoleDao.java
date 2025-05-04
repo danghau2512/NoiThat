@@ -1,7 +1,9 @@
 package com.baya.baya_project.Dao;
 
-import com.baya.baya_project.Model.Resource;
+import com.baya.baya_project.Model.Roles;
 import org.jdbi.v3.core.Jdbi;
+
+import java.util.List;
 
 public class RoleDao {
     public Jdbi jdbi;
@@ -13,10 +15,38 @@ public class RoleDao {
         return jdbi.withHandle(ha -> {
 
             return ha.createQuery("SELECT roleID\n" +
-                    "FROM role\n" +
-                    "WHERE roleName = ?"
-            ).bind(0, roleName).mapTo(Integer.class).findOne().orElse(null);
+                    "FROM roles\n" +
+                    "WHERE roleName like ?"
+            ).bind(0, roleName).mapTo(Integer.class).findOne().orElse(-1);
         });
+    }
+
+    public int insert(String roleName) {
+        return jdbi.withHandle(handle ->
+                handle.createUpdate("INSERT INTO roles (roleName) VALUES (?)")
+                        .bind(0,roleName)
+
+                        .execute()
+        );
+    }
+    public List<Roles> getAllRoles(){
+        return jdbi.withHandle(ha -> {
+            return ha.createQuery("SELECT roleID, roleName\n" +
+                    "FROM roles"
+            ).mapToBean(Roles.class).list();
+        });
+    }
+    public boolean checkExist(String roleName) {
+        int roleId = getRoleIdByName(roleName);
+        System.out.println(roleId);
+        return roleId != -1;
+    }
+
+    public static void main(String[] args) {
+        RoleDao roleDao = new RoleDao();
+//        System.out.println(roleDao.getRoleIdByName("admin"));
+//        System.out.println(roleDao.checkExist("adminn"));
+        System.out.println(roleDao.getAllRoles());
     }
 
 }

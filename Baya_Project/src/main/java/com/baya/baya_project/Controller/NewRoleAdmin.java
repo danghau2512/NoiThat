@@ -1,6 +1,8 @@
 package com.baya.baya_project.Controller;
 
+import com.baya.baya_project.Dao.RoleDao;
 import com.baya.baya_project.service.ResponseStatus;
+import com.baya.baya_project.service.RolePermissionService;
 import jakarta.servlet.*;
 import jakarta.servlet.http.*;
 import jakarta.servlet.annotation.*;
@@ -28,33 +30,35 @@ public class NewRoleAdmin extends HttpServlet {
         while ((line = reader.readLine()) != null) {
             sb.append(line);
         }
-        try{
+        try {
             System.out.println(sb.toString());
             String jsonString = sb.toString();
             JSONObject json = new JSONObject(jsonString);
             String roleName = json.getString("roleName");
+            RoleDao roleDao = new RoleDao();
+
+            if (roleDao.checkExist(roleName)) {
+                ResponseStatus.sendErrorResponse(response, HttpServletResponse.SC_BAD_REQUEST, "Tên Roles đã tồn tại trong hệ thống");
+                return;
+            }
             String roleTick = json.getString("roleTick");
             JSONObject jsonRoleTick = new JSONObject(roleTick);
-            System.out.println(jsonRoleTick.toString());
+            System.out.println("jsonRoleTick:"+jsonRoleTick.toString());
+            RolePermissionService rolePermissionService = new RolePermissionService();
+            HashMap<Integer, List<Integer>> map = rolePermissionService.loadMap(jsonRoleTick);
+            System.out.println("map:"+map.toString());
+            if(  roleDao.insert(roleName) >0 && rolePermissionService.insertRolePermission(map,roleName)>0){
+                    ResponseStatus.successResponse(response);
+                    return;
 
-            HashMap<Integer, List<Integer>> map = new HashMap<>();
-            for(String key : jsonRoleTick.keySet()) {
-                System.out.println("ten key: " + key);
-
-                JSONArray array = jsonRoleTick.getJSONArray(key);
-                System.out.println("array:"+ array.toString());
-                List<Integer> list = new ArrayList<>();
-                for(int i = 0; i < array.length(); i++) {
-                    list.add(array.getInt(i));
-                }
-                map.put(Integer.parseInt(key), list);
             }
-            System.out.println("map:"+ map.toString());
+            else {
+                ResponseStatus.sendErrorResponse(response, HttpServletResponse.SC_INTERNAL_SERVER_ERROR, "Đã xảy ra lỗi.");
 
+            }
 
-
-        }catch (Exception e){
-            ResponseStatus.sendErrorResponse(response, HttpServletResponse.SC_INTERNAL_SERVER_ERROR, "Lỗi hệ thống: " );
+        } catch (Exception e) {
+            ResponseStatus.sendErrorResponse(response, HttpServletResponse.SC_INTERNAL_SERVER_ERROR, "Lỗi hệ thống");
 
 
         }
