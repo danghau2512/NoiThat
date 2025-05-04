@@ -435,7 +435,7 @@
             <div class="form-group row pt-2 pb-2 ">
                 <label for="inputPassword" class="col-sm-2 col-form-label fw-semibold">Tên quyền: </label>
                 <div class="col-sm-5">
-                    <input type="text" class="form-control" id="nameRole">
+                    <input type="text" class="form-control" id="newNameRole">
                 </div>
                 <div class="block_resource" id="block_resource">
 
@@ -554,20 +554,25 @@
             grouped[name].push(value);
         });
         const groupLength = Object.keys(grouped).length;
-        if(groupLength ==0){
-            Swal.fire({
-                title: "Lỗi!",
-                text:  "Chưa có CHECKBOX nào được chọn!",
-                icon: "error",
-                confirmButtonText: "Thử lại"
-            });
+        if($("#newNameRole").val().length ==0){
+            error_swal("Không được bỏ trống tên Role.")
         }
+       else
+        if(groupLength ==0){
+            error_swal("Chưa có CHECKBOX nào được chọn!")
+        }
+
+
         else{
+            role = {
+                "roleName" : $("#newNameRole").val(),
+                "roleTick": JSON.stringify(grouped)
+            }
             $.ajax({
                 url: "/newRole",
                 type: "POST",
                 contentType: "application/json",
-                data: JSON.stringify(grouped),
+                data: JSON.stringify(role),
                 dataType: "json",
                 success: function (response) {
                     if (response.success) {
@@ -603,6 +608,16 @@
     });
 
 
+</script>
+<script>
+    function error_swal(message){
+        Swal.fire({
+            title: "Lỗi!",
+            text:  message,
+            icon: "error",
+            confirmButtonText: "Thử lại"
+        });
+    }
 </script>
 <!-- jQuery -->
 <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
