@@ -588,17 +588,7 @@
                         swal_error();
                     }
                 },
-                error: function (xhr) {
-                    var res = JSON.parse(xhr.responseText);
-                    console.log(res)
-                    console.log(res.success)
-                    Swal.fire({
-                        title: "Lỗi!",
-                        text: res.message || "Có lỗi xảy ra!",
-                        icon: "error",
-                        confirmButtonText: "Thử lại"
-                    });
-                }
+
             });
 
         })

@@ -47,7 +47,7 @@ public class RemoveResourceAdmin extends HttpServlet {
 
 
         }catch (Exception e){
-            e.printStackTrace();
+
             ResponseStatus.sendErrorResponse(response, HttpServletResponse.SC_INTERNAL_SERVER_ERROR, "Đã xảy ra lỗi trong quá trình xóa");
 
         }

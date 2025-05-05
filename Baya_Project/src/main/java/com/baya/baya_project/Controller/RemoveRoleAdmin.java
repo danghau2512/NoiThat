@@ -44,18 +44,17 @@ public class RemoveRoleAdmin extends HttpServlet {
                     return;
                 }
             }
-
             else{
                 if(  rolePermissionDao.deleteRolePermission(roleID) >0 && dao.deleteRole(roleID) >0 ){
                     ResponseStatus.successResponse(response);
                     return;
                 }
+                ResponseStatus.sendErrorResponse(response, HttpServletResponse.SC_INTERNAL_SERVER_ERROR, "Đã xảy ra lỗi trong quá trình xóa");
 
             }
 
 
         }catch (Exception e){
-            e.printStackTrace();
             ResponseStatus.sendErrorResponse(response, HttpServletResponse.SC_INTERNAL_SERVER_ERROR, "Đã xảy ra lỗi trong quá trình xóa");
 
         }

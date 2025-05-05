@@ -373,7 +373,7 @@
 </div>
 
 
-<div class="modal fade" id="editUserModal" tabindex="-1" aria-labelledby="openModalLabel" aria-hidden="true">
+<div class="modal fade" id="editModal" tabindex="-1" aria-labelledby="openModalLabel" aria-hidden="true">
     <div class="modal-dialog">
 
         <div class="modal-content">
@@ -383,28 +383,8 @@
                 <div class="col-sm-5">
                     <input type="text" class="form-control" id="inputPassword">
                 </div>
-                <div>
+                <div class="block_resource" id="edit_resource">
 
-
-                    <div class="row align-items-center pt-2 pb-2">
-                        <div class="col-4 fw-semibold">Quản lý liên hệ</div>
-                        <div class="col form-check ms-4">
-                            <input class="form-check-input" type="checkbox" id="xem">
-                            <label class="form-check-label" for="xem">Xem</label>
-                        </div>
-                        <div class="col form-check ms-4">
-                            <input class="form-check-input" type="checkbox" id="them">
-                            <label class="form-check-label" for="them">Thêm</label>
-                        </div>
-                        <div class="col form-check ms-4">
-                            <input class="form-check-input" type="checkbox" id="sua">
-                            <label class="form-check-label" for="sua">Sửa</label>
-                        </div>
-                        <div class="col form-check ms-4">
-                            <input class="form-check-input" type="checkbox" id="xoa">
-                            <label class="form-check-label" for="xoa">Xóa</label>
-                        </div>
-                    </div>
                 </div>
 
             </div>
@@ -447,10 +427,10 @@
     <div class="modal-dialog">
         <div class="modal-content">
             <input type="hidden" id="remove_role-id">
-            <h5 class="modal-title" id="openModalLabel">Xác nhận xóa</h5>
+            <h5 class="modal-title  text-danger" id="openModalLabel">Cảnh báo</h5>
 
             <div class="modal-body">
-                Bạn có chắc chắn xóa quyền này?
+              Quyền này sẽ bị xóa và áp dụng đến tất cả User đang có?
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Hủy</button>
@@ -474,54 +454,61 @@
             $("#openModal").modal("show");
         });
     });
+    function loadAllResource(id){
+        var block_resource = document.getElementById(id)
+
+        fetch('/loadAllResource', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/x-www-form-urlencoded'},
+        })
+            .then(function (response) {
+                return response.json();
+            })
+            .then(function (data) {
+                console.log('Dữ liệu nhận được:', data);
+                block_resource.innerHTML = ''
+                data.list.forEach(function (resource) {
+                    var productHTML = ' <div class="row align-items-center pt-2 pb-2">' +
+                        ' <div class="col-4 fw-semibold">' + resource.featureName + ': </div>' +
+                        '  <div class="col form-check ms-4">' +
+                        '  <input class="form-check-input" type="checkbox"  name ="' + resource.featureID + '" value="1">' +
+                        '   <label class="form-check-label">Xem</label>' +
+                        '  </div>' +
+                        '  <div class="col form-check ms-4">' +
+                        ' <input class="form-check-input" type="checkbox"  name ="' + resource.featureID + '" value="2">' +
+                        '  <label class="form-check-label">Thêm</label>' +
+                        '   </div>' +
+                        ' <div class="col form-check ms-4">' +
+                        '   <input class="form-check-input" type="checkbox" name ="' + resource.featureID + '" value="3">' +
+                        '      <label class="form-check-label">Sửa</label>' +
+                        '     </div>' +
+                        '  <div class="col form-check ms-4">' +
+                        '  <input class="form-check-input" type="checkbox" name ="' + resource.featureID + '" value="4">' +
+                        '     <label class="form-check-label" >Xóa</label>' +
+                        '  </div>' +
+                        '   </div>'
+
+
+                    block_resource.insertAdjacentHTML('beforeend', productHTML);
+
+                });
+
+
+            })
+            .catch(function (error) {
+
+                console.error('Lỗi:', error);
+                alert('Đã xảy ra lỗi, vui lòng thử lại.');
+            });
+    }
     // them moi
     $(document).ready(function () {
         $(".btn_new").click(function () {
-            var block_resource = document.getElementById("block_resource")
+            $("#newNameRole").val("")
+
+            loadAllResource("block_resource")
+
             $("#newModal").modal("show");
-            fetch('/loadAllResource', {
-                method: 'POST',
-                headers: {'Content-Type': 'application/x-www-form-urlencoded'},
-            })
-                .then(function (response) {
-                    return response.json();
-                })
-                .then(function (data) {
-                    console.log('Dữ liệu nhận được:', data);
-                    block_resource.innerHTML = ''
-                    data.list.forEach(function (resource) {
-                        var productHTML = ' <div class="row align-items-center pt-2 pb-2">' +
-                            ' <div class="col-4 fw-semibold">' + resource.featureName + ': </div>' +
-                            '  <div class="col form-check ms-4">' +
-                            '  <input class="form-check-input" type="checkbox"  name ="' + resource.featureID + '" value="1">' +
-                            '   <label class="form-check-label">Xem</label>' +
-                            '  </div>' +
-                            '  <div class="col form-check ms-4">' +
-                            ' <input class="form-check-input" type="checkbox"  name ="' + resource.featureID + '" value="2">' +
-                            '  <label class="form-check-label">Thêm</label>' +
-                            '   </div>' +
-                            ' <div class="col form-check ms-4">' +
-                            '   <input class="form-check-input" type="checkbox" name ="' + resource.featureID + '" value="3">' +
-                            '      <label class="form-check-label">Sửa</label>' +
-                            '     </div>' +
-                            '  <div class="col form-check ms-4">' +
-                            '  <input class="form-check-input" type="checkbox" name ="' + resource.featureID + '" value="4">' +
-                            '     <label class="form-check-label" >Xóa</label>' +
-                            '  </div>' +
-                            '   </div>'
-
-
-                        block_resource.insertAdjacentHTML('beforeend', productHTML);
-
-                    });
-
-
-                })
-                .catch(function (error) {
-                    console.error('Lỗi:', error);
-                    alert('Đã xảy ra lỗi, vui lòng thử lại.');
-                });
-
         });
     });
 
@@ -534,6 +521,28 @@
             confirmButtonText: "Quay về",
             timer: 1500
 
+        });
+    }
+    function warning_delete(id){
+        const swalWithBootstrapButtons = Swal.mixin({
+            customClass: {
+                confirmButton: "btn btn-success",
+                cancelButton: "btn btn-danger"
+            },
+            buttonsStyling: false
+        });
+        swalWithBootstrapButtons.fire({
+            title: "Cảnh báo",
+            text: "Quyền này sẽ không tồn tại nếu bạn nhấn xóa!",
+            icon: "danger",
+            showCancelButton: true,
+            confirmButtonText: "Xóa",
+            cancelButtonText: "Hủy bỏ",
+            reverseButtons: true
+        }).then((result) => {
+            if (result.isConfirmed) {
+                remove_btn(id)
+            }
         });
     }
 
@@ -615,7 +624,7 @@
                         title: "Lỗi!",
                         text: res.message || "Có lỗi xảy ra!",
                         icon: "error",
-                        confirmButtonText: "Thử lại"
+                        confirmButtonText: "Quay lại"
                     });
                 }
             });
@@ -633,7 +642,7 @@
             title: "Lỗi!",
             text: message,
             icon: "error",
-            confirmButtonText: "Thử lại"
+            confirmButtonText: "Quay lại"
         });
     }
 </script>
@@ -742,6 +751,14 @@
 
         })
     })
+    function edit_btn(id){
+
+        loadAllResource("edit_resource")
+        $("#editModal").modal("show")
+
+    }
+
+
 </script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/spin.js/2.3.2/spin.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Ladda/1.0.6/ladda.min.js"></script>
