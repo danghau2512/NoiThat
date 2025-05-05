@@ -1,6 +1,7 @@
+<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+<!DOCTYPE html>
+<html>
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
-<!DOCTYPE html
-<html lang="en">
 
 <head>
     <meta charset="utf-8">
@@ -36,111 +37,6 @@
 <body>
 
 <div class="wrapper">
-    <%--    <nav id="sidebar" class="sidebar js-sidebar">--%>
-    <%--        <div class="sidebar-content js-simplebar">--%>
-    <%--            <a class="sidebar-brand" href="index.html">--%>
-    <%--                <span class="align-middle">AdminKit</span>--%>
-    <%--            </a>--%>
-
-    <%--            <ul class="sidebar-nav">--%>
-    <%--                <li class="sidebar-header">--%>
-    <%--                    Pages--%>
-    <%--                </li>--%>
-
-    <%--                <li class="sidebar-item active">--%>
-    <%--                    <a class="sidebar-link" href="index.html">--%>
-    <%--                        <i class="align-middle" data-feather="sliders"></i> <span class="align-middle">Dashboard</span>--%>
-    <%--                    </a>--%>
-    <%--                </li>--%>
-
-    <%--                <li class="sidebar-item">--%>
-    <%--                    <a class="sidebar-link" href="pages-profile.html">--%>
-    <%--                        <i class="align-middle" data-feather="user"></i> <span class="align-middle">Profile</span>--%>
-    <%--                    </a>--%>
-    <%--                </li>--%>
-
-    <%--                <li class="sidebar-item">--%>
-    <%--                    <a class="sidebar-link" href="pages-sign-in.html">--%>
-    <%--                        <i class="align-middle" data-feather="log-in"></i> <span class="align-middle">Sign In</span>--%>
-    <%--                    </a>--%>
-    <%--                </li>--%>
-
-    <%--                <li class="sidebar-item">--%>
-    <%--                    <a class="sidebar-link" href="pages-sign-up.html">--%>
-    <%--                        <i class="align-middle" data-feather="user-plus"></i> <span class="align-middle">Sign Up</span>--%>
-    <%--                    </a>--%>
-    <%--                </li>--%>
-
-    <%--                <li class="sidebar-item">--%>
-    <%--                    <a class="sidebar-link" href="pages-blank.html">--%>
-    <%--                        <i class="align-middle" data-feather="book"></i> <span class="align-middle">Blank</span>--%>
-    <%--                    </a>--%>
-    <%--                </li>--%>
-
-    <%--                <li class="sidebar-header">--%>
-    <%--                    Tools & Components--%>
-    <%--                </li>--%>
-
-    <%--                <li class="sidebar-item">--%>
-    <%--                    <a class="sidebar-link" href="ui-buttons.html">--%>
-    <%--                        <i class="align-middle" data-feather="square"></i> <span class="align-middle">Buttons</span>--%>
-    <%--                    </a>--%>
-    <%--                </li>--%>
-
-    <%--                <li class="sidebar-item">--%>
-    <%--                    <a class="sidebar-link" href="ui-forms.html">--%>
-    <%--                        <i class="align-middle" data-feather="check-square"></i> <span class="align-middle">Forms</span>--%>
-    <%--                    </a>--%>
-    <%--                </li>--%>
-
-    <%--                <li class="sidebar-item">--%>
-    <%--                    <a class="sidebar-link" href="ui-cards.html">--%>
-    <%--                        <i class="align-middle" data-feather="grid"></i> <span class="align-middle">Cards</span>--%>
-    <%--                    </a>--%>
-    <%--                </li>--%>
-
-    <%--                <li class="sidebar-item">--%>
-    <%--                    <a class="sidebar-link" href="ui-typography.html">--%>
-    <%--                        <i class="align-middle" data-feather="align-left"></i> <span class="align-middle">Typography</span>--%>
-    <%--                    </a>--%>
-    <%--                </li>--%>
-
-    <%--                <li class="sidebar-item">--%>
-    <%--                    <a class="sidebar-link" href="icons-feather.html">--%>
-    <%--                        <i class="align-middle" data-feather="coffee"></i> <span class="align-middle">Icons</span>--%>
-    <%--                    </a>--%>
-    <%--                </li>--%>
-
-    <%--                <li class="sidebar-header">--%>
-    <%--                    Plugins & Addons--%>
-    <%--                </li>--%>
-
-    <%--                <li class="sidebar-item">--%>
-    <%--                    <a class="sidebar-link" href="charts-chartjs.html">--%>
-    <%--                        <i class="align-middle" data-feather="bar-chart-2"></i> <span class="align-middle">Charts</span>--%>
-    <%--                    </a>--%>
-    <%--                </li>--%>
-
-    <%--                <li class="sidebar-item">--%>
-    <%--                    <a class="sidebar-link" href="maps-google.html">--%>
-    <%--                        <i class="align-middle" data-feather="map"></i> <span class="align-middle">Maps</span>--%>
-    <%--                    </a>--%>
-    <%--                </li>--%>
-    <%--            </ul>--%>
-
-    <%--            <div class="sidebar-cta">--%>
-    <%--                <div class="sidebar-cta-content">--%>
-    <%--                    <strong class="d-inline-block mb-2">Upgrade to Pro</strong>--%>
-    <%--                    <div class="mb-3 text-sm">--%>
-    <%--                        Are you looking for more components? Check out our premium version.--%>
-    <%--                    </div>--%>
-    <%--                    <div class="d-grid">--%>
-    <%--                        <a href="upgrade-to-pro.html" class="btn btn-primary">Upgrade to Pro</a>--%>
-    <%--                    </div>--%>
-    <%--                </div>--%>
-    <%--            </div>--%>
-    <%--        </div>--%>
-    <%--    </nav>--%>
     <jsp:include page="SharedViews/SideBarAdmin.jsp"/>
     <div class="container" style="margin: 0 !important; width: 100%">
         <div class="main">
@@ -468,6 +364,72 @@
                                     </div>
                                 </div>
                             </div>
+                            <div class="col-45 col-lg-4 col-xxl-4 d-flex ms-auto">
+                                <div class="card flex-fill">
+                                    <div class="card-header">
+                                        <select id="stockProductSelect" class="form-select mb-3" style="font-weight: bold; color: black;" onchange="loadStockProducts()">
+                                            <option value="low-stock">Sản phẩm cần nhập kho</option>
+                                            <option value="overstock">Sản phẩm cần xuất kho</option>
+                                        </select>
+                                    </div>
+                                    <div style="max-height: 250px; overflow-y: auto; position: relative;">
+                                        <table class="table table-hover my-0" style="font-size: 14px">
+                                            <thead>
+                                            <tr>
+                                                <th style="width: 70%">Tên sản phẩm</th>
+                                                <th class="d-none d-md-table-cell text-md-center">Số lượng</th>
+                                            </tr>
+                                            </thead>
+                                            <tbody id="stockSellingProducts">
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <script>
+                                function loadStockProducts() {
+                                    var filter = document.getElementById('stockProductSelect').value;
+                                    let url = '/manageStock?filter=' + filter;
+                                    fetch(url)
+                                        .then(response => {
+                                            console.log('✅ Response status:', response.status);
+                                            return response.json();
+                                        })
+                                        .then(data => {
+                                            console.log('📦 Fetched stock data:', data);
+                                            var tableBody = document.getElementById('stockSellingProducts');
+                                            tableBody.innerHTML = '';
+                                            if (data.error) {
+                                                tableBody.innerHTML = '<tr><td colspan="2" class="text-center text-danger">' + data.error + '</td></tr>';
+                                                return;
+                                            }
+                                            if (Array.isArray(data) && data.length > 0) {
+                                                data.forEach((item, index) => {
+                                                    var row = document.createElement('tr');
+                                                    var cell1 = document.createElement('td');
+                                                    cell1.textContent = item.name;
+                                                    var cell2 = document.createElement('td');
+                                                    cell2.textContent = item.quantityToImport;
+                                                    cell2.classList.add('text-center');
+                                                    row.appendChild(cell1);
+                                                    row.appendChild(cell2);
+                                                    tableBody.appendChild(row);
+                                                });
+                                            } else {
+                                                tableBody.innerHTML = '<tr><td colspan="2" class="text-center">Không có sản phẩm nào</td></tr>';
+                                            }
+                                        })
+                                        .catch(error => {
+                                            var tableBody = document.getElementById('stockSellingProducts');
+                                            tableBody.innerHTML = '<tr><td colspan="2" class="text-center text-danger">Không thể tải dữ liệu</td></tr>';
+                                        });
+                                }
+                                document.addEventListener('DOMContentLoaded', function () {
+                                    loadStockProducts();
+                                });
+                            </script>
+
                         </div>
 
                     </div>
@@ -509,7 +471,7 @@
                                             <option value="non-seller">Sản phẩm không bán chạy</option>
                                         </select>
                                     </div>
-                                    <div style="max-height: 400px; overflow-y: auto;">
+                                    <div style="max-height: 350px; overflow-y: auto;">
                                         <table class="table table-hover my-0" style="font-size: 14px">
                                         <thead>
                                         <tr>
@@ -604,7 +566,6 @@
         </div>
     </div>
 </div>
-
 <script src="./assets/js/app.js"></script>
 
 <script>

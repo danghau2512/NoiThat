@@ -63,6 +63,28 @@ public ProductAdminService(){
             }
         });
     }
+    public List<Product> getProductsToImport() {
+        return jdbi.withHandle(handle -> {
+            return handle.createQuery(
+                            "SELECT " +
+                                    "p.productID, " +
+                                    "p.name, " +
+                                    "GREATEST(" +
+                                    "0, " +
+                                    "(p.minStockLevel + COALESCE(SUM(od.quantity), 0)) - p.quanlityStock" +
+                                    ") AS quantityToImport " +
+                                    "FROM products p " +
+                                    "LEFT JOIN order_detail od ON od.productID = p.productID " +
+                                    "LEFT JOIN orders o ON o.orderID = od.orderID " +
+                                    "AND o.orderStatusID = 1 " +
+                                    "GROUP BY p.productID, p.name " +
+                                    "HAVING quantityToImport > 0"
+                    ).mapToBean(Product.class)
+                    .list();
+        });
+    }
+
+
 
     public List<ProductAdminCateDTO> selectTableListProducts() {
         return jdbi.withHandle(handle ->
@@ -111,6 +133,7 @@ public ProductAdminService(){
                 }).list()
         );
     }
+
     public int getTotalProduct(){
     return selectTableListProducts().size();
     }
