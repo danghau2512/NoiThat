@@ -22,6 +22,15 @@ public class RoleDao {
             ).bind(0, roleName).mapTo(Integer.class).findOne().orElse(-1);
         });
     }
+    public String getRoleNameById(int roleId) {
+        return jdbi.withHandle(ha -> {
+
+            return ha.createQuery("SELECT roleName\n" +
+                    "FROM roles\n" +
+                    "WHERE roleID = ?"
+            ).bind(0, roleId).mapTo(String.class).findOne().orElse(null);
+        });
+    }
 
     public int insert(String roleName) {
         return jdbi.withHandle(handle ->

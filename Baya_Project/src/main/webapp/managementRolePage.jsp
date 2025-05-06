@@ -379,9 +379,10 @@
         <div class="modal-content">
             <h5 class="modal-title">Chỉnh sửa thông tin quyền quản trị</h5>
             <div class="form-group row pt-2 pb-2 ">
-                <label for="inputPassword" class="col-sm-2 col-form-label fw-semibold">Tên quyền: </label>
+                <label class="col-sm-2 col-form-label fw-semibold">Tên quyền: </label>
                 <div class="col-sm-5">
-                    <input type="text" class="form-control" id="inputPassword">
+                    <input type="text" class="form-control" id="inputRoleName">
+                    <input type="hidden" class="form-control" id="inputRoleID">
                 </div>
                 <div class="block_resource" id="edit_resource">
 
@@ -403,7 +404,7 @@
         <div class="modal-content">
             <h5 class="modal-title">Chỉnh sửa thông tin quyền quản trị</h5>
             <div class="form-group row pt-2 pb-2 ">
-                <label for="inputPassword" class="col-sm-2 col-form-label fw-semibold">Tên quyền: </label>
+                <label class="col-sm-2 col-form-label fw-semibold">Tên quyền: </label>
                 <div class="col-sm-5">
                     <input type="text" class="form-control" id="newNameRole">
                 </div>
@@ -455,6 +456,9 @@
         });
     });
     function loadAllResource(id){
+        return new Promise(function (resolve, reject) {
+
+
         var block_resource = document.getElementById(id)
 
         fetch('/loadAllResource', {
@@ -492,20 +496,22 @@
                     block_resource.insertAdjacentHTML('beforeend', productHTML);
 
                 });
-
+                resolve()
 
             })
-            .catch(function (error) {
+
+        .catch(function (error) {
 
                 console.error('Lỗi:', error);
                 alert('Đã xảy ra lỗi, vui lòng thử lại.');
             });
+        })
     }
     // them moi
     $(document).ready(function () {
         $(".btn_new").click(function () {
             $("#newNameRole").val("")
-
+            removeCheckedCheckbox()
             loadAllResource("block_resource")
 
             $("#newModal").modal("show");
@@ -570,6 +576,7 @@
 
 
         console.log("da vao function")
+
         const grouped = {};
 
         $('input[type="checkbox"]:checked').each(function () {
@@ -754,7 +761,75 @@
     function edit_btn(id){
 
         loadAllResource("edit_resource")
+            .then(function () {
+                removeCheckedCheckbox()
+                loadRole(id);
+            });
+
         $("#editModal").modal("show")
+
+
+    }
+    function loadRole(id){
+        console.log("chay vao fay")
+        var role = {
+            roleID: id,
+        }
+        var v =JSON.stringify(role)
+
+        $.ajax({
+            url: "/loadRole",
+            type: "POST",
+            contentType: "application/json",
+            data: JSON.stringify(role),
+            dataType: "json",
+            success: function (response) {
+                console.log(response)
+              var lists = JSON.parse(response.lists)
+                // const keys = Object.keys(lists);
+                // console.log(keys)
+                console.log("day la list", lists)
+                $("#inputRoleName").val(response.roleName)
+                $("#inputRoleID").val(response.roleID)
+
+                const keys = Object.keys(lists);
+                for (let i = 0; i < keys.length; i++) {
+                    const key = keys[i];
+                    const arr = lists[key];
+
+                    for (let j = 0; j < arr.length; j++) {
+                        console.log("key", key )
+                        console.log("value",arr[j]);
+                        const checkbox = document.querySelector(`input[type="checkbox"][name="`+key+`"][value="`+arr[j]+`"]`);
+                        console.log(`input[type="checkbox"][name="`+key+`"][value="`+arr[j]+`"]`)
+                        if (checkbox) {
+                            checkbox.checked = true;
+                        } else {
+                            console.log(`Checkbox not found for name="${key}" and value="${arr[j]}"`);
+                        }
+                    }
+                }
+
+            },
+            error: function (xhr) {
+                var res = JSON.parse(xhr.responseText);
+                console.log(res)
+                console.log(res.success)
+                Swal.fire({
+                    title: "Lỗi!",
+                    text: res.message || "Có lỗi xảy ra!",
+                    icon: "error",
+                    confirmButtonText: "Thử lại"
+                });
+            }
+        });
+    }
+    function removeCheckedCheckbox(){
+        const checkboxes = document.querySelectorAll('input[type="checkbox"]');
+
+        for (let i = 0; i < checkboxes.length; i++) {
+            checkboxes[i].checked = false;
+        }
 
     }
 
