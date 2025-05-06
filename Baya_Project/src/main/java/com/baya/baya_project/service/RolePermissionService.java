@@ -18,6 +18,7 @@ public class RolePermissionService {
         dao = new RolePermissionDao();
         permissionsDao = new PermissionsDao();
     }
+
     public int insertRolePermission(HashMap<Integer, List<Integer>> map, String roleName) {
         int result = 0;
         for (Integer key : map.keySet()) {
@@ -26,12 +27,10 @@ public class RolePermissionService {
             List<Integer> list = map.get(key);
             for (int value : list) {
                 int permissionID = permissionsDao.getPermissionID(key, value);
-                System.out.println("get permissionID: "+ permissionID);
                 if (permissionID == -1) {
                     return -1;
                 }
                 result+= dao.insert(roleDao.getRoleIdByName(roleName), permissionID);
-                System.out.println("insert role permission result: " + result);
 
             }
         }
@@ -50,6 +49,7 @@ public class RolePermissionService {
         }
         return map;
     }
+
 
 
     public static void main(String[] args) {

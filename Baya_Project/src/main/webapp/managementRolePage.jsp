@@ -393,7 +393,7 @@
 
             <div class="modal-footer">
                 <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Hủy</button>
-                <button type="button" class="btn btn-danger">Đồng ý</button>
+                <button type="button" class="btn btn-danger btn_confirm-edit">Đồng ý</button>
             </div>
         </div>
     </div>
@@ -440,6 +440,26 @@
         </div>
     </div>
 </div>
+<template id="my-template">
+    <swal-title>
+        Các user này đang có quyền này đều sẽ được thay đổi?
+    </swal-title>
+    <swal-icon type="warning" color="red"></swal-icon>
+
+    <swal-button type="cancel">
+        Hủy
+    </swal-button>
+    <swal-button  type="confirm" style="background-color: rgb(220, 53, 69) !important;">
+        Đồng ý
+    </swal-button>
+    <swal-param name="allowEscapeKey" value="false" />
+    <swal-param
+            name="customClass"
+            value='{ "popup": "my-popup" }' />
+    <swal-function-param
+            name="didOpen"
+            value="popup => console.log(popup)" />
+</template>
 <script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
 <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
 <script>
@@ -529,27 +549,64 @@
 
         });
     }
-    function warning_delete(id){
-        const swalWithBootstrapButtons = Swal.mixin({
-            customClass: {
-                confirmButton: "btn btn-success",
-                cancelButton: "btn btn-danger"
-            },
-            buttonsStyling: false
-        });
-        swalWithBootstrapButtons.fire({
-            title: "Cảnh báo",
-            text: "Quyền này sẽ không tồn tại nếu bạn nhấn xóa!",
-            icon: "danger",
-            showCancelButton: true,
-            confirmButtonText: "Xóa",
-            cancelButtonText: "Hủy bỏ",
-            reverseButtons: true
+    function warning_edit(id){
+        Swal.fire({
+            template: "#my-template"
         }).then((result) => {
-            if (result.isConfirmed) {
-                remove_btn(id)
-            }
-        });
+                if (result.isConfirmed) {
+                    const grouped = loadCheckbox()
+                    const groupLength = Object.keys(grouped).length;
+                    if ($("#inputRoleName").val().length == 0) {
+                        error_swal("Không được bỏ trống tên quyền.")
+                    } else if (groupLength == 0) {
+                        error_swal("Chưa có CHECKBOX nào được chọn!")
+                    } else {
+                        roles = {
+                            "roleID": $("#inputRoleID").val(),
+                            "roleName": $("#inputRoleName").val(),
+                            "roleTick": JSON.stringify(grouped)
+                        }
+                        console.log(roles)
+                        openLoading()
+                        $.ajax({
+                            url: "/confirmEditRole",
+                            type: "POST",
+                            contentType: "application/json",
+                            data: JSON.stringify(roles),
+                            dataType: "json",
+                            success: function (response) {
+                                if (response.success) {
+                                    $("#editModal").modal("hide");
+                                    closeLoading()
+                                    swal_success("Thay đổi thành công");
+                                    fetch('/managementRoles')
+                                        .then(response => response.json())
+                                        .then(data => {
+                                            table.clear();
+                                            table.rows.add(data.list);
+                                            table.draw();
+                                        });
+
+                                } else {
+                                    swal_error();
+                                }
+                            },
+                            error: function (xhr) {
+                                var res = JSON.parse(xhr.responseText);
+                                console.log(res)
+                                console.log(res.success)
+                                Swal.fire({
+                                    title: "Lỗi!",
+                                    text: res.message || "Có lỗi xảy ra!",
+                                    icon: "error",
+                                    confirmButtonText: "Quay lại"
+                                });
+                            }
+                        });
+
+                    }
+                }
+            });
     }
 
 
@@ -571,15 +628,9 @@
     function closeLoading() {
         Swal.close();
     }
-
-    $('.btn_new-roles').on('click', function () {
-
-
-        console.log("da vao function")
-
-        const grouped = {};
-
-        $('input[type="checkbox"]:checked').each(function () {
+    function loadCheckbox(){
+        const grouped = {}
+         $('input[type="checkbox"]:checked').each(function () {
             const name = $(this).attr('name');
             const value = $(this).val();
 
@@ -589,6 +640,25 @@
 
             grouped[name].push(value);
         });
+        return grouped
+
+    }
+
+    $('.btn_new-roles').on('click', function () {
+
+        // const grouped = {};
+        const grouped = loadCheckbox()
+        // $('input[type="checkbox"]:checked').each(function () {
+        //     const name = $(this).attr('name');
+        //     const value = $(this).val();
+        //
+        //     if (!grouped[name]) {
+        //         grouped[name] = [];
+        //     }
+        //
+        //     grouped[name].push(value);
+        // });
+
         const groupLength = Object.keys(grouped).length;
         if ($("#newNameRole").val().length == 0) {
             error_swal("Không được bỏ trống tên quyền.")
@@ -713,6 +783,15 @@
 
         $("#openModal").modal("show")
     }
+
+    $(document).ready(function () {
+        $(document).on("click", ".btn_confirm-edit", function () {
+                console.log("chay vao function")
+                warning_edit($("#inputRoleID").val())
+
+
+        })
+    });
     $(document).ready(function () {
         $(document).on("click", ".btn_remove-role", function () {
             console.log("da chay vao function")

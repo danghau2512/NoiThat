@@ -40,6 +40,14 @@ public class RoleDao {
                         .execute()
         );
     }
+    public int updateName(String roleName, int roleId) {
+        return jdbi.withHandle(handle ->
+                handle.createUpdate("UPDATE roles" +
+                                " Set roleName = ? WHERE roleID = ?")
+                        .bind(0, roleName) .bind(1, roleId)
+                        .execute()
+        );
+    }
 
     public List<Roles> getAllRoles() {
         return jdbi.withHandle(ha -> {
@@ -70,6 +78,15 @@ public class RoleDao {
         int roleId = getRoleIdByName(roleName);
         System.out.println(roleId);
         return roleId != -1;
+    }
+    public Roles getRoleById(int roleId) {
+        return jdbi.withHandle(ha -> {
+
+            return ha.createQuery("SELECT roleID, roleName\n" +
+                    "FROM roles\n" +
+                    "WHERE roleID = ?"
+            ).bind(0, roleId).mapToBean(Roles.class).findOne().orElse(null);
+        });
     }
 
     public int deleteRole(int roleID) {
@@ -110,6 +127,7 @@ public class RoleDao {
 //        System.out.println(roleDao.getRoleIdByName("admin"));
 //        System.out.println(roleDao.checkExist("adminn"));
         System.out.println(roleDao.getFeatureAndAction(21));
+        System.out.println(roleDao.updateName("QTV", 17));
     }
 
 }
