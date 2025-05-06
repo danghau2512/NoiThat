@@ -14,6 +14,11 @@ import java.util.List;
 public class LoadAllResource extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+
+    }
+
+    @Override
+    protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
         ResourceDao resourceDao = new ResourceDao();
         List<Resource> list = resourceDao.selectAllResource();
 
@@ -25,13 +30,5 @@ public class LoadAllResource extends HttpServlet {
         response.setCharacterEncoding("UTF-8");
         response.getWriter().write(jsonObject.toString());
         System.out.println(jsonObject.toString());
-
-
-
-    }
-
-    @Override
-    protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-
     }
 }

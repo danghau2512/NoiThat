@@ -24,10 +24,6 @@ public class ManagementResourceAdmin extends HttpServlet {
         response.setCharacterEncoding("UTF-8");
         response.getWriter().write(jsonObject.toString());
         System.out.println(jsonObject.toString());
-
-//        request.getRequestDispatcher("/managementResourcePage.jsp").forward(request, response);
-
-
     }
 
     @Override

@@ -269,8 +269,8 @@
       </button>
     </div>
     <!-- Modal chỉnh sửa user -->
-    <div class="modal fade" id="editUserModal" tabindex="-1" role="dialog">
-      <div class="modal-dialog modal-dialog-centered" role="document">
+    <div class="modal fade" id="editUserModal" tabindex="-1" roles="dialog">
+      <div class="modal-dialog modal-dialog-centered" roles="document">
         <div class="modal-content">
           <div class="modal-header">
             <h5 class="modal-title">Thông tin người dùng</h5>

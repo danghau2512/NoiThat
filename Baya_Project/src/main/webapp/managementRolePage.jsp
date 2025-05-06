@@ -1,17 +1,3 @@
-<%--
-  Created by IntelliJ IDEA.
-  User: PHAMTAI
-  Date: 4/12/2025
-  Time: 9:41 PM
-  To change this template use File | Settings | File Templates.
---%>
-<%--
-  Created by IntelliJ IDEA.
-  User: PHAMTAI
-  Date: 4/12/2025
-  Time: 5:27 PM
-  To change this template use File | Settings | File Templates.
---%>
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
 <html>
 <head>
@@ -31,11 +17,12 @@
     <meta name="keywords"
           content="adminkit, bootstrap, bootstrap 5, admin, dashboard, template, responsive, css, sass, html, theme, front-end, ui kit, web">
 
-    <%--    <link rel="preconnect" href="https://fonts.gstatic.com">--%>
+
     <link rel="shortcut icon" href="img/icons/icon-48x48.png"/>
     <link href="https://cdn.lineicons.com/4.0/lineicons.css" rel="stylesheet"/>
     <link rel="canonical" href="https://demo-basic.adminkit.io/"/>
     <%--    <link rel="stylesheet" href="assets/css/layout/styleAdmin.css">--%>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Ladda/1.0.6/ladda-themeless.min.css"/>
     <title>AdminKit Demo - Bootstrap 5 Admin Template</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
     <link href="./assets/css/boostrap/app.css" rel="stylesheet">
@@ -44,10 +31,17 @@
     <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
     <!-- DataTables CSS -->
     <link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/jquery.dataTables.min.css">
+    <!-- Thêm SweetAlert2 CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11.7.6/dist/sweetalert2.min.css">
+
+    <!-- Thêm SweetAlert2 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.7.6/dist/sweetalert2.min.js"></script>
 
     <%--    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">--%>
 </head>
 <style>
+
+
     body {
         font-family: "Arial", Helvetica, sans-serif;
         font-weight: normal;
@@ -337,7 +331,14 @@
                 <div class="container-fluid p-0">
 
                     <h1 class="h3 mb-3"><strong>QUẢN LÍ NHÓM TÀI NGUYÊN</strong></h1>
+                    <div class="row">
+                        <div class="col-lg-2 mb-2">
 
+                            <button class="btn mb-1 btn-outline-info btn_new"><i class="fa-solid fa-plus"></i> Thêm mới
+                            </button>
+                        </div>
+
+                    </div>
                     <div class="row">
                         <div class="col-12 col-lg-12 col-xxl-12 d-flex">
                             <div class="card flex-fill">
@@ -357,24 +358,6 @@
                                     </thead>
                                     <tbody>
 
-                                    <tr>
-
-
-                                        <td class="d-none d-md-table-cell ">20</td>
-                                        <td class="d-none d-md-table-cell ">Quản trị Page</td>
-
-                                        <%--                                        $(".btn-edit").click(function () {--%>
-                                        <td class="d-none d-md-table-cell ">
-                                            <button class="btn btn-outline-warning " id="btn-edit" data-toggle="modal">
-                                                <i
-                                                        class="fa-solid fa-pen-to-square"></i></button>
-                                        </td>
-                                        <td class="d-none d-md-table-cell ">
-                                            <button class="btn btn-outline-danger" id="btn-delete"><i
-                                                    class="fa-solid fa-trash"
-                                                    aria-hidden="true"></i></button>
-                                        </td>
-                                    </tr>
 
                                     </tbody>
                                 </table>
@@ -390,60 +373,52 @@
 </div>
 
 
-<div class="modal fade" id="editUserModal" tabindex="-1" aria-labelledby="openModalLabel" aria-hidden="true">
+<div class="modal fade" id="editModal" tabindex="-1" aria-labelledby="openModalLabel" aria-hidden="true">
     <div class="modal-dialog">
 
         <div class="modal-content">
             <h5 class="modal-title">Chỉnh sửa thông tin quyền quản trị</h5>
             <div class="form-group row pt-2 pb-2 ">
-                <label for="inputPassword" class="col-sm-2 col-form-label fw-semibold">Tên quyền: </label>
+                <label class="col-sm-2 col-form-label fw-semibold">Tên quyền: </label>
                 <div class="col-sm-5">
-                    <input type="text" class="form-control" id="inputPassword">
+                    <input type="text" class="form-control" id="inputRoleName">
+                    <input type="hidden" class="form-control" id="inputRoleID">
                 </div>
-                <div class="row align-items-center pt-2 pb-2">
-                    <div class="col-4 fw-semibold">Quản lý liên hệ</div>
-                    <div class="col form-check ms-4">
-                        <input class="form-check-input" type="checkbox" id="xem">
-                        <label class="form-check-label" for="xem">Xem</label>
-                    </div>
-                    <div class="col form-check ms-4">
-                        <input class="form-check-input" type="checkbox" id="them">
-                        <label class="form-check-label" for="them">Thêm</label>
-                    </div>
-                    <div class="col form-check ms-4">
-                        <input class="form-check-input" type="checkbox" id="sua">
-                        <label class="form-check-label" for="sua">Sửa</label>
-                    </div>
-                    <div class="col form-check ms-4">
-                        <input class="form-check-input" type="checkbox" id="xoa">
-                        <label class="form-check-label" for="xoa">Xóa</label>
-                    </div>
+                <div class="block_resource" id="edit_resource">
+
                 </div>
-                <div class="row align-items-center pt-2 pb-2">
-                    <div class="col-4 fw-semibold">Quản lý liên hệ</div>
-                    <div class="col form-check ms-4">
-                        <input class="form-check-input" type="checkbox">
-                        <label class="form-check-label" for="xem">Xem</label>
-                    </div>
-                    <div class="col form-check ms-4">
-                        <input class="form-check-input" type="checkbox">
-                        <label class="form-check-label" for="them">Thêm</label>
-                    </div>
-                    <div class="col form-check ms-4">
-                        <input class="form-check-input" type="checkbox">
-                        <label class="form-check-label" for="sua">Sửa</label>
-                    </div>
-                    <div class="col form-check ms-4">
-                        <input class="form-check-input" type="checkbox">
-                        <label class="form-check-label" for="xoa">Xóa</label>
-                    </div>
-                </div>
+
             </div>
 
 
             <div class="modal-footer">
                 <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Hủy</button>
-                <button type="button" class="btn btn-danger">Đồng ý</button>
+                <button type="button" class="btn btn-danger btn_confirm-edit">Đồng ý</button>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="modal fade" id="newModal" tabindex="-1" aria-labelledby="openModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+
+        <div class="modal-content">
+            <h5 class="modal-title">Chỉnh sửa thông tin quyền quản trị</h5>
+            <div class="form-group row pt-2 pb-2 ">
+                <label class="col-sm-2 col-form-label fw-semibold">Tên quyền: </label>
+                <div class="col-sm-5">
+                    <input type="text" class="form-control" id="newNameRole">
+                </div>
+                <div class="block_resource" id="block_resource">
+
+                </div>
+
+
+            </div>
+
+
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Hủy</button>
+                <button type="button" class="btn btn-danger btn_new-roles">Đồng ý</button>
             </div>
         </div>
     </div>
@@ -452,19 +427,39 @@
 <div class="modal fade" id="openModal" tabindex="-1" aria-labelledby="openModalLabel" aria-hidden="true">
     <div class="modal-dialog">
         <div class="modal-content">
-
-            <h5 class="modal-title" id="openModalLabel">Xác nhận xóa người dùng</h5>
+            <input type="hidden" id="remove_role-id">
+            <h5 class="modal-title  text-danger" id="openModalLabel">Cảnh báo</h5>
 
             <div class="modal-body">
-                Bạn có chắc chắn xóa người dùng này?
+              Quyền này sẽ bị xóa và áp dụng đến tất cả User đang có?
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Hủy</button>
-                <button type="button" class="btn btn-danger" id="confirm-open">Đồng ý</button>
+                <button type="button" class="btn btn-danger btn_remove-role" id="confirm-open">Đồng ý</button>
             </div>
         </div>
     </div>
 </div>
+<template id="my-template">
+    <swal-title>
+        Các user này đang có quyền này đều sẽ được thay đổi?
+    </swal-title>
+    <swal-icon type="warning" color="red"></swal-icon>
+
+    <swal-button type="cancel">
+        Hủy
+    </swal-button>
+    <swal-button  type="confirm" style="background-color: rgb(220, 53, 69) !important;">
+        Đồng ý
+    </swal-button>
+    <swal-param name="allowEscapeKey" value="false" />
+    <swal-param
+            name="customClass"
+            value='{ "popup": "my-popup" }' />
+    <swal-function-param
+            name="didOpen"
+            value="popup => console.log(popup)" />
+</template>
 <script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
 <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
 <script>
@@ -480,8 +475,253 @@
             $("#openModal").modal("show");
         });
     });
+    function loadAllResource(id){
+        return new Promise(function (resolve, reject) {
 
 
+        var block_resource = document.getElementById(id)
+
+        fetch('/loadAllResource', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/x-www-form-urlencoded'},
+        })
+            .then(function (response) {
+                return response.json();
+            })
+            .then(function (data) {
+                console.log('Dữ liệu nhận được:', data);
+                block_resource.innerHTML = ''
+                data.list.forEach(function (resource) {
+                    var productHTML = ' <div class="row align-items-center pt-2 pb-2">' +
+                        ' <div class="col-4 fw-semibold">' + resource.featureName + ': </div>' +
+                        '  <div class="col form-check ms-4">' +
+                        '  <input class="form-check-input" type="checkbox"  name ="' + resource.featureID + '" value="1">' +
+                        '   <label class="form-check-label">Xem</label>' +
+                        '  </div>' +
+                        '  <div class="col form-check ms-4">' +
+                        ' <input class="form-check-input" type="checkbox"  name ="' + resource.featureID + '" value="2">' +
+                        '  <label class="form-check-label">Thêm</label>' +
+                        '   </div>' +
+                        ' <div class="col form-check ms-4">' +
+                        '   <input class="form-check-input" type="checkbox" name ="' + resource.featureID + '" value="3">' +
+                        '      <label class="form-check-label">Sửa</label>' +
+                        '     </div>' +
+                        '  <div class="col form-check ms-4">' +
+                        '  <input class="form-check-input" type="checkbox" name ="' + resource.featureID + '" value="4">' +
+                        '     <label class="form-check-label" >Xóa</label>' +
+                        '  </div>' +
+                        '   </div>'
+
+
+                    block_resource.insertAdjacentHTML('beforeend', productHTML);
+
+                });
+                resolve()
+
+            })
+
+        .catch(function (error) {
+
+                console.error('Lỗi:', error);
+                alert('Đã xảy ra lỗi, vui lòng thử lại.');
+            });
+        })
+    }
+    // them moi
+    $(document).ready(function () {
+        $(".btn_new").click(function () {
+            $("#newNameRole").val("")
+            removeCheckedCheckbox()
+            loadAllResource("block_resource")
+
+            $("#newModal").modal("show");
+        });
+    });
+
+    function swal_success(message) {
+        Swal.fire({
+            title: "Thành công",
+            text: message,
+            icon: "success",
+            draggable: true,
+            confirmButtonText: "Quay về",
+            timer: 1500
+
+        });
+    }
+    function warning_edit(id){
+        Swal.fire({
+            template: "#my-template"
+        }).then((result) => {
+                if (result.isConfirmed) {
+                    const grouped = loadCheckbox()
+                    const groupLength = Object.keys(grouped).length;
+                    if ($("#inputRoleName").val().length == 0) {
+                        error_swal("Không được bỏ trống tên quyền.")
+                    } else if (groupLength == 0) {
+                        error_swal("Chưa có CHECKBOX nào được chọn!")
+                    } else {
+                        roles = {
+                            "roleID": $("#inputRoleID").val(),
+                            "roleName": $("#inputRoleName").val(),
+                            "roleTick": JSON.stringify(grouped)
+                        }
+                        console.log(roles)
+                        openLoading()
+                        $.ajax({
+                            url: "/confirmEditRole",
+                            type: "POST",
+                            contentType: "application/json",
+                            data: JSON.stringify(roles),
+                            dataType: "json",
+                            success: function (response) {
+                                if (response.success) {
+                                    $("#editModal").modal("hide");
+                                    closeLoading()
+                                    swal_success("Thay đổi thành công");
+                                    fetch('/managementRoles')
+                                        .then(response => response.json())
+                                        .then(data => {
+                                            table.clear();
+                                            table.rows.add(data.list);
+                                            table.draw();
+                                        });
+
+                                } else {
+                                    swal_error();
+                                }
+                            },
+                            error: function (xhr) {
+                                var res = JSON.parse(xhr.responseText);
+                                console.log(res)
+                                console.log(res.success)
+                                Swal.fire({
+                                    title: "Lỗi!",
+                                    text: res.message || "Có lỗi xảy ra!",
+                                    icon: "error",
+                                    confirmButtonText: "Quay lại"
+                                });
+                            }
+                        });
+
+                    }
+                }
+            });
+    }
+
+
+</script>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script>
+
+    function openLoading() {
+        Swal.fire({
+            allowEscapeKey: false,
+            allowOutsideClick: false,
+            didOpen: () => {
+                Swal.showLoading();
+            },
+
+        })
+    }
+
+    function closeLoading() {
+        Swal.close();
+    }
+    function loadCheckbox(){
+        const grouped = {}
+         $('input[type="checkbox"]:checked').each(function () {
+            const name = $(this).attr('name');
+            const value = $(this).val();
+
+            if (!grouped[name]) {
+                grouped[name] = [];
+            }
+
+            grouped[name].push(value);
+        });
+        return grouped
+
+    }
+
+    $('.btn_new-roles').on('click', function () {
+
+        // const grouped = {};
+        const grouped = loadCheckbox()
+        // $('input[type="checkbox"]:checked').each(function () {
+        //     const name = $(this).attr('name');
+        //     const value = $(this).val();
+        //
+        //     if (!grouped[name]) {
+        //         grouped[name] = [];
+        //     }
+        //
+        //     grouped[name].push(value);
+        // });
+
+        const groupLength = Object.keys(grouped).length;
+        if ($("#newNameRole").val().length == 0) {
+            error_swal("Không được bỏ trống tên quyền.")
+        } else if (groupLength == 0) {
+            error_swal("Chưa có CHECKBOX nào được chọn!")
+        } else {
+            roles = {
+                "roleName": $("#newNameRole").val(),
+                "roleTick": JSON.stringify(grouped)
+            }
+            openLoading()
+            $.ajax({
+                url: "/newRole",
+                type: "POST",
+                contentType: "application/json",
+                data: JSON.stringify(roles),
+                dataType: "json",
+                success: function (response) {
+                    if (response.success) {
+                        $("#newModal").modal("hide");
+                        closeLoading()
+                        swal_success("Tạo mới thành công");
+                        fetch('/managementRoles')
+                            .then(response => response.json())
+                            .then(data => {
+                                table.clear();
+                                table.rows.add(data.list);
+                                table.draw();
+                            });
+
+                    } else {
+                        swal_error();
+                    }
+                },
+                error: function (xhr) {
+                    var res = JSON.parse(xhr.responseText);
+                    console.log(res)
+                    console.log(res.success)
+                    Swal.fire({
+                        title: "Lỗi!",
+                        text: res.message || "Có lỗi xảy ra!",
+                        icon: "error",
+                        confirmButtonText: "Quay lại"
+                    });
+                }
+            });
+
+        }
+
+        console.log("Kết quả nhóm theo name:", grouped);
+    });
+
+
+</script>
+<script>
+    function error_swal(message) {
+        Swal.fire({
+            title: "Lỗi!",
+            text: message,
+            icon: "error",
+            confirmButtonText: "Quay lại"
+        });
+    }
 </script>
 <!-- jQuery -->
 <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
@@ -489,13 +729,195 @@
 <!-- DataTables JS -->
 <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
 <script>
+    let table
     $(document).ready(function () {
-        $('#myTable').DataTable();
+
+        fetch('/managementRoles')
+            .then(response => response.json())
+            .then(data => {
+                console.log(data)
+
+
+                table = $('#myTable').DataTable({
+
+                    data: data.list,
+
+                    columns: [
+                        {data: 'roleID'},
+                        {data: 'roleName'},
+                        {
+                            data: 'roleID',
+
+                            render: function (data, type, row) {
+                                console.log('data:', data);
+                                console.log('type:', type);
+                                console.log('row:', row);
+                                return `
+                <button class="btn btn-outline-warning btn-edit" onclick="edit_btn(` + data + `)" data-toggle="modal" data-id="` + data + `">
+                  <i class="fa-solid fa-pen-to-square"></i>
+                </button>`;
+                            }
+                        },
+                        {
+
+                            data: 'roleID',
+                            title: 'Xóa',
+                            className: 'd-none d-md-table-cell text-center',
+                            render: function (data, type, row) {
+                                return `
+                <button class="btn btn-outline-danger btn-delete" onclick="remove_btn(` + data + `)" >
+                  <i class="fa-solid fa-trash" aria-hidden="true"></i>
+                </button>`;
+                            }
+                        }
+
+                    ]
+                });
+            })
     });
 </script>
+<script>
+    //xoa
+    function remove_btn(data){
+        $("#remove_role-id").val(data)
 
+        $("#openModal").modal("show")
+    }
+
+    $(document).ready(function () {
+        $(document).on("click", ".btn_confirm-edit", function () {
+                console.log("chay vao function")
+                warning_edit($("#inputRoleID").val())
+
+
+        })
+    });
+    $(document).ready(function () {
+        $(document).on("click", ".btn_remove-role", function () {
+            console.log("da chay vao function")
+            console.log( "id:" +document.getElementById("remove_role-id").value)
+            var role = {
+                roleID:  $("#remove_role-id").val(),
+            }
+            console.log(role)
+            $.ajax({
+                url: "/removeRole",
+                type: "POST",
+                contentType: "application/json",
+                data: JSON.stringify(role),
+                dataType: "json",
+                success: function (response) {
+                    if (response.success) {
+                        $("#openModal").modal("hide");
+                        swal_success("Đã xóa thành công");
+                        fetch('/managementRoles')
+                            .then(response => response.json())
+                            .then(data => {
+                                table.clear();
+                                table.rows.add(data.list);
+                                table.draw();
+                            });
+
+                    } else {
+                        swal_error();
+                    }
+                },
+                error: function (xhr) {
+                    var res = JSON.parse(xhr.responseText);
+                    console.log(res)
+                    console.log(res.success)
+                    Swal.fire({
+                        title: "Lỗi!",
+                        text: res.message || "Có lỗi xảy ra!",
+                        icon: "error",
+                        confirmButtonText: "Thử lại"
+                    });
+                }
+            });
+
+        })
+    })
+    function edit_btn(id){
+
+        loadAllResource("edit_resource")
+            .then(function () {
+                removeCheckedCheckbox()
+                loadRole(id);
+            });
+
+        $("#editModal").modal("show")
+
+
+    }
+    function loadRole(id){
+        console.log("chay vao fay")
+        var role = {
+            roleID: id,
+        }
+        var v =JSON.stringify(role)
+
+        $.ajax({
+            url: "/loadRole",
+            type: "POST",
+            contentType: "application/json",
+            data: JSON.stringify(role),
+            dataType: "json",
+            success: function (response) {
+                console.log(response)
+              var lists = JSON.parse(response.lists)
+                // const keys = Object.keys(lists);
+                // console.log(keys)
+                console.log("day la list", lists)
+                $("#inputRoleName").val(response.roleName)
+                $("#inputRoleID").val(response.roleID)
+
+                const keys = Object.keys(lists);
+                for (let i = 0; i < keys.length; i++) {
+                    const key = keys[i];
+                    const arr = lists[key];
+
+                    for (let j = 0; j < arr.length; j++) {
+                        console.log("key", key )
+                        console.log("value",arr[j]);
+                        const checkbox = document.querySelector(`input[type="checkbox"][name="`+key+`"][value="`+arr[j]+`"]`);
+                        console.log(`input[type="checkbox"][name="`+key+`"][value="`+arr[j]+`"]`)
+                        if (checkbox) {
+                            checkbox.checked = true;
+                        } else {
+                            console.log(`Checkbox not found for name="${key}" and value="${arr[j]}"`);
+                        }
+                    }
+                }
+
+            },
+            error: function (xhr) {
+                var res = JSON.parse(xhr.responseText);
+                console.log(res)
+                console.log(res.success)
+                Swal.fire({
+                    title: "Lỗi!",
+                    text: res.message || "Có lỗi xảy ra!",
+                    icon: "error",
+                    confirmButtonText: "Thử lại"
+                });
+            }
+        });
+    }
+    function removeCheckedCheckbox(){
+        const checkboxes = document.querySelectorAll('input[type="checkbox"]');
+
+        for (let i = 0; i < checkboxes.length; i++) {
+            checkboxes[i].checked = false;
+        }
+
+    }
+
+
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/spin.js/2.3.2/spin.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Ladda/1.0.6/ladda.min.js"></script>
 <script src="./assets/js/app.js"></script>
-
+<div class="loader"></div>
 <script src="assets/js/scriptAdmin.js"></script>
 </body>
 

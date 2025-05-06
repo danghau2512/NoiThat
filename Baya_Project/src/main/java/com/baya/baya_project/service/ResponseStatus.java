@@ -18,7 +18,7 @@ public class ResponseStatus {
         response.setStatus(status);
         response.setContentType("application/json");
         PrintWriter out = response.getWriter();
-        out.print("{\"success\": false, \"message\": \"" + message + "\"}");
+        out.print("{\"success\": false, \"message\":\"" + message + "\"}");
         out.flush();
     }
     public static void successResponse(HttpServletResponse response) throws IOException {

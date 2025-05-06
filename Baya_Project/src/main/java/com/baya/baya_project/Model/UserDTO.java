@@ -4,7 +4,6 @@ import org.jdbi.v3.core.mapper.reflect.ColumnName;
 
 import java.io.Serializable;
 import java.time.LocalDateTime;
-import java.util.List;
 
 
 public class UserDTO implements Serializable {
@@ -22,9 +21,9 @@ public class UserDTO implements Serializable {
     private int roleID;
     @ColumnName("createAt")
     private LocalDateTime createAt;
-    private Role roles;
+    private Roles roles;
 
-    public UserDTO(int userID, String fullName, String email, String password, int phoneNumber, int roleID, LocalDateTime createAt,Role roles) {
+    public UserDTO(int userID, String fullName, String email, String password, int phoneNumber, int roleID, LocalDateTime createAt, Roles roles) {
         this.userID = userID;
         this.fullName = fullName;
         this.email = email;
@@ -39,11 +38,11 @@ public class UserDTO implements Serializable {
 
     }
 
-    public Role getRoles() {
+    public Roles getRoles() {
         return roles;
     }
 
-    public void setRoles(Role roles) {
+    public void setRoles(Roles roles) {
         this.roles = roles;
     }
 

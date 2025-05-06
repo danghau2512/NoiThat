@@ -1,12 +1,10 @@
 package com.baya.baya_project.service;
 
-import com.baya.baya_project.Dao.JDBIConnector;
 import com.baya.baya_project.Dao.UserDAO;
-import com.baya.baya_project.Model.Role;
+import com.baya.baya_project.Model.Roles;
 import com.baya.baya_project.Model.User;
 import com.baya.baya_project.Model.UserDTO;
 
-import java.time.LocalDateTime;
 import java.util.List;
 
 import static com.baya.baya_project.Dao.JDBIConnector.jdbi;
@@ -24,11 +22,11 @@ public class UserAdminService {
         });
         return user;
     }
-    public static List<Role> selectByRoleName(){
+    public static List<Roles> selectByRoleName(){
         return jdbi.withHandle(handle -> {
             return handle.createQuery("SELECT roleID, name, description " +
                             "FROM role").
-                            mapToBean(Role.class).list();
+                            mapToBean(Roles.class).list();
         });
     }
     public static User getUserById(int userId) {
@@ -97,10 +95,10 @@ public class UserAdminService {
 
 
 
-    public static void updateRole(Role role) {
+    public static void updateRole(Roles roles) {
         jdbi.withHandle(handle -> {
-            return handle.createUpdate("UPDATE role SET name = :name, description = :description WHERE roleID = :roleID")
-                    .bindBean(role)  // Sử dụng bean role để bind các giá trị từ role vào câu lệnh
+            return handle.createUpdate("UPDATE roles SET name = :name, description = :description WHERE roleID = :roleID")
+                    .bindBean(roles)  // Sử dụng bean roles để bind các giá trị từ roles vào câu lệnh
                     .execute();  // Thực thi câu lệnh update
         });
     }
@@ -117,12 +115,12 @@ public class UserAdminService {
                     .execute();
         });
     }
-    public static void updateUserAndRoleWithTransaction(User user, Role role) {
+    public static void updateUserAndRoleWithTransaction(User user, Roles roles) {
         jdbi.useHandle(handle -> {
             handle.begin();  // Bắt đầu transaction
             try {
-                // Cập nhật Role
-                updateRole(role);
+                // Cập nhật Roles
+                updateRole(roles);
                 // Cập nhật User
                 updateUser(user);
                 // Commit transaction nếu mọi thứ đều ổn

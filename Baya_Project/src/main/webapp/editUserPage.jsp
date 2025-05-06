@@ -1,7 +1,7 @@
 <%@ page import="com.baya.baya_project.Model.User" %>
 <%@ page import="java.util.List" %>
 <%@ page import="com.baya.baya_project.service.UserAdminService" %>
-<%@ page import="com.baya.baya_project.Model.Role" %>
+<%@ page import="com.baya.baya_project.Model.Roles" %>
 <!DOCTYPE html>
 <html>
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
@@ -81,18 +81,18 @@
                         </div>
 
                     </div>
-                    <ul class="nav nav-pills" id="myTab" role="tablist">
-                        <li class="nav-item" role="presentation">
+                    <ul class="nav nav-pills" id="myTab" roles="tablist">
+                        <li class="nav-item" roles="presentation">
                             <button class="nav-link active" id="home-tab" data-bs-toggle="tab" data-bs-target="#home"
-                                type="button" role="tab" aria-controls="home" aria-selected="true">Thông Tin</button>
+                                type="button" roles="tab" aria-controls="home" aria-selected="true">Thông Tin</button>
                         </li>
-<%--                        <li class="nav-item" role="presentation">--%>
+<%--                        <li class="nav-item" roles="presentation">--%>
 <%--                            <button class="nav-link" id="profile-tab" data-bs-toggle="tab" data-bs-target="#order-tab"--%>
-<%--                                type="button" role="tab" aria-controls="profile" aria-selected="false">Đơn Hàng</button>--%>
+<%--                                type="button" roles="tab" aria-controls="profile" aria-selected="false">Đơn Hàng</button>--%>
 <%--                        </li>--%>
-<%--                        <li class="nav-item" role="presentation">--%>
+<%--                        <li class="nav-item" roles="presentation">--%>
 <%--                            <button class="nav-link" id="contact-tab" data-bs-toggle="tab" data-bs-target="#comment-tab"--%>
-<%--                                type="button" role="tab" aria-controls="contact" aria-selected="false">Bình--%>
+<%--                                type="button" roles="tab" aria-controls="contact" aria-selected="false">Bình--%>
 <%--                                Luận</button>--%>
 <%--                        </li>--%>
                     </ul>
@@ -100,7 +100,7 @@
             </div>
             <div class="row main-edituser mt-3 ">
                 <div class="tab-content" id="myTabContent">
-                    <div class="tab-pane fade show active" id="home" role="tabpanel" aria-labelledby="home-tab">
+                    <div class="tab-pane fade show active" id="home" roles="tabpanel" aria-labelledby="home-tab">
                         <h4 class="mb-3 mt-3 bold-text">Thông Tin Của Người Dùng</h4>
                         <form action="editUser"  method="POST" class="form-edituser" onsubmit="return checkForm()">
                             <div class="col-12 col-md-6 edituser-form-right">
@@ -132,15 +132,15 @@
                                 </div>
                                 <!-- Vai trò -->
                                 <div class="mb-3">
-                                    <label for="user-role" class="form-label">Quyền</label>
-                                    <select class="form-select input-size-edituser" id="user-role" name="urole"  required>
+                                    <label for="user-roles" class="form-label">Quyền</label>
+                                    <select class="form-select input-size-edituser" id="user-roles" name="urole"  required>
                                         <%
-                                            List<Role> listRoles = (List<Role>) request.getAttribute("role");
+                                            List<Roles> listRoles = (List<Roles>) request.getAttribute("roles");
 
                                             if (listRoles == null || listRoles.isEmpty()) {
                                                 System.out.println("Không có vai trò.");
                                             } else {
-                                                for (Role s : listRoles) {
+                                                for (Roles s : listRoles) {
                                                     String roleName = "";
                                                     if (s.getRoleID() == 0) {
                                                         roleName = "Quản trị viên";
@@ -178,7 +178,7 @@
                             </div>
                         </form>
                     </div>
-                    <div class="tab-pane fade mt-3" id="order-tab" role="tabpanel" aria-labelledby="profile-tab">
+                    <div class="tab-pane fade mt-3" id="order-tab" roles="tabpanel" aria-labelledby="profile-tab">
                         <div class="col-12">
                             <h4 class="mb-3 bold-text">Danh Sách Đơn Hàng Của Người Dùng</h4>
                             <table class="table table-bordered table-striped">
@@ -219,7 +219,7 @@
                             </table>
                         </div>
                     </div>
-                    <div class="tab-pane fade" id="comment-tab" role="tabpanel" aria-labelledby="contact-tab">
+                    <div class="tab-pane fade" id="comment-tab" roles="tabpanel" aria-labelledby="contact-tab">
                         <div class="col-12 mt-3">
                             <h4 class="mb-3 bold-text">Danh Sách Bình Luận Của Người Dùng</h4>
                             <table class="table table-bordered table-striped">
