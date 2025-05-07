@@ -393,7 +393,6 @@
                                     let url = '/manageStock?filter=' + filter;
                                     fetch(url)
                                         .then(response => {
-                                            console.log('✅ Response status:', response.status);
                                             return response.json();
                                         })
                                         .then(data => {
@@ -409,9 +408,17 @@
                                                     var row = document.createElement('tr');
                                                     var cell1 = document.createElement('td');
                                                     cell1.textContent = item.name;
+
                                                     var cell2 = document.createElement('td');
-                                                    cell2.textContent = item.quantityToImport;
+                                                    if (filter === 'low-stock') {
+                                                        cell2.textContent = item.quantityToImport;
+                                                    } else if (filter === 'overstock') {
+                                                        cell2.textContent = item.quantityToExport;
+                                                    } else {
+                                                        cell2.textContent = '-';
+                                                    }
                                                     cell2.classList.add('text-center');
+
                                                     row.appendChild(cell1);
                                                     row.appendChild(cell2);
                                                     tableBody.appendChild(row);
@@ -428,6 +435,7 @@
                                 document.addEventListener('DOMContentLoaded', function () {
                                     loadStockProducts();
                                 });
+
                             </script>
 
                         </div>

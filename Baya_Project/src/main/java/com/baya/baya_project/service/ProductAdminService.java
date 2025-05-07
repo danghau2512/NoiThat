@@ -83,6 +83,29 @@ public ProductAdminService(){
                     .list();
         });
     }
+    public List<Product> getProductsToExport() {
+        return jdbi.withHandle(handle -> {
+            return handle.createQuery(
+                    "SELECT " +
+                            "p.productID, " +
+                            "p.name, " +
+                            "SUM(od.quantity) AS quantityToExport " +
+                            "FROM products p " +
+                            "JOIN order_detail od ON od.productID = p.productID " +
+                            "JOIN orders o ON o.orderID = od.orderID " +
+                            "WHERE o.orderStatusID = 1 " +
+                            "GROUP BY p.productID, p.name " +
+                            "HAVING quantityToExport > 0"
+            ).map((rs, ctx) -> {
+                Product product = new Product();
+                product.setProductID(rs.getString("productID"));
+                product.setName(rs.getString("name"));
+                product.setQuantityToExport(rs.getInt("quantityToExport"));
+                return product;
+            }).list();
+        });
+    }
+
 
 
 

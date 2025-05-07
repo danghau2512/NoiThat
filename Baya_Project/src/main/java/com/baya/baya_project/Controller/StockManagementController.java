@@ -34,7 +34,7 @@ public class StockManagementController extends HttpServlet {
                 logger.info("Fetching products to import (low-stock filter).");
                 products = productAdminService.getProductsToImport();
             } else if ("overstock".equals(filter)) {
-                logger.info("Handling overstock filter (not yet implemented).");
+                products =productAdminService.getProductsToExport();
             } else {
                 logger.info("No valid filter specified.");
             }
