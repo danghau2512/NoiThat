@@ -68,7 +68,44 @@
 
             </div>
             <table class="table table-bordered table-striped" id="list">
-
+                <thead class="table-dark">
+                <tr>
+                    <th>STT</th>
+                    <th>Product ID</th>
+                    <th>Kiểu thay đổi</th>
+                    <th>Related ID</th>
+                    <th>Số lượng cũ</th>
+                    <th>Thay đổi số lượng</th>
+                    <th>Số lượng mới</th>
+                    <th>Ngày thay đổi</th>
+                    <th>ID người thay đổi</th>
+                    <th>Ghi chú</th>
+                    <th>Tùy chọn</th>
+                </tr>
+                </thead>
+                <tbody>
+                <c:set var="count" value="0" />
+                <c:forEach items="${historyList}" var="item">
+                    <c:set var="count" value="${count + 1}" />
+                    <tr id="historyRow_${item.id}">
+                        <td>${count}</td>
+                        <td id="productID_${item.id}">${item.productID}</td>
+                        <td id="changeType_${item.id}">${item.changeType}</td>
+                        <td id="relatedID_${item.id}">${item.relatedId}</td>
+                        <td id="oldQuantity${item.id}">${item.oldQuantity}</td>
+                        <td id="quantityChange_${item.id}">${item.quantityChange}</td>
+                        <td id="newQuantity_${item.id}">${item.newQuantity}</td>
+                        <td id="changeDate_${item.id}">${item.changeDate}</td>
+                        <td id="changedBy_${item.id}">${item.changedBy}</td>
+                        <td id="note_${item.id}">${item.note}</td>
+                        <td>
+                            <button class="btn btn-danger btn-sm btn-delete" data-bs-toggle="modal" data-bs-target="#logModal" data-userid="${item.id}">
+                                <i class="fa-solid fa-trash"></i>
+                            </button>
+                        </td>
+                    </tr>
+                </c:forEach>
+                </tbody>
             </table>
 
             <div class="d-flex justify-content-start mt-3">
