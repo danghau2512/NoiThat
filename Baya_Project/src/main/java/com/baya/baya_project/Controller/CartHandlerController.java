@@ -41,17 +41,15 @@ public class CartHandlerController extends HttpServlet {
 
         JSONObject jsonResponse = new JSONObject();
 
-
+        boolean check = true;
         if (p != null) {
             String mess = "";
             System.out.println(0);
 
             switch (action) {
                 case "add":
-
                     cart.addCartItem(p, quatity);
                     mess = "Thêm sản phẩm vào giỏ hàng thành công ";
-
                     break;
                 case "delete":
                     cart.removeCartItem(id);
@@ -59,17 +57,25 @@ public class CartHandlerController extends HttpServlet {
                     jsonResponse.put("sizeCart", cart.cartSize());
                     break;
                 case "change":
-                    cart.updateQuantity(id, quatity);
-                    mess = "Cập nhật số lượng sản phẩm trong giỏ hàng thành công ";
-                    jsonResponse.put("totalPriceCartItem", cart.getCarts().get(id).totalPriceCartItem());
+                    int quantityStock = productDao.selectByID(p.getProductID()).getQuantity();
+                    check  = cart.updateQuantity(id, quatity,quantityStock);
+                    if(!check) {
+                        check = false;
+                        mess = "Sản phẩm trong kho chỉ còn "+quantityStock;
+                    }else{
+                        check = true;
+                        mess = "Cập nhật số lượng sản phẩm trong giỏ hàng thành công ";
+                        jsonResponse.put("totalPriceCartItem", cart.getCarts().get(id).totalPriceCartItem());
+                    }
+                    jsonResponse.put("check", check);
+
                     break;
 
                 case "choose":
-
-                    boolean check = Boolean.parseBoolean(request.getParameter("isChoose"));
-
-                    cart.setChooseItem(id,check);
+                    boolean choose  = Boolean.parseBoolean(request.getParameter("isChoose"));
+                    check = cart.setChooseItem(id,choose,p.getQuantity());
                     mess = "Cập nhật trạng thái chọn đơn hàng thành công";
+                    jsonResponse.put("check", check);
                     break;
 
 
@@ -79,7 +85,6 @@ public class CartHandlerController extends HttpServlet {
 
             jsonResponse.put("message", mess);
             System.out.println(mess);
-
             jsonResponse.put("totalPriceCart", cart.totalPriceCartItemInCart());
 
             System.out.println(jsonResponse.toString());

@@ -738,7 +738,7 @@
 
                         '</div>' +
                         '</div>';
-                    
+
                     productContainer.insertAdjacentHTML('beforeend', productHTML);
 
                 });
