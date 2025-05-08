@@ -18,7 +18,21 @@
 
     <link rel="stylesheet" href="./assets/fonts/stylesheet.css">
     <link rel="stylesheet" href="./assets/css/styles.css">
+<style>
+    .btn-request{
+        padding: 0.6rem;
+        border: var(--color-default) solid 1px;
+        background-color: #fff;
+        border-radius: 5px;
+        color:black
+    }
 
+    .btn-cancel:hover {
+        background-color: #6a6463;
+        color: white;
+
+    }
+</style>
 
 </head>
 
@@ -90,6 +104,9 @@
     </c:if>
 </div>
 <div class="order-footer">
+    <c:if test="${requestScope.order.before3Day()}">
+            <button class="btn-cancel btn-request" style="margin-right:1rem" type="submit">Yêu cầu hoàn trả</button>
+    </c:if>
     <button class="btn-cancel" onclick="history.back()">Quay lại</button>
 </div>
 </div>
