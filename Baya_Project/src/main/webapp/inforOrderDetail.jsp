@@ -105,7 +105,7 @@
 </div>
 <div class="order-footer">
     <c:if test="${requestScope.order.before3Day()}">
-            <a href="return_request_order.jsp" class="btn-cancel btn-request" style="margin-right:1rem" >Yêu cầu hoàn trả</a>
+            <a href=return_request_order?orderID=${requestScope.order.orderId}" class="btn-cancel btn-request" style="margin-right:1rem" >Yêu cầu hoàn trả</a>
     </c:if>
     <button class="btn-cancel" onclick="history.back()">Quay lại</button>
 </div>
