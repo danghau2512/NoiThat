@@ -21,4 +21,32 @@ public class Inventory_HisController extends HttpServlet {
         request.getRequestDispatcher("HistoryWareHouse.jsp").forward(request, response);
 
     }
+    @Override
+    protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+        String action = request.getParameter("action");
+        String message = null;
+
+        if ("delete".equals(action)) {
+            String idStr = request.getParameter("id");
+
+            if (idStr != null && !idStr.trim().isEmpty()) {
+                try {
+                    int id = Integer.parseInt(idStr.trim());
+                    productAdminService.deleteById(id);
+                    message = "Xóa lịch sử thành công.";
+                } catch (NumberFormatException e) {
+                    message = "ID không hợp lệ. Vui lòng thử lại.";
+                } catch (Exception e) {
+                    message = "Đã xảy ra lỗi khi xóa: " + e.getMessage();
+                    e.printStackTrace();
+                }
+            } else {
+                message = "ID không được để trống.";
+            }
+        }
+
+        request.setAttribute("message", message);
+        doGet(request, response);
+    }
+
 }

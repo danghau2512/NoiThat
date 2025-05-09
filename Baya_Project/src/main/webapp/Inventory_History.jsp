@@ -127,31 +127,48 @@
 
 <div class="modal fade" id="logModal" tabindex="-1" aria-labelledby="deleteModalLabel" aria-hidden="true">
     <div class="modal-dialog">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h5 class="modal-title" id="deleteModalLabel">Xác Nhận Xóa</h5>
-                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        <div class="modal-content custom-modal">
+            <div class="modal-header bg-danger text-white">
+                <h5 class="modal-title" id="deleteModalLabel"><i class="fa-solid fa-triangle-exclamation"></i> Xác Nhận Xóa</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
-            <div class="modal-body">
-                Bạn có chắc chắn muốn xóa lịch sử này không này không?
+            <div class="modal-body text-center">
+                <p class="fs-5">Bạn có chắc chắn muốn <span class="fw-bold text-danger">xóa lịch sử</span> này không?</p>
+                <i class="fa-solid fa-trash fa-3x text-danger mb-3"></i>
             </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Không</button>
-                <form action="${pageContext.request.contextPath}/logs" method="post" style="display:inline;">
+            <div class="modal-footer d-flex justify-content-center">
+                <button type="button" class="btn btn-outline-secondary me-2" data-bs-dismiss="modal">
+                    <i class="fa-solid fa-xmark"></i> Không
+                </button>
+                <form action="${pageContext.request.contextPath}/inventoryHistory" method="post" style="display:inline;">
                     <input type="hidden" name="action" value="delete"/>
                     <input type="hidden" name="id" id="logIdToDelete"/>
-                    <button type="submit" class="btn btn-danger">Đồng ý</button>
+                    <button type="submit" class="btn btn-danger">
+                        <i class="fa-solid fa-check"></i> Đồng ý
+                    </button>
                 </form>
             </div>
         </div>
     </div>
 </div>
+
 <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.6/dist/umd/popper.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 <script src="assets/js/scriptAdmin.js"></script>
 
 <script>
 
+    document.addEventListener("DOMContentLoaded", function() {
+        const deleteButtons = document.querySelectorAll(".btn-delete");
+        const logIdToDelete = document.getElementById("logIdToDelete");
+
+        deleteButtons.forEach(button => {
+            button.addEventListener("click", function() {
+                const id = this.getAttribute("data-userid");
+                logIdToDelete.value = id;
+            });
+        });
+    });
 
 </script>
 <script>

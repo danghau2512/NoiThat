@@ -238,7 +238,15 @@ public ProductAdminService(){
                     .list();
         });
     }
-// update product
+    public void deleteById(int id) {
+        jdbi.useHandle(handle -> {
+            handle.createUpdate("DELETE FROM inventory_history WHERE id = :id")
+                    .bind("id", id)
+                    .execute();
+        });
+    }
+
+    // update product
 public static void updateProduct(ProductListImg product) {
     // Sử dụng giao dịch để đảm bảo tính toàn vẹn của dữ liệu
     jdbi.useTransaction(handle -> {
