@@ -34,6 +34,7 @@ public class OrderListAdminController extends HttpServlet {
         ReturnRequestOrderDao serviceOrder = new ReturnRequestOrderDao();
 
 
+
         for (Order order : list) {
             JsonObject json = new JsonObject();
             json.addProperty("orderId", order.getOrderId());
@@ -71,16 +72,16 @@ public class OrderListAdminController extends HttpServlet {
             String returnButton = "";
             ReturnRequestOrder returnOrder= serviceOrder.selectByOrderID(order.getOrderId());
             if (order.getOrderStatusID() == 3 && returnOrder!=null ) {
-                    String disabled2 = order.before3Day() && returnOrder.getStatus().equalsIgnoreCase("Đang chờ xử lý") ? "" : "disabled style='opacity: 0.6; cursor: not-allowed;'";
-                returnButton = "<button class='btn btn-danger btn-sm btn-return-order' data-id='" + returnOrder.getReturnOrderID() + "' " + disabled2 + ">Chờ Duyệt</button> ";
+                    String disabled2 = order.before3Day() && returnOrder.getStatus().equalsIgnoreCase("Đang duyệt") ? "" : "disabled style='opacity: 0.6; cursor: not-allowed;'";
+                returnButton = "<button class='btn btn-danger btn-sm btn-return-order' data-id='" + returnOrder.getReturnOrderID() + "' " + disabled2 + ">"+ returnOrder.getStatus()+" </button> ";
             }
 
             String actions = buttonStatus
-                    + returnButton
                     + "<a href='order-detail-admin?id=" + order.getOrderId() + "'>"
                     + "<button class='btn btn-info btn-sm'><i class='fa-solid fa-circle-info'></i></button></a> "
                     + "<a href='edit-order-admin?id=" + order.getOrderId() + "' " + linkDisabled + ">"
-                    + "<button class='btn btn-warning btn-sm'><i class='fa-solid fa-pen-to-square'></i></button></a>";
+                    + "<button class='btn btn-warning btn-sm'><i class='fa-solid fa-pen-to-square'></i></button></a>"
+                    + returnButton;
 
             json.addProperty("actions", actions);
             jsonList.add(json);

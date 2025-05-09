@@ -65,7 +65,6 @@
        formData.append("image", imageFile);
        formData.append("reason",reason);
        formData.append("orderID", orderID);
-       alert(formData)
 
        fetch("return_request_order", {
            method: "POST",
