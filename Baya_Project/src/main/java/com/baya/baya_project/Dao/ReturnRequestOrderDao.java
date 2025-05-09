@@ -3,8 +3,7 @@ package com.baya.baya_project.Dao;
 import com.baya.baya_project.Model.ReturnRequestOrder;
 import org.jdbi.v3.core.Jdbi;
 
-import java.time.LocalDateTime;
-import java.util.Date;
+
 import java.util.List;
 
 public  class ReturnRequestOrderDao implements DaoInterface<ReturnRequestOrder>{
@@ -70,4 +69,13 @@ public  class ReturnRequestOrderDao implements DaoInterface<ReturnRequestOrder>{
     }
 
 
+    public ReturnRequestOrder selectByOrderID(int orderId) {
+        return idbi.withHandle(handle ->
+                handle.createQuery("SELECT * FROM return_request_order WHERE orderID = :id")
+                        .bind("id", orderId)
+                        .mapToBean(ReturnRequestOrder.class)
+                        .findOne()
+                        .orElse(null)
+        );
+    }
 }

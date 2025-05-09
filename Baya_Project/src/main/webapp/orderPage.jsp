@@ -122,6 +122,31 @@
     </div>
 </div>
 
+
+<div class="modal fade" id="returnOrderModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Xét duyệt yêu cầu hoàn trả</h5>
+            </div>
+            <div class="modal-body">
+                <img id="modal-image" src="" class="img-fluid mb-3" style="max-height: 200px;">
+                <p><strong>Lý do:</strong> <span id="modal-reason"></span></p>
+                <input type="hidden" id="modal-orderID">
+                <div class="form-group">
+                    <label for="adminNote">Phản hồi:</label>
+                    <textarea id="adminNote" class="form-control" rows="3"></textarea>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id="btn-approve" class="btn btn-success">Hoàn trả</button>
+                <button id="btn-reject" class="btn btn-danger">Từ chối</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
 <!-- Thư viện JS -->
 <script src="https://code.jquery.com/jquery-3.7.1.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
@@ -136,20 +161,22 @@
 
 
 
+    $(document).on('click', '.btn-return-order', function () {
+        const id = $(this).data('id');
+        // console.log(idstatus);
+        // $('#confirmOrderModal').data('order-id', id);
+        // $('#confirmOrderModal').data('order-idstatus', idstatus);
+        // console.log($('#confirmOrderModal').data('order-idstatus'));
+    });
+
     $(document).on('click', '.btn-confirm-status', function () {
         const id = $(this).data('id');
         const idstatus = $(this).data('id-status');
 
         console.log(idstatus);
-
-
         $('#confirmOrderModal').data('order-id', id);
         $('#confirmOrderModal').data('order-idstatus', idstatus);
-
         console.log($('#confirmOrderModal').data('order-idstatus'));
-
-
-
     });
 
     $('#confirmOrderBtn').on('click', function () {
@@ -255,6 +282,28 @@
             });
         });
     });
+
+    $(document).on('click', '.btn-return-order', function () {
+        const id = $(this).data('id');
+
+        fetch('return_request_order_admin?returnOrderID='+id, {
+            method: 'GET',
+            headers: { 'Content-Type': 'application/x-www-form-urlencoded'}
+        })
+            .then(response => {
+                return response.json();
+            })
+            .then(data => {
+                $('#modal-image').attr('src', data.imagePath);
+                $('#modal-reason').text(data.reason);
+                $('#modal-orderID').val(data.orderID);
+                $('#adminNote').val('');
+
+                $('#returnOrderModal').modal('show');
+            });
+
+    });
+
 </script>
 </body>
 </html>
