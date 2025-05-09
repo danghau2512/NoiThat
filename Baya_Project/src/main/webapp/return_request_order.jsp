@@ -18,7 +18,13 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/notyf@3/notyf.min.css">
     <script src="https://cdn.jsdelivr.net/npm/notyf@3/notyf.min.js"></script>
 
-
+<style>
+    .disabled-btn {
+        opacity: 0.6;
+        cursor: not-allowed;
+        pointer-events: none;
+    }
+</style>
 </head>
 <body>
 <div class="container">
@@ -37,7 +43,11 @@
             <img src="${requestScope.returnRequest.imagePath}" class="image-preview" alt="Ảnh đã gửi"/>
         </c:if>
 
-        <button type="button" class="submit-btn" id="btn_send">Gửi yêu cầu hoàn trả</button>
+        <button type="button"
+                class="submit-btn ${not empty requestScope.returnRequest ? 'disabled-btn' : ''}"
+                id="btn_send"
+                <c:if test="${not empty requestScope.returnRequest}">disabled</c:if>>Gửi yêu cầu hoàn trả
+        </button>
     </div>
 
 

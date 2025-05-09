@@ -1,7 +1,9 @@
 package com.baya.baya_project.Model;
 
+import java.text.SimpleDateFormat;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.Date;
 
 public class ReturnRequestOrder {
@@ -26,6 +28,7 @@ public class ReturnRequestOrder {
         this.adminNote = adminNote;
         this.responseDate =null;
     }
+
 
     public int getReturnID() {
         return returnOrderID;
@@ -98,4 +101,15 @@ public class ReturnRequestOrder {
     public void setResponseDate(LocalDateTime responseDate) {
         this.responseDate = responseDate;
     }
+    public String getFormattedDateResponse() {
+        if (responseDate == null) return "Chưa phản hồi";
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("'Ngày' dd 'tháng' MM 'năm' yyyy");
+        return responseDate.format(formatter);
+    }
+    public String getFormattedDateRequest() {
+        if (responseDate == null) return "Chưa phản hồi";
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("'Ngày' dd 'tháng' MM 'năm' yyyy");
+        return requestDate.format(formatter);
+    }
+
 }

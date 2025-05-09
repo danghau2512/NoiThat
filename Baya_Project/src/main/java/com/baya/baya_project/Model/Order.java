@@ -225,6 +225,10 @@ public class Order {
         SimpleDateFormat formatter = new SimpleDateFormat("'Ngày' dd 'tháng' MM 'năm' yyyy");
         return formatter.format(createAt);
     }
+    public String getFormattedDateDeliver() {
+        SimpleDateFormat formatter = new SimpleDateFormat("'Ngày' dd 'tháng' MM 'năm' yyyy");
+        return formatter.format(deliveredDate);
+    }
     public String getFormattedDateSimple() {
 
         SimpleDateFormat formatter = new SimpleDateFormat(" dd '/' MM '/' yyyy");
