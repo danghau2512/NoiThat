@@ -1,10 +1,4 @@
-<%--
-  Created by IntelliJ IDEA.
-  User: PHAMTAI
-  Date: 1/15/2025
-  Time: 12:58 AM
-  To change this template use File | Settings | File Templates.
---%>
+
     .input_recom-wrap {
 
         position: relative;

@@ -88,6 +88,7 @@ public class UserDAO implements DaoInterface<User> {
                 // Thực thi câu lệnh update
         );
     }
+
     public boolean checkEmail(String email) {
 
         User user =   JDBIConnector.jdbi.withHandle(ha -> {

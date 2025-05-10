@@ -51,6 +51,55 @@
         font-size: 16px;
 
     }
+    .input_recom-wrap {
+
+        position: relative;
+        flex: 1;
+        width: 415px;
+        margin: 0 25px;
+
+    }
+    .search_recom {
+
+        z-index: 1000;
+        top: 140%;
+        left: 0;
+        width: 100%;
+        height: fit-content;
+        position: absolute;
+        background-color: #246fdf;
+        display: none;
+    }
+
+    .header_search:focus-within .search_recom {
+        display: block;
+    }
+
+    .recom_item {
+        padding: 15px 20px;
+        display: flex;
+
+        height: 20%;
+        background-color: #fff;
+        color: #0e2238;
+
+    }
+    .recom_item p{
+        color: #0e2238 !important;
+    }
+    .header_search{
+        width: 100%  !important;
+        height: 100%  !important;
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+    }
+
+    .recom_item:hover {
+        cursor: pointer;
+        background-color: rgb(239, 239, 239);
+        color: var(--main_bg);
+    }
+
 
     .modal {
         align-items: center;
@@ -499,32 +548,71 @@
 
             <div class="card-body">
 
-                <p style="margin-bottom: 10px; padding: 0">Họ và tên:</p>
+                <form class="flex items-center mx-auto w-full">
+                    <label for="simple-search" class="sr-only">Search</label>
+                    <div class="relative w-full" >
+                        <div class="absolute inset-y-0 start-0 flex items-center ps-3 pointer-events-none">
+                            <svg class="w-4 h-4 text-gray-500 dark:text-gray-400" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 18 20">
+                                <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5v10M3 5a2 2 0 1 0 0-4 2 2 0 0 0 0 4Zm0 10a2 2 0 1 0 0 4 2 2 0 0 0 0-4Zm12 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4Zm0 0V6a3 3 0 0 0-3-3H9m1.5-2-2 2 2 2"/>
+                            </svg>
+                        </div>
+                        <input type="text" id="simple-search" class="bg-gray-50 border border-gray-300 text-gray-900 text-base rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full ps-10 p-2.5  dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500" placeholder="Tìm kiếm..." required />
+                    </div>
+                    <button type="submit" class="p-2.5 ms-2 text-base font-medium text-white bg-blue-700 rounded-lg border border-blue-700 hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800">
+                        <svg class="w-6 h-6" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 20 20">
+                            <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m19 19-4-4m0-7A7 7 0 1 1 1 8a7 7 0 0 1 14 0Z"/>
+                        </svg>
+                        <span class="sr-only">Search</span>
+                    </button>
+                    <div class="search_recom" id="search_recom">
 
-                <div class="row">
-                    <div class="col-sm-12">
-                        <div class="form-group">
-                            <!-- <label for="name">Name</label> --> <input class="form-control" type="text"
-                                                                           placeholder="Họ và tên"></div>
+
                     </div>
+                </form>
+
+
+
+                <div class="relative overflow-x-auto "  style="margin: 30px 0">
+                    <table class="w-full text-sm text-left rtl:text-right text-gray-500 dark:text-gray-400">
+                        <thead class="text-base text-gray-700 uppercase bg-gray-50 dark:bg-gray-700 dark:text-gray-400">
+                        <tr>
+                            <th scope="col" class="px-2 py-2">
+                                ID
+                            </th>
+                            <th scope="col" class="px-2 py-2">
+                               Họ và tên
+                            </th>
+                            <th scope="col" class="px-2 py-2">
+                                Email
+                            </th>
+                            <th scope="col" class="px-2 py-2">
+                                Số điện thoại
+                            </th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr class="bg-white border-b dark:bg-gray-800 dark:border-gray-700 border-gray-200">
+                            <th scope="row" class=" text-base px-2 py-2 font-medium text-gray-900 whitespace-nowrap dark:text-white">
+                               1
+                            </th>
+                            <td class=" text-base px-2 py-2">
+                               Tài 2k8
+                            </td>
+                            <td class="text-base px-2 py-2">
+                                em@gmail.com
+                            </td>
+                            <td class="text-base px-2 py-2">
+                                08667899111
+                            </td>
+                        </tr>
+
+
+                        </tbody>
+                    </table>
                 </div>
-                <p style="margin-bottom: 10px; padding: 0">Email:</p>
-                <div class="row">
-                    <div class="col-sm-12">
-                        <div class="form-group">
-                            <div class="input-group"><input class="form-control" type="password" placeholder="Email">
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <p style="margin-bottom: 10px; padding: 0">Số điện thoại:</p>
-                <div class="row">
-                    <div class="col-sm-12">
-                        <div class="form-group">
-                            <div class="input-group"><input class="form-control" type="number" placeholder="SDT"></div>
-                        </div>
-                    </div>
-                </div>
+
+
+
                 <p style="margin-bottom: 10px; padding: 0; font-weight: bold">Chọn vai trò</p>
                 <div class="checkbox-container " style="padding-left: 20px;padding-right: 20px">
                     <label><input type="checkbox" class="form-check-input mr-2" name="option1">
@@ -545,7 +633,41 @@
     </div>
 </div>
 </div>
+<script>
+        document.getElementById("keySearch").addEventListener("input", function () {
+        var searchRecom = document.getElementById('searchRecom')
 
+        console.log('da chay vao function')
+        let query = this.value.trim();
+
+
+        fetch("/searchByEmail?keyword=" + query, {
+        method: 'GET',
+        headers: {'Content-Type': 'application/x-www-form-urlencoded'},
+    })
+        .then(function (response) {
+        return response.json();
+    })
+        .then(function (data) {
+        console.log('chay vao trong fetch');
+        console.log(data);
+        var result = "";
+        for (var i = 0; i < data.list.length; i++) {
+        var item = data.list[i];
+        console.log('hien thi item ' + item);
+        var html = '<a class="recom_item" href="/search?keySearch=' + item + '&o=0&f=10&pi=0">' +
+        '<p>' + item + '</p>' +
+        '</a>';
+        console.log(html);
+        result += html;
+    }  document.getElementById('search_recom').innerHTML = result;
+    })
+        .catch(function (error) {
+        console.error('Lỗi:', error);
+        alert('Đã xảy ra lỗi, vui lòng thử lại.');
+    });
+    })
+</script>
 
 <script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
 <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
