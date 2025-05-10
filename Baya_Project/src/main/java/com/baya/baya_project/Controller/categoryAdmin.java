@@ -2,6 +2,7 @@ package com.baya.baya_project.Controller;
 
 import com.baya.baya_project.Dao.CategoryDao;
 import com.baya.baya_project.Model.Category;
+import com.baya.baya_project.Model.User;
 import jakarta.servlet.*;
 import jakarta.servlet.http.*;
 import jakarta.servlet.annotation.*;
@@ -13,6 +14,12 @@ import java.util.List;
 public class categoryAdmin extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+        HttpSession session = request.getSession(false);
+        User admin = (session != null) ? (User) session.getAttribute("user") : null;
+        if (admin == null) {
+            response.sendRedirect("login.jsp");
+            return;
+        }
         System.out.println("da vao controller");
             CategoryDao categoryDao = new CategoryDao();
         List<Category> list = categoryDao.selectAll();

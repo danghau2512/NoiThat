@@ -1,5 +1,6 @@
 package com.baya.baya_project.Controller;
 
+import com.baya.baya_project.Model.User;
 import com.baya.baya_project.service.ProductAdminService;
 import com.baya.baya_project.Model.Inventory_History;
 import jakarta.servlet.*;
@@ -16,6 +17,12 @@ public class Inventory_HisController extends HttpServlet {
 
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+        HttpSession session = request.getSession(false);
+        User admin = (session != null) ? (User) session.getAttribute("user") : null;
+        if (admin == null) {
+            response.sendRedirect("login.jsp");
+            return;
+        }
         List<Inventory_History> historyList = productAdminService.selectAll();
         request.setAttribute("historyList", historyList);
         request.getRequestDispatcher("HistoryWareHouse.jsp").forward(request, response);

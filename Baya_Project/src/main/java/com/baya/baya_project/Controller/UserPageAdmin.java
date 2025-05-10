@@ -13,6 +13,12 @@ import java.util.List;
 public class UserPageAdmin extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+        HttpSession session = request.getSession(false);
+        User admin = (session != null) ? (User) session.getAttribute("user") : null;
+        if (admin == null) {
+            response.sendRedirect("login.jsp");
+            return;
+        }
         UserDAO userDAO = new UserDAO();
         List<User> listUser = userDAO.selectAll();
         request.setAttribute("listUser", listUser);

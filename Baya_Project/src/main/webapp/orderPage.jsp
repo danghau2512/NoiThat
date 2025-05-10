@@ -1,6 +1,16 @@
+<%@ page import="com.baya.baya_project.Model.User" %>
 <!DOCTYPE html>
 <html>
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
+<%
+    HttpSession sessionv = request.getSession();
+    User admin = (User) sessionv.getAttribute("user");
+
+    if (admin == null) {
+        response.sendRedirect("login.jsp");
+        return;
+    }
+%>
 <head>
 
     <meta charset="UTF-8">
