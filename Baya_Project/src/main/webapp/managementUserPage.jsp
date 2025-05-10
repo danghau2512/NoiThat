@@ -29,12 +29,17 @@
     <link href="https://cdn.lineicons.com/4.0/lineicons.css" rel="stylesheet"/>
     <link rel="canonical" href="https://demo-basic.adminkit.io/"/>
     <%--    <link rel="stylesheet" href="assets/css/layout/styleAdmin.css">--%>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Ladda/1.0.6/ladda-themeless.min.css"/>
     <title>AdminKit Demo - Bootstrap 5 Admin Template</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
     <link href="./assets/css/boostrap/app.css" rel="stylesheet">
-<%--    <script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.slim.min.js"></script>--%>
-<%--    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js"></script>--%>
     <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+    <!-- DataTables CSS -->
+    <link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/jquery.dataTables.min.css">
+    <!-- Thêm SweetAlert2 CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11.7.6/dist/sweetalert2.min.css">
+    <!-- Thêm SweetAlert2 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.7.6/dist/sweetalert2.min.js"></script>
     <%--    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">--%>
 </head>
 <style>
@@ -44,6 +49,88 @@
         font-size: 16px;
 
     }
+
+    .modal {
+        align-items: center;
+        justify-content: center;
+    }
+
+    .modal-dialog {
+        max-width: 800px;
+    }
+
+    .modal-content {
+        border-radius: 12px;
+        padding: 20px;
+    }
+
+    .modal-header {
+        text-align: center;
+        border-bottom: none;
+    }
+
+    .modal-title {
+        font-size: 20px;
+        text-align: center;
+        font-weight: bold;
+        color: rgba(0, 0, 0, 0.88);
+        width: 100%;
+    }
+
+    .mb-3 {
+        margin-bottom: 15px;
+    }
+
+    .form-label {
+        font-weight: 600;
+        color: #616161;
+        display: block;
+    }
+
+    .form-control {
+        border-radius: 8px;
+        padding: 10px;
+        font-size: 14px;
+        border: 1px solid #ccc;
+    }
+
+    .form-control:focus {
+        border-color: #007bff;
+        box-shadow: 0 0 5px rgba(0, 123, 255, 0.3);
+    }
+
+    .btn-primary {
+        background-color: #007bff;
+        border-radius: 8px;
+        padding: 10px;
+        font-size: 16px;
+        text-align: center;
+        width: 100%;
+    }
+
+    .btn-close {
+        position: absolute;
+        right: 35px;
+        top: 30px;
+    }
+
+    .small-popup {
+        width: 320px !important;
+        font-size: 14px !important;
+        padding: 15px !important;
+    }
+
+    .d-flex .btn-print {
+        margin-top: -55px;
+        display: flex;
+        height: 33px;
+        width: 60px;
+        gap: 6px;
+        align-items: center;
+        justify-content: center;
+        margin-left: 10px;
+    }
+
 
 </style>
 <body>
@@ -247,7 +334,23 @@
                 <div class="container-fluid p-0">
 
                     <h1 class="h3 mb-3"><strong>QUẢN LÍ THÀNH VIÊN</strong> QUẢN TRỊ</h1>
+                    <div class="row">
+                        <div class="col-lg-2 mb-2">
 
+
+                            <button class="btn mb-1 btn-outline-info new-UserExist"><i class="fa-solid fa-plus"></i> Chưa tồn tại
+                            </button>
+                        </div>
+                        <div class="col-lg-8 mb-2">  </div>
+
+                        <div class="col-lg-2 mb-2" style="padding-left:40px;   right: 0">
+
+
+                            <button class="btn mb-1 btn-outline-info btn_new " style="justify-content: right"><i class="fa-solid fa-plus"></i> Đã tồn tại
+                            </button>
+                        </div>
+
+                    </div>
                     <div class="row">
                         <div class="col-12 col-lg-12 col-xxl-12 d-flex">
                             <div class="card flex-fill">
@@ -309,24 +412,65 @@
 
 <script src="assets/js/scriptAdmin.js"></script>
 
-<div class="modal fade" id="editUserModal" tabindex="-1" aria-labelledby="openModalLabel" aria-hidden="true">
+<div class="modal fade" id="newUserExist" tabindex="-1" aria-labelledby="openModalLabel" aria-hidden="true">
     <div class="modal-dialog">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h5 class="modal-title" >Xác nhận xóa người dùng</h5>
-                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        <section class="vh-100" style="background-color: #eee;">
+            <div class="container h-100">
+                <div class="row d-flex justify-content-center align-items-center h-100">
+                    <div class="col-lg-12 col-xl-11">
+                        <div class="card text-black" style="border-radius: 25px;">
+                            <div class="card-body p-md-5">
+                                <div class="row justify-content-center">
+                                    <div class="col-md-10 col-lg-6 col-xl-5 order-2 order-lg-1">
+                                        <form class="mx-1 mx-md-4">
+
+                                            <div class="d-flex flex-row align-items-center mb-4">
+                                                <i class="fas fa-user fa-lg me-3 fa-fw"></i>
+                                                <div data-mdb-input-init class="form-outline flex-fill mb-0">
+                                                    <input type="text" id="form3Example1c" class="form-control" />
+                                                    <label class="form-label" for="form3Example1c">Your Name</label>
+                                                </div>
+                                            </div>
+
+                                            <div class="d-flex flex-row align-items-center mb-4">
+                                                <i class="fas fa-envelope fa-lg me-3 fa-fw"></i>
+                                                <div data-mdb-input-init class="form-outline flex-fill mb-0">
+                                                    <input type="email" id="form3Example3c" class="form-control" />
+                                                    <label class="form-label" for="form3Example3c">Your Email</label>
+                                                </div>
+                                            </div>
+
+                                            <div class="d-flex flex-row align-items-center mb-4">
+                                                <i class="fas fa-lock fa-lg me-3 fa-fw"></i>
+                                                <div data-mdb-input-init class="form-outline flex-fill mb-0">
+                                                    <input type="password" id="form3Example4c" class="form-control" />
+                                                    <label class="form-label" for="form3Example4c">Password</label>
+                                                </div>
+                                            </div>
+
+                                        </form>
+
+                                    </div>
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
             </div>
-            <div class="modal-body">
-                Bạn có chắc chắn xóa người dùng này?
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Hủy</button>
-                <button type="button" class="btn btn-danger" >Đồng ý</button>
-            </div>
-        </div>
+        </section>
     </div>
 </div>
 
+
+
+<script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/spin.js/2.3.2/spin.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Ladda/1.0.6/ladda.min.js"></script>
+<script src="./assets/js/app.js"></script>
+<div class="loader"></div>
+<script src="assets/js/scriptAdmin.js"></script>
 <div class="modal fade" id="openModal" tabindex="-1" aria-labelledby="openModalLabel" aria-hidden="true">
     <div class="modal-dialog">
         <div class="modal-content">
@@ -361,6 +505,17 @@
     });
 
 </script>
+<script>
+    $(document).ready(function () {
+        $(".new-UserExist").click(function () {
+            console.log("da chay vao")
+
+            $("#newUserExist").modal("show");
+        });
+    });
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 </body>
 
 </html>
