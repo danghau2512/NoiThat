@@ -142,8 +142,8 @@
 </div>
 
 <!-- Modal chỉnh sửa user -->
-<div class="modal fade" id="editLogModal" tabindex="-1" role="dialog">
-  <div class="modal-dialog modal-dialog-centered" role="document">
+<div class="modal fade" id="editLogModal" tabindex="-1" roles="dialog">
+  <div class="modal-dialog modal-dialog-centered" roles="document">
     <div class="modal-content">
       <div class="modal-header">
         <h5 class="modal-title">Thông tin nhật ký</h5>
@@ -435,7 +435,7 @@
   });
   function filterLogsByRole() {
     var roleID = document.getElementById("roleFilter").value;  // Lấy giá trị đã chọn
-    var url = "/logs?role=" + roleID;  // Xây dựng URL với tham số role
+    var url = "/logs?roles=" + roleID;  // Xây dựng URL với tham số roles
 
     // Gửi yêu cầu tới servlet
     window.location.href = url;  // Chuyển hướng trang web đến URL mới

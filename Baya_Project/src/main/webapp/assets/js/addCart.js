@@ -1,6 +1,9 @@
-function AddCart(id,event){
+function AddCart(id,event,quantity=1){
     event.stopPropagation();
 
+    if(quantity==0){
+        return ;
+    }
     fetch('/cart-handler', {
         method: 'POST',
         headers: { 'Content-Type': 'application/x-www-form-urlencoded' },

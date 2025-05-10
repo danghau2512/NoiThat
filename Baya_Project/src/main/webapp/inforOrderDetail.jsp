@@ -18,7 +18,21 @@
 
     <link rel="stylesheet" href="./assets/fonts/stylesheet.css">
     <link rel="stylesheet" href="./assets/css/styles.css">
+<style>
+    .btn-request{
+        padding: 0.6rem;
+        border: var(--color-default) solid 1px;
+        background-color: #fff;
+        border-radius: 5px;
+        color:black
+    }
 
+    .btn-cancel:hover {
+        background-color: #6a6463;
+        color: white;
+
+    }
+</style>
 
 </head>
 
@@ -32,7 +46,8 @@
         <p>Số điện thoại: ${requestScope.order.phoneNumber}</p>
         <p>Địa chỉ giao hàng: ${requestScope.order.address}</p>
         <p>Ghi chú: ${requestScope.order.note}</p></div>
-    <div class="order-status">
+    <p>Ngày giao: ${not empty requestScope.order.deliveredDate ? requestScope.order.getFormattedDateDeliver() : ''}</p>
+<div class="order-status">
         <div class="status-bar">
             <div class="status-step">
                 <div class="status-circle  ${requestScope.order.orderStatusID == 1 ? 'status-active' : ''}"
@@ -47,6 +62,9 @@
             <div class="status-step ">
                 <div class="status-circle ${requestScope.order.orderStatusID == 4 ? 'status-active' : ''}"></div>
                 <span>Đã hủy</span></div>
+            <div class="status-step ">
+                <div class="status-circle ${requestScope.order.orderStatusID == 5 ? 'status-active' : ''}"></div>
+                <span>Hoàn tr</span></div>
         </div>
     </div>
     <c:forEach var="oi" items="${requestScope.order.items}">
@@ -89,9 +107,24 @@
         <p>Đã thanh toán online khi đặt hàng</p></div>
     </c:if>
 </div>
+
+<c:if test="${not empty requestScope.returnRequest}">
+    <div class="admin-feedback">
+        <h4>Phản hồi từ quản trị viên</h4>
+        <p>Ngày yêu cầu trả hàng: ${requestScope.returnRequest.getFormattedDateRequest()} </p>
+        <p>Trạng thái: ${requestScope.returnRequest.status}</p>
+        <p>Ghi chú: ${requestScope.returnRequest.adminNote}</p>
+        <p>Ngày phản hồi: ${requestScope.returnRequest.getFormattedDateResponse()} </p>
+    </div>
+</c:if>
 <div class="order-footer">
+    <c:if test="${requestScope.order.before3Day() && requestScope.returnRequest==null }">
+            <a href=return_request_order?orderID=${requestScope.order.orderId}" class="btn-cancel btn-request" style="margin-right:1rem" >Yêu cầu hoàn trả</a>
+    </c:if>
     <button class="btn-cancel" onclick="history.back()">Quay lại</button>
 </div>
+
+
 </div>
 
 <script>

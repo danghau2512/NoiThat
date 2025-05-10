@@ -1,6 +1,7 @@
 package com.baya.baya_project.Controller;
 
 import com.baya.baya_project.Dao.ResourceDao;
+import com.baya.baya_project.Dao.mapper.PermissionsDao;
 import com.baya.baya_project.service.ResponseStatus;
 import jakarta.servlet.*;
 import jakarta.servlet.http.*;
@@ -33,8 +34,8 @@ public class RemoveResourceAdmin extends HttpServlet {
             int featureID = json.getInt("featureID");
             System.out.println(featureID);
             ResourceDao dao = new ResourceDao();
-
-            if(dao.delete(featureID)>0){
+            PermissionsDao permissionsDao = new PermissionsDao();
+            if( permissionsDao.delete(featureID)>0 && dao.delete(featureID)>0){
                 ResponseStatus.successResponse(response);
                 return;
 
@@ -46,7 +47,7 @@ public class RemoveResourceAdmin extends HttpServlet {
 
 
         }catch (Exception e){
-            e.printStackTrace();
+
             ResponseStatus.sendErrorResponse(response, HttpServletResponse.SC_INTERNAL_SERVER_ERROR, "Đã xảy ra lỗi trong quá trình xóa");
 
         }

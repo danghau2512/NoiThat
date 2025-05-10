@@ -24,7 +24,6 @@ public class ResourceDao {
         return jdbi.withHandle(handle ->
                 handle.createUpdate("INSERT INTO features (featureName) VALUES (?)")
                         .bind(0,name)
-
                         .execute()
         );
     }
@@ -69,6 +68,7 @@ public class ResourceDao {
         System.out.println(dao.delete(8));
 
     }
+
 
 
 }

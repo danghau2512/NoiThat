@@ -1,6 +1,9 @@
 package com.baya.baya_project.Controller;
 
+import com.baya.baya_project.Dao.ActionsDao;
 import com.baya.baya_project.Dao.ResourceDao;
+import com.baya.baya_project.Dao.mapper.PermissionsDao;
+import com.baya.baya_project.Model.Actions;
 import com.baya.baya_project.Model.Resource;
 import com.baya.baya_project.service.ResponseStatus;
 import com.google.gson.JsonObject;
@@ -53,7 +56,20 @@ public class NewResourceAdmin extends HttpServlet {
 
 
                 if (resourceDao.insert(featureName) > 0) {
-                    ResponseStatus.successResponse(response);
+                    try{
+                        Resource res = resourceDao.selectResourceByName(featureName);
+                        PermissionsDao permissionsDao = new PermissionsDao();
+                        ActionsDao actionsDao = new ActionsDao();
+                        List<Actions> listAction = actionsDao.selectAll();
+                        for (Actions action : listAction) {
+                            permissionsDao.insert(res.getFeatureID(),action.getActionID() );
+                        }
+                        ResponseStatus.successResponse(response);
+                    }catch (Exception e){
+                        ResponseStatus.sendErrorResponse(response, HttpServletResponse.SC_INTERNAL_SERVER_ERROR, "Đã xảy ra lỗi khi thêm dữ liệu vào Permission");
+
+                    }
+
                 } else {
 
                     ResponseStatus.sendErrorResponse(response, HttpServletResponse.SC_INTERNAL_SERVER_ERROR, "Lỗi khi cập nhật dữ liệu.");

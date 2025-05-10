@@ -24,8 +24,8 @@ public class Product {
     private int totalQuantity;
     private int returnCount;
 
-    public Product() {
-    }
+
+    private int quantity;
 
     public Product(String productID, String name, int price, int discountDefault, String description, String subCategoryID,
                    int quanlityStock, int quanlitySell, String thumbnail, double rating, LocalDateTime createAt) {
@@ -110,6 +110,15 @@ public class Product {
 
     public double getFinalPrice() {
         return price - (discountDefault / 100.0) * price;
+    }
+
+
+    public int getQuantity() {
+        return quantity;
+    }
+
+    public void setQuantity(int quantity) {
+        this.quantity = quantity;
     }
 
     @Override

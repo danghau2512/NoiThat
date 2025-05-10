@@ -101,6 +101,8 @@ public class OrderService {
             statusID = 3;
         }else if(status.equalsIgnoreCase("Đã hủy")){
             statusID = 4;
+        }else if(status.equalsIgnoreCase("Hoàn trả")){
+            statusID = 5;
         }
 
         Date startDate = null,endDate = null;
@@ -162,11 +164,9 @@ public class OrderService {
 
     public boolean setStatusOrder(int id, int idStatus) {
         if(idStatus<3)   idStatus++;
-
-
-
         return orderDao.setStatusOrder(id,idStatus);
     }
+
 
     public int updateOrder(Order order) {
         return orderDao.update(order);

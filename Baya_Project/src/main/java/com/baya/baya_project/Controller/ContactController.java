@@ -9,6 +9,7 @@ import com.baya.baya_project.service.LogService;
 import jakarta.servlet.*;
 import jakarta.servlet.http.*;
 import jakarta.servlet.annotation.*;
+import org.json.JSONObject;
 
 import java.io.IOException;
 
@@ -16,7 +17,13 @@ import java.io.IOException;
 public class ContactController extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-            response.sendRedirect("contact.jsp");
+        User user = (User) request.getSession().getAttribute("user");
+
+        if(user == null) {
+            response.sendRedirect("login");
+            return;
+        }
+        request.getRequestDispatcher("contact.jsp").forward(request, response);
     }
 
     @Override
@@ -24,11 +31,11 @@ public class ContactController extends HttpServlet {
         User user = (User) request.getSession().getAttribute("user");
 
 
-
         if(user == null) {
             response.sendRedirect("login");
             return;
         }
+        JSONObject jsonResponse = new JSONObject();
 
         LogService logService = new LogService();
         String beforeData= "UserId : "+user.getUserID()+" đang thực hiện bình luận " ;
@@ -44,14 +51,15 @@ public class ContactController extends HttpServlet {
         boolean isSuccess = service.insertContact(new Contact(fullname,Long.valueOf(phone),
                 email,content,user.getUserID()));
         if(isSuccess) {
-            afterData ="bình luận thành công với nội dung "+ content;
-            request.setAttribute("isSuccess","success");
+            afterData ="phản hồi thành công với nội dung "+ content;
+            jsonResponse.put("success",true);
         }else{
             afterData ="bình luận thất bại";
-
-            request.setAttribute("error","error");
+            jsonResponse.put("success",false);
         }
         logService.alert(user.getUserID() ,location,beforeData,afterData);
-        request.getRequestDispatcher("contact.jsp").forward(request, response);
+        response.setContentType("application/json");
+        response.setCharacterEncoding("UTF-8");
+        response.getWriter().write(jsonResponse.toString());
     }
 }

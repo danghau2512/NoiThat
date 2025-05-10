@@ -79,8 +79,8 @@
 
                         <!-- Vai trò -->
                         <div class="mb-3">
-                            <label for="user-role" class="form-label">Quyền</label>
-                            <select class="form-select input-size-adduser" id="user-role" required>
+                            <label for="user-roles" class="form-label">Quyền</label>
+                            <select class="form-select input-size-adduser" id="user-roles" required>
                                 <option value="" disabled selected>Chọn vai trò người dùng</option>
                                 <option value="admin">Quản trị viên</option>
                                 <option value="staff">Nhân viên</option>
