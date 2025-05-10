@@ -29,12 +29,19 @@
     <link href="https://cdn.lineicons.com/4.0/lineicons.css" rel="stylesheet"/>
     <link rel="canonical" href="https://demo-basic.adminkit.io/"/>
     <%--    <link rel="stylesheet" href="assets/css/layout/styleAdmin.css">--%>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Ladda/1.0.6/ladda-themeless.min.css"/>
     <title>AdminKit Demo - Bootstrap 5 Admin Template</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
     <link href="./assets/css/boostrap/app.css" rel="stylesheet">
-<%--    <script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.slim.min.js"></script>--%>
-<%--    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js"></script>--%>
     <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+    <!-- DataTables CSS -->
+    <link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/jquery.dataTables.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/flowbite@3.1.2/dist/flowbite.min.css" rel="stylesheet"/>
+    <script src="https://cdn.jsdelivr.net/npm/flowbite@3.1.2/dist/flowbite.min.js"></script>
+    <!-- Thêm SweetAlert2 CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11.7.6/dist/sweetalert2.min.css">
+    <!-- Thêm SweetAlert2 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.7.6/dist/sweetalert2.min.js"></script>
     <%--    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">--%>
 </head>
 <style>
@@ -44,6 +51,106 @@
         font-size: 16px;
 
     }
+
+    .modal {
+        align-items: center;
+        justify-content: center;
+    }
+
+    .modal-dialog {
+        max-width: 800px;
+    }
+
+    .modal-content {
+        border-radius: 12px;
+        padding: 20px;
+    }
+
+    .modal-header {
+        text-align: center;
+        border-bottom: none;
+    }
+
+    .modal-title {
+        font-size: 20px;
+        text-align: center;
+        font-weight: bold;
+        color: rgba(0, 0, 0, 0.88);
+        width: 100%;
+    }
+
+    .mb-3 {
+        margin-bottom: 15px;
+    }
+
+    .form-label {
+        font-weight: 600;
+        color: #616161;
+        display: block;
+    }
+
+    .form-control {
+        border-radius: 8px;
+        padding: 10px;
+        font-size: 14px;
+        border: 1px solid #ccc;
+    }
+
+    .form-control:focus {
+        border-color: #007bff;
+        box-shadow: 0 0 5px rgba(0, 123, 255, 0.3);
+    }
+
+    .btn-primary {
+        background-color: #007bff;
+        border-radius: 8px;
+        padding: 10px;
+        font-size: 16px;
+        text-align: center;
+        width: 100%;
+    }
+
+    .btn-close {
+        position: absolute;
+        right: 35px;
+        top: 30px;
+    }
+
+    .small-popup {
+        width: 320px !important;
+        font-size: 14px !important;
+        padding: 15px !important;
+    }
+
+    .rmh {
+        margin-left: 10px;
+        padding: 0;
+        width: 100%;
+    }
+
+    .checkbox-container {
+        display: flex;
+        flex-wrap: wrap;
+
+    }
+
+    .checkbox-container label {
+        width: 50%;
+        box-sizing: border-box;
+        padding: 4px 0;
+    }
+
+    .d-flex .btn-print {
+        margin-top: -55px;
+        display: flex;
+        height: 33px;
+        width: 60px;
+        gap: 6px;
+        align-items: center;
+        justify-content: center;
+        margin-left: 10px;
+    }
+
 
 </style>
 <body>
@@ -247,7 +354,25 @@
                 <div class="container-fluid p-0">
 
                     <h1 class="h3 mb-3"><strong>QUẢN LÍ THÀNH VIÊN</strong> QUẢN TRỊ</h1>
+                    <div class="row">
+                        <div class="col-lg-2 mb-2">
 
+
+                            <button class="btn mb-1 btn-outline-info new-UserExist"><i class="fa-solid fa-plus"></i>
+                                Chưa tồn tại
+                            </button>
+                        </div>
+                        <div class="col-lg-8 mb-2"></div>
+
+                        <div class="col-lg-2 mb-2" style="padding-left:40px;   right: 0">
+
+
+                            <button class="btn mb-1 btn-outline-info btn_newNotExist" style="justify-content: right"><i
+                                    class="fa-solid fa-plus"></i> Đã tồn tại
+                            </button>
+                        </div>
+
+                    </div>
                     <div class="row">
                         <div class="col-12 col-lg-12 col-xxl-12 d-flex">
                             <div class="card flex-fill">
@@ -279,14 +404,16 @@
                                         <td class="d-none d-md-table-cell ">
                                             <div class="btn btn-outline-danger">Info</div>
                                         </td>
-<%--                                        $(".btn-edit").click(function () {--%>
+                                        <%--                                        $(".btn-edit").click(function () {--%>
                                         <td class="d-none d-md-table-cell ">
-                                            <button class="btn btn-outline-warning " id="btn-edit" data-toggle="modal"  ><i
-                                                    class="fa-solid fa-pen-to-square"></i></button>
+                                            <button class="btn btn-outline-warning " id="btn-edit" data-toggle="modal">
+                                                <i
+                                                        class="fa-solid fa-pen-to-square"></i></button>
                                         </td>
                                         <td class="d-none d-md-table-cell ">
-                                            <button class="btn btn-outline-danger" id="btn-delete"><i class="fa-solid fa-trash"
-                                                                                      aria-hidden="true"></i></button>
+                                            <button class="btn btn-outline-danger" id="btn-delete"><i
+                                                    class="fa-solid fa-trash"
+                                                    aria-hidden="true"></i></button>
                                         </td>
                                     </tr>
 
@@ -309,24 +436,124 @@
 
 <script src="assets/js/scriptAdmin.js"></script>
 
-<div class="modal fade" id="editUserModal" tabindex="-1" aria-labelledby="openModalLabel" aria-hidden="true">
+<div class="modal fade" id="newUserExist" tabindex="-1" aria-labelledby="openModalLabel" aria-hidden="true">
     <div class="modal-dialog">
+
         <div class="modal-content">
-            <div class="modal-header">
-                <h5 class="modal-title" >Xác nhận xóa người dùng</h5>
-                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-            </div>
-            <div class="modal-body">
-                Bạn có chắc chắn xóa người dùng này?
+            <h5 class="modal-title">Thêm mới người quản trị</h5>
+
+
+            <div class="card-body">
+
+                <p style="margin-bottom: 10px; padding: 0">Họ và tên:</p>
+
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div class="form-group">
+                            <!-- <label for="name">Name</label> --> <input class="form-control" type="text"
+                                                                           placeholder="Họ và tên"></div>
+                    </div>
+                </div>
+                <p style="margin-bottom: 10px; padding: 0">Email:</p>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div class="form-group">
+                            <div class="input-group"><input class="form-control" type="password" placeholder="Email">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <p style="margin-bottom: 10px; padding: 0">Số điện thoại:</p>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div class="form-group">
+                            <div class="input-group"><input class="form-control" type="number" placeholder="SDT"></div>
+                        </div>
+                    </div>
+                </div>
+                <p style="margin-bottom: 10px; padding: 0; font-weight: bold">Chọn vai trò</p>
+                <div class="checkbox-container " style="padding-left: 20px;padding-right: 20px">
+                    <label><input type="checkbox" class="form-check-input mr-2" name="option1">
+                        <p class="rmh">Option 1</p></label>
+                    <label><input type="checkbox" class="form-check-input mr-2" name="option1"> Option 1</label>
+
+
+                </div>
+
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Hủy</button>
-                <button type="button" class="btn btn-danger" >Đồng ý</button>
+                <button type="button" class="btn btn-danger" id="confirm-open">Đồng ý</button>
             </div>
+
         </div>
+
     </div>
 </div>
+<div class="modal fade" id="newUserNotExist" tabindex="-1" aria-labelledby="openModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
 
+        <div class="modal-content">
+            <h5 class="modal-title">Thêm mới người quản trị</h5>
+
+
+            <div class="card-body">
+
+                <p style="margin-bottom: 10px; padding: 0">Họ và tên:</p>
+
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div class="form-group">
+                            <!-- <label for="name">Name</label> --> <input class="form-control" type="text"
+                                                                           placeholder="Họ và tên"></div>
+                    </div>
+                </div>
+                <p style="margin-bottom: 10px; padding: 0">Email:</p>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div class="form-group">
+                            <div class="input-group"><input class="form-control" type="password" placeholder="Email">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <p style="margin-bottom: 10px; padding: 0">Số điện thoại:</p>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div class="form-group">
+                            <div class="input-group"><input class="form-control" type="number" placeholder="SDT"></div>
+                        </div>
+                    </div>
+                </div>
+                <p style="margin-bottom: 10px; padding: 0; font-weight: bold">Chọn vai trò</p>
+                <div class="checkbox-container " style="padding-left: 20px;padding-right: 20px">
+                    <label><input type="checkbox" class="form-check-input mr-2" name="option1">
+                        <p class="rmh">Option 1</p></label>
+                    <label><input type="checkbox" class="form-check-input mr-2" name="option1"> Option 1</label>
+
+
+                </div>
+
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Hủy</button>
+                <button type="button" class="btn btn-danger" id="confirm-open">Đồng ý</button>
+            </div>
+
+        </div>
+
+    </div>
+</div>
+</div>
+
+
+<script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/spin.js/2.3.2/spin.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Ladda/1.0.6/ladda.min.js"></script>
+<script src="./assets/js/app.js"></script>
+<div class="loader"></div>
+<script src="assets/js/scriptAdmin.js"></script>
 <div class="modal fade" id="openModal" tabindex="-1" aria-labelledby="openModalLabel" aria-hidden="true">
     <div class="modal-dialog">
         <div class="modal-content">
@@ -361,6 +588,24 @@
     });
 
 </script>
+<script>
+    $(document).ready(function () {
+        $(".new-UserExist").click(function () {
+            console.log("da chay vao")
+
+            $("#newUserExist").modal("show");
+        });
+    });
+    $(document).ready(function () {
+        $(".btn_newNotExist").click(function () {
+            console.log("da chay vao")
+
+            $("#newUserNotExist").modal("show");
+        });
+    });
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 </body>
 
 </html>

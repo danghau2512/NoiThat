@@ -26,14 +26,11 @@
     <title>AdminKit Demo - Bootstrap 5 Admin Template</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
     <link href="./assets/css/boostrap/app.css" rel="stylesheet">
-    <%--    <script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.slim.min.js"></script>--%>
-    <%--    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js"></script>--%>
     <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
     <!-- DataTables CSS -->
     <link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/jquery.dataTables.min.css">
     <!-- Thêm SweetAlert2 CSS -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11.7.6/dist/sweetalert2.min.css">
-
     <!-- Thêm SweetAlert2 JS -->
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.7.6/dist/sweetalert2.min.js"></script>
 
@@ -612,6 +609,9 @@
 
 </script>
 <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+
+
 <script>
 
     function openLoading() {
@@ -645,19 +645,7 @@
     }
 
     $('.btn_new-roles').on('click', function () {
-
-        // const grouped = {};
         const grouped = loadCheckbox()
-        // $('input[type="checkbox"]:checked').each(function () {
-        //     const name = $(this).attr('name');
-        //     const value = $(this).val();
-        //
-        //     if (!grouped[name]) {
-        //         grouped[name] = [];
-        //     }
-        //
-        //     grouped[name].push(value);
-        // });
 
         const groupLength = Object.keys(grouped).length;
         if ($("#newNameRole").val().length == 0) {
