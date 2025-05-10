@@ -101,6 +101,8 @@ public class OrderService {
             statusID = 3;
         }else if(status.equalsIgnoreCase("Đã hủy")){
             statusID = 4;
+        }else if(status.equalsIgnoreCase("Hoàn trả")){
+            statusID = 5;
         }
 
         Date startDate = null,endDate = null;

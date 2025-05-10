@@ -80,6 +80,10 @@
               <a class="nav-link" onclick="filterStatusOrder('Đã hủy')">Đã hủy</a>
             </li>
 
+            <li class="nav-item">
+              <a class="nav-link" onclick="filterStatusOrder('Hoàn trả')">Hoàn trả</a>
+            </li>
+
 
           </ul>
 
@@ -324,7 +328,7 @@
                 let listId = JSON.stringify(order.items)
 
 
-                if (order.orderStatusID === 3 || order.orderStatusID === 4) {
+                if (order.orderStatusID === 3 || order.orderStatusID === 4 || order.orderStatusID === 5) {
 
                   actionButton += '<button class=" btn-cancel btn-detail" ' +
                           'onclick="AddOrder(\'' + order.orderId + '\')">Mua lại</button>';
