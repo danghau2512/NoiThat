@@ -273,7 +273,7 @@ public class UserDAO implements DaoInterface<User> {
                 handle.createQuery(
                                 "SELECT COUNT(*) " +
                                         "FROM users " +
-                                        "WHERE createAt BETWEEN :startDate AND :endDate " +
+                                        "WHERE createAt >= :startDate AND createAt < :endDate " +
                                         "AND statusID = 1"
                         )
                         .bind("startDate", startDate)
