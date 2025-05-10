@@ -221,7 +221,32 @@ public ProductAdminService(){
                     .execute();
         }
     }
-// update product
+    public List<Inventory_History> selectAll() {
+        return jdbi.withHandle(handle -> {
+            return handle.createQuery("SELECT id, productID, " +
+                            "CASE WHEN change_type = 'receipt' THEN 'Nhập kho' " +
+                            "     WHEN change_type = 'issue' THEN 'Xuất kho' " +
+                            "     ELSE change_type END AS changeType, " +
+                            "related_id AS relatedId, quantity_change AS quantityChange, " +
+                            "CASE WHEN change_type = 'receipt' THEN new_quantity - quantity_change " +
+                            "     WHEN change_type = 'issue' THEN new_quantity + quantity_change " +
+                            "     ELSE new_quantity END AS oldQuantity, " +
+                            "new_quantity AS newQuantity, change_date AS changeDate, " +
+                            "changed_by AS changedBy, note " +
+                            "FROM inventory_history")
+                    .mapToBean(Inventory_History.class)
+                    .list();
+        });
+    }
+    public void deleteById(int id) {
+        jdbi.useHandle(handle -> {
+            handle.createUpdate("DELETE FROM inventory_history WHERE id = :id")
+                    .bind("id", id)
+                    .execute();
+        });
+    }
+
+    // update product
 public static void updateProduct(ProductListImg product) {
     // Sử dụng giao dịch để đảm bảo tính toàn vẹn của dữ liệu
     jdbi.useTransaction(handle -> {
