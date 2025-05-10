@@ -165,7 +165,7 @@
             <h3>VỀ BAYA</h3>
             <ul>
                 <li><a href="introduce.html"><i class="fa-solid fa-circle icon-small"></i>Giới thiệu</a></li>
-                <li><a href="contact.html"><i class="fa-solid fa-circle icon-small"></i>Liên hệ</a></li>
+                <li><a href="contact"><i class="fa-solid fa-circle icon-small"></i>Liên hệ</a></li>
                 <li><a href="#"><i class="fa-solid fa-circle icon-small"></i>Blog</a></li>
                 <li><a href="#"><i class="fa-solid fa-circle icon-small"></i>Hệ thống cửa hàng</a></li>
             </ul>

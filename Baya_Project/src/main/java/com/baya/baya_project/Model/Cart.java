@@ -1,5 +1,7 @@
 package com.baya.baya_project.Model;
 
+import com.baya.baya_project.Dao.ProductDao;
+
 import java.util.*;
 
 public class Cart {
@@ -7,10 +9,11 @@ public class Cart {
     private Map<String, CartItem> carts;
     int fee = 0;
     int discount = 0;
+    ProductDao dao;
 
     public Cart() {
         carts = new HashMap<>();
-
+        dao = new ProductDao();
     }
 
 
@@ -21,7 +24,7 @@ public class Cart {
             item.setQuantity(item.getQuantity() + quantity);
         } else {
             CartItem newItem = new CartItem(p.getProductID(), p.getName(), p.getPrice(),
-                    p.getDiscountDefault(), p.getThumbnail(), quantity);
+                    p.getDiscountDefault(), p.getThumbnail(), quantity,p.getQuantity());
             newItem.setChoose(false);
             carts.put(p.getProductID(), newItem);
         }
@@ -34,18 +37,21 @@ public class Cart {
             item.setQuantity(item.getQuantity() + quantity);
         } else {
             CartItem newItem = new CartItem(p.getProductID(), p.getName(), p.getPrice(),
-                    p.getDiscountDefault(), p.getThumbnail(), quantity);
+                    p.getDiscountDefault(), p.getThumbnail(), quantity,p.getQuantity());
             newItem.setChoose(true);
             carts.put(p.getProductID(), newItem);
         }
     }
 
 
-    public void updateQuantity(String productId, int quantity) {
-        if (carts != null && carts.containsKey(productId)) {
+    public boolean updateQuantity(String productId, int quantity,int quantityStock) {
+        if (carts != null && carts.containsKey(productId) && quantityStock >= quantity) {
             CartItem item = carts.get(productId);
+            item.setQuatityStock(item.getQuantity());
             item.setQuantity(quantity);
+            return true;
         }
+        return false;
     }
 
     public void removeCartItem(String productId) {
@@ -135,11 +141,17 @@ public class Cart {
         this.fee = fee;
     }
 
-    public void setChooseItem(String id, boolean check) {
+    public boolean setChooseItem(String id, boolean check, int quantityStock) {
+
         System.out.println(id+ " "+check);
-        if (carts.containsKey(id)) {
-            carts.get(id).setChoose(check);
+        if (carts.containsKey(id) && quantityStock>0) {
+         carts.get(id).setChoose(check);
+         return true;
+        }else{
+            carts.get(id).setChoose(false);
+            carts.get(id).setQuantity(0);
         }
+        return false;
     }
 
     public void removeItemIsChoose() {

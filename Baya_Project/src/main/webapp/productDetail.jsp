@@ -32,6 +32,13 @@
     <title>Chi tiết sản phẩm</title>
 
     <style>
+
+        .disabled{
+            opacity: 0.5;
+            cursor: not-allowed;
+            pointer-events: none;
+        }
+
     <jsp:include page="SharedViews/block_error.jsp" />
         <jsp:include page="SharedViews/Recom_Header.jsp" />
     </style>
@@ -263,13 +270,15 @@
 
                     </div>
                     <div class="block_buy">
-                       <div class="btn_add-cart buy_now" onclick="AddCart('${product.productID}',event)">
+                       <div class="btn_add-cart buy_now ${product.quantity == 0 ? 'disabled' : ''}" onclick="AddCart('${product.productID}',event)">
 
                                <i class="fa-solid fa-cart-plus"></i>
                                <p>Thêm vào giỏ hàng</p>
 
                        </div>
-                        <a class="btn_buynow buy_now" href="buy-now?id=${product.productID}">
+                        <a class="btn_buynow buy_now
+                        ${product.quantity == 0 ? 'disabled' : ''}"
+                           href="buy-now?id=${product.productID}">
                             <p>Mua Ngay</p>
                         </a>
                     </div>

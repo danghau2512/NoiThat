@@ -311,9 +311,6 @@ public class OrderDao implements DaoInterface<Order> {
                         .bind(1, id)
                         .execute()
         );
-
-
-
         return rs>0;
     }
 
