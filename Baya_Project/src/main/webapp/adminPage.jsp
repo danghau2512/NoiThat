@@ -47,7 +47,8 @@
 
                 <div class="navbar-collapse collapse ms-0">
 
-                <ul class="navbar-nav navbar-align">
+                    <ul class="navbar-nav navbar-align">
+
                         <li class="nav-item dropdown">
                             <a class="nav-icon dropdown-toggle" href="#" id="alertsDropdown" data-bs-toggle="dropdown">
                                 <div class="position-relative">
@@ -72,7 +73,9 @@
                                 <i class="align-middle" data-feather="user" style="font-size: 100px"></i>
                             </a>
                             <div class="dropdown-menu dropdown-menu-end">
-                                <a class="dropdown-item" href="ProfileAdmin.jsp"><i class="align-middle me-1" data-feather="user"></i> Profile</a>
+
+                                <a class="dropdown-item" href="profileAdmin.jsp"><i class="align-middle me-1" data-feather="user"></i> Profile</a>
+
                                 <div class="dropdown-divider"></div>
                                 <a class="dropdown-item" href="#">Log out</a>
                             </div>
