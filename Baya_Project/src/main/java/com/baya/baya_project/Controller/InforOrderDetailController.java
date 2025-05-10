@@ -1,5 +1,6 @@
 package com.baya.baya_project.Controller;
 
+import com.baya.baya_project.Dao.ReturnRequestOrderDao;
 import com.baya.baya_project.Model.User;
 import com.baya.baya_project.service.OrderService;
 import jakarta.servlet.*;
@@ -24,6 +25,7 @@ public class InforOrderDetailController extends HttpServlet {
         String id = request.getParameter("id");
         OrderService orderService = new OrderService();
 
+        request.setAttribute("returnRequest",new ReturnRequestOrderDao().selectByOrderID(Integer.valueOf(id)));
 
         request.setAttribute("order",orderService.getOrderByID(Integer.parseInt(id)));
         request.getRequestDispatcher("inforOrderDetail.jsp").forward(request, response);

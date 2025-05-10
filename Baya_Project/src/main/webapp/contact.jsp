@@ -45,32 +45,6 @@
 <body>
 
 
-<c:set var="isSuccess" value="${requestScope.isSuccess}" />
-
-
-<c:if test="${not empty isSuccess}">
-   <script>
-       alert('${isSuccess}')
-
-       function notify(){
-
-           const notyf = new Notyf();
-           notyf.success('Gửi email phản hồi thành công');
-       }
-       notify()
-   </script>
-
-    <%
-        request.removeAttribute("isSuccess");
-
-    %>
-
-    <c:set var="isSuccess" value="" />
-
-</c:if>
-
-
-
 <div class="body_home">
     <jsp:include page="SharedViews/header.jsp" />
 
@@ -83,7 +57,7 @@
                         <a href="#">Trang chủ</a> › <span>Liên hệ và góp ý</span>
                     </nav>
                     <h4>Liên hệ và góp ý cho Baya</h4>
-                    <form id="form" method="post" action="contact">
+                    <div id="form">
                         <div class="form-group">
                             <div class="form-content">
                                 <input type="text" class="infor_contact" id="fullname" name="fullname_contact" placeholder="Họ và tên">
@@ -112,7 +86,7 @@
                         <p id="error-content" class="error"></p>
 
                         <button type="button" id="btn-send">GỬI LIÊN HỆ</button>
-                    </form>
+                    </div>
                 </div>
             </div>
 
@@ -140,17 +114,44 @@
 <script>
 
 
-    $("#btn-send").click(
-        function (){
-            if(!checkErrorFullname()) return;
-            if(!checkErrorPhone()) return;
-            if(!checkErrorEmail()) return;
-            if(!checkErrorContent()) return;
 
-            $("#form").submit()
+    const notyf = new Notyf();
 
-        }
-    )
+    $("#btn-send").click(function () {
+        if (!checkErrorFullname()) return;
+        if (!checkErrorPhone()) return;
+        if (!checkErrorEmail()) return;
+        if (!checkErrorContent()) return;
+
+        var data = {
+            fullname_contact: $("#fullname").val(),
+            phone_contact: $("#phone").val(),
+            email_contact: $("#email").val(),
+            content_contact: $("#content").val()
+        };
+
+        fetch('contact', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/x-www-form-urlencoded'},
+            body: new URLSearchParams(data).toString()
+        })
+            .then(response => {
+                return response.json();
+            })
+            .then(data => {
+             if(data.success){
+                 notyf.error('Phản hồi thành công')
+             }else{
+                 notyf.error('Phản hồi thất bại')
+             }
+            })
+            .catch(error => {
+                    notyf.error('Phản hồi thất bại '+error)
+                }
+            );
+    });
+
+
 
 
 

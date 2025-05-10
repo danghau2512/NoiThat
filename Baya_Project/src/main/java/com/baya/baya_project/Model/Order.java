@@ -5,6 +5,7 @@ import java.text.DecimalFormatSymbols;
 import java.text.SimpleDateFormat;
 import java.util.Date;
 import java.util.List;
+import java.util.concurrent.TimeUnit;
 
 public class Order {
 
@@ -224,6 +225,10 @@ public class Order {
         SimpleDateFormat formatter = new SimpleDateFormat("'Ngày' dd 'tháng' MM 'năm' yyyy");
         return formatter.format(createAt);
     }
+    public String getFormattedDateDeliver() {
+        SimpleDateFormat formatter = new SimpleDateFormat("'Ngày' dd 'tháng' MM 'năm' yyyy");
+        return formatter.format(deliveredDate);
+    }
     public String getFormattedDateSimple() {
 
         SimpleDateFormat formatter = new SimpleDateFormat(" dd '/' MM '/' yyyy");
@@ -275,5 +280,14 @@ public class Order {
 
     public int totalPriceAfterFeeAndDiscount(){
         return totalPrice - discount +fee;
+    }
+
+    public boolean before3Day() {
+        if (orderStatusID != 3 || deliveredDate == null) {
+            return false;
+        }
+        long diffMilies = new Date().getTime() - deliveredDate.getTime();
+        long diffDays = TimeUnit.MILLISECONDS.toDays(diffMilies);
+        return diffDays <= 3;
     }
 }

@@ -26,8 +26,10 @@ public class NewUsersController extends HttpServlet {
 
         switch (filter) {
             case "today":
-                currentStart = currentEnd = Date.valueOf(today);
-                previousStart = previousEnd = Date.valueOf(today.minusDays(1));
+                currentStart = Date.valueOf(today);
+                currentEnd = Date.valueOf(today.plusDays(1));
+                previousStart = Date.valueOf(today.minusDays(1));
+                previousEnd = Date.valueOf(today);
                 break;
             case "week":
                 LocalDate startOfWeek = today.with(DayOfWeek.MONDAY);
