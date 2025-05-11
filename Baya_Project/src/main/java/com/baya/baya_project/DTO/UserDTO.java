@@ -11,13 +11,10 @@ public class UserDTO {
     private String fullName;
     @ColumnName("email")
     private String email;
-    @ColumnName("password")
-    private String password;
     @ColumnName("phoneNumber")
     private String phoneNumber;
-    @ColumnName("roleID")
-    private int roleID;
-    @ColumnName("createAt")
+
+
     private LocalDateTime createAt;
 
     @ColumnName("statusID")
@@ -25,13 +22,13 @@ public class UserDTO {
     @ColumnName("accountType")
     private int accountType;
 
-    public UserDTO(int userID, String fullName, String email, String password, String phoneNumber, int roleID, LocalDateTime createAt, int statusID, int accountType) {
+    public UserDTO(int userID, String fullName, String email,String phoneNumber, LocalDateTime createAt, int statusID, int accountType) {
         this.userID = userID;
         this.fullName = fullName;
         this.email = email;
-        this.password = password;
+
         this.phoneNumber = phoneNumber;
-        this.roleID = roleID;
+
         this.createAt = createAt;
         this.statusID = statusID;
         this.accountType = accountType;
@@ -64,28 +61,12 @@ public class UserDTO {
         this.email = email;
     }
 
-    public String getPassword() {
-        return password;
-    }
-
-    public void setPassword(String password) {
-        this.password = password;
-    }
-
     public String getPhoneNumber() {
         return phoneNumber;
     }
 
     public void setPhoneNumber(String phoneNumber) {
         this.phoneNumber = phoneNumber;
-    }
-
-    public int getRoleID() {
-        return roleID;
-    }
-
-    public void setRoleID(int roleID) {
-        this.roleID = roleID;
     }
 
     public LocalDateTime getCreateAt() {
@@ -118,9 +99,9 @@ public class UserDTO {
                 "userID=" + userID +
                 ", fullName='" + fullName + '\'' +
                 ", email='" + email + '\'' +
-                ", password='" + password + '\'' +
+
                 ", phoneNumber='" + phoneNumber + '\'' +
-                ", roleID=" + roleID +
+
                 ", createAt=" + createAt +
                 ", statusID=" + statusID +
                 ", accountType=" + accountType +

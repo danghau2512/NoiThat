@@ -1,5 +1,6 @@
 package com.baya.baya_project.Dao;
 
+import com.baya.baya_project.DTO.UserDTO;
 import com.baya.baya_project.Model.User;
 import org.jdbi.v3.core.Jdbi;
 
@@ -72,9 +73,14 @@ public class UserDAO implements DaoInterface<User> {
                                 .bind(1, user.getUserID())
 
                                 .execute()
-                // Thực thi câu lệnh update
         );
        
+    }
+    public List<UserDTO> getListUserDTO(String email) {
+        return JDBIConnector.jdbi.withHandle(ha -> {
+            return ha.createQuery("SELECT userID, fullName, email, phoneNumber " +
+                            "FROM users where email like ? ").bind(0, "%"+ email + "%").mapToBean(UserDTO.class) .list();
+        });
     }
     public int updatePhoneNumber(User user){
         return idbi.withHandle(handle ->
@@ -269,36 +275,9 @@ public class UserDAO implements DaoInterface<User> {
         );
     }
     public static void main(String[] args) {
-        User user = new User();
 
-        user.setFullName("test");
-        user.setEmail("test@test.com");
-        user.setPassword("123456");
-        user.setPhoneNumber("123456789");
-        user.setRoleID(1);
-        user.setCreateAt(LocalDateTime.now());
-        user.setStatusID(1);
-        LocalDateTime time = LocalDateTime.now().plusMinutes(20);
         UserDAO dao = new UserDAO();
-        System.out.println(dao.getPassword("22130242@st.hcmuaf.edu.vn"));
-//        LocalDateTime now = LocalDateTime.now();
-//        LocalDateTime now2 = LocalDateTime.now().plusMinutes(15);
-//        System.out.println(dao.updateLockUntil(time, "22130242@st.hcmuaf.edu.vn"));
-//        System.out.println(dao.updateActiveMail("test@test.com","@@@@@@"));
-//        System.out.println("NOW"+LocalDateTime.now());
-//        System.out.println("NOW"+LocalDateTime.now().plusMinutes(15));
-//        System.out.println(now2.isAfter(now));
-//        user.setUserID(1);
-//
-//
-//        UserDAO dao = new UserDAO();
-//        System.out.println( dao.update(user));
-//UserDAO dao = new UserDAO();
-//List<User> list = dao.selectAll();
-//for (User user1 : list) {
-//    System.out.println(user1);
-//}
-
+        System.out.println(dao.getListUserDTO("tai"));
     }
 
     public int getTotalUsers() {
@@ -307,6 +286,7 @@ public class UserDAO implements DaoInterface<User> {
             return hanlder.createQuery("SELECT COUNT(*) as total from users").mapTo(Integer.class).findOne().orElse(0);
         });
     }
+
 
 
 }

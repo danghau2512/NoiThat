@@ -41,6 +41,9 @@
     <!-- Thêm SweetAlert2 CSS -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11.7.6/dist/sweetalert2.min.css">
     <!-- Thêm SweetAlert2 JS -->
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/@tarekraafat/autocomplete.js@10.2.9/dist/css/autoComplete.min.css">
+
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.7.6/dist/sweetalert2.min.js"></script>
     <%--    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">--%>
 </head>
@@ -51,6 +54,7 @@
         font-size: 16px;
 
     }
+
     .input_recom-wrap {
 
         position: relative;
@@ -59,16 +63,20 @@
         margin: 0 25px;
 
     }
+
     .search_recom {
 
         z-index: 1000;
-        top: 140%;
+        top: 100%;
         left: 0;
         width: 100%;
         height: fit-content;
         position: absolute;
         background-color: #246fdf;
-        display: none;
+        display: block;
+    }
+    .autoComplete_highlighted {
+        all: unset;
     }
 
     .header_search:focus-within .search_recom {
@@ -84,12 +92,14 @@
         color: #0e2238;
 
     }
-    .recom_item p{
+
+    .recom_item p {
         color: #0e2238 !important;
     }
-    .header_search{
-        width: 100%  !important;
-        height: 100%  !important;
+
+    .header_search {
+        width: 100% !important;
+        height: 100% !important;
         margin-left: 0 !important;
         margin-right: 0 !important;
     }
@@ -532,7 +542,7 @@
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Hủy</button>
-                <button type="button" class="btn btn-danger" id="confirm-open">Đồng ý</button>
+                <button type="button" class="btn btn-danger" id="confirm">Đồng ý</button>
             </div>
 
         </div>
@@ -542,37 +552,42 @@
 <div class="modal fade" id="newUserNotExist" tabindex="-1" aria-labelledby="openModalLabel" aria-hidden="true">
     <div class="modal-dialog">
 
-        <div class="modal-content">
+        <div class="modal-content  d-block">
             <h5 class="modal-title">Thêm mới người quản trị</h5>
 
 
-            <div class="card-body">
+            <div class="card-body d-block justify-content-center">
 
-                <form class="flex items-center mx-auto w-full">
-                    <label for="simple-search" class="sr-only">Search</label>
-                    <div class="relative w-full" >
-                        <div class="absolute inset-y-0 start-0 flex items-center ps-3 pointer-events-none">
-                            <svg class="w-4 h-4 text-gray-500 dark:text-gray-400" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 18 20">
-                                <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5v10M3 5a2 2 0 1 0 0-4 2 2 0 0 0 0 4Zm0 10a2 2 0 1 0 0 4 2 2 0 0 0 0-4Zm12 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4Zm0 0V6a3 3 0 0 0-3-3H9m1.5-2-2 2 2 2"/>
-                            </svg>
-                        </div>
-                        <input type="text" id="simple-search" class="bg-gray-50 border border-gray-300 text-gray-900 text-base rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full ps-10 p-2.5  dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500" placeholder="Tìm kiếm..." required />
-                    </div>
-                    <button type="submit" class="p-2.5 ms-2 text-base font-medium text-white bg-blue-700 rounded-lg border border-blue-700 hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800">
-                        <svg class="w-6 h-6" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 20 20">
-                            <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m19 19-4-4m0-7A7 7 0 1 1 1 8a7 7 0 0 1 14 0Z"/>
-                        </svg>
-                        <span class="sr-only">Search</span>
-                    </button>
-                    <div class="search_recom" id="search_recom">
+                <%--                <form class="flex items-center mx-auto w-full">--%>
 
+                <%--                    <div class="relative w-full">--%>
+                <%--                        <div class="absolute inset-y-0 start-0 flex items-center ps-3 pointer-events-none">--%>
+                <%--                            <svg class="w-4 h-4 text-gray-500 dark:text-gray-400" aria-hidden="true"--%>
+                <%--                                 xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 18 20">--%>
+                <%--                                <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"--%>
+                <%--                                      stroke-width="2"--%>
+                <%--                                      d="M3 5v10M3 5a2 2 0 1 0 0-4 2 2 0 0 0 0 4Zm0 10a2 2 0 1 0 0 4 2 2 0 0 0 0-4Zm12 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4Zm0 0V6a3 3 0 0 0-3-3H9m1.5-2-2 2 2 2"/>--%>
+                <%--                            </svg>--%>
+                <%--                        </div>--%>
+                <%--                        <input type="text" id="simple-search"--%>
+                <%--                               class="bg-gray-50 border border-gray-300 text-gray-900 text-base rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full ps-10 p-2.5  dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"--%>
+                <%--                               placeholder="Tìm kiếm..." required/>--%>
+                <%--                    </div>--%>
+                <%--                    <button type="submit"--%>
+                <%--                            class="p-2.5 ms-2 text-base font-medium text-white bg-blue-700 rounded-lg border border-blue-700 hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800">--%>
+                <%--                        <svg class="w-6 h-6" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none"--%>
+                <%--                             viewBox="0 0 20 20">--%>
+                <%--                            <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"--%>
+                <%--                                  d="m19 19-4-4m0-7A7 7 0 1 1 1 8a7 7 0 0 1 14 0Z"/>--%>
+                <%--                        </svg>--%>
+                <%--                        <span class="sr-only">Search</span>--%>
+                <%--                    </button>--%>
+                <%--                    <input id="searchInput" style="width: 100% !important;">--%>
+                <%--                </form>--%>
+                <%--                <input id="searchInput">--%>
+                <input id="searchInput" style="width: 600px !important; " class="autoComplete_highlighted ">
 
-                    </div>
-                </form>
-
-
-
-                <div class="relative overflow-x-auto "  style="margin: 30px 0">
+                <div class="relative overflow-x-auto " style="margin: 30px 0">
                     <table class="w-full text-sm text-left rtl:text-right text-gray-500 dark:text-gray-400">
                         <thead class="text-base text-gray-700 uppercase bg-gray-50 dark:bg-gray-700 dark:text-gray-400">
                         <tr>
@@ -580,7 +595,7 @@
                                 ID
                             </th>
                             <th scope="col" class="px-2 py-2">
-                               Họ và tên
+                                Họ và tên
                             </th>
                             <th scope="col" class="px-2 py-2">
                                 Email
@@ -592,11 +607,12 @@
                         </thead>
                         <tbody>
                         <tr class="bg-white border-b dark:bg-gray-800 dark:border-gray-700 border-gray-200">
-                            <th scope="row" class=" text-base px-2 py-2 font-medium text-gray-900 whitespace-nowrap dark:text-white">
-                               1
+                            <th scope="row"
+                                class=" text-base px-2 py-2 font-medium text-gray-900 whitespace-nowrap dark:text-white">
+                                1
                             </th>
                             <td class=" text-base px-2 py-2">
-                               Tài 2k8
+                                Tài 2k8
                             </td>
                             <td class="text-base px-2 py-2">
                                 em@gmail.com
@@ -610,7 +626,6 @@
                         </tbody>
                     </table>
                 </div>
-
 
 
                 <p style="margin-bottom: 10px; padding: 0; font-weight: bold">Chọn vai trò</p>
@@ -633,39 +648,45 @@
     </div>
 </div>
 </div>
+<link rel="stylesheet" href="https://code.jquery.com/ui/1.13.2/themes/base/jquery-ui.css">
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://code.jquery.com/ui/1.13.2/jquery-ui.min.js"></script>
+
 <script>
-        document.getElementById("keySearch").addEventListener("input", function () {
-        var searchRecom = document.getElementById('searchRecom')
+
+    document.getElementById("searchInput").addEventListener("input", function () {
 
         console.log('da chay vao function')
         let query = this.value.trim();
-
-
+        console.log(query)
         fetch("/searchByEmail?keyword=" + query, {
-        method: 'GET',
-        headers: {'Content-Type': 'application/x-www-form-urlencoded'},
-    })
-        .then(function (response) {
-        return response.json();
-    })
-        .then(function (data) {
-        console.log('chay vao trong fetch');
-        console.log(data);
-        var result = "";
-        for (var i = 0; i < data.list.length; i++) {
-        var item = data.list[i];
-        console.log('hien thi item ' + item);
-        var html = '<a class="recom_item" href="/search?keySearch=' + item + '&o=0&f=10&pi=0">' +
-        '<p>' + item + '</p>' +
-        '</a>';
-        console.log(html);
-        result += html;
-    }  document.getElementById('search_recom').innerHTML = result;
-    })
-        .catch(function (error) {
-        console.error('Lỗi:', error);
-        alert('Đã xảy ra lỗi, vui lòng thử lại.');
-    });
+            method: 'GET',
+            headers: {'Content-Type': 'application/x-www-form-urlencoded'},
+        })
+            .then(function (response) {
+                return response.json();
+            })
+            .then(function (data) {
+                // console.log('chay vao trong fetch');
+                // console.log(data);
+                // var result = "";
+                // for (var i = 0; i < data.list.length; i++) {
+                //     var item = data.list[i];
+                //     console.log('hien thi item ' + item);
+                //     var html = '<a class="recom_item" href="/search?keySearch=' + item + '&o=0&f=10&pi=0">' +
+                //         '<p>' + item + '</p>' +
+                //         '</a>';
+                //     console.log(html);
+                //     result += html;
+                // }
+                // document.getElementById('search_recom').innerHTML = result;
+
+                console.log("data:", data);
+            })
+            .catch(function (error) {
+                console.error('Lỗi:', error);
+                alert('Đã xảy ra lỗi, vui lòng thử lại.');
+            });
     })
 </script>
 
@@ -725,6 +746,45 @@
             $("#newUserNotExist").modal("show");
         });
     });
+</script>
+<script src="https://cdn.jsdelivr.net/npm/@tarekraafat/autocomplete.js@10.2.9/dist/autoComplete.min.js"></script>
+<script>
+    const data = ["Apple", "Banana", "Cherry", "Date", "Elderberry", "Fig", "Grape", "Honeydew"];
+
+    const autoCompleteJS = new autoComplete({
+        selector: "#searchInput",
+        placeHolder: "Tìm kiếm trái cây...",
+        data: {
+            src: data,
+            cache: true,
+        },
+        resultItem: {
+            highlight: true
+        },
+        resultsList: {
+            // maxResults: 5,
+            noResults: true,
+            element: (list, data) => {
+                if (!data.results.length) {
+                    const message = document.createElement("div");
+                    message.setAttribute("class", "no_result");
+                    message.innerHTML = `<span>Không tìm thấy kết quả</span>`;
+                    list.appendChild(message);
+                }
+            }
+        },
+        events: {
+            input: {
+                selection(event) {
+                    const selection = event.detail.selection.value;
+                    document.querySelector("#searchInput").value = selection;
+                }
+            }
+        }
+    });
+
+
+
 </script>
 
 <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
