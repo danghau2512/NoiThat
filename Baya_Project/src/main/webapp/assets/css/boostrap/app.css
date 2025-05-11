@@ -40,6 +40,11 @@ td {
 #stockSellingProducts td:nth-child(2) {
     text-align: center;
     font-weight: bold;
+    color: #0056b3;
+}
+#stockSellingProducts td:nth-child(3) {
+    text-align: center;
+    font-weight: bold;
     color: #28a745;
 }
 #bestSellingProducts tr:hover {

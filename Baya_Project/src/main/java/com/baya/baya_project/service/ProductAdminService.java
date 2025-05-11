@@ -64,47 +64,79 @@ public ProductAdminService(){
         });
     }
     public List<Product> getProductsToImport() {
-        return jdbi.withHandle(handle -> {
+        List<Product> products = jdbi.withHandle(handle -> {
             return handle.createQuery(
                             "SELECT " +
                                     "p.productID, " +
                                     "p.name, " +
-                                    "GREATEST(" +
-                                    "0, " +
-                                    "(p.minStockLevel + COALESCE(SUM(od.quantity), 0)) - p.quanlityStock" +
-                                    ") AS quantityToImport " +
+                                    "COALESCE(sales.totalPro, 0) AS monthlySales, " +
+                                    "COALESCE(proc.processingQuantity, 0) AS processingQuantity, " +
+                                    "COALESCE(returns.returnCount, 0) AS returnCount, " +
+                                    "GREATEST(0, (COALESCE(sales.totalPro, 0) + COALESCE(proc.processingQuantity, 0)) - p.quanlityStock) AS quantityToImport, " +
+                                    "CASE " +
+                                    "    WHEN (COALESCE(sales.totalPro, 0) + COALESCE(proc.processingQuantity, 0)) - p.quanlityStock > 0 " +
+                                    "    THEN GREATEST(0, (COALESCE(sales.totalPro, 0) + COALESCE(proc.processingQuantity, 0)) - p.quanlityStock) + COALESCE(returns.returnCount, 0) " +
+                                    "    ELSE COALESCE(returns.returnCount, 0) " +
+                                    "END AS totalQuantity " +
                                     "FROM products p " +
-                                    "LEFT JOIN order_detail od ON od.productID = p.productID " +
-                                    "LEFT JOIN orders o ON o.orderID = od.orderID " +
-                                    "AND o.orderStatusID = 1 " +
-                                    "GROUP BY p.productID, p.name " +
-                                    "HAVING quantityToImport > 0"
+                                    "LEFT JOIN ( " +
+                                    "    SELECT od.productID, SUM(od.quantity) AS processingQuantity " +
+                                    "    FROM order_detail od " +
+                                    "    JOIN orders o ON o.orderID = od.orderID " +
+                                    "    WHERE o.orderStatusID = 1 " +
+                                    "    GROUP BY od.productID " +
+                                    ") proc ON p.productID = proc.productID " +
+                                    "LEFT JOIN ( " +
+                                    "    SELECT od.productID, SUM(od.quantity) AS totalPro " +
+                                    "    FROM order_detail od " +
+                                    "    JOIN orders o ON o.orderID = od.orderID " +
+                                    "    WHERE o.orderStatusID = 3 " +
+                                    "    AND o.deliveredDate >= DATE_SUB(CURDATE(), INTERVAL 3 MONTH) " +
+                                    "    GROUP BY od.productID " +
+                                    ") sales ON p.productID = sales.productID " +
+                                    "LEFT JOIN ( " +
+                                    "    SELECT od.productID, SUM(od.quantity) AS returnCount " +
+                                    "    FROM order_detail od " +
+                                    "    JOIN orders o ON o.orderID = od.orderID " +
+                                    "    WHERE o.orderStatusID = 5 " +
+                                    "    GROUP BY od.productID " +
+                                    ") returns ON p.productID = returns.productID " +
+                                    "HAVING totalQuantity > 0"
                     ).mapToBean(Product.class)
                     .list();
         });
+        return products;
     }
+
+
+
+
     public List<Product> getProductsToExport() {
         return jdbi.withHandle(handle -> {
             return handle.createQuery(
                     "SELECT " +
                             "p.productID, " +
                             "p.name, " +
-                            "SUM(od.quantity) AS quantityToExport " +
+                            "SUM(od.quantity) AS quantityToExport, " +
+                            "o.orderID " +
                             "FROM products p " +
                             "JOIN order_detail od ON od.productID = p.productID " +
                             "JOIN orders o ON o.orderID = od.orderID " +
                             "WHERE o.orderStatusID = 1 " +
-                            "GROUP BY p.productID, p.name " +
+                            "GROUP BY p.productID, p.name, o.orderID " +
                             "HAVING quantityToExport > 0"
             ).map((rs, ctx) -> {
                 Product product = new Product();
                 product.setProductID(rs.getString("productID"));
                 product.setName(rs.getString("name"));
                 product.setQuantityToExport(rs.getInt("quantityToExport"));
+                String orderID = rs.getString("orderID");
+                product.setNote("DH" + orderID);
                 return product;
             }).list();
         });
     }
+
 
 
 
@@ -156,6 +188,8 @@ public ProductAdminService(){
                 }).list()
         );
     }
+
+
 
     public int getTotalProduct(){
     return selectTableListProducts().size();
