@@ -5,6 +5,7 @@ import com.baya.baya_project.Model.User;
 import org.jdbi.v3.core.Jdbi;
 
 import java.time.LocalDateTime;
+import java.util.Date;
 import java.util.List;
 
 public class UserDAO implements DaoInterface<User> {
@@ -274,6 +275,21 @@ public class UserDAO implements DaoInterface<User> {
                         .orElse(null)
         );
     }
+    public int getNewUsersCountByDateRange(Date startDate, Date endDate) {
+        return idbi.withHandle(handle ->
+                handle.createQuery(
+                                "SELECT COUNT(*) " +
+                                        "FROM users " +
+                                        "WHERE createAt >= :startDate AND createAt < :endDate " +
+                                        "AND statusID = 1"
+                        )
+                        .bind("startDate", startDate)
+                        .bind("endDate", endDate)
+                        .mapTo(Integer.class)
+                        .one()
+        );
+    }
+
     public static void main(String[] args) {
 
         UserDAO dao = new UserDAO();

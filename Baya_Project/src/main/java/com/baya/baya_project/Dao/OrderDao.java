@@ -4,9 +4,13 @@ import com.baya.baya_project.Dao.mapper.OrderListRowMapper;
 import com.baya.baya_project.Dao.mapper.OrderRowMapper;
 import com.baya.baya_project.Model.Order;
 import com.baya.baya_project.Model.OrderDetail;
+import com.baya.baya_project.Model.OrderStatusSummary;
+import com.baya.baya_project.Model.ProductBestSeller;
 import org.jdbi.v3.core.Jdbi;
 
+import java.math.BigDecimal;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.Date;
 import java.util.List;
 import java.util.concurrent.atomic.AtomicInteger;
@@ -307,9 +311,6 @@ public class OrderDao implements DaoInterface<Order> {
                         .bind(1, id)
                         .execute()
         );
-
-
-
         return rs>0;
     }
 
@@ -570,6 +571,104 @@ public class OrderDao implements DaoInterface<Order> {
                         .findOne().orElse(new ArrayList<>()));
     }
 
+    public List<ProductBestSeller> getTopProducts(Date startDate, Date endDate) {
+        return jdbi.withHandle(handle -> handle.createQuery(
+                        "SELECT " +
+                                "p.productID AS productID, " +
+                                "p.name AS name, " +
+                                "SUM(od.quantity) AS totalSold " +
+                                "FROM order_detail od " +
+                                "JOIN products p ON od.productID = p.productID " +
+                                "JOIN orders o ON od.orderID = o.orderID " +
+                                "WHERE o.createAt BETWEEN :startDate AND :endDate " +
+                                "GROUP BY p.productID, p.name " +
+                                "ORDER BY totalSold DESC " +
+                                "LIMIT 5"
+                )
+                .bind("startDate", new java.sql.Date(startDate.getTime()))
+                .bind("endDate", new java.sql.Date(endDate.getTime()))
+                .map((rs, ctx) -> new ProductBestSeller(
+                        rs.getString("productID"),
+                        rs.getString("name"),
+                        rs.getInt("totalSold")
+                ))
+                .list());
+    }
+    public List<ProductBestSeller> getNonSellingProducts(Date startDate, Date endDate) {
+        return jdbi.withHandle(handle -> handle.createQuery(
+                        "SELECT p.productID, p.name, 0 AS totalSold " +
+                                "FROM products p " +
+                                "WHERE p.productID NOT IN (" +
+                                "  SELECT DISTINCT od.productID " +
+                                "  FROM order_detail od " +
+                                "  JOIN orders o ON od.orderID = o.orderID " +
+                                "  WHERE o.createAt BETWEEN :startDate AND :endDate" +
+                                ")"
+                )
+                .bind("startDate", startDate)
+                .bind("endDate", endDate)
+                .map((rs, ctx) -> new ProductBestSeller(
+                        rs.getString("productID"),
+                        rs.getString("name"),
+                        rs.getInt("totalSold")
+                ))
+                .list());
+    }
+
+    public List<OrderStatusSummary> getOrderStatusSummary(Date startDate, Date endDate) {
+        return jdbi.withHandle(handle ->
+                handle.createQuery(
+                                "SELECT os.orderStatusName AS statusName, COUNT(*) AS count " +
+                                        "FROM orders o " +
+                                        "JOIN order_status os ON o.orderStatusID = os.orderStatusID " +
+                                        "WHERE o.createAt BETWEEN :startDate AND :endDate " +
+                                        "GROUP BY os.orderStatusName"
+                        )
+                        .bind("startDate", startDate)
+                        .bind("endDate", endDate)
+                        .map((rs, ctx) -> new OrderStatusSummary(
+                                rs.getString("statusName"),
+                                rs.getInt("count")
+                        ))
+                        .list()
+        );
+    }
+
+    public List<Integer> getMonthlyRevenue() {
+        return jdbi.withHandle(handle -> {
+            List<Integer> revenues = new ArrayList<>(Collections.nCopies(12, 0));
+
+            String query = "SELECT MONTH(deliveredDate) AS month, SUM(totalPrice) AS total_revenue " +
+                    "FROM orders " +
+                    "WHERE YEAR(deliveredDate) = YEAR(CURDATE()) AND orderStatusID = 3 " +
+                    "GROUP BY MONTH(deliveredDate)";
+
+            handle.createQuery(query)
+                    .mapToMap()
+                    .forEach(row -> {
+                        int month = ((Number) row.get("month")).intValue() - 1;
+                        BigDecimal totalRevenueBigDecimal = (BigDecimal) row.get("total_revenue");
+                        int totalRevenue = totalRevenueBigDecimal.intValue();
+                        revenues.set(month, totalRevenue);
+                    });
+
+            return revenues;
+        });
+    }
+    public BigDecimal getTotalRevenueByDateRange(Date startDate, Date endDate) {
+        return jdbi.withHandle(handle ->
+                handle.createQuery(
+                                "SELECT COALESCE(SUM(totalPrice), 0) AS totalRevenue " +
+                                        "FROM orders " +
+                                        "WHERE deliveredDate BETWEEN :startDate AND :endDate " +
+                                        "AND orderStatusID = 3"
+                        )
+                        .bind("startDate", startDate)
+                        .bind("endDate", endDate)
+                        .mapTo(BigDecimal.class)
+                        .one()
+        );
+    }
 
 }
 

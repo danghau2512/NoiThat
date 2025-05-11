@@ -33,6 +33,22 @@
   <jsp:include page="SharedViews/Recom_Header.jsp" />
 
 
+
+  .card_add-cart.disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    pointer-events: none;
+  }
+
+  .out-of-stock {
+    color: red;
+    font-weight: bold;
+    font-size: 1rem;
+    display: block;
+    margin-top: 5px;
+    cursor: not-allowed;;
+  }
+
 </style>
 </head>
 
@@ -143,10 +159,17 @@
 
 
                 </div>
-                <div class="card_add-cart" onclick="AddCart('${itemProduct.productID}',event)">
-                  <i class="fa-solid fa-cart-arrow-down">
+                <div class="card_add-cart
+                      ${itemProduct.quantity == 0 ? 'disabled' : ''}"
+                     onclick="AddCart('${itemProduct.productID}',event,${itemProduct.quantity})">
+                  <c:if test="${itemProduct.quantity == 0}">
+                    <span class="out-of-stock">Hết hàng</span>
+                  </c:if>
 
-                  </i>
+                  <c:if test="${itemProduct.quantity != 0}">
+                    <i class="fa-solid fa-cart-arrow-down">
+                    </i>
+                  </c:if>
 
                 </div>
 
@@ -199,11 +222,20 @@
                   <i class="fa-solid fa-star"></i>
                   <p class="magin-right">(${productSell.quanlitySell})</p>
 
-                </div>
-                <div class="card_add-cart" onclick="AddCart('${productSell.productID}',event)">
-                  <i class="fa-solid fa-cart-arrow-down">
 
-                  </i>
+
+                </div>
+                <div class="card_add-cart
+                      ${productSell.quantity == 0 ? 'disabled' : ''}"
+                     onclick="AddCart('${productSell.productID}',event,${productSell.quantity})">
+                  <c:if test="${productSell.quantity == 0}">
+                    <span class="out-of-stock">Hết hàng</span>
+                  </c:if>
+
+                  <c:if test="${productSell.quantity != 0}">
+                    <i class="fa-solid fa-cart-arrow-down">
+                    </i>
+                  </c:if>
 
                 </div>
 
@@ -248,10 +280,20 @@
                   <p class="magin-right">(${product.quanlitySell})</p>
 
                 </div>
-                <div class="card_add-cart" onclick="AddCart('${product.productID}',event)">
-                  <i class="fa-solid fa-cart-arrow-down">
-                  </i>
+                <div class="card_add-cart
+                      ${itemProduct.quantity == 0 ? 'disabled' : ''}"
+                     onclick="AddCart('${itemProduct.productID}',event,${itemProduct.quantity})">
+                  <c:if test="${itemProduct.quantity == 0}">
+                    <span class="out-of-stock">Hết hàng</span>
+                  </c:if>
+
+                  <c:if test="${itemProduct.quantity != 0}">
+                    <i class="fa-solid fa-cart-arrow-down">
+                    </i>
+                  </c:if>
+
                 </div>
+
 
               </div>
 

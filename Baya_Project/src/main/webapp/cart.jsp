@@ -32,7 +32,8 @@
     <link rel="stylesheet" href="./assets/css/layout/modal.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
 
-
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/notyf@3/notyf.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/notyf@3/notyf.min.js"></script>
 </head>
 
 <body>
@@ -64,8 +65,8 @@
                     <c:forEach var="c" items="${sessionScope.cart.getAllCartItems()}">
 
                         <div class="product-item">
-                            <c:if test="${c.isChoose()}">
-                                <input type="checkbox" class="select-product" id="${c.productId}" checked>
+                            <c:if test="${c.isChoose() }">
+                                <input type="checkbox" class="select-product"  id="${c.productId}"  checked>
                             </c:if>
 
                             <c:if test="${!c.isChoose()}">
@@ -86,9 +87,9 @@
                             <div class="caculator_total">
                              <div>
                                  <div class="quantity-controls">
-                                     <button onclick="changeQuatityCartItem(this,'${c.productId}',false)">−</button>
+                                     <button onclick="changeQuatityCartItem(this,'${c.productId}','${c.quatityStock}',false)">−</button>
                                      <span class="quality-product">${c.quantity}</span>
-                                     <button onclick="changeQuatityCartItem(this,'${c.productId}',true)">+</button>
+                                     <button onclick="changeQuatityCartItem(this,'${c.productId}','${c.quatityStock}',true)">+</button>
                                  </div>
                                  <div class="total-price">
                                      <f:formatNumber
@@ -309,12 +310,14 @@
 
 
 <script>
+
+    const notyf = new Notyf();
     checkSize()
     function getTotalPrice() {
         let total = $('.total-price-checkout').text();
         return parseInt(total);
     }
-    function checkSize(){
+    function checkSize() {
         if(getTotalPrice() == 0) {
              $('#btn-checkout').css({
                  opacity : 0.5,
@@ -334,13 +337,18 @@
         window.location.href = url;
     }
 
-    function changeQuatityCartItem(button, id, isIncrement) {
+    function changeQuatityCartItem(button, id,quatityStock, isIncrement) {
 
         var quantityElement = $(button).siblings('span.quality-product');
         var productItem = $(button).closest('.product-item');
         let currentQuantity = parseInt(quantityElement.text());
         let newQuantity = (isIncrement) ? ++currentQuantity : --currentQuantity;
-        if (newQuantity <= 0) return;
+        if (newQuantity <= 0) {
+            return;
+        }
+        if(!isIncrement && newQuantity<=quatityStock){
+            $(button).closest('.quantity-controls').find('button').eq(1).prop('disabled', false);
+        }
 
 
 
@@ -353,12 +361,15 @@
                 return response.json();
             })
             .then(data => {
-                quantityElement.text(newQuantity);
+                if(data.check){
+                    quantityElement.text(newQuantity);
+                    productItem.find('.total-price').text(new Intl.NumberFormat('vi-VN').format(data.totalPriceCartItem) + " đ")
+                    document.getElementById('id-total-price-checkout').textContent = new Intl.NumberFormat('vi-VN').format(data.totalPriceCart) + " đ"
+                    checkSize()
+                }else{
+                    $(button).prop('disabled', true);
 
-                productItem.find('.total-price').text(new Intl.NumberFormat('vi-VN').format(data.totalPriceCartItem) + " đ")
-
-                document.getElementById('id-total-price-checkout').textContent = new Intl.NumberFormat('vi-VN').format(data.totalPriceCart) + " đ"
-                checkSize()
+                }
 
             })
             .catch(error => console.error('Error:', error));
@@ -402,13 +413,19 @@
             body: 'action=choose&isChoose=' + check + '&productId=' + id
         })
             .then(response => {
-
                 return response.json();
             })
-            .then(data => {
-                let total = new Intl.NumberFormat('vi-VN').format(data.totalPriceCart)+ " đ"
-                $('#id-total-price-checkout').text(total)
-                checkSize()
+            .then(data => {if(data.check){
+                   let total = new Intl.NumberFormat('vi-VN').format(data.totalPriceCart)+ " đ"
+                   $('#id-total-price-checkout').text(total)
+                   checkSize()
+               }else{
+                   notyf.error('Sản phẩm trong kho tạm hết')
+                   $(this).prop('checked', false);
+                productItem.find('.quality-product').text('0');
+                productItem.find('.total-price').text('0 đ');
+
+            }
             })
             .catch(error => console.error('Error:', error));
 

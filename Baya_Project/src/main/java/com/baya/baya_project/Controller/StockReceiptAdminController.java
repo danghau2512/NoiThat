@@ -2,8 +2,7 @@ package com.baya.baya_project.Controller;
 
 import com.baya.baya_project.Dao.ProductDao;
 import com.baya.baya_project.Model.*;
-import com.baya.baya_project.service.StockReceiptService;
-import com.google.gson.JsonObject;
+import com.baya.baya_project.service.StockService;
 import jakarta.servlet.*;
 import jakarta.servlet.http.*;
 import jakarta.servlet.annotation.*;
@@ -15,7 +14,6 @@ import java.io.IOException;
 import java.io.PrintWriter;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.stream.Collectors;
 
 @WebServlet(name = "StockReceiptAdmin", value = "/stock-receipt-admin")
 public class StockReceiptAdminController extends HttpServlet {
@@ -84,7 +82,7 @@ public class StockReceiptAdminController extends HttpServlet {
            }
 
            receipt.setItems(details);
-           StockReceiptService service = new StockReceiptService();
+           StockService service = new StockService();
            boolean check = service.addStockReceipt(receipt);
            System.out.println(receiptType);
            System.out.println(note);

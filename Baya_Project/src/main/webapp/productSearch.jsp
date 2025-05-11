@@ -107,6 +107,21 @@
         color: white;
     }
 
+    .card_add-cart.disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+        pointer-events: none;
+    }
+
+    .out-of-stock {
+        color: red;
+        font-weight: bold;
+        font-size: 1rem;
+        display: block;
+        margin-top: 5px;
+        cursor: not-allowed;;
+    }
+
     <jsp:include page="SharedViews/Recom_Header.jsp" />
 </style>
 
@@ -243,10 +258,17 @@
                                             <p class="magin-right">(${itemProduct.quanlitySell})</p>
 
                                         </div>
-                                        <div class="card_add-cart"  onclick="AddCart('${itemProduct.productID}',event)">
-                                            <i class="fa-solid fa-cart-arrow-down">
+                                        <div class="card_add-cart
+                      ${itemProduct.quantity == 0 ? 'disabled' : ''}"
+                                             onclick="AddCart('${itemProduct.productID}',event,${itemProduct.quantity})">
+                                            <c:if test="${itemProduct.quantity == 0}">
+                                                <span class="out-of-stock">Hết hàng</span>
+                                            </c:if>
 
-                                            </i>
+                                            <c:if test="${itemProduct.quantity != 0}">
+                                                <i class="fa-solid fa-cart-arrow-down">
+                                                </i>
+                                            </c:if>
 
                                         </div>
 
@@ -507,8 +529,23 @@
                 console.log('Dữ liệu nhận được:', data);
                 productContainer.innerHTML = '';
                 data.list.forEach(function (product) {
+                    var isOutOfStock = product.quantity == 0;
+                    var addCartHTML = '';
+
+                    if (isOutOfStock) {
+                        addCartHTML =
+                            '<div class="card_add-cart disabled" style="cursor: default;" onclick="event.stopPropagation()">' +
+                            '<span class="out-of-stock">Hết hàng</span>' +
+                            '</div>';
+                    } else {
+                        addCartHTML =
+                            '<div class="card_add-cart" onclick="AddCart(\'' + product.productID + '\', event, ' + product.quantity + ')">' +
+                            '<i class="fa-solid fa-cart-arrow-down"></i>' +
+                            '</div>';
+                    }
+
                     var productHTML =
-                        '<div class="product_card" onclick=" goToProDetail(\'' + product.productID + '\')">' +
+                        '<div class="product_card" onclick="goToProDetail(\'' + product.productID + '\')">' +
                         '<div class="card_image">' +
                         '<img src="' + product.thumbnail + '" alt="product">' +
                         '</div>' +
@@ -518,19 +555,17 @@
                         '<p class="card_price-show">' + formatPrice(product.priceAfterDiscount) + ' đ</p>' +
                         '<div class="card_price-discount">' +
                         '<p class="card_price-through">' + formatPrice(product.price) + ' đ</p>' +
-                        '<b>' + product.discountDefault + '%</b>' +
+                        '<b>-' + product.discountDefault + '%</b>' +
                         '</div>' +
                         '<div class="card_bottom">' +
                         '<div class="card_vote">' +
                         '<i class="fa-solid fa-star"></i>' +
                         '<p class="magin-right">(' + product.quanlitySell + ')</p>' +
-
                         '</div>' +
-                        '<div class="card_add-cart" onclick="AddCart(\'' + product.productID + '\', event)">' +
-                        '<i class="fa-solid fa-cart-arrow-down"></i>' +
-                        '</div>' +
+                        addCartHTML +
                         '</div>' +
                         '</div>';
+
                     console.log(productHTML);
                     productContainer.insertAdjacentHTML('beforeend', productHTML);
 
@@ -587,7 +622,7 @@
                     productContainer.innerHTML = '';
                     data.list.forEach(function (product) {
                         var productHTML =
-                            '<div class="product_card" onclick=" goToProDetail(\'' + product.productID + '\')">' +
+                            '<div class="product_card" onclick="goToProDetail(\'' + product.productID + '\')">' +
                             '<div class="card_image">' +
                             '<img src="' + product.thumbnail + '" alt="product">' +
                             '</div>' +
@@ -597,19 +632,24 @@
                             '<p class="card_price-show">' + formatPrice(product.priceAfterDiscount) + ' đ</p>' +
                             '<div class="card_price-discount">' +
                             '<p class="card_price-through">' + formatPrice(product.price) + ' đ</p>' +
-                            '<b>' + product.discountDefault + '%</b>' +
+                            '<b>-' + product.discountDefault + '%</b>' +
                             '</div>' +
                             '<div class="card_bottom">' +
                             '<div class="card_vote">' +
                             '<i class="fa-solid fa-star"></i>' +
                             '<p class="magin-right">(' + product.quanlitySell + ')</p>' +
-
                             '</div>' +
-                            '<div class="card_add-cart" onclick="AddCart(\'' + product.productID + '\', event)">' +
-                            '<i class="fa-solid fa-cart-arrow-down"></i>' +
-                            '</div>' +
+                            (product.quantity == 0
+                                    ? '<div class="card_add-cart disabled" style="cursor: default;" onclick="event.stopPropagation()">' +
+                                    '<span class="out-of-stock">Hết hàng</span>' +
+                                    '</div>'
+                                    : '<div class="card_add-cart" onclick="AddCart(\'' + product.productID + '\', event, ' + product.quantity + ')">' +
+                                    '<i class="fa-solid fa-cart-arrow-down"></i>' +
+                                    '</div>'
+                            ) +
                             '</div>' +
                             '</div>';
+
                         console.log(productHTML);
                         productContainer.insertAdjacentHTML('beforeend', productHTML);
 
@@ -669,7 +709,7 @@
                 productList.innerHTML =''
                 data.list.forEach(function (product) {
                     var productHTML =
-                        '<div class="product_card" onclick=" goToProDetail(\'' + product.productID + '\')">' +
+                        '<div class="product_card" onclick="goToProDetail(\'' + product.productID + '\')">' +
                         '<div class="card_image">' +
                         '<img src="' + product.thumbnail + '" alt="product">' +
                         '</div>' +
@@ -679,17 +719,23 @@
                         '<p class="card_price-show">' + formatPrice(product.priceAfterDiscount) + ' đ</p>' +
                         '<div class="card_price-discount">' +
                         '<p class="card_price-through">' + formatPrice(product.price) + ' đ</p>' +
-                        '<b>' + product.discountDefault + '%</b>' +
+                        '<b>-' + product.discountDefault + '%</b>' +
                         '</div>' +
                         '<div class="card_bottom">' +
                         '<div class="card_vote">' +
                         '<i class="fa-solid fa-star"></i>' +
                         '<p class="magin-right">(' + product.quanlitySell + ')</p>' +
+                        '</div>' +
 
-                        '</div>' +
-                        '<div class="card_add-cart" onclick="AddCart(\'' + product.productID + '\', event)">' +
-                        '<i class="fa-solid fa-cart-arrow-down"></i>' +
-                        '</div>' +
+                        (product.quantity == 0
+                                ? '<div class="card_add-cart disabled" style="cursor: default;" onclick="event.stopPropagation()">' +
+                                '<span class="out-of-stock">Hết hàng</span>' +
+                                '</div>'
+                                : '<div class="card_add-cart" onclick="AddCart(\'' + product.productID + '\', event, ' + product.quantity + ')">' +
+                                '<i class="fa-solid fa-cart-arrow-down"></i>' +
+                                '</div>'
+                        ) +
+
                         '</div>' +
                         '</div>';
 

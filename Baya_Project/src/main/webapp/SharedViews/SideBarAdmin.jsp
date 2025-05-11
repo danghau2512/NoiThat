@@ -74,9 +74,15 @@
         </li>
 
         <li class="sidebar-item">
-            <a href="" class="sidebar-link d-flex gap-3">
+            <a href="/stock-issue-admin" class="sidebar-link d-flex gap-3">
                 <i class="fa-solid fa-file-export"></i>
                 <div>Quản lí Xuất kho</div>
+            </a>
+        </li>
+        <li class="sidebar-item">
+            <a href="/inventoryHistory" class="sidebar-link d-flex gap-3">
+                <i class="fa-solid fa-clock-rotate-left"></i>
+                <div>Lịch sử kho hàng</div>
             </a>
         </li>
 
@@ -114,7 +120,7 @@
             </a>
         </li>
         <li class="sidebar-item">
-            <a href="#####" class="sidebar-link d-flex gap-3" id="btn-logout">
+            <a href="logoutAD" class="sidebar-link d-flex gap-3" id="btn-logout">
                 <i class="fa-solid fa-right-from-bracket"></i>
                 <div>Đăng Xuất</div>
             </a>

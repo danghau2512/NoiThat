@@ -1,6 +1,16 @@
+<%@ page import="com.baya.baya_project.Model.User" %>
 <!DOCTYPE html>
 <html>
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
+<%
+    HttpSession sessionv = request.getSession();
+    User admin = (User) sessionv.getAttribute("user");
+
+    if (admin == null) {
+        response.sendRedirect("login.jsp");
+        return;
+    }
+%>
 <head>
 
     <meta charset="UTF-8">
@@ -122,6 +132,31 @@
     </div>
 </div>
 
+
+<div class="modal fade" id="returnOrderModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Xét duyệt yêu cầu hoàn trả</h5>
+            </div>
+            <div class="modal-body">
+                <img id="modal-image" src="" class="img-fluid mb-3" style="max-height: 200px;">
+                <p><strong>Lý do:</strong> <span id="modal-reason"></span></p>
+                <p type="hidden" id="modal-orderID"></p>
+                <div class="form-group">
+                    <label for="adminNote">Phản hồi:</label>
+                    <textarea id="adminNote" class="form-control" rows="3"></textarea>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id="btn-approve" class="btn btn-success">Hoàn trả</button>
+                <button id="btn-reject" class="btn btn-danger">Từ chối</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
 <!-- Thư viện JS -->
 <script src="https://code.jquery.com/jquery-3.7.1.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
@@ -133,6 +168,8 @@
     let selectedOrderId = null;
 
 
+    const notyf = new Notyf();
+
 
 
 
@@ -141,15 +178,9 @@
         const idstatus = $(this).data('id-status');
 
         console.log(idstatus);
-
-
         $('#confirmOrderModal').data('order-id', id);
         $('#confirmOrderModal').data('order-idstatus', idstatus);
-
         console.log($('#confirmOrderModal').data('order-idstatus'));
-
-
-
     });
 
     $('#confirmOrderBtn').on('click', function () {
@@ -176,7 +207,6 @@
                 }else{
 
                     function notifyUpdate(success){
-                        const notyf = new Notyf();
                         if(success){
                             notyf.success(`Cập nhật đơn hàng thành công`);
                         }else{
@@ -255,6 +285,69 @@
             });
         });
     });
+
+    $(document).on('click', '.btn-return-order', function () {
+        const id = $(this).data('id');
+        fetch('return_request_order_admin?returnOrderID='+id, {
+            method: 'GET',
+            headers: { 'Content-Type': 'application/x-www-form-urlencoded'}
+        })
+            .then(response => {
+                return response.json();
+            })
+            .then(data => {
+                $('#modal-image').attr('src', data.imagePath);
+                $('#modal-reason').text(data.reason);
+                $('#modal-orderID').text(data.orderID);
+                $('#adminNote').val('');
+                $('#returnOrderModal').modal('show');
+            });
+
+    });
+
+    $('#btn-approve, #btn-reject').on('click', function () {
+
+
+        const orderID = $('#modal-orderID').text();
+        const note = $('#adminNote').val();
+        const status = $(this).attr('id') === 'btn-approve' ? 'Hoàn trả' : 'Từ chối';
+        const formData = new FormData();
+        formData.append("orderID", orderID);
+        formData.append("adminNote",note);
+        formData.append("status", status);
+
+        fetch('return_request_order_admin',{
+            method:'POST',
+            headers: {
+                'Content-Type': 'application/x-www-form-urlencoded'
+            },
+            body: new URLSearchParams(formData)
+        })
+            .then(res =>res.json())
+            .then(data => {
+                if(data.success){
+                    notyf.success('Cập nhật trạng thái thành công')
+                    const id = data.id
+                    const button = $('.btn-return-order[data-id="' + id + '"]');
+                    if(button){
+                        button.prop('disabled',true)
+                        button.css({
+                            'opacity': '0.6',
+                            'cursor': 'not-allowed'
+                        });
+                        button.text(status)
+                    }else{
+
+
+                    }
+                    $('#returnOrderModal').modal('hide');
+                }else{
+                    notyf.success('Cập nhật trạng thái thất bại')
+                }
+            })
+
+    });
+
 </script>
 </body>
 </html>

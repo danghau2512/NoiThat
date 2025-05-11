@@ -188,6 +188,10 @@
                     $("#productId").val("");
                     $("#quantity").val("1");
                     $('#note').val('');
+                    $('#nhapKhoModal').on('hidden.bs.modal', function () {
+                        $('#receipt_table', window.parent.document).DataTable().ajax.reload();
+                    });
+
                 } else {
                     notyf.error(data.message);
                 }

@@ -2,13 +2,20 @@ package com.baya.baya_project.Model;
 
 public class StockIssueDetail {
     private int issueID;
-    private int productID;
+    private String productID;
     private int quantity;
+    private double unit_price;
 
     public StockIssueDetail() {}
 
-    public StockIssueDetail(int issue_id, int product_id, int quantity) {
-        this.issueID = issue_id;
+    public StockIssueDetail( String product_id, int quantity,double unit_price) {
+        this.productID = product_id;
+        this.quantity = quantity;
+        this.unit_price = unit_price;
+    }
+
+
+    public StockIssueDetail( String product_id, int quantity) {
         this.productID = product_id;
         this.quantity = quantity;
     }
@@ -21,11 +28,11 @@ public class StockIssueDetail {
         this.issueID = issue_id;
     }
 
-    public int getProduct_id() {
+    public String getProduct_id() {
         return productID;
     }
 
-    public void setProduct_id(int product_id) {
+    public void setProduct_id(String product_id) {
         this.productID   = product_id;
     }
 
@@ -35,5 +42,21 @@ public class StockIssueDetail {
 
     public void setQuantity(int quantity) {
         this.quantity = quantity;
+    }
+
+    public double getUnit_price() {
+        return unit_price;
+    }
+
+    public void setIssueID(int issueID) {
+        this.issueID = issueID;
+    }
+
+    public void setProductID(String productID) {
+        this.productID = productID;
+    }
+
+    public void setUnit_price(double unit_price) {
+        this.unit_price = unit_price;
     }
 }

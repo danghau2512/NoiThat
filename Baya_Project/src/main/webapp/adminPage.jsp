@@ -1,6 +1,7 @@
-<%@ page contentType="text/html;charset=UTF-8" language="java" %>
+<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <!DOCTYPE html>
-<html lang="en">
+<html>
+<%@ page contentType="text/html;charset=UTF-8" language="java" %>
 
 <head>
     <meta charset="utf-8">
@@ -20,6 +21,9 @@
 
     <link href="./assets/css/boostrap/app.css" rel="stylesheet">
     <%--    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">--%>
+    <style>
+        <jsp:include page="SharedViews/block_error.jsp" />
+    </style>
 </head>
 <style>
     body {
@@ -33,111 +37,6 @@
 <body>
 
 <div class="wrapper">
-    <%--    <nav id="sidebar" class="sidebar js-sidebar">--%>
-    <%--        <div class="sidebar-content js-simplebar">--%>
-    <%--            <a class="sidebar-brand" href="index.html">--%>
-    <%--                <span class="align-middle">AdminKit</span>--%>
-    <%--            </a>--%>
-
-    <%--            <ul class="sidebar-nav">--%>
-    <%--                <li class="sidebar-header">--%>
-    <%--                    Pages--%>
-    <%--                </li>--%>
-
-    <%--                <li class="sidebar-item active">--%>
-    <%--                    <a class="sidebar-link" href="index.html">--%>
-    <%--                        <i class="align-middle" data-feather="sliders"></i> <span class="align-middle">Dashboard</span>--%>
-    <%--                    </a>--%>
-    <%--                </li>--%>
-
-    <%--                <li class="sidebar-item">--%>
-    <%--                    <a class="sidebar-link" href="pages-profile.html">--%>
-    <%--                        <i class="align-middle" data-feather="user"></i> <span class="align-middle">Profile</span>--%>
-    <%--                    </a>--%>
-    <%--                </li>--%>
-
-    <%--                <li class="sidebar-item">--%>
-    <%--                    <a class="sidebar-link" href="pages-sign-in.html">--%>
-    <%--                        <i class="align-middle" data-feather="log-in"></i> <span class="align-middle">Sign In</span>--%>
-    <%--                    </a>--%>
-    <%--                </li>--%>
-
-    <%--                <li class="sidebar-item">--%>
-    <%--                    <a class="sidebar-link" href="pages-sign-up.html">--%>
-    <%--                        <i class="align-middle" data-feather="user-plus"></i> <span class="align-middle">Sign Up</span>--%>
-    <%--                    </a>--%>
-    <%--                </li>--%>
-
-    <%--                <li class="sidebar-item">--%>
-    <%--                    <a class="sidebar-link" href="pages-blank.html">--%>
-    <%--                        <i class="align-middle" data-feather="book"></i> <span class="align-middle">Blank</span>--%>
-    <%--                    </a>--%>
-    <%--                </li>--%>
-
-    <%--                <li class="sidebar-header">--%>
-    <%--                    Tools & Components--%>
-    <%--                </li>--%>
-
-    <%--                <li class="sidebar-item">--%>
-    <%--                    <a class="sidebar-link" href="ui-buttons.html">--%>
-    <%--                        <i class="align-middle" data-feather="square"></i> <span class="align-middle">Buttons</span>--%>
-    <%--                    </a>--%>
-    <%--                </li>--%>
-
-    <%--                <li class="sidebar-item">--%>
-    <%--                    <a class="sidebar-link" href="ui-forms.html">--%>
-    <%--                        <i class="align-middle" data-feather="check-square"></i> <span class="align-middle">Forms</span>--%>
-    <%--                    </a>--%>
-    <%--                </li>--%>
-
-    <%--                <li class="sidebar-item">--%>
-    <%--                    <a class="sidebar-link" href="ui-cards.html">--%>
-    <%--                        <i class="align-middle" data-feather="grid"></i> <span class="align-middle">Cards</span>--%>
-    <%--                    </a>--%>
-    <%--                </li>--%>
-
-    <%--                <li class="sidebar-item">--%>
-    <%--                    <a class="sidebar-link" href="ui-typography.html">--%>
-    <%--                        <i class="align-middle" data-feather="align-left"></i> <span class="align-middle">Typography</span>--%>
-    <%--                    </a>--%>
-    <%--                </li>--%>
-
-    <%--                <li class="sidebar-item">--%>
-    <%--                    <a class="sidebar-link" href="icons-feather.html">--%>
-    <%--                        <i class="align-middle" data-feather="coffee"></i> <span class="align-middle">Icons</span>--%>
-    <%--                    </a>--%>
-    <%--                </li>--%>
-
-    <%--                <li class="sidebar-header">--%>
-    <%--                    Plugins & Addons--%>
-    <%--                </li>--%>
-
-    <%--                <li class="sidebar-item">--%>
-    <%--                    <a class="sidebar-link" href="charts-chartjs.html">--%>
-    <%--                        <i class="align-middle" data-feather="bar-chart-2"></i> <span class="align-middle">Charts</span>--%>
-    <%--                    </a>--%>
-    <%--                </li>--%>
-
-    <%--                <li class="sidebar-item">--%>
-    <%--                    <a class="sidebar-link" href="maps-google.html">--%>
-    <%--                        <i class="align-middle" data-feather="map"></i> <span class="align-middle">Maps</span>--%>
-    <%--                    </a>--%>
-    <%--                </li>--%>
-    <%--            </ul>--%>
-
-    <%--            <div class="sidebar-cta">--%>
-    <%--                <div class="sidebar-cta-content">--%>
-    <%--                    <strong class="d-inline-block mb-2">Upgrade to Pro</strong>--%>
-    <%--                    <div class="mb-3 text-sm">--%>
-    <%--                        Are you looking for more components? Check out our premium version.--%>
-    <%--                    </div>--%>
-    <%--                    <div class="d-grid">--%>
-    <%--                        <a href="upgrade-to-pro.html" class="btn btn-primary">Upgrade to Pro</a>--%>
-    <%--                    </div>--%>
-    <%--                </div>--%>
-    <%--            </div>--%>
-    <%--        </div>--%>
-    <%--    </nav>--%>
     <jsp:include page="SharedViews/SideBarAdmin.jsp"/>
     <div class="container" style="margin: 0 !important; width: 100%">
         <div class="main">
@@ -146,8 +45,10 @@
                     <i class="hamburger align-self-center"></i>
                 </a>
 
-                <div class="navbar-collapse collapse">
+                <div class="navbar-collapse collapse ms-0">
+
                     <ul class="navbar-nav navbar-align">
+
                         <li class="nav-item dropdown">
                             <a class="nav-icon dropdown-toggle" href="#" id="alertsDropdown" data-bs-toggle="dropdown">
                                 <div class="position-relative">
@@ -155,64 +56,12 @@
                                     <span class="indicator">4</span>
                                 </div>
                             </a>
-                            <div class="dropdown-menu dropdown-menu-lg dropdown-menu-end py-0"
-                                 aria-labelledby="alertsDropdown">
+                            <div class="dropdown-menu dropdown-menu-lg dropdown-menu-end py-0" aria-labelledby="alertsDropdown">
                                 <div class="dropdown-menu-header">
                                     4 New Notifications
                                 </div>
                                 <div class="list-group">
-                                    <a href="#" class="list-group-item">
-                                        <div class="row g-0 align-items-center">
-                                            <div class="col-2">
-                                                <i class="text-danger" data-feather="alert-circle"></i>
-                                            </div>
-                                            <div class="col-10">
-                                                <div class="text-dark">Update completed</div>
-                                                <div class="text-muted small mt-1">Restart server 12 to complete the
-                                                    update.
-                                                </div>
-                                                <div class="text-muted small mt-1">30m ago</div>
-                                            </div>
-                                        </div>
-                                    </a>
-                                    <a href="#" class="list-group-item">
-                                        <div class="row g-0 align-items-center">
-                                            <div class="col-2">
-                                                <i class="text-warning" data-feather="bell"></i>
-                                            </div>
-                                            <div class="col-10">
-                                                <div class="text-dark">Lorem ipsum</div>
-                                                <div class="text-muted small mt-1">Aliquam ex eros, imperdiet vulputate
-                                                    hendrerit et.
-                                                </div>
-                                                <div class="text-muted small mt-1">2h ago</div>
-                                            </div>
-                                        </div>
-                                    </a>
-                                    <a href="#" class="list-group-item">
-                                        <div class="row g-0 align-items-center">
-                                            <div class="col-2">
-                                                <i class="text-primary" data-feather="home"></i>
-                                            </div>
-                                            <div class="col-10">
-                                                <div class="text-dark">Login from 192.186.1.8</div>
-                                                <div class="text-muted small mt-1">5h ago</div>
-                                            </div>
-                                        </div>
-                                    </a>
-                                    <a href="#" class="list-group-item">
-                                        <div class="row g-0 align-items-center">
-                                            <div class="col-2">
-                                                <i class="text-success" data-feather="user-plus"></i>
-                                            </div>
-                                            <div class="col-10">
-                                                <div class="text-dark">New connection</div>
-                                                <div class="text-muted small mt-1">Christina accepted your request.
-                                                </div>
-                                                <div class="text-muted small mt-1">14h ago</div>
-                                            </div>
-                                        </div>
-                                    </a>
+                                    <!-- Các thông báo khác sẽ được thêm vào đây -->
                                 </div>
                                 <div class="dropdown-menu-footer">
                                     <a href="#" class="text-muted">Show all notifications</a>
@@ -220,108 +69,13 @@
                             </div>
                         </li>
                         <li class="nav-item dropdown">
-                            <a class="nav-icon dropdown-toggle" href="#" id="messagesDropdown"
-                               data-bs-toggle="dropdown">
-                                <div class="position-relative">
-                                    <i class="align-middle" data-feather="message-square"></i>
-                                </div>
-                            </a>
-                            <div class="dropdown-menu dropdown-menu-lg dropdown-menu-end py-0"
-                                 aria-labelledby="messagesDropdown">
-                                <div class="dropdown-menu-header">
-                                    <div class="position-relative">
-                                        4 New Messages
-                                    </div>
-                                </div>
-                                <div class="list-group">
-                                    <a href="#" class="list-group-item">
-                                        <div class="row g-0 align-items-center">
-                                            <div class="col-2">
-                                                <img src="img/avatars/avatar-5.jpg"
-                                                     class="avatar img-fluid rounded-circle" alt="Vanessa Tucker">
-                                            </div>
-                                            <div class="col-10 ps-2">
-                                                <div class="text-dark">Vanessa Tucker</div>
-                                                <div class="text-muted small mt-1">Nam pretium turpis et arcu. Duis arcu
-                                                    tortor.
-                                                </div>
-                                                <div class="text-muted small mt-1">15m ago</div>
-                                            </div>
-                                        </div>
-                                    </a>
-                                    <a href="#" class="list-group-item">
-                                        <div class="row g-0 align-items-center">
-                                            <div class="col-2">
-                                                <img src="img/avatars/avatar-2.jpg"
-                                                     class="avatar img-fluid rounded-circle" alt="William Harris">
-                                            </div>
-                                            <div class="col-10 ps-2">
-                                                <div class="text-dark">William Harris</div>
-                                                <div class="text-muted small mt-1">Curabitur ligula sapien euismod
-                                                    vitae.
-                                                </div>
-                                                <div class="text-muted small mt-1">2h ago</div>
-                                            </div>
-                                        </div>
-                                    </a>
-                                    <a href="#" class="list-group-item">
-                                        <div class="row g-0 align-items-center">
-                                            <div class="col-2">
-                                                <img src="img/avatars/avatar-4.jpg"
-                                                     class="avatar img-fluid rounded-circle" alt="Christina Mason">
-                                            </div>
-                                            <div class="col-10 ps-2">
-                                                <div class="text-dark">Christina Mason</div>
-                                                <div class="text-muted small mt-1">Pellentesque auctor neque nec urna.
-                                                </div>
-                                                <div class="text-muted small mt-1">4h ago</div>
-                                            </div>
-                                        </div>
-                                    </a>
-                                    <a href="#" class="list-group-item">
-                                        <div class="row g-0 align-items-center">
-                                            <div class="col-2">
-                                                <img src="img/avatars/avatar-3.jpg"
-                                                     class="avatar img-fluid rounded-circle" alt="Sharon Lessman">
-                                            </div>
-                                            <div class="col-10 ps-2">
-                                                <div class="text-dark">Sharon Lessman</div>
-                                                <div class="text-muted small mt-1">Aenean tellus metus, bibendum sed,
-                                                    posuere ac, mattis non.
-                                                </div>
-                                                <div class="text-muted small mt-1">5h ago</div>
-                                            </div>
-                                        </div>
-                                    </a>
-                                </div>
-                                <div class="dropdown-menu-footer">
-                                    <a href="#" class="text-muted">Show all messages</a>
-                                </div>
-                            </div>
-                        </li>
-                        <li class="nav-item dropdown">
-                            <a class="nav-icon dropdown-toggle d-inline-block d-sm-none" href="#"
-                               data-bs-toggle="dropdown">
-                                <i class="align-middle" data-feather="settings"></i>
-                            </a>
-
-                            <a class="nav-link dropdown-toggle d-none d-sm-inline-block" href="#"
-                               data-bs-toggle="dropdown">
-                                <img src="img/avatars/avatar.jpg" class="avatar img-fluid rounded me-1"
-                                     alt="Charles Hall"/> <span class="text-dark">Charles Hall</span>
+                            <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">
+                                <i class="align-middle" data-feather="user" style="font-size: 100px"></i>
                             </a>
                             <div class="dropdown-menu dropdown-menu-end">
-                                <a class="dropdown-item" href="pages-profile.html"><i class="align-middle me-1"
-                                                                                      data-feather="user"></i>
-                                    Profile</a>
-                                <a class="dropdown-item" href="#"><i class="align-middle me-1"
-                                                                     data-feather="pie-chart"></i> Analytics</a>
-                                <div class="dropdown-divider"></div>
-                                <a class="dropdown-item" href="index.html"><i class="align-middle me-1"
-                                                                              data-feather="settings"></i> Settings &
-                                    Privacy</a>
-                                <a class="dropdown-item" href="#"><i class="align-middle me-1"
-                                                                     data-feather="help-circle"></i> Help Center</a>
+
+                                <a class="dropdown-item" href="profileAdmin.jsp"><i class="align-middle me-1" data-feather="user"></i> Profile</a>
+
                                 <div class="dropdown-divider"></div>
                                 <a class="dropdown-item" href="#">Log out</a>
                             </div>
@@ -329,6 +83,7 @@
                     </ul>
                 </div>
             </nav>
+
 
             <main class="content">
                 <div class="container-fluid p-0">
@@ -342,14 +97,14 @@
                             </div>
 
                             <div class="col-xl-4 col-xxl-4 d-flex">
-                                <select class="form-select mb-3">
-                                    <option selected="">Open this select menu</option>
-                                    <option>Hôm nay</option>
-                                    <option>Tuần này</option>
-                                    <option>Tháng này</option>
-                                    <option>Năm này</option>
+                                <select id="orderFilter" class="form-select mb-3">
+                                    <option value="today">Hôm nay</option>
+                                    <option value="week">Tuần này</option>
+                                    <option value="month">Tháng này</option>
+                                    <option value="year">Năm này</option>
                                 </select>
                             </div>
+
                         </div>
                         <div class="row">
                             <div class="col-xl-6 col-xxl-6 d-flex">
@@ -360,27 +115,27 @@
                                                 <div class="card-body">
                                                     <div class="row">
                                                         <div class="col mt-0">
-                                                            <h5 class="card-title">Số lượng đã bán</h5>
+                                                            <h5 class="card-title">Người dùng mới</h5>
                                                         </div>
-
                                                         <div class="col-auto">
                                                             <div class="stat text-primary">
-                                                                <i class="align-middle" data-feather="truck"></i>
+                                                                <i class="align-middle" data-feather="users"></i>
                                                             </div>
                                                         </div>
                                                     </div>
-                                                    <h1 class="mt-1 mb-3">2.382</h1>
+                                                    <h1 class="mt-1 mb-3" id="newUsersCount">0</h1>
                                                     <div class="mb-0">
-                                                        <span class="text-danger">-3.65%</span>
-                                                        <span class="text-muted">Since last week</span>
+                                                        <span id="percentChangeUsers" class="text-success-user">0%</span>
+                                                        <span class="text-muted-user" >So với cùng kì</span>
                                                     </div>
                                                 </div>
                                             </div>
+
                                             <div class="card">
                                                 <div class="card-body">
                                                     <div class="row">
                                                         <div class="col mt-0">
-                                                            <h5 class="card-title">Visitors</h5>
+                                                            <h5 class="card-title">Người</h5>
                                                         </div>
 
                                                         <div class="col-auto">
@@ -411,10 +166,10 @@
                                                             </div>
                                                         </div>
                                                     </div>
-                                                    <h1 class="mt-1 mb-3">$21.300</h1>
+                                                    <h1 class="mt-1 mb-3" id="totalRevenue">0đ</h1>
                                                     <div class="mb-0">
-                                                        <span class="text-success">5.25%</span>
-                                                        <span class="text-muted">So với cùng kì</span>
+                                                        <span class="text-success-total" id="percentChangeRevenue">0%</span>
+                                                        <span class="text-muted-toltal">So với cùng kì</span>
                                                     </div>
                                                 </div>
                                             </div>
@@ -422,27 +177,154 @@
                                                 <div class="card-body">
                                                     <div class="row">
                                                         <div class="col mt-0">
-                                                            <h5 class="card-title">Số lượng đơn hàng</h5>
+                                                            <h5 class="card-title mb-1">Tổng đơn hàng</h5>
                                                         </div>
 
-                                                        <div class="col-auto">
+                                                        <div class="col-auto d-flex align-items-start gap-2">
                                                             <div class="stat text-primary">
-                                                                <i class="align-middle"
-                                                                   data-feather="shopping-cart"></i>
+                                                                <i class="align-middle" data-feather="shopping-cart"></i>
+                                                            </div>
+
+                                                            <div class="info-icon position-relative">
+                                                                <i class="align-middle text-muted" data-feather="info" style="cursor: pointer;"></i>
+
+                                                                <div class="custom-tooltip">
+                                                                    <div class="fw-bold mb-2">📋 Chi tiết đơn hàng</div>
+                                                                    <div class="d-flex justify-content-between align-items-center mb-1">
+                                                                        <span>🟡 Đang xử lý</span> <span class="badge bg-warning text-dark" id="processingCount">0</span>
+                                                                    </div>
+                                                                    <div class="d-flex justify-content-between align-items-center mb-1">
+                                                                        <span>🚚 Đang vận chuyển</span> <span class="badge bg-info text-dark" id="shippingCount">0</span>
+                                                                    </div>
+                                                                    <div class="d-flex justify-content-between align-items-center mb-1">
+                                                                        <span>✅ Hoàn thành</span> <span class="badge bg-success" id="completedCount">0</span>
+                                                                    </div>
+                                                                    <div class="d-flex justify-content-between align-items-center">
+                                                                        <span>❌ Đã hủy</span> <span class="badge bg-danger" id="cancelledCount">0</span>
+                                                                    </div>
+                                                                </div>
                                                             </div>
                                                         </div>
                                                     </div>
-                                                    <h1 class="mt-1 mb-3">64</h1>
+                                                    <h1 class="mt-1 mb-3" id="totalOrdersCount">0</h1>
+
                                                     <div class="mb-0">
-                                                        <span class="text-success">5.25%</span>
-                                                        <span class="text-muted">So với cùng kì</span>
+                                                        <span class="text-success-order" id="percentChangeOrder">+0%</span>
+                                                        <span class="text-muted-order">So với cùng kỳ</span>
                                                     </div>
+
+
                                                 </div>
                                             </div>
                                         </div>
                                     </div>
                                 </div>
                             </div>
+                            <div class="col-45 col-lg-6 col-xxl-6 d-flex ms-auto">
+                                <div class="card flex-fill">
+                                    <div class="card-header">
+                                        <select id="stockProductSelect" class="form-select mb-3" style="font-weight: bold; color: black;" onchange="loadStockProducts()">
+                                            <option value="low-stock">Sản phẩm cần nhập kho</option>
+                                            <option value="overstock">Sản phẩm cần xuất kho</option>
+                                        </select>
+                                    </div>
+                                    <div style="max-height: 250px; overflow-y: auto; position: relative;">
+                                        <table class="table table-hover my-0" style="font-size: 14px">
+                                            <thead>
+                                            <tr>
+                                                <th style="width: 20%">Mã SP</th>
+                                                <th style="width: 45%">Tên sản phẩm</th>
+                                                <th class="d-none d-md-table-cell text-md-center" style="width: 20%;">Số lượng</th>
+                                                <th style="width: 15%">Ghi chú</th>
+                                            </tr>
+                                            </thead>
+                                            <tbody id="stockSellingProducts">
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <script>
+                                function loadStockProducts() {
+                                    var filter = document.getElementById('stockProductSelect').value;
+                                    let url = '/manageStock?filter=' + filter;
+                                    fetch(url)
+                                        .then(response => response.json())
+                                        .then(data => {
+                                            console.log('Fetched stock data:', data);
+                                            var tableBody = document.getElementById('stockSellingProducts');
+                                            tableBody.innerHTML = '';
+
+                                            if (data.error) {
+                                                tableBody.innerHTML = '<tr><td colspan="4" class="text-center text-danger">' + data.error + '</td></tr>';
+                                                return;
+                                            }
+
+                                            if (Array.isArray(data) && data.length > 0) {
+                                                data.forEach((item, index) => {
+                                                    var row = document.createElement('tr');
+
+                                                    // Mã SP
+                                                    var cell1 = document.createElement('td');
+                                                    cell1.textContent = item.productID;
+
+                                                    // Tên sản phẩm
+                                                    var cell2 = document.createElement('td');
+                                                    cell2.textContent = item.name;
+
+                                                    // Số lượng
+                                                    var cell3 = document.createElement('td');
+                                                    if (filter === 'low-stock') {
+                                                        cell3.textContent = item.totalQuantity;
+                                                    } else if (filter === 'overstock') {
+                                                        cell3.textContent = item.quantityToExport;
+                                                    } else {
+                                                        cell3.textContent = '-';
+                                                    }
+                                                    cell3.classList.add('text-center');
+                                                    var cell4 = document.createElement('td');
+                                                    let note = item.note;  // ưu tiên backend gửi
+
+                                                    if (!note || note.trim() === '') {  // nếu backend không có note, tự tính
+                                                        if (item.quantityToImport > 0 && item.returnCount > 0) {
+                                                            note = 'Trả hàng, Hết hàng';
+                                                        } else if (item.returnCount > 0) {
+                                                            note = 'Trả hàng';
+                                                        } else if (item.quantityToImport > 0) {
+                                                            note = 'Hết hàng';
+                                                        } else {
+                                                            note = '-';
+                                                        }
+                                                    }
+
+                                                    cell4.textContent = note;
+
+
+                                                    row.appendChild(cell1);
+                                                    row.appendChild(cell2);
+                                                    row.appendChild(cell3);
+                                                    row.appendChild(cell4);
+
+                                                    tableBody.appendChild(row);
+                                                });
+
+                                            } else {
+                                                tableBody.innerHTML = '<tr><td colspan="4" class="text-center">Không có sản phẩm nào</td></tr>';
+                                            }
+                                        })
+                                        .catch(error => {
+                                            var tableBody = document.getElementById('stockSellingProducts');
+                                            tableBody.innerHTML = '<tr><td colspan="4" class="text-center text-danger">Không thể tải dữ liệu</td></tr>';
+                                        });
+                                }
+
+                                document.addEventListener('DOMContentLoaded', function () {
+                                    loadStockProducts();
+                                });
+                            </script>
+
+
                         </div>
 
                     </div>
@@ -454,12 +336,10 @@
                             </div>
 
                             <div class="col-xl-4 col-xxl-4 d-flex">
-                                <select class="form-select mb-3">
-                                    <option selected="">Open this select menu</option>
-                                    <option>Hôm nay</option>
-                                    <option>Tuần này</option>
-                                    <option>Tháng này</option>
-                                    <option>Năm này</option>
+                                <select class="form-select mb-3" id="filterSelect">
+                                    <option value="week">Tuần này</option>
+                                    <option value="month">Tháng này</option>
+                                    <option value="year">Năm nay</option>
                                 </select>
                             </div>
                         </div>
@@ -469,7 +349,7 @@
                                 <div class="card flex-fill w-100">
                                     <div class="card-header">
 
-                                        <h5 class="card-title mb-0">Doanh thu</h5>
+                                        <h5 class="card-title mb-0" style="font-weight: bold; color: black;" >Doanh thu </h5>
                                     </div>
                                     <div class="card-body py-3">
                                         <div class="chart chart-sm">
@@ -481,29 +361,93 @@
                             <div class="col-4 col-lg-4 col-xxl-4 d-flex">
                                 <div class="card flex-fill">
                                     <div class="card-header">
-
-                                        <h5 class="card-title mb-0">Sản phẩm bán chạy</h5>
+                                        <select id="filterProductSelect" class="form-select mb-3" style="font-weight: bold; color: black;">
+                                            <option value="top-seller">Sản phẩm bán chạy</option>
+                                            <option value="non-seller">Sản phẩm không bán chạy</option>
+                                        </select>
                                     </div>
-                                    <table class="table table-hover my-0" style="font-size: 14px">
+                                    <div style="max-height: 350px; overflow-y: auto;">
+                                        <table class="table table-hover my-0" style="font-size: 14px">
                                         <thead>
                                         <tr>
                                             <th style="width: 70%">Tên sản phẩm</th>
-
-                                            <th class="d-none d-md-table-cell">Đã bán</th>
+                                            <th class="d-none d-md-table-cell text-md-center">Đã bán</th>
                                         </tr>
                                         </thead>
-                                        <tbody>
-
-                                        <tr>
-                                            <td>Project Phoenix</td>
-
-                                            <td class="d-none d-md-table-cell text-md-center">20</td>
-                                        </tr>
-
+                                        <tbody id="bestSellingProducts">
                                         </tbody>
                                     </table>
+                                    <script>
+                                        function loadProducts() {
+                                            var filter = document.getElementById('filterSelect').value;
+                                            var productType = document.getElementById('filterProductSelect').value;
+
+                                            let url = '/top-products?productType=' + productType;
+
+                                            if (productType === 'top-seller') {
+                                                url += '&filter=' + filter;
+                                            }
+
+                                            fetch(url)
+                                                .then(response => response.json())
+                                                .then(data => {
+                                                    console.log('Fetched data:', data);
+
+                                                    var tableBody = document.getElementById('bestSellingProducts');
+                                                    tableBody.innerHTML = '';
+
+                                                    if (data && Array.isArray(data) && data.length > 0) {
+                                                        data.forEach(item => {
+                                                            var row = document.createElement('tr');
+
+                                                            var cell1 = document.createElement('td');
+                                                            cell1.textContent = item.name;
+
+                                                            var cell2 = document.createElement('td');
+                                                            cell2.textContent = item.totalSold;
+                                                            cell2.classList.add('text-center');
+
+                                                            row.appendChild(cell1);
+                                                            row.appendChild(cell2);
+
+                                                            tableBody.appendChild(row);
+                                                        });
+                                                    } else {
+                                                        tableBody.innerHTML = '<tr><td colspan="2" class="text-center">Không có sản phẩm nào</td></tr>';
+                                                    }
+                                                })
+                                                .catch(error => {
+                                                    console.error('Error fetching data:', error);
+                                                    var tableBody = document.getElementById('bestSellingProducts');
+                                                    tableBody.innerHTML = '<tr><td colspan="2" class="text-center text-danger">Không thể tải dữ liệu</td></tr>';
+                                                });
+                                        }
+
+                                        document.getElementById('filterSelect').addEventListener('change', function() {
+                                            loadProducts();
+                                        });
+
+                                        document.getElementById('filterProductSelect').addEventListener('change', function() {
+                                            var productType = this.value;
+                                            var filterSelect = document.getElementById('filterSelect');
+
+                                            if (productType === 'non-seller') {
+                                                filterSelect.disabled = true;
+                                            } else {
+                                                filterSelect.disabled = false;
+                                            }
+
+                                            loadProducts();
+                                        });
+
+                                        document.addEventListener('DOMContentLoaded', function() {
+                                            loadProducts();
+                                        });
+                                    </script>
                                 </div>
                             </div>
+                        </div>
+
                         </div>
 
 
@@ -517,7 +461,6 @@
         </div>
     </div>
 </div>
-
 <script src="./assets/js/app.js"></script>
 
 <script>
@@ -526,68 +469,44 @@
         var gradient = ctx.createLinearGradient(0, 0, 0, 225);
         gradient.addColorStop(0, "rgba(215, 227, 244, 1)");
         gradient.addColorStop(1, "rgba(215, 227, 244, 0)");
-        // Line chart
-        new Chart(document.getElementById("chartjs-dashboard-line"), {
-            type: "line",
-            data: {
-                labels: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
-                datasets: [{
-                    label: "Sales ($)",
-                    fill: true,
-                    backgroundColor: gradient,
-                    borderColor: window.theme.primary,
-                    data: [
-                        2115,
-                        1562,
-                        1584,
-                        1892,
-                        1587,
-                        1923,
-                        2566,
-                        2448,
-                        2805,
-                        3438,
-                        2917,
-                        3327
-                    ]
-                }]
-            },
-            options: {
-                maintainAspectRatio: false,
-                legend: {
-                    display: false
-                },
-                tooltips: {
-                    intersect: false
-                },
-                hover: {
-                    intersect: true
-                },
-                plugins: {
-                    filler: {
-                        propagate: false
+
+        fetch('/revenue')
+            .then(response => response.json())
+            .then(data => {
+                new Chart(ctx, {
+                    type: "line",
+                    data: {
+                        labels: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+                        datasets: [{
+                            label: "Doanh thu ($)",
+                            fill: true,
+                            backgroundColor: gradient,
+                            borderColor: window.theme.primary || "#4e73df",
+                            data: data,
+                            borderWidth: 2,
+                            tension: 0.4
+                        }]
+                    },
+                    options: {
+                        maintainAspectRatio: false,
+                        responsive: true,
+                        legend: { display: false },
+                        tooltips: { intersect: false },
+                        scales: {
+                            x: { reverse: false, grid: { display: false } },
+                            y: {
+                                ticks: {
+                                    stepSize: 500,
+                                    beginAtZero: true,
+                                    callback: function(value) { return '$' + value.toLocaleString(); }
+                                },
+                                grid: { color: "rgba(0,0,0,0.1)" }
+                            }
+                        }
                     }
-                },
-                scales: {
-                    xAxes: [{
-                        reverse: true,
-                        gridLines: {
-                            color: "rgba(0,0,0,0.0)"
-                        }
-                    }],
-                    yAxes: [{
-                        ticks: {
-                            stepSize: 1000
-                        },
-                        display: true,
-                        borderDash: [3, 3],
-                        gridLines: {
-                            color: "rgba(0,0,0,0.0)"
-                        }
-                    }]
-                }
-            }
-        });
+                });
+            })
+            .catch(error => console.error('Error fetching revenue data:', error));
     });
 </script>
 <script>
@@ -740,6 +659,182 @@
             defaultDate: defaultDate
         });
     });
+</script>
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const selectFilter = document.querySelector('#orderFilter');
+        const totalOrderElement = document.querySelector('#totalOrdersCount');
+        const totalRevenueElement = document.querySelector('#totalRevenue');
+        const cardTitle = document.querySelector('.card-title');
+        const changeRateElement = document.querySelector('#percentChangeOrder');
+        const changeRateElementRevenue = document.querySelector('#percentChangeRevenue');
+        const changeRateElementUser = document.querySelector('#percentChangeUsers');
+        const comparisonTextElement_1 = document.querySelector('.text-muted-order');
+        const comparisonTextElement_2 = document.querySelector('.text-muted-toltal');
+        const comparisonTextElement_3 = document.querySelector('.text-muted-user');
+        const newUsersCountElement = document.querySelector('#newUsersCount');
+
+        selectFilter.addEventListener('change', function () {
+            const selectedFilter = this.value;
+            if (!["today", "week", "month", "year"].includes(selectedFilter)) {
+                console.warn("Invalid filter selected.");
+                return;
+            }
+            fetchOrderData(selectedFilter);
+        });
+
+        function fetchOrderData(selectedFilter) {
+            const orderUrl = "/order-status-summary?filter=" + selectedFilter;
+            const revenueUrl = "/revenueOrder?filter=" + selectedFilter;
+            const userUrl = "/newUsersStats?filter=" + selectedFilter;
+
+            Promise.all([
+                fetch(orderUrl).then(response => response.json()),
+                fetch(userUrl).then(response => response.json()),
+                fetch(revenueUrl).then(response => response.json())
+            ])
+                .then(([orderData, userData, revenueData]) => {
+                    const totalOrders = orderData.current.reduce((acc, item) => acc + item.count, 0);
+                    const percentChangeOrder = parseFloat(orderData.percentChange);
+
+                    const totalRevenue = revenueData.revenue;
+                    const percentChangeRevenue = parseFloat(revenueData.percentChangeRevenue);
+
+                    const newUsers = userData.newUsers;
+                    const percentChangeUsers = userData.percentChangeUsers;
+
+                    updateUI(orderData, totalOrders, percentChangeOrder, totalRevenue, percentChangeRevenue, newUsers, percentChangeUsers, selectedFilter);
+                })
+                .catch(err => console.error("Error fetching order data:", err));
+        }
+
+        function updateUI(orderData, totalOrders, percentChangeOrder, totalRevenue, percentChangeRevenue, newUsers, percentChangeUsers, selectedFilter) {
+            if (totalOrderElement) {
+                totalOrderElement.textContent = totalOrders;
+            }
+
+            if (totalRevenueElement) {
+                const formattedRevenue = parseFloat(totalRevenue).toLocaleString("vi-VN", {
+                    style: "currency",
+                    currency: "VND"
+                });
+                totalRevenueElement.textContent = formattedRevenue;
+            }
+
+            let percentTextOrder = '0%';
+            if (typeof percentChangeOrder === 'number' && !isNaN(percentChangeOrder)) {
+                const formattedOrder = Math.abs(percentChangeOrder).toFixed(2);
+                if (percentChangeOrder > 0) {
+                    changeRateElement.classList.remove('text-danger');
+                    changeRateElement.classList.add('text-success');
+                    percentTextOrder = `+` + formattedOrder + `%`;
+                } else if (percentChangeOrder < 0) {
+                    changeRateElement.classList.remove('text-success');
+                    changeRateElement.classList.add('text-danger');
+                    percentTextOrder = `-` + formattedOrder + `%`;
+                } else {
+                    changeRateElement.classList.remove('text-success', 'text-danger');
+                }
+            }
+
+            if (changeRateElement) {
+                changeRateElement.textContent = percentTextOrder;
+            }
+
+            let percentTextRevenue = '0%';
+            if (typeof percentChangeRevenue === 'number' && !isNaN(percentChangeRevenue)) {
+                const formattedRevenue = Math.abs(percentChangeRevenue).toFixed(2);
+                if (percentChangeRevenue > 0) {
+                    changeRateElementRevenue.classList.remove('text-danger');
+                    changeRateElementRevenue.classList.add('text-success');
+                    percentTextRevenue = `+` + formattedRevenue + `%`;
+                } else if (percentChangeRevenue < 0) {
+                    changeRateElementRevenue.classList.remove('text-success');
+                    changeRateElementRevenue.classList.add('text-danger');
+                    percentTextRevenue = `-` + formattedRevenue + `%`;
+                } else {
+                    changeRateElementRevenue.classList.remove('text-success', 'text-danger');
+                }
+            }
+
+            if (changeRateElementRevenue) {
+                changeRateElementRevenue.textContent = percentTextRevenue;
+            }
+
+            // Update new users data
+            if (newUsersCountElement) {
+                newUsersCountElement.textContent = newUsers;
+            }
+
+            let percentTextUsers = '0%';
+            if (typeof percentChangeUsers === 'number' && !isNaN(percentChangeUsers)) {
+                const formattedUsers = Math.abs(percentChangeUsers).toFixed(2);
+                if (percentChangeUsers > 0) {
+                    changeRateElementUser.classList.remove('text-danger');
+                    changeRateElementUser.classList.add('text-success');
+                    percentTextUsers = `+` + formattedUsers + `%`;
+                } else if (percentChangeUsers < 0) {
+                    changeRateElementUser.classList.remove('text-success');
+                    changeRateElementUser.classList.add('text-danger');
+                    percentTextUsers = `-` + formattedUsers + `%`;
+                } else {
+                    changeRateElementUser.classList.remove('text-success', 'text-danger');
+                }
+            }
+
+            if (changeRateElementUser) {
+                changeRateElementUser.textContent = percentTextUsers;
+            }
+
+            const statusIds = {
+                "processingCount": 0,
+                "shippingCount": 0,
+                "completedCount": 0,
+                "cancelledCount": 0
+            };
+            for (const id in statusIds) {
+                const el = document.getElementById(id);
+                if (el) el.textContent = 0;
+            }
+
+            const statusMap = {
+                "Đang xử lí": "processingCount",
+                "Đang vận chuyển": "shippingCount",
+                "Hoàn thành": "completedCount",
+                "Đã hủy": "cancelledCount"
+            };
+
+            orderData.current.forEach(item => {
+                const elementId = statusMap[item.statusName];
+                if (elementId) {
+                    const el = document.getElementById(elementId);
+                    if (el) el.textContent = item.count;
+                }
+            });
+
+            if (comparisonTextElement_1 && comparisonTextElement_2 && comparisonTextElement_2) {
+                let textCompare = "So với cùng kỳ";
+                switch (selectedFilter) {
+                    case 'today':
+                        textCompare = 'So với hôm qua';
+                        break;
+                    case 'week':
+                        textCompare = 'So với tuần trước';
+                        break;
+                    case 'month':
+                        textCompare = 'So với tháng trước';
+                        break;
+                    case 'year':
+                        textCompare = 'So với năm trước';
+                        break;
+                }
+                comparisonTextElement_1.textContent = textCompare;
+                comparisonTextElement_2.textContent = textCompare;
+                comparisonTextElement_3.textContent = textCompare;
+            }
+        }
+    });
+
 </script>
 
 </body>
