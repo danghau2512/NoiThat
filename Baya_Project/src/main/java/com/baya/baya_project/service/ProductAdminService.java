@@ -63,6 +63,52 @@ public ProductAdminService(){
             }
         });
     }
+    public List<ProductAdminCateDTO> searchProductsByName(String keyword) {
+        return jdbi.withHandle(handle ->
+                handle.createQuery("""
+            SELECT p.productID, p.name AS productName, p.price, p.discountDefault, 
+                   p.description, p.quanlityStock, p.quanlitySell, p.thumbnail, 
+                   p.createAt, sc.name AS subCategoryName, c.name AS categoryName
+            FROM products p
+            JOIN subcategory sc ON p.subCategoryID = sc.subcategoryID
+            JOIN category c ON sc.categoryID = c.categoryID
+            WHERE LOWER(p.name) LIKE CONCAT('%', LOWER(:keyword), '%')
+        """)
+                        .bind("keyword", keyword)
+                        .map((rs, ctx) -> {
+                            // Tạo đối tượng Category
+                            Category category = new Category();
+                            category.setName(rs.getString("categoryName"));
+
+                            // Tạo đối tượng SubCategory
+                            SubCategory subCategory = new SubCategory();
+                            subCategory.setName(rs.getString("subCategoryName"));
+
+                            // Tạo đối tượng Product
+                            Product product = new Product();
+                            product.setProductID(rs.getString("productID"));
+                            product.setName(rs.getString("productName"));
+                            product.setPrice((int) rs.getDouble("price"));
+                            product.setDiscountDefault((int) rs.getDouble("discountDefault"));
+                            product.setDescription(rs.getString("description"));
+                            product.setQuanlityStock(rs.getInt("quanlityStock"));
+                            product.setQuanlitySell(rs.getInt("quanlitySell"));
+                            product.setThumbnail(rs.getString("thumbnail"));
+                            product.setCreateAt(LocalDate.parse(rs.getString("createAt")).atStartOfDay());
+
+                            // Tạo lớp DTO để chứa dữ liệu từ Product, Category và SubCategory
+                            ProductAdminCateDTO dto = new ProductAdminCateDTO();
+                            dto.setProduct(product);
+                            dto.setCategory(category);
+                            dto.setSubCategory(subCategory);
+
+                            return dto;
+                        }).list()
+        );
+    }
+
+
+
     public List<Product> getProductsToImport() {
         List<Product> products = jdbi.withHandle(handle -> {
             return handle.createQuery(
@@ -137,6 +183,17 @@ public ProductAdminService(){
         });
     }
 
+    public boolean isProductCodeExists(String productCode) {
+        return jdbi.withHandle(handle -> {
+            String query = "SELECT COUNT(*) FROM products WHERE product_code = ?";
+            int count = handle.createQuery(query)
+                    .bind(0, productCode)
+                    .mapTo(Integer.class)
+                    .one();
+
+            return count > 0;
+        });
+    }
 
 
 

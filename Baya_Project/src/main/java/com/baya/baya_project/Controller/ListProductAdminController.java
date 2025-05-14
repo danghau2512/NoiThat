@@ -27,18 +27,24 @@ public class ListProductAdminController extends HttpServlet {
             response.sendRedirect("login.jsp");
             return;
         }
+
         ProductAdminService service = new ProductAdminService();
-        System.out.println("Du lieu nehehehehe");
+        String searchQuery = request.getParameter("search");
 
-        // Lấy danh sách sản phẩm và tổng số sản phẩm
-        List<ProductAdminCateDTO> ListProducts = service.selectTableListProducts();
-        int totalProducts = service.getTotalProduct();
+        List<ProductAdminCateDTO> ListProducts;
+        int totalProducts;
 
-        request.setAttribute("ListProducts", ListProducts);
-        request.setAttribute("totalProducts", totalProducts);
-        System.out.println("Products list size: " + ListProducts.size());
+        if (searchQuery != null && !searchQuery.trim().isEmpty()) {
+            ListProducts = service.searchProductsByName(searchQuery.trim());
+            totalProducts = ListProducts.size();
+        } else {
+            ListProducts = service.selectTableListProducts();
+            totalProducts = service.getTotalProduct();
+        }
 
-        // Sắp xếp danh sách sản phẩm nếu có yêu cầu
+        request.setAttribute("searchQuery", searchQuery);
+
+        // Sort
         String sort = request.getParameter("sortValue");
         if (sort != null) {
             switch (sort) {
@@ -56,21 +62,25 @@ public class ListProductAdminController extends HttpServlet {
                     break;
             }
         }
+
+        // Pagination
         String numberPage = request.getParameter("page");
         int numberPageInt = (numberPage == null || numberPage.equals("0")) ? 1 : Integer.parseInt(numberPage);
         int totalPages = (int) Math.ceil((double) totalProducts / 15);
-        if (numberPageInt > totalPages) {
-            numberPageInt = totalPages;
-        }
-        if (numberPageInt < 1) {
-            numberPageInt = 1;
-        }
+        if (numberPageInt > totalPages) numberPageInt = totalPages;
+
+        if (numberPageInt < 1) numberPageInt = 1;
+
         List<ProductAdminCateDTO> listProductsPage = ProductAdminService.getPaginationPageOwn(numberPageInt, ListProducts);
+
         request.setAttribute("numberPage", numberPageInt);
         request.setAttribute("totalPages", totalPages);
         request.setAttribute("listProductsPage", listProductsPage);
+        request.setAttribute("totalProducts", totalProducts);
+
         request.getRequestDispatcher("productsPage.jsp").forward(request, response);
     }
+
     @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
         ProductAdminService productAdminService = new ProductAdminService();

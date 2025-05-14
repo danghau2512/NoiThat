@@ -77,7 +77,7 @@
                                 <a class="dropdown-item" href="profileAdmin.jsp"><i class="align-middle me-1" data-feather="user"></i> Profile</a>
 
                                 <div class="dropdown-divider"></div>
-                                <a class="dropdown-item" href="#">Log out</a>
+                                <a class="dropdown-item" href="logoutAD">Log out</a>
                             </div>
                         </li>
                     </ul>

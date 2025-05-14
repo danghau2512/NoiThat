@@ -8,6 +8,7 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.Part;
 import com.baya.baya_project.Model.ProductExcel;
+import com.baya.baya_project.service.ProductAdminService;
 import org.apache.poi.ss.usermodel.*;
 
 import java.io.IOException;
@@ -16,9 +17,13 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.stream.Collectors;
+
 @WebServlet("/ImportExcelProduct")
 @MultipartConfig
 public class ImportExcelProduct extends HttpServlet {
+
+    private ProductAdminService productAdminService = new ProductAdminService();
+
     protected void doPost(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
 
@@ -40,12 +45,17 @@ public class ImportExcelProduct extends HttpServlet {
                 Row row = sheet.getRow(i);
                 if (row == null) continue;
 
-                ProductExcel product = new ProductExcel();
+                String productCode = getStringCell(row, 3);
 
+                if (productAdminService.isProductCodeExists(productCode)) {
+                    continue;
+                }
+
+                ProductExcel product = new ProductExcel();
                 product.setName(getStringCell(row, 0));
                 product.setMainCategory(getStringCell(row, 1));
                 product.setSubCategory(getStringCell(row, 2));
-                product.setCode(getStringCell(row, 3));
+                product.setCode(productCode);
                 product.setDescription(getStringCell(row, 4));
                 product.setStandard(getStringCell(row, 5));
                 product.setMaterial(getStringCell(row, 6));
@@ -55,13 +65,11 @@ public class ImportExcelProduct extends HttpServlet {
                 product.setPrice(getNumericCell(row, 10));
                 product.setImage(getStringCell(row, 11));
 
-                // Xử lý dữ liệu ảnh liên quan và tách thành danh sách
                 String relatedImages = getStringCell(row, 12);
                 if (relatedImages != null && !relatedImages.isEmpty()) {
-                    // Loại bỏ dấu ngoặc vuông và tách thành mảng
                     List<String> relatedImageList = Arrays.stream(relatedImages.split(","))
-                            .map(String::trim) // Xử lý loại bỏ dấu trắng
-                            .map(s -> s.replace("[", "").replace("]", "")) // Loại bỏ dấu ngoặc vuông
+                            .map(String::trim)
+                            .map(s -> s.replace("[", "").replace("]", ""))
                             .collect(Collectors.toList());
                     product.setRelatedImages(relatedImageList);
                 } else {

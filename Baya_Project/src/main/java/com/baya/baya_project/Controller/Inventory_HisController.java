@@ -25,7 +25,7 @@ public class Inventory_HisController extends HttpServlet {
         }
         List<Inventory_History> historyList = productAdminService.selectAll();
         request.setAttribute("historyList", historyList);
-        request.getRequestDispatcher("HistoryWareHouse.jsp").forward(request, response);
+        request.getRequestDispatcher("inventory_History.jsp").forward(request, response);
 
     }
     @Override
