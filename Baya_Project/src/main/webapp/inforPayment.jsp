@@ -26,6 +26,7 @@
     <link rel="stylesheet" href="./assets/css/layout/footer.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
     <link rel="stylesheet" href="./assets/css/layout/modal.css">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 
 </head>
 
@@ -138,33 +139,15 @@
 
 
                     <div class="discount">
-                        <label for="discount-code">Mã giảm giá</label>
-                        <div class="input-group">
-                            <input type="text" class="form-input-item" id="discount-code" placeholder="Mã giảm giá">
-
-                            <span id="status-code" style="color: red;margin-top: 0.7rem;padding-left: 0.2rem">
+                       <span id="status-code" style="color: red;margin-top: 0.7rem;padding-left: 0.2rem">
                                 <c:if test="${requestScope.status!=null}">
                                     ${requestScope.status}
                                 </c:if></span>
-                            <button class="btn-default" type="button" onclick="checkValidCode()">Sử dụng</button>
-                        </div>
-                        <c:forEach var="v" items="${requestScope.vouchers}">
 
-                            <div class="voucher-card">
-                                <img style="border-radius: 10px" src="./assets/images/favicons/shopee_voucher.jpg" alt="">
-                                <div class="content-voucher">
-                                    <p> Mã : <span class="bold">${v.code}</span></p>
-                                    <p>${v.description}</p>
-                                    <p>Tối đa : ${v.maximumValue} đ</p>
-                                    <p>HSD : ${v.endDate}</p>
+                        <button class="btn-default" type="button" data-bs-toggle="modal" data-bs-target="#voucherModal">
+                            Chọn voucher
+                        </button>
 
-                                    <div class="progress-container">
-                                        <div class="progress-bar" style="width:${v.voucher_percentUsed()}%"></div>
-                                    </div>
-                                    <div class="progress-text">${v.voucher_percentUsed()} % đã được sử dụng</div>
-                                </div>
-                            </div>
-                        </c:forEach>
                     </div>
 
 
@@ -379,6 +362,77 @@
                 <div class="category_list" id="phong-an">
 
                 </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+<!-- Modal -->
+<div class="modal fade" id="voucherModal" tabindex="-1" aria-labelledby="voucherModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="voucherModalLabel">Chọn Voucher</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Đóng"></button>
+            </div>
+            <div class="modal-body">
+                <form action="applyVoucher" method="post">
+                    <div class="mb-3">
+                        <strong>Voucher Giảm Giá:</strong>
+                        <c:forEach var="v" items="${requestScope.vouchers}">
+                            <c:if test="${v.category_voucher eq 'discount'}">
+                                <div class="form-check">
+                                    <div class="voucher-card">
+                                        <img style="border-radius: 10px" src="./assets/images/favicons/shopee_voucher.jpg" alt="">
+                                        <div class="content-voucher">
+                                            <p> Mã : <span class="bold">${v.code}</span></p>
+                                            <p>${v.description}</p>
+                                            <p>Tối đa : ${v.maximumValue} đ</p>
+                                            <p>HSD : ${v.endDate}</p>
+
+                                            <div class="progress-container">
+                                                <div class="progress-bar" style="width:${v.voucher_percentUsed()}%"></div>
+                                            </div>
+                                            <div class="progress-text">${v.voucher_percentUsed()} % đã được sử dụng</div>
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </c:if>
+                        </c:forEach>
+                    </div>
+
+                    <div class="mb-3 mt-4">
+                        <strong>Voucher Vận Chuyển:</strong>
+                        <c:forEach var="v" items="${requestScope.vouchers}">
+                            <c:if test="${v.category_voucher eq 'delivery'}">
+                                <div class="voucher-card">
+                                    <img style="border-radius: 10px" src="./assets/images/favicons/shoppe_voucher_shipping.jpg" alt="">
+                                    <div class="content-voucher">
+                                        <p> Mã : <span class="bold">${v.code}</span></p>
+                                        <p>${v.description}</p>
+                                        <p>Tối đa : ${v.maximumValue} đ</p>
+                                        <p>HSD : ${v.endDate}</p>
+
+                                        <div class="progress-container">
+                                            <div class="progress-bar" style="width:${v.voucher_percentUsed()}%"></div>
+                                        </div>
+                                        <div class="progress-text">${v.voucher_percentUsed()} % đã được sử dụng</div>
+                                    </div>
+                                </div>
+
+                            </c:if>
+                        </c:forEach>
+                    </div>
+
+                    <div class="modal-footer">
+                        <button type="submit" class="btn btn-success">Áp dụng</button>
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Đóng</button>
+                    </div>
+                </form>
+
             </div>
         </div>
     </div>
