@@ -19,7 +19,7 @@ public class Voucher {
     private String endDate;
     private String category_voucher;
     private int quantity;
-    private int quantity_remainder;
+    private int quantity_used;
 
 
 
@@ -165,19 +165,16 @@ public class Voucher {
         this.category_voucher = category_voucher;
     }
 
-    public int getQuantity_remainder() {
-        return quantity_remainder;
+    public int getQuantity_used() {
+        return quantity_used;
     }
 
-    public void setQuantity_remainder(int quantity_remainder) {
-        this.quantity_remainder = quantity_remainder;
+    public void setQuantity_used(int quantity_used) {
+        this.quantity_used = quantity_used;
     }
 
-    public int voucher_used(){
-        return quantity - quantity_remainder;
-    }
     public int voucher_percentUsed(){
-        return (voucher_used()*100)/quantity;
+        return (quantity_used*100)/quantity;
     }
 
 }
