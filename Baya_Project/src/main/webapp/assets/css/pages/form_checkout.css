@@ -224,7 +224,6 @@ select {
 }
 
 .voucher-card {
-    background-color: #fdf0d1;
     border: 1px solid #f5c6cb;
     display: flex;
     padding: 0.5rem;
@@ -235,9 +234,27 @@ select {
 .voucher-card img {
 
     object-fit: fill;
-    height: 75px;
+    height: 95px;
+}
+.progress-container {
+    width: 100%;
+    background-color: #e0e0e0;
+    border-radius: 20px;
+    overflow: hidden;
+    height: 4px;
+    margin-top: 8px;
 }
 
+.progress-bar {
+    height: 100%;
+    background: linear-gradient(to right, #f44336, #ff9800);
+    transition: width 0.5s ease-in-out;
+}
+
+.progress-text {
+    font-size: 12px;
+    margin-top: 4px;
+}
 .content-voucher {
     margin-left: 1rem;
 }

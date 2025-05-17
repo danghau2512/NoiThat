@@ -151,13 +151,17 @@
                         <c:forEach var="v" items="${requestScope.vouchers}">
 
                             <div class="voucher-card">
-                                <img src="./assets/images/favicons/discount.webp" alt="">
+                                <img style="border-radius: 10px" src="./assets/images/favicons/shopee_voucher.jpg" alt="">
                                 <div class="content-voucher">
-                                    <p> Mã : <span class="bold">${v.getCode()}</span></p>
-                                    <p>${v.getDescription()}</p>
-                                    <p>Tối đa : ${v.getMaximumValue()} đ </p>
+                                    <p> Mã : <span class="bold">${v.code}</span></p>
+                                    <p>${v.description}</p>
+                                    <p>Tối đa : ${v.maximumValue} đ</p>
+                                    <p>HSD : ${v.endDate}</p>
 
-                                    <p>HSD : ${v.getEndDate()}</p>
+                                    <div class="progress-container">
+                                        <div class="progress-bar" style="width:${v.voucher_percentUsed()}%"></div>
+                                    </div>
+                                    <div class="progress-text">${v.voucher_percentUsed()} % đã được sử dụng</div>
                                 </div>
                             </div>
                         </c:forEach>

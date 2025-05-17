@@ -17,6 +17,10 @@ public class Voucher {
 
     private String startDate;
     private String endDate;
+    private String category_voucher;
+    private int quantity;
+    private int quantity_remainder;
+
 
 
     public Voucher() {
@@ -144,5 +148,36 @@ public class Voucher {
                 '}';
     }
 
+
+    public int getQuantity() {
+        return quantity;
+    }
+
+    public String getCategory_voucher() {
+        return category_voucher;
+    }
+
+    public void setQuantity(int quantity) {
+        this.quantity = quantity;
+    }
+
+    public void setCategory_voucher(String category_voucher) {
+        this.category_voucher = category_voucher;
+    }
+
+    public int getQuantity_remainder() {
+        return quantity_remainder;
+    }
+
+    public void setQuantity_remainder(int quantity_remainder) {
+        this.quantity_remainder = quantity_remainder;
+    }
+
+    public int voucher_used(){
+        return quantity - quantity_remainder;
+    }
+    public int voucher_percentUsed(){
+        return (voucher_used()*100)/quantity;
+    }
 
 }

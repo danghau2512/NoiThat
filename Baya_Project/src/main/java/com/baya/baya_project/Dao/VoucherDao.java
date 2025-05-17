@@ -45,7 +45,7 @@ public class VoucherDao implements DaoInterface<Voucher> {
 
     public List<Voucher> selectByCondition(int totalPrice) {
         return  jdbi.withHandle(handle -> {
-            return handle.createQuery("select * from voucher WHERE ? <= endDate  AND minOrderValue <= ?").
+            return handle.createQuery("select  * from voucher WHERE ? <= endDate  AND minOrderValue <= ? LIMIT 3").
                     bind(0, Date.valueOf(LocalDate.now()))
                     .bind(1, totalPrice)
                     .mapToBean(Voucher.class).list();

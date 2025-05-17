@@ -1,6 +1,7 @@
 package com.baya.baya_project.Model;
 
 public class StatusUser {
+
     private int statusID;
     private String nameStatus;
 
