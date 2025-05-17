@@ -75,6 +75,7 @@
         background-color: #246fdf;
         display: block;
     }
+
     .autoComplete_highlighted {
         all: unset;
     }
@@ -531,7 +532,7 @@
                     </div>
                 </div>
                 <p style="margin-bottom: 10px; padding: 0; font-weight: bold">Chọn vai trò</p>
-                <div class="checkbox-container " style="padding-left: 20px;padding-right: 20px">
+                <div class="checkbox-container " style="padding-left: 20px;padding-right: 20px" >
                     <label><input type="checkbox" class="form-check-input mr-2" name="option1">
                         <p class="rmh">Option 1</p></label>
                     <label><input type="checkbox" class="form-check-input mr-2" name="option1"> Option 1</label>
@@ -557,35 +558,8 @@
 
 
             <div class="card-body d-block justify-content-center">
+                <input id="searchInput" style="width: 600px !important; " autocomplete="off" class="autoComplete_highlighted ">
 
-                <%--                <form class="flex items-center mx-auto w-full">--%>
-
-                <%--                    <div class="relative w-full">--%>
-                <%--                        <div class="absolute inset-y-0 start-0 flex items-center ps-3 pointer-events-none">--%>
-                <%--                            <svg class="w-4 h-4 text-gray-500 dark:text-gray-400" aria-hidden="true"--%>
-                <%--                                 xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 18 20">--%>
-                <%--                                <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"--%>
-                <%--                                      stroke-width="2"--%>
-                <%--                                      d="M3 5v10M3 5a2 2 0 1 0 0-4 2 2 0 0 0 0 4Zm0 10a2 2 0 1 0 0 4 2 2 0 0 0 0-4Zm12 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4Zm0 0V6a3 3 0 0 0-3-3H9m1.5-2-2 2 2 2"/>--%>
-                <%--                            </svg>--%>
-                <%--                        </div>--%>
-                <%--                        <input type="text" id="simple-search"--%>
-                <%--                               class="bg-gray-50 border border-gray-300 text-gray-900 text-base rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full ps-10 p-2.5  dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"--%>
-                <%--                               placeholder="Tìm kiếm..." required/>--%>
-                <%--                    </div>--%>
-                <%--                    <button type="submit"--%>
-                <%--                            class="p-2.5 ms-2 text-base font-medium text-white bg-blue-700 rounded-lg border border-blue-700 hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800">--%>
-                <%--                        <svg class="w-6 h-6" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none"--%>
-                <%--                             viewBox="0 0 20 20">--%>
-                <%--                            <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"--%>
-                <%--                                  d="m19 19-4-4m0-7A7 7 0 1 1 1 8a7 7 0 0 1 14 0Z"/>--%>
-                <%--                        </svg>--%>
-                <%--                        <span class="sr-only">Search</span>--%>
-                <%--                    </button>--%>
-                <%--                    <input id="searchInput" style="width: 100% !important;">--%>
-                <%--                </form>--%>
-                <%--                <input id="searchInput">--%>
-                <input id="searchInput" style="width: 600px !important; " class="autoComplete_highlighted ">
 
                 <div class="relative overflow-x-auto " style="margin: 30px 0">
                     <table class="w-full text-sm text-left rtl:text-right text-gray-500 dark:text-gray-400">
@@ -629,7 +603,7 @@
 
 
                 <p style="margin-bottom: 10px; padding: 0; font-weight: bold">Chọn vai trò</p>
-                <div class="checkbox-container " style="padding-left: 20px;padding-right: 20px">
+                <div class="checkbox-container " style="padding-left: 20px;padding-right: 20px" id="loadCheckbox">
                     <label><input type="checkbox" class="form-check-input mr-2" name="option1">
                         <p class="rmh">Option 1</p></label>
                     <label><input type="checkbox" class="form-check-input mr-2" name="option1"> Option 1</label>
@@ -648,53 +622,49 @@
     </div>
 </div>
 </div>
+
 <link rel="stylesheet" href="https://code.jquery.com/ui/1.13.2/themes/base/jquery-ui.css">
 <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 <script src="https://code.jquery.com/ui/1.13.2/jquery-ui.min.js"></script>
-
-<script>
-
-    document.getElementById("searchInput").addEventListener("input", function () {
-
-        console.log('da chay vao function')
-        let query = this.value.trim();
-        console.log(query)
-        fetch("/searchByEmail?keyword=" + query, {
-            method: 'GET',
-            headers: {'Content-Type': 'application/x-www-form-urlencoded'},
-        })
-            .then(function (response) {
-                return response.json();
-            })
-            .then(function (data) {
-                // console.log('chay vao trong fetch');
-                // console.log(data);
-                // var result = "";
-                // for (var i = 0; i < data.list.length; i++) {
-                //     var item = data.list[i];
-                //     console.log('hien thi item ' + item);
-                //     var html = '<a class="recom_item" href="/search?keySearch=' + item + '&o=0&f=10&pi=0">' +
-                //         '<p>' + item + '</p>' +
-                //         '</a>';
-                //     console.log(html);
-                //     result += html;
-                // }
-                // document.getElementById('search_recom').innerHTML = result;
-
-                console.log("data:", data);
-            })
-            .catch(function (error) {
-                console.error('Lỗi:', error);
-                alert('Đã xảy ra lỗi, vui lòng thử lại.');
-            });
-    })
-</script>
 
 <script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
 <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/spin.js/2.3.2/spin.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Ladda/1.0.6/ladda.min.js"></script>
 <script src="./assets/js/app.js"></script>
+<script>
+    function loadAllRole(id){
+        return new Promise(function (resolve, reject) {
+            var block_resource = document.getElementById(id)
+            fetch('/managementRoles', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/x-www-form-urlencoded'},
+            })
+                .then(function (response) {
+                    return response.json();
+                })
+                .then(function (data) {
+                    console.log('Dữ liệu nhận được:', data);
+                    block_resource.innerHTML = ''
+                    data.list.forEach(function (resource) {
+                        var productHTML = '<label><input type="checkbox" class="form-check-input mr-2"value = "' + resource.roleID + '">' +
+                            ' <p class="rmh">' + resource.roleName + '</p></label>'
+                        block_resource.insertAdjacentHTML('beforeend', productHTML);
+console.log("item")
+                    });
+                    resolve()
+
+                })
+
+                .catch(function (error) {
+
+                    console.error('Lỗi:', error);
+                    alert('Đã xảy ra lỗi, vui lòng thử lại.');
+                });
+        })
+    }
+
+</script>
 <div class="loader"></div>
 <script src="assets/js/scriptAdmin.js"></script>
 <div class="modal fade" id="openModal" tabindex="-1" aria-labelledby="openModalLabel" aria-hidden="true">
@@ -742,27 +712,39 @@
     $(document).ready(function () {
         $(".btn_newNotExist").click(function () {
             console.log("da chay vao")
-
+            loadAllRole("loadCheckbox")
             $("#newUserNotExist").modal("show");
         });
     });
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@tarekraafat/autocomplete.js@10.2.9/dist/autoComplete.min.js"></script>
-<script>
-    const data = ["Apple", "Banana", "Cherry", "Date", "Elderberry", "Fig", "Grape", "Honeydew"];
 
+<script>
     const autoCompleteJS = new autoComplete({
         selector: "#searchInput",
-        placeHolder: "Tìm kiếm trái cây...",
+        placeHolder: "Tìm kiếm theo Email...",
         data: {
-            src: data,
-            cache: true,
+            src: async (query) => {
+                if (!query) return [];
+                try {
+                    const response = await fetch("/searchByEmail?keyword=" + query, {
+                        method: 'GET',
+                        headers: {'Content-Type': 'application/x-www-form-urlencoded'},
+                    });
+                    const result = await response.json();
+                    return result.list || [];
+                } catch (error) {
+                    console.error("Lỗi khi fetch dữ liệu:", error);
+                    return [];
+                }
+            },
+            keys: ["email"],
+            cache: false,
         },
         resultItem: {
             highlight: true
         },
         resultsList: {
-            // maxResults: 5,
             noResults: true,
             element: (list, data) => {
                 if (!data.results.length) {
@@ -777,15 +759,14 @@
             input: {
                 selection(event) {
                     const selection = event.detail.selection.value;
-                    document.querySelector("#searchInput").value = selection;
+                    document.querySelector("#searchInput").value = selection.email;
+
                 }
             }
         }
     });
-
-
-
 </script>
+
 
 <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 </body>

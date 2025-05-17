@@ -474,8 +474,6 @@
     });
     function loadAllResource(id){
         return new Promise(function (resolve, reject) {
-
-
         var block_resource = document.getElementById(id)
 
         fetch('/loadAllResource', {
@@ -508,6 +506,7 @@
                         '     <label class="form-check-label" >Xóa</label>' +
                         '  </div>' +
                         '   </div>'
+
 
 
                     block_resource.insertAdjacentHTML('beforeend', productHTML);
@@ -609,7 +608,9 @@
 
 </script>
 <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-
+<script>
+    //managementRoles
+</script>
 
 
 <script>

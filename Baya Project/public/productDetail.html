@@ -144,26 +144,9 @@
 
                                 </div>
 
-                                <img class="img-feature"
-                                    src="https://product.hstatic.net/200000065946/product/pro_mau_tu_nhien_noi_that_moho_ghe_sofa_go_vline_1_19dcd6f51c9a452cb3647ae432b20e0f_master.jpg"
+                                <img class="img-feature moving-img "
+                                    src="https://cdn2.fptshop.com.vn/unsafe/360x0/filters:quality(100)/iphone_15_a9308b6994.png"
                                     alt="img">
-                            </div>
-                            <div class="list_img list_img-center">
-                                <div> <img
-                                        src="https://product.hstatic.net/200000065946/product/pro_mau_tu_nhien_noi_that_moho_ghe_sofa_go_vline_2_a490ad1dcd0345ca866313b1475e34ca_master.jpg"
-                                        alt="img">
-                                </div>
-                                <div class="active"> <img
-                                        src="https://product.hstatic.net/200000065946/product/pro_mau_tu_nhien_noi_that_moho_ghe_sofa_go_vline_3_2bdce9553aa54ef9b5d63952e4715995_master.jpg"
-                                        alt="img">
-                                </div>
-                                <div> <img
-                                        src="https://product.hstatic.net/200000065946/product/pro_mau_tu_nhien_noi_that_moho_ghe_sofa_go_vline_1_19dcd6f51c9a452cb3647ae432b20e0f_master.jpg"
-                                        alt="img"></div>
-                                <div> <img
-                                        src="https://product.hstatic.net/200000065946/product/pro_nau_noi_that_moho_ghe_sofa_go_vline_dem_be_5_64539e86ca6e45a1bbb6b3e37440c118_master.jpg"
-                                        alt="img"></div>
-
                             </div>
 
                         </div>
@@ -511,7 +494,25 @@
             </div>
         </div>
     </div>
+    <style>
+        .moving-img {
+            position: absolute;
+            /* top: 100px; */
+            left: 20px;
+            /* width: 100px; */
+            animation: moveX 3s infinite alternate ease-in-out;
+        }
 
+        @keyframes moveX {
+            0% {
+                transform: translateX(0);
+            }
+
+            100% {
+                transform: translateX(300px);
+            }
+        }
+    </style>
 
 </body>
 <script src="sliderProduct.js"></script>
