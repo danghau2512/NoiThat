@@ -7,9 +7,9 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ADMIN</title>
-    <link href="https://cdn.lineicons.com/4.0/lineicons.css" rel="stylesheet" />
+    <link href="https://cdn.lineicons.com/4.0/lineicons.css" rel="stylesheet"/>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"
-        integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
+          integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
 
     <script src="https://kit.fontawesome.com/68512d5542.js" crossorigin="anonymous"></script>
 
@@ -25,260 +25,393 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
     <style>
-    <jsp:include page="SharedViews/block_error.jsp" />
-        .btn-print{
+        <jsp:include page="SharedViews/block_error.jsp" />
+        .btn-print {
             margin-top: -45px;
         }
+
+        body {
+            font-family: "Arial", Helvetica, sans-serif;
+            font-weight: normal;
+            font-size: 16px;
+
+        }
+
+        .input_recom-wrap {
+
+            position: relative;
+            flex: 1;
+            width: 415px;
+            margin: 0 25px;
+
+        }
+
+        .search_recom {
+
+            z-index: 1000;
+            top: 100%;
+            left: 0;
+            width: 100%;
+            height: fit-content;
+            position: absolute;
+            background-color: #246fdf;
+            display: block;
+        }
+
+        .autoComplete_highlighted {
+            all: unset;
+        }
+
+        .header_search:focus-within .search_recom {
+            display: block;
+        }
+
+        .recom_item {
+            padding: 15px 20px;
+            display: flex;
+
+            height: 20%;
+            background-color: #fff;
+            color: #0e2238;
+
+        }
+
+        .recom_item p {
+            color: #0e2238 !important;
+        }
+
+        .header_search {
+            width: 100% !important;
+            height: 100% !important;
+            margin-left: 0 !important;
+            margin-right: 0 !important;
+        }
+
+        .recom_item:hover {
+            cursor: pointer;
+            background-color: rgb(239, 239, 239);
+            color: var(--main_bg);
+        }
+
+
+        .modal {
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-dialog {
+            max-width: 800px;
+        }
+
+        .modal-content {
+            border-radius: 12px;
+            padding: 20px;
+        }
+
+        .modal-header {
+            text-align: center;
+            border-bottom: none;
+        }
+
+        .modal-title {
+            font-size: 20px;
+            text-align: center;
+            font-weight: bold;
+            color: rgba(0, 0, 0, 0.88);
+            width: 100%;
+        }
+
+        .mb-3 {
+            margin-bottom: 15px;
+        }
+
+        .form-label {
+            font-weight: 600;
+            color: #616161;
+            display: block;
+        }
+
+        .form-control {
+            border-radius: 8px;
+            padding: 10px;
+            font-size: 14px;
+            border: 1px solid #ccc;
+        }
+
+        .form-control:focus {
+            border-color: #007bff;
+            box-shadow: 0 0 5px rgba(0, 123, 255, 0.3);
+        }
+
+        .btn-primary {
+            background-color: #007bff;
+            border-radius: 8px;
+            padding: 10px;
+            font-size: 16px;
+            text-align: center;
+            width: 100%;
+        }
+
+        .btn-close {
+            position: absolute;
+            right: 35px;
+            top: 30px;
+        }
+
+        .small-popup {
+            width: 320px !important;
+            font-size: 14px !important;
+            padding: 15px !important;
+        }
+
+        .rmh {
+            margin-left: 10px;
+            padding: 0;
+            width: 100%;
+        }
+
+        .checkbox-container {
+            display: flex;
+            flex-wrap: wrap;
+
+        }
+
+        .checkbox-container label {
+            width: 50%;
+            box-sizing: border-box;
+            padding: 4px 0;
+        }
+
+        .d-flex .btn-print {
+            margin-top: -55px;
+            display: flex;
+            height: 33px;
+            width: 60px;
+            gap: 6px;
+            align-items: center;
+            justify-content: center;
+            margin-left: 10px;
+        }
+
+
     </style>
 </head>
 
 <body>
-    <div class="wrapper">
-        <jsp:include page="SharedViews/SideBarAdmin.jsp" />
-        <!-- phần main -->
-        <div class="container orders-container">
-            <div class="row">
-                <nav aria-label="breadcrumb" class="orders-breadcrumb">
-                    <ul class="breadcrumb">
-                        <li class="breadcrumb-item"><a href="adminPage.html"><i class="fa-solid fa-house "
-                                    style="margin:2px ;"></i>Tổng Quan</a></li>
+<div class="wrapper">
+    <jsp:include page="SharedViews/SideBarAdmin.jsp"/>
+    <!-- phần main -->
+    <div class="container orders-container">
+        <div class="row">
+            <nav aria-label="breadcrumb" class="orders-breadcrumb">
+                <ul class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="adminPage.html"><i class="fa-solid fa-house "
+                                                                            style="margin:2px ;"></i>Tổng Quan</a></li>
 
-                        <li class="breadcrumb-item active" aria-current="page"> <i class="fa-solid fa-newspaper"
-                                style="margin:2px ;"></i> Danh Sách Tin Tức</li>
-                    </ul>
-                </nav>
+                    <li class="breadcrumb-item active" aria-current="page"><i class="fa-solid fa-newspaper"
+                                                                              style="margin:2px ;"></i> Danh Sách Tin
+                        Tức
+                    </li>
+                </ul>
+            </nav>
+        </div>
+        <div class="row button-center-container">
+            <div class="col-md-6 button-left">
+                <button class="btn btn-light btn-primary" id="newModal">Thêm Tin Tức</button>
             </div>
-            <!-- phần header -->
-<%--            <div class="row header-list">--%>
-<%--                <div class="col-md-4 left-header">--%>
-<%--                    <div class="col-12">--%>
-<%--                        <div class="name-table">Danh Sách Tin Tức</div>--%>
-<%--                        <div class="d-flex quantity-container">--%>
-<%--                            <div class="" style="font-size: 1.2rem; font-weight: bold;">Số Lượng:</div>--%>
-<%--                            <div class="quantity-item badge bg-success">100</div>--%>
-<%--                            <div>Tin Tức</div>--%>
-<%--                        </div>--%>
-<%--                    </div>--%>
-<%--                </div>--%>
-<%--                <div class="col-md-8 right-header">--%>
-<%--                    <div class="d-flex">--%>
-<%--                        <div class="dropdown sort-container justify-content-between align-items-center">--%>
-<%--                            <div class="d-flex">--%>
-<%--                                <div class="pt-1">Sắp Xếp Theo:</div>--%>
-<%--                                <button class="btn btn-sortlist" type="button" style="" id="dropdownMenuButton"--%>
-<%--                                    data-bs-toggle="dropdown" aria-expanded="false">--%>
-<%--                                    <i class="fa-solid fa-sort"></i>--%>
-<%--                                </button>--%>
-<%--                                <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton">--%>
-<%--                                    <li><a class="dropdown-item" href="#" data-sort="asc">Mặc định</a></li>--%>
-<%--                                    <li><a class="dropdown-item" href="#" data-sort="desc">Ngày đặt</a></li>--%>
-<%--                                    <li><a class="dropdown-item" href="#" data-sort="asc">Tên</a></li>--%>
-<%--                                </ul>--%>
-<%--                            </div>--%>
 
-<%--                        </div>--%>
 
-<%--                        <form class="d-flex search-container">--%>
-<%--                            <input class="form-control custom-search me-2" type="search" placeholder="Tìm kiếm..."--%>
-<%--                                aria-label="Search">--%>
-<%--                            <button class="btn btn-search" type="submit"><i--%>
-<%--                                    class="fa-solid fa-magnifying-glass"></i></button>--%>
-<%--                        </form>--%>
-<%--                    </div>--%>
+        </div>
 
-<%--                </div>--%>
-<%--            </div>--%>
-            <!-- Hai nút thêm và xem sản phẩm đã xóa -->
-            <div class="row button-center-container">
-                <div class="col-md-6 button-left">
-                    <button class="btn btn-light btn-primary" id="btn-add"><a href="/newsArticle"
-                            style="color: #fff;">Thêm Tin Tức</a></button>
+        <div class="row table-container">
+            <div class="col-12">
+
+
+                <table class="table table-bordered table-striped" id="list">
+                    <thead class="table-dark">
+                    <tr>
+                        <th>STT</th>
+                        <th>Tiêu Đề</th>
+                        <th>Ảnh</th>
+                        <th>Thể loại</th>
+                        <th>Ngày tạo</th>
+                        <th>Tùy Chọn</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+
+
+                    </tbody>
+                </table>
+                <div class="d-flex justify-content-start mt-3">
+                    <button class="btn btn-primary btn-print">
+                        <i class="fa-solid fa-print"></i> In
+                    </button>
                 </div>
-                <!-- <div class="col-md-6 button-right d-flex justify-content-end align-items-end">
-                <button class="btn btn-light btn-primary align-items-end" id="btn-view-deleted">
-                    <a href="#####" style="color: #fff;">
-                    Số Sản Phẩm Đã Xóa:
-                    <div class="products-deleted badge bg-danger">10</div>
-                    </a>
-                </button>
-               </div> -->
             </div>
+        </div>
+    </div>
+    <div class="row pagination-container">
+        <div class="col-md-6 pagination-left">
 
-            <!-- phần danh sách sản phẩm -->
-            <div class="row table-container">
-                <div class="col-12">
-
-                    <c:choose>
-                        <c:when test="${message!=null}">
-
-                            <div class="block_error " >
-                                <p  >${message}</p>
-
-                            </div>
+        </div>
+    </div>
+</div>
+</div>
 
 
-                        </c:when>
+<div class="modal fade" id="deleteModal" tabindex="-1" aria-labelledby="deleteModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="deleteModalLabel">Xác Nhận Xóa</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                Bạn có chắc chắn muốn xóa đơn hàng này không?
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Không</button>
+                <button type="button" class="btn btn-danger" id="confirmDeleteBtn">Đồng Ý</button>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Phần modal popup thông báo xác nhận đơn hàng -->
+<!-- Modal xác nhận đơn hàng -->
+<div class="modal fade" id="confirmOrderModal" tabindex="-1" aria-labelledby="confirmOrderModalLabel"
+     aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="confirmOrderModalLabel">Xác Nhận Đơn Hàng</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                Bạn có chắc chắn muốn xác nhận đơn hàng này không?
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Hủy</button>
+                <button type="button" class="btn btn-success" id="confirmOrderBtn">Xác Nhận</button>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Thêm Popper.js và Bootstrap JS Bundle cho các tính năng JavaScript của Bootstrap -->
+<script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.6/dist/umd/popper.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="assets/js/scriptAdmin.js"></script>
+<script>
+    $(document).ready(function () {
+        $("#newModal").click(function () {
 
-                        <c:otherwise>
+            $("#newArticle").modal("show");
+        });
+    });
+    $(document).ready(function () {
+        $("#btn-delete").click(function () {
 
-                        </c:otherwise>
-                    </c:choose>
+            $("#openModal").modal("show");
+        });
+    });
 
-                    <table class="table table-bordered table-striped" id="list">
-                        <thead class="table-dark">
-                            <tr>
-                                <th>STT</th>
-                                <th>Tiêu Đề</th>
-                                <th>Ảnh</th>
-                                <th>Thể loại</th>
-                                <th>Ngày tạo</th>
-                                <th>Tùy Chọn</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <!-- Dữ liệu giả -->
-                            <c:set  var="count" value="0"></c:set>
-                            <c:forEach items="${listNews}" var="items">
-                                <c:set  var="count" value="${count+1}"></c:set>
+</script>
+<div class="modal fade" id="newArticle" tabindex="-1" aria-labelledby="openModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
 
-                            <tr>
-                                <td>${count}</td>
-                                <td>${items.title}</td>
+        <div class="modal-content">
+            <h5 class="modal-title">Thêm mới tin tức</h5>
 
-                                <td><img src="${items.thumbnail}" alt="Image"
-                                        style="width: 50px; height: 50px;"></td>
-                                <td>
-                                    <c:choose>
-                                        <c:when test="${items.newsTypeID ==1}">Bài viết bình thường</c:when>
-                                        <c:when test="${items.newsTypeID ==2}">Bài viết Quảng cáo</c:when>
-                                        <c:otherwise>
-                                            Không xác định
-                                        </c:otherwise>
-                                    </c:choose>
-                                </td>
 
-                                <td>"${items.createAt}"</td>
+            <div class="card-body">
 
-                                <td>
+                <p style="margin-bottom: 10px; padding: 0">Tiêu đề bài viết :</p>
 
-                                    <a href="article?id=${items.newsID}"><button class="btn btn-warning btn-sm"><i
-                                                class="fa-solid fa-pen-to-square"></i></button></a>
-                                  <a href="/removeArticle?id=${items.newsID}">  <button class="btn btn-danger btn-sm btn-delete"><i
-                                            class="fa-solid fa-trash"></i></button> </a>
-                                </td>
-                            </tr>
-                            </c:forEach>
-
-                        </tbody>
-                    </table>
-                    <div class="d-flex justify-content-start mt-3">
-                        <button class="btn btn-primary btn-print">
-                            <i class="fa-solid fa-print"></i> In
-                        </button>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div class="form-group">
+                            <!-- <label for="name">Name</label> --> <input class="form-control" type="text"
+                                                                           placeholder="tiêu đề bài viết"></div>
                     </div>
                 </div>
+                <p style="margin-bottom: 10px; margin-top: 10px; padding: 0">Hình ảnh bài viết:</p>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div class="form-group">
+                            <div class="input-group"><input class="form-control" type="text" placeholder="Hình ảnh">
+                            </div>
+                        </div>
+                    </div>
                 </div>
-            </div>
-            <div class="row pagination-container">
-                <div class="col-md-6 pagination-left">
+                <p style="margin-bottom: 10px;margin-top: 10px; padding: 0">Lựa chọn bài viết</p>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <select class="form-select" aria-label="Default select example" name="newsTypeID"
+                                id="newsTypeID">
+                            <option value="0">Vui lòng chọn</option>
 
-                </div>
-<%--                <div class="col-md-6 pagination-right d-flex justify-content-end">--%>
-<%--                    <table>--%>
-<%--                        <tr>--%>
-<%--                            <td colspan="10">--%>
-<%--                                <nav aria-label="Page navigation">--%>
-<%--                                    <ul class="pagination justify-content-end pagination-menu">--%>
-<%--                                        <li class="page-item"><a class="page-link" href="#">Trước</a></li>--%>
-<%--                                        <li class="page-item"><a class="page-link" href="#">1</a></li>--%>
-<%--                                        <li class="page-item"><a class="page-link" href="#">2</a></li>--%>
-<%--                                        <li class="page-item"><a class="page-link" href="#">3</a></li>--%>
-<%--                                        <li class="page-item"><a class="page-link" href="#">Sau</a></li>--%>
-<%--                                    </ul>--%>
-<%--                                </nav>--%>
-<%--                            </td>--%>
-<%--                        </tr>--%>
-<%--                    </table>--%>
-<%--                </div>--%>
-            </div>
-        </div>
-    </div>
-    <!-- Phần modal popup thông báo xác nhận xóa -->
-    <!-- Modal xác nhận xóa -->
-    <div class="modal fade" id="deleteModal" tabindex="-1" aria-labelledby="deleteModalLabel" aria-hidden="true">
-        <div class="modal-dialog">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title" id="deleteModalLabel">Xác Nhận Xóa</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                </div>
-                <div class="modal-body">
-                    Bạn có chắc chắn muốn xóa đơn hàng này không?
-                </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Không</button>
-                    <button type="button" class="btn btn-danger" id="confirmDeleteBtn">Đồng Ý</button>
-                </div>
-            </div>
-        </div>
-    </div>
-    <!-- Phần modal popup thông báo xác nhận đơn hàng -->
-    <!-- Modal xác nhận đơn hàng -->
-    <div class="modal fade" id="confirmOrderModal" tabindex="-1" aria-labelledby="confirmOrderModalLabel"
-        aria-hidden="true">
-        <div class="modal-dialog">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title" id="confirmOrderModalLabel">Xác Nhận Đơn Hàng</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                </div>
-                <div class="modal-body">
-                    Bạn có chắc chắn muốn xác nhận đơn hàng này không?
-                </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Hủy</button>
-                    <button type="button" class="btn btn-success" id="confirmOrderBtn">Xác Nhận</button>
-                </div>
-            </div>
-        </div>
-    </div>
+                            <option value="1">Bài viết bình thường</option>
+                            <option value="2">Bài viết quảng cáo</option>
+                         </select>
+                    </div>
 
-    <!-- Thêm Popper.js và Bootstrap JS Bundle cho các tính năng JavaScript của Bootstrap -->
-    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.6/dist/umd/popper.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="assets/js/scriptAdmin.js"></script>
-    <script>
+                    </select>
+                </div>
+                <p style="margin-bottom: 10px;margin-top: 10px; padding: 0">Mô tả bài viết</p>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div class="form-group">
 
-    </script>
-    <script>
-        $(document).ready(function () {
-            $('#list').DataTable();
+                            <textarea class="form-control" id="exampleFormControlTextarea1" rows="9"></textarea>
+                        </div>
+                    </div>
+
+                    </select>
+                </div>
+               
+
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Hủy</button>
+                <button type="button" class="btn btn-danger" id="confirm">Đồng ý</button>
+            </div>
+
+        </div>
+
+    </div>
+</div>
+<script>
+    $(document).ready(function () {
+        $('#list').DataTable();
+    });
+    $(document).ready(function () {
+        let dataTable = $('#list').DataTable();
+        $(".btn-print").click(function () {
+            dataTable.page.len(-1).draw();
+            $("#list th:nth-child(6), #list td:nth-child(6)").hide();
+            setTimeout(function () {
+                html2canvas(document.querySelector("#list"), {
+                    scale: 2,
+                    useCORS: true
+                }).then(canvas => {
+                    const imgData = canvas.toDataURL("image/png");
+                    const {jsPDF} = window.jspdf;
+                    let pdf = new jsPDF('l', 'mm', 'a4');
+                    let imgWidth = 290;
+                    let imgHeight = (canvas.height * imgWidth) / canvas.width;
+                    pdf.addImage(imgData, 'PNG', 10, 10, imgWidth, imgHeight);
+                    pdf.save("DanhSachTinTuc.pdf");
+                    $("#list th:nth-child(6), #list td:nth-child(6)").show();
+                    dataTable.page.len(10).draw();
+                });
+            }, 500);
         });
-        $(document).ready(function () {
-            let dataTable = $('#list').DataTable();
-            $(".btn-print").click(function () {
-                dataTable.page.len(-1).draw();
-                $("#list th:nth-child(6), #list td:nth-child(6)").hide();
-                setTimeout(function () {
-                    html2canvas(document.querySelector("#list"), {
-                        scale: 2,
-                        useCORS: true
-                    }).then(canvas => {
-                        const imgData = canvas.toDataURL("image/png");
-                        const { jsPDF } = window.jspdf;
-                        let pdf = new jsPDF('l', 'mm', 'a4');
-                        let imgWidth = 290;
-                        let imgHeight = (canvas.height * imgWidth) / canvas.width;
-                        pdf.addImage(imgData, 'PNG', 10, 10, imgWidth, imgHeight);
-                        pdf.save("DanhSachTinTuc.pdf");
-                        $("#list th:nth-child(6), #list td:nth-child(6)").show();
-                        dataTable.page.len(10).draw();
-                    });
-                }, 500);
-            });
-        });
+    });
 
-    </script>
+</script>
+<!-- Bootstrap JS (bao gồm Popper) -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
 </body>
 
 
