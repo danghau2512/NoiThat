@@ -26,6 +26,10 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
     <style>
         <jsp:include page="SharedViews/block_error.jsp" />
+        .cke_notification {
+            display: none !important;
+        }
+
         .btn-print {
             margin-top: -45px;
         }
@@ -352,7 +356,7 @@
 
                             <option value="1">Bài viết bình thường</option>
                             <option value="2">Bài viết quảng cáo</option>
-                         </select>
+                        </select>
                     </div>
 
                     </select>
@@ -362,13 +366,14 @@
                     <div class="col-sm-12">
                         <div class="form-group">
 
-                            <textarea class="form-control" id="exampleFormControlTextarea1" rows="9"></textarea>
+                            <textarea class="form-control" rows="9" id="ckeditor">
+                            </textarea>
                         </div>
                     </div>
 
                     </select>
                 </div>
-               
+
 
             </div>
             <div class="modal-footer">
@@ -380,12 +385,79 @@
 
     </div>
 </div>
+
+<script src="assets/ckeditor/ckeditor.js"></script>
 <script>
+
+    var editor = CKEDITOR.replace('ckeditor');
+    var htmlContent;
+    htmlContent = editor.getData();
+
+    var decodedContent = $('<div/>').html(htmlContent).text();
+    document.getElementById('content').value = decodedContent
+    console.log(htmlContent);
+    // });
+
+</script>
+<script>
+    let dataTable
     $(document).ready(function () {
-        $('#list').DataTable();
+
+        fetch('/newsPage')
+            .then(response => response.json())
+            .then(data => {
+                console.log(data)
+
+
+                dataTable = $('#list').DataTable({
+
+                    data: data.list,
+
+                    columns: [
+                        {data: 'newsID'},
+                        {data: 'title'},
+                        {
+                            data: 'thumbnail',
+                            render: function (data, type, row) {
+
+                                return `<img src="`+data+`" alt="Image"
+                                        style="width: 50px; height: 50px;">`;
+                            }
+                        },
+                        {data: 'newsTypeID'},
+                        {
+                            data: 'newsID',
+
+                            render: function (data, type, row) {
+                                console.log('data:', data);
+                                console.log('type:', type);
+                                console.log('row:', row);
+                                return `
+                <button class="btn btn-outline-warning btn-edit" onclick="edit_btn(` + data + `)" data-toggle="modal" data-id="` + data + `">
+                  <i class="fa-solid fa-pen-to-square"></i>
+                </button>`;
+                            }
+                        },
+                        {
+
+                            data: 'newsID',
+                            title: 'Xóa',
+                            className: 'd-none d-md-table-cell text-center',
+                            render: function (data, type, row) {
+                                return `
+                <button class="btn btn-outline-danger btn-delete" onclick="remove_btn(` + data + `)" data-userid="${data}">
+                  <i class="fa-solid fa-trash" aria-hidden="true"></i>
+                </button>`;
+                            }
+                        }
+
+                    ]
+                });
+            })
+
     });
     $(document).ready(function () {
-        let dataTable = $('#list').DataTable();
+
         $(".btn-print").click(function () {
             dataTable.page.len(-1).draw();
             $("#list th:nth-child(6), #list td:nth-child(6)").hide();

@@ -6,6 +6,7 @@ import com.baya.baya_project.Model.User;
 import jakarta.servlet.*;
 import jakarta.servlet.http.*;
 import jakarta.servlet.annotation.*;
+import org.json.JSONObject;
 
 import java.io.IOException;
 import java.util.List;
@@ -22,9 +23,14 @@ public class NewsPageAdmin extends HttpServlet {
 //        }
         NewsDao dao = new NewsDao();
         List<News> listNews = dao.selectAll();
-        request.setAttribute("listNews", listNews);
-        RequestDispatcher rd = request.getRequestDispatcher("newsPage.jsp");
-        rd.forward(request, response);
+        JSONObject jsonObject = new JSONObject();
+        jsonObject.put("list",listNews.toArray());
+
+        response.setContentType("application/json");
+        response.setCharacterEncoding("UTF-8");
+        response.getWriter().write(jsonObject.toString());
+        System.out.println(jsonObject.toString());
+
     }
 
     @Override
