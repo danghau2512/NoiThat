@@ -308,7 +308,7 @@
 <script>
     $(document).ready(function () {
         $("#newModal").click(function () {
-
+            resetNewModal()
             $("#newArticle").modal("show");
         });
     });
@@ -324,7 +324,7 @@
     <div class="modal-dialog">
 
         <div class="modal-content">
-            <h5 class="modal-title">Thêm mới tin tức</h5>
+            <h5 class="modal-title" >Thêm mới tin tức</h5>
 
 
             <div class="card-body">
@@ -335,14 +335,14 @@
                     <div class="col-sm-12">
                         <div class="form-group">
                             <!-- <label for="name">Name</label> --> <input class="form-control" type="text"
-                                                                           placeholder="tiêu đề bài viết"></div>
+                                                                           placeholder="tiêu đề bài viết" id="tiltle_newModal"></div>
                     </div>
                 </div>
                 <p style="margin-bottom: 10px; margin-top: 10px; padding: 0">Hình ảnh bài viết:</p>
                 <div class="row">
                     <div class="col-sm-12">
                         <div class="form-group">
-                            <div class="input-group"><input class="form-control" type="text" placeholder="Hình ảnh">
+                            <div class="input-group"><input class="form-control" type="text" placeholder="Hình ảnh" id="img_Modal">
                             </div>
                         </div>
                     </div>
@@ -361,7 +361,7 @@
 
                     </select>
                 </div>
-                <p style="margin-bottom: 10px;margin-top: 10px; padding: 0">Mô tả bài viết</p>
+                <p style="margin-bottom: 10px;margin-top: 10px; padding: 0">Chi tiết bài viết</p>
                 <div class="row">
                     <div class="col-sm-12">
                         <div class="form-group">
@@ -378,12 +378,13 @@
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Hủy</button>
-                <button type="button" class="btn btn-danger" id="confirm">Đồng ý</button>
+                <button type="button" class="btn btn-danger" id="confirm_Modal">Đồng ý</button>
             </div>
 
         </div>
 
     </div>
+    <input type="hidden" id="content_value">
 </div>
 
 <script src="assets/ckeditor/ckeditor.js"></script>
@@ -393,12 +394,43 @@
     var htmlContent;
     htmlContent = editor.getData();
 
-    var decodedContent = $('<div/>').html(htmlContent).text();
-    document.getElementById('content').value = decodedContent
-    console.log(htmlContent);
+    editor.on('change', function () {
+        var htmlContent = editor.getData(); // lấy HTML từ CKEditor
+        var decodedContent = $('<div>').html(htmlContent).text().trim(); // chuyển về plain text
+        document.getElementById('content_value').value = decodedContent; // gán vào input ẩn
+    });
     // });
 
 </script>
+<script>
+    function error_swal(message) {
+        Swal.fire({
+            title: "Lỗi!",
+            text: message,
+            icon: "error",
+            confirmButtonText: "Quay lại"
+        });
+    }
+    function swal_success(message) {
+        Swal.fire({
+            title: "Thành công",
+            text: message,
+            icon: "success",
+            draggable: true,
+            confirmButtonText: "Quay về",
+            timer: 1500
+
+        });
+    }
+    function resetNewModal(){
+        $("#tiltle_newModal").val(''),
+        $("#img_Modal").val(''),
+        $("#newsTypeID").val(''),
+        $("#ckeditor").val('')
+
+    }
+</script>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 <script>
     let dataTable
     $(document).ready(function () {
@@ -424,7 +456,21 @@
                                         style="width: 50px; height: 50px;">`;
                             }
                         },
-                        {data: 'newsTypeID'},
+                        {data: 'newsTypeID',
+                            render: function (data, type, row) {
+                                if(data ==1){
+                                    return 'Bài viết bình thường'
+                                }
+                               if(data ==2) {
+                                    return 'Bài viết quảng cáo'
+                                }
+                               else{
+                                   return 'Không xác định'
+                               }
+                                
+                            }
+
+                        },
                         {
                             data: 'newsID',
 
@@ -477,6 +523,67 @@
                     dataTable.page.len(10).draw();
                 });
             }, 500);
+        });
+        $(document).ready(function () {
+            $("#confirm_Modal").click(function () {
+
+console.log(htmlContent)
+                if ($("#tiltle_newModal").val().length == 0) {
+                    error_swal("Không được bỏ trống tên bài viết")
+                } else if ($("#img_Modal").val().length == 0) {
+                    error_swal("Trường hình ảnh không được bỏ trống.")
+                } else if ($("#newsTypeID").val() == 0) {
+                    error_swal("Vui lòng chọn danh mục bài viết")
+                }else if ($("#content_value").val().length == 0) {
+                    error_swal("Trường thông tin chi tiết bài viết không được bỏ trống.")
+                }else {
+                    article = {
+                        "tiltle": $("#tiltle_newModal").val(),
+                        "thumbnail": $("#img_Modal").val(),
+                        "newsTypeID": $("#newsTypeID").val(),
+                        "content": $("#ckeditor").val(),
+
+                    }
+
+                    $.ajax({
+                        url: "/addArticle",
+                        type: "POST",
+                        contentType: "application/json",
+                        data: JSON.stringify(article),
+                        dataType: "json",
+                        success: function (response) {
+                            if (response.success) {
+                                $("#newArticle").modal("hide");
+                                // closeLoading()
+                                swal_success("Tạo mới thành công");
+                                fetch('/newsPage')
+                                    .then(response => response.json())
+                                    .then(data => {
+                                        dataTable.clear();
+                                        dataTable.rows.add(data.list);
+                                        dataTable.draw();
+                                    });
+
+                            } else {
+                                swal_error();
+                            }
+                        },
+                        error: function (xhr) {
+                            var res = JSON.parse(xhr.responseText);
+                            console.log(res)
+                            console.log(res.success)
+                            Swal.fire({
+                                title: "Lỗi!",
+                                text: res.message || "Có lỗi xảy ra!",
+                                icon: "error",
+                                confirmButtonText: "Quay lại"
+                            });
+                        }
+                    });
+
+                }
+
+            })
         });
     });
 
