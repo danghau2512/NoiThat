@@ -614,7 +614,6 @@
 
 
 <script>
-
     function openLoading() {
         Swal.fire({
             allowEscapeKey: false,
