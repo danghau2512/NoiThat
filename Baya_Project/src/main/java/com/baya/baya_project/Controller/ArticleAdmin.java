@@ -42,15 +42,15 @@ public class ArticleAdmin extends HttpServlet {
             if(news!=null){
 //            logService.infor(user.getUserID(), "Trang quản lí tin tức", "Chưa vào trang xem chi tiết bài viết", "Vào thành công bài viết với tiêu đề: "+ news.getTitle() );
                 JSONObject jsonObject = new JSONObject();
+                jsonObject.put("success", true);
                 jsonObject.put("title",news.getTitle());
                 jsonObject.put("content",news.getContent());
                 jsonObject.put("img",news.getThumbnail());
                 jsonObject.put("newsTypeID",news.getNewsTypeID());
                 response.setContentType("application/json");
-
                 response.setCharacterEncoding("UTF-8");
-                response.setStatus(HttpServletResponse.SC_OK);
                 response.getWriter().write(jsonObject.toString());
+                response.setStatus(HttpServletResponse.SC_OK);
                 System.out.println(jsonObject.toString());
             }
             else{

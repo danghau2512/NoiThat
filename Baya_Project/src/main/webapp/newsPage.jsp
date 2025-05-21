@@ -103,9 +103,9 @@
             justify-content: center;
         }
 
-        .modal-dialog {
-            max-width: 800px;
-        }
+        /*.modal-dialog {*/
+        /*    max-width: 800px;*/
+        /*}*/
 
         .modal-content {
             border-radius: 12px;
@@ -322,7 +322,7 @@
 
 </script>
 <div class="modal fade" id="newArticle" tabindex="-1" aria-labelledby="openModalLabel" aria-hidden="true">
-    <div class="modal-dialog">
+    <div class="modal-dialog  modal-xl">
 
         <div class="modal-content">
             <h5 class="modal-title">Thêm mới tin tức</h5>
@@ -369,7 +369,7 @@
                     <div class="col-sm-12">
                         <div class="form-group">
 
-                            <textarea class="form-control" rows="9" id="ckeditor">
+                            <textarea class="form-control" rows="20" id="ckeditor">
                             </textarea>
                         </div>
                     </div>
@@ -389,6 +389,74 @@
     </div>
     <input type="hidden" id="content_value">
 </div>
+<div class="modal fade  modal-xl" id="editArticle" tabindex="-1" aria-labelledby="openModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+
+        <div class="modal-content">
+            <h5 class="modal-title">Thêm mới tin tức</h5>
+
+
+            <div class="card-body">
+
+                <p style="margin-bottom: 10px; padding: 0">Tiêu đề bài viết :</p>
+
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div class="form-group">
+                            <!-- <label for="name">Name</label> --> <input class="form-control" type="text"
+                                                                           placeholder="tiêu đề bài viết"
+                                                                           id="title_editModal"></div>
+                    </div>
+                </div>
+                <p style="margin-bottom: 10px; margin-top: 10px; padding: 0">Hình ảnh bài viết:</p>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div class="form-group">
+                            <div class="input-group"><input class="form-control" type="text" placeholder="Hình ảnh"
+                                                            id="img_editModal">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <p style="margin-bottom: 10px;margin-top: 10px; padding: 0">Lựa chọn bài viết</p>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <select class="form-select" aria-label="Default select example" name="newsTypeID"
+                                id="edit_newsTypeID">
+                            <option value="0">Vui lòng chọn</option>
+
+                            <option value="1">Bài viết bình thường</option>
+                            <option value="2">Bài viết quảng cáo</option>
+                        </select>
+                    </div>
+
+                    </select>
+                </div>
+                <p style="margin-bottom: 10px;margin-top: 10px; padding: 0">Chi tiết bài viết</p>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div class="form-group">
+                            <textarea class="form-control ckeditor" rows="20" id="ckeditor_edit">
+                            </textarea>
+                        </div>
+                    </div>
+
+                    </select>
+                </div>
+                <input type="hidden" id="content_editValue">
+
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Hủy</button>
+                <button type="button" class="btn btn-danger" id="confirm_editModal">Đồng ý</button>
+            </div>
+
+        </div>
+
+    </div>
+    <input type="hidden" id="newsID">
+    <input type="hidden" id="content_value-edit">
+</div>
 
 <script src="assets/ckeditor/ckeditor.js"></script>
 <script>
@@ -401,6 +469,20 @@
         var htmlContent = editor.getData(); // lấy HTML từ CKEditor
         var decodedContent = $('<div>').html(htmlContent).text().trim(); // chuyển về plain text
         document.getElementById('content_value').value = decodedContent; // gán vào input ẩn
+    });
+    // });
+
+</script>
+<script>
+
+    var editor_edit = CKEDITOR.replace('ckeditor_edit');
+    var htmlContent;
+    htmlContent = editor_edit.getData();
+
+    editor_edit.on('change', function () {
+        var htmlContent = editor_edit.getData(); // lấy HTML từ CKEditor
+        var decodedContent = $('<div>').html(htmlContent).text().trim(); // chuyển về plain text
+        document.getElementById('content_editValue').value = decodedContent; // gán vào input ẩn
     });
     // });
 
@@ -576,6 +658,14 @@
 
 
     })
+    function swal_error() {
+        Swal.fire({
+            title: "Lỗi!",
+            text: "Đã xảy ra lỗi",
+            icon: "error",
+            confirmButtonText: "Thử lại"
+        });
+    }
 
     function loadArticleById(id) {
        const  articleID = {
@@ -591,17 +681,13 @@
             dataType: "json",
             success: function (response) {
                 if (response.success) {
-                    console.log(response)
-                    // $("#newArticle").modal("hide");
-                    // // closeLoading()
-                    // swal_success("Tạo mới thành công");
-                    // fetch('/newsPage')
-                    //     .then(response => response.json())
-                    //     .then(data => {
-                    //         dataTable.clear();
-                    //         dataTable.rows.add(data.list);
-                    //         dataTable.draw();
-                    //     });
+                    console.log("data gui ve",response)
+
+                    $("#editArticle").modal("show");
+                    $("#title_editModal").val(response.title)
+                    $("#img_editModal").val(response.img)
+                    $("#edit_newsTypeID").val(response.newsTypeID)
+                    editor_edit.setData(response.content);
 
                 } else {
                     swal_error();
@@ -620,6 +706,7 @@
             }
         });
     }
+
 
     function validateForm() {
         if ($("#tiltle_newModal").val().length == 0) {
@@ -664,10 +751,27 @@
 
 
     });
+    function validateEditForm() {
+        if ($("#title_editModal").val().length == 0) {
+            error_swal("Không được bỏ trống tên bài viết")
+            return false
+        } else if ($("#img_editModal").val().length == 0) {
+            error_swal("Trường hình ảnh không được bỏ trống.")
+            return false
+        } else if ($("#edit_newsTypeID").val() == 0) {
+            error_swal("Vui lòng chọn danh mục bài viết")
+            return false
+        } else if ($("#content_editValue").val().length == 0) {
+            error_swal("Trường thông tin chi tiết bài viết không được bỏ trống.")
+            return false
+        }
+        return true
+
+    }
 
     $(document).ready(function () {
         $("#confirm_Modal").click(function () {
-            console.log(htmlContent)
+
             const validate = validateForm()
             console.log('validate', validate)
             if (validate) {
@@ -678,6 +782,7 @@
                     "content": $("#content_value").val(),
 
                 }
+                openLoading()
 
                 $.ajax({
                     url: "/addArticle",
@@ -719,11 +824,68 @@
 
         })
     });
+    $(document).ready(function () {
+        $("#confirm_editModal").click(function () {
+            const validate = validateEditForm()
+            console.log('validate', validate)
+            if (validate) {
+                article = {
+                    "newsID": $("#newsID").val(),
+                    "tiltle": $("#title_editModal").val(),
+                    "thumbnail": $("#img_editModal").val(),
+                    "newsTypeID": $("#edit_newsTypeID").val(),
+                    "content": $("#content_editValue").val(),
+
+                }
+                console.log(article)
+
+                $.ajax({
+                    url: "/editArticle",
+                    type: "POST",
+                    contentType: "application/json",
+                    data: JSON.stringify(article),
+                    dataType: "json",
+                    success: function (response) {
+                        if (response.success) {
+                            $("#editArticle").modal("hide");
+                            closeLoading()
+                            swal_success("Chỉnh sửa thành công");
+
+                            fetch('/newsPage')
+                                .then(response => response.json())
+                                .then(data => {
+                                    dataTable.clear();
+                                    dataTable.rows.add(data.list);
+                                    dataTable.draw();
+                                });
+
+                        } else {
+                            swal_error();
+                        }
+                    },
+                    error: function (xhr) {
+                        var res = JSON.parse(xhr.responseText);
+                        console.log(res)
+                        console.log(res.success)
+                        Swal.fire({
+                            title: "Lỗi!",
+                            text: res.message || "Có lỗi xảy ra!",
+                            icon: "error",
+                            confirmButtonText: "Quay lại"
+                        });
+                    }
+                });
+
+            }
+
+        })
+    });
 
 
 </script>
 <script>
     function edit_btnNews(id) {
+        $("#newsID").val(id)
         console.log(id)
         loadArticleById(id)
 
