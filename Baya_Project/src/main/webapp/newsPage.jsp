@@ -434,6 +434,7 @@
             $("#ckeditor").val('')
 
     }
+
     function openLoading() {
         Swal.fire({
             allowEscapeKey: false,
@@ -498,7 +499,7 @@
                                 console.log('type:', type);
                                 console.log('row:', row);
                                 return `
-                <button class="btn btn-outline-warning btn-edit" onclick="edit_btn(` + data + `)" data-toggle="modal" data-id="` + data + `">
+                <button class="btn btn-outline-warning btn-edit" onclick="edit_btnNews(` + data + `)" data-toggle="modal" data-id="` + data + `">
                   <i class="fa-solid fa-pen-to-square"></i>
                 </button>`;
                             }
@@ -576,6 +577,67 @@
 
     })
 
+    function loadArticleById(id) {
+       const  articleID = {
+            "id": id
+        }
+        console.log(articleID)
+
+        $.ajax({
+            url: "/article",
+            type: "POST",
+            contentType: "application/json",
+            data: JSON.stringify(articleID),
+            dataType: "json",
+            success: function (response) {
+                if (response.success) {
+                    console.log(response)
+                    // $("#newArticle").modal("hide");
+                    // // closeLoading()
+                    // swal_success("Tạo mới thành công");
+                    // fetch('/newsPage')
+                    //     .then(response => response.json())
+                    //     .then(data => {
+                    //         dataTable.clear();
+                    //         dataTable.rows.add(data.list);
+                    //         dataTable.draw();
+                    //     });
+
+                } else {
+                    swal_error();
+                }
+            },
+            error: function (xhr) {
+                var res = JSON.parse(xhr.responseText);
+                console.log(res)
+                console.log(res.success)
+                Swal.fire({
+                    title: "Lỗi!",
+                    text: res.message || "Có lỗi xảy ra!",
+                    icon: "error",
+                    confirmButtonText: "Quay lại"
+                });
+            }
+        });
+    }
+
+    function validateForm() {
+        if ($("#tiltle_newModal").val().length == 0) {
+            error_swal("Không được bỏ trống tên bài viết")
+            return false
+        } else if ($("#img_Modal").val().length == 0) {
+            error_swal("Trường hình ảnh không được bỏ trống.")
+            return false
+        } else if ($("#newsTypeID").val() == 0) {
+            error_swal("Vui lòng chọn danh mục bài viết")
+            return false
+        } else if ($("#content_value").val().length == 0) {
+            error_swal("Trường thông tin chi tiết bài viết không được bỏ trống.")
+            return false
+        }
+        return true
+
+    }
 
     $(document).ready(function () {
 
@@ -599,69 +661,74 @@
                 });
             }, 500);
         });
-        $(document).ready(function () {
-            $("#confirm_Modal").click(function () {
 
-                console.log(htmlContent)
-                if ($("#tiltle_newModal").val().length == 0) {
-                    error_swal("Không được bỏ trống tên bài viết")
-                } else if ($("#img_Modal").val().length == 0) {
-                    error_swal("Trường hình ảnh không được bỏ trống.")
-                } else if ($("#newsTypeID").val() == 0) {
-                    error_swal("Vui lòng chọn danh mục bài viết")
-                } else if ($("#content_value").val().length == 0) {
-                    error_swal("Trường thông tin chi tiết bài viết không được bỏ trống.")
-                } else {
-                    article = {
-                        "tiltle": $("#tiltle_newModal").val(),
-                        "thumbnail": $("#img_Modal").val(),
-                        "newsTypeID": $("#newsTypeID").val(),
-                        "content": $("#ckeditor").val(),
 
-                    }
+    });
 
-                    $.ajax({
-                        url: "/addArticle",
-                        type: "POST",
-                        contentType: "application/json",
-                        data: JSON.stringify(article),
-                        dataType: "json",
-                        success: function (response) {
-                            if (response.success) {
-                                $("#newArticle").modal("hide");
-                                // closeLoading()
-                                swal_success("Tạo mới thành công");
-                                fetch('/newsPage')
-                                    .then(response => response.json())
-                                    .then(data => {
-                                        dataTable.clear();
-                                        dataTable.rows.add(data.list);
-                                        dataTable.draw();
-                                    });
-
-                            } else {
-                                swal_error();
-                            }
-                        },
-                        error: function (xhr) {
-                            var res = JSON.parse(xhr.responseText);
-                            console.log(res)
-                            console.log(res.success)
-                            Swal.fire({
-                                title: "Lỗi!",
-                                text: res.message || "Có lỗi xảy ra!",
-                                icon: "error",
-                                confirmButtonText: "Quay lại"
-                            });
-                        }
-                    });
+    $(document).ready(function () {
+        $("#confirm_Modal").click(function () {
+            console.log(htmlContent)
+            const validate = validateForm()
+            console.log('validate', validate)
+            if (validate) {
+                article = {
+                    "tiltle": $("#tiltle_newModal").val(),
+                    "thumbnail": $("#img_Modal").val(),
+                    "newsTypeID": $("#newsTypeID").val(),
+                    "content": $("#content_value").val(),
 
                 }
 
-            })
-        });
+                $.ajax({
+                    url: "/addArticle",
+                    type: "POST",
+                    contentType: "application/json",
+                    data: JSON.stringify(article),
+                    dataType: "json",
+                    success: function (response) {
+                        if (response.success) {
+                            $("#newArticle").modal("hide");
+                            // closeLoading()
+                            swal_success("Tạo mới thành công");
+                            fetch('/newsPage')
+                                .then(response => response.json())
+                                .then(data => {
+                                    dataTable.clear();
+                                    dataTable.rows.add(data.list);
+                                    dataTable.draw();
+                                });
+
+                        } else {
+                            swal_error();
+                        }
+                    },
+                    error: function (xhr) {
+                        var res = JSON.parse(xhr.responseText);
+                        console.log(res)
+                        console.log(res.success)
+                        Swal.fire({
+                            title: "Lỗi!",
+                            text: res.message || "Có lỗi xảy ra!",
+                            icon: "error",
+                            confirmButtonText: "Quay lại"
+                        });
+                    }
+                });
+
+            }
+
+        })
     });
 
+
+</script>
+<script>
+    function edit_btnNews(id) {
+        console.log(id)
+        loadArticleById(id)
+
+
+    }
 </script>
 <!-- Bootstrap JS (bao gồm Popper) -->
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>

@@ -5,6 +5,7 @@ import com.baya.baya_project.Model.News;
 import com.baya.baya_project.Model.User;
 import com.baya.baya_project.service.LogService;
 import com.baya.baya_project.service.ResponseStatus;
+import com.google.gson.JsonObject;
 import jakarta.servlet.*;
 import jakarta.servlet.http.*;
 import jakarta.servlet.annotation.*;
@@ -47,7 +48,6 @@ public class AddArticleAdmin extends HttpServlet {
             String url;
             if(insert>=1){
 //                log.infor(user.getUserID(), "Thêm bài viết", "Bài viết chưa được thêm", "Thêm bài viết thành công");
-                message = "Đã thêm bài viết thành công";
                 ResponseStatus.successResponse(response);
 
             }else {

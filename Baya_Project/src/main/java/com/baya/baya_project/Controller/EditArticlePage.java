@@ -12,9 +12,7 @@ import java.io.IOException;
 public class EditArticlePage extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-
         int newsID = Integer.parseInt( request.getParameter("newsID"));
-
         String title = request.getParameter("title");
         String content = request.getParameter("content");
         System.out.println(content);
