@@ -41,6 +41,9 @@
     <!-- Thêm SweetAlert2 CSS -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11.7.6/dist/sweetalert2.min.css">
     <!-- Thêm SweetAlert2 JS -->
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/@tarekraafat/autocomplete.js@10.2.9/dist/css/autoComplete.min.css">
+
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.7.6/dist/sweetalert2.min.js"></script>
     <%--    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">--%>
 </head>
@@ -51,6 +54,63 @@
         font-size: 16px;
 
     }
+
+    .input_recom-wrap {
+
+        position: relative;
+        flex: 1;
+        width: 415px;
+        margin: 0 25px;
+
+    }
+
+    .search_recom {
+
+        z-index: 1000;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        height: fit-content;
+        position: absolute;
+        background-color: #246fdf;
+        display: block;
+    }
+
+    .autoComplete_highlighted {
+        all: unset;
+    }
+
+    .header_search:focus-within .search_recom {
+        display: block;
+    }
+
+    .recom_item {
+        padding: 15px 20px;
+        display: flex;
+
+        height: 20%;
+        background-color: #fff;
+        color: #0e2238;
+
+    }
+
+    .recom_item p {
+        color: #0e2238 !important;
+    }
+
+    .header_search {
+        width: 100% !important;
+        height: 100% !important;
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+    }
+
+    .recom_item:hover {
+        cursor: pointer;
+        background-color: rgb(239, 239, 239);
+        color: var(--main_bg);
+    }
+
 
     .modal {
         align-items: center;
@@ -472,7 +532,7 @@
                     </div>
                 </div>
                 <p style="margin-bottom: 10px; padding: 0; font-weight: bold">Chọn vai trò</p>
-                <div class="checkbox-container " style="padding-left: 20px;padding-right: 20px">
+                <div class="checkbox-container " style="padding-left: 20px;padding-right: 20px" >
                     <label><input type="checkbox" class="form-check-input mr-2" name="option1">
                         <p class="rmh">Option 1</p></label>
                     <label><input type="checkbox" class="form-check-input mr-2" name="option1"> Option 1</label>
@@ -483,7 +543,7 @@
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Hủy</button>
-                <button type="button" class="btn btn-danger" id="confirm-open">Đồng ý</button>
+                <button type="button" class="btn btn-danger" id="confirm">Đồng ý</button>
             </div>
 
         </div>
@@ -493,51 +553,63 @@
 <div class="modal fade" id="newUserNotExist" tabindex="-1" aria-labelledby="openModalLabel" aria-hidden="true">
     <div class="modal-dialog">
 
-        <div class="modal-content">
+        <div class="modal-content  d-block">
             <h5 class="modal-title">Thêm mới người quản trị</h5>
 
 
-            <div class="card-body">
+            <div class="card-body d-block justify-content-center">
+                <input id="searchInput" style="width: 600px !important; " autocomplete="off" class="autoComplete_highlighted ">
 
-                <p style="margin-bottom: 10px; padding: 0">Họ và tên:</p>
+            <div id="block_content" style="display: none">
+                <div class="relative overflow-x-auto " style="margin: 30px 0">
+                    <table class="w-full text-sm  px-2 py-2 text-gray-500 dark:text-gray-400">
+                        <thead class="text-base text-gray-700 uppercase bg-gray-50 dark:bg-gray-700 dark:text-gray-400">
+                        <tr>
 
-                <div class="row">
-                    <div class="col-sm-12">
-                        <div class="form-group">
-                            <!-- <label for="name">Name</label> --> <input class="form-control" type="text"
-                                                                           placeholder="Họ và tên"></div>
-                    </div>
+                            <th scope="col" class="px-2 py-2">
+                                Họ và tên
+                            </th>
+                            <th scope="col" class="px-2 py-2">
+                                Email
+                            </th>
+                            <th scope="col" class="px-2 py-2">
+                                Số điện thoại
+                            </th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr class="bg-white border-b dark:bg-gray-800 dark:border-gray-700 border-gray-200">
+
+                            <td class=" text-base px-2 py-2" id="name_user">
+
+                            </td>
+                            <td class="text-base px-2 py-2" id="email_user">
+
+                            </td>
+                            <td class="text-base px-2 py-2"  id="phone_user">
+
+                            </td>
+                        </tr>
+
+
+                        </tbody>
+                    </table>
                 </div>
-                <p style="margin-bottom: 10px; padding: 0">Email:</p>
-                <div class="row">
-                    <div class="col-sm-12">
-                        <div class="form-group">
-                            <div class="input-group"><input class="form-control" type="password" placeholder="Email">
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <p style="margin-bottom: 10px; padding: 0">Số điện thoại:</p>
-                <div class="row">
-                    <div class="col-sm-12">
-                        <div class="form-group">
-                            <div class="input-group"><input class="form-control" type="number" placeholder="SDT"></div>
-                        </div>
-                    </div>
-                </div>
+
+
                 <p style="margin-bottom: 10px; padding: 0; font-weight: bold">Chọn vai trò</p>
-                <div class="checkbox-container " style="padding-left: 20px;padding-right: 20px">
+                <div class="checkbox-container " style="padding-left: 20px;padding-right: 20px" id="loadCheckbox">
                     <label><input type="checkbox" class="form-check-input mr-2" name="option1">
                         <p class="rmh">Option 1</p></label>
                     <label><input type="checkbox" class="form-check-input mr-2" name="option1"> Option 1</label>
 
 
                 </div>
-
+            </div>
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Hủy</button>
-                <button type="button" class="btn btn-danger" id="confirm-open">Đồng ý</button>
+                <button type="button" class="btn btn-danger btn_new-roles" >Đồng ý</button>
             </div>
 
         </div>
@@ -546,12 +618,48 @@
 </div>
 </div>
 
+<link rel="stylesheet" href="https://code.jquery.com/ui/1.13.2/themes/base/jquery-ui.css">
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://code.jquery.com/ui/1.13.2/jquery-ui.min.js"></script>
 
 <script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
 <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/spin.js/2.3.2/spin.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Ladda/1.0.6/ladda.min.js"></script>
 <script src="./assets/js/app.js"></script>
+<script>
+    function loadAllRole(id){
+        return new Promise(function (resolve, reject) {
+            var block_resource = document.getElementById(id)
+            fetch('/managementRoles', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/x-www-form-urlencoded'},
+            })
+                .then(function (response) {
+                    return response.json();
+                })
+                .then(function (data) {
+                    console.log('Dữ liệu nhận được:', data);
+                    block_resource.innerHTML = ''
+                    data.list.forEach(function (resource) {
+                        var productHTML = '<label><input type="checkbox" class="form-check-input mr-2"value = "' + resource.roleID + '" name="'+resource.roleID+'">' +
+                            ' <p class="rmh">' + resource.roleName + '</p></label>'
+                        block_resource.insertAdjacentHTML('beforeend', productHTML);
+console.log("item")
+                    });
+                    resolve()
+
+                })
+
+                .catch(function (error) {
+
+                    console.error('Lỗi:', error);
+                    alert('Đã xảy ra lỗi, vui lòng thử lại.');
+                });
+        })
+    }
+
+</script>
 <div class="loader"></div>
 <script src="assets/js/scriptAdmin.js"></script>
 <div class="modal fade" id="openModal" tabindex="-1" aria-labelledby="openModalLabel" aria-hidden="true">
@@ -574,9 +682,60 @@
 <script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
 <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
 <script>
+    function clearTable(){
+        $("#name_user").text('')
+        $("#phone_user").text('')
+        $("#email_user").text('')
+    }
+    function validateTable(){
+        const name  = $('#name_user').text().length
+        const phone  = $('#phone_user').text().length
+        const email  = $('#email_user').text().length
+
+        if(name==0 || phone ==0 || email == 0){
+            error_swal("Lỗi chưa chọn người dùng")
+            console.log('truong hop sai')
+            return false
+        }
+        console.log('truong hop dung')
+        return true
+
+    }
+    function insertTable(user) {
+
+        $("#name_user").text(``+user.fullName+``);
+        $("#phone_user").text(``+user.phoneNumber+``);
+        $("#email_user").text(``+user.email+``);
+    }
+    function checkTable(){
+        if ($("#block_content").is(":hidden")) {
+
+            error_swal("Vui lòng tìm kiếm người dùng")
+           return false
+        }
+
+        return true
+    }
+    function removeCheckedCheckbox(){
+        const checkboxes = document.querySelectorAll('input[type="checkbox"]');
+
+        for (let i = 0; i < checkboxes.length; i++) {
+            checkboxes[i].checked = false;
+        }
+    }
+    function loadCheckbox(){
+        const grouped = []
+        $('input[type="checkbox"]:checked').each(function () {
+
+            const name = $(this).attr('name');
+            grouped.push(name)
+
+        });
+        return grouped
+    }
     $(document).ready(function () {
         $("#btn-edit").click(function () {
-
+            removeCheckedCheckbox()
             $("#editUserModal").modal("show");
         });
     });
@@ -585,6 +744,78 @@
 
             $("#openModal").modal("show");
         });
+    });
+    function openLoading() {
+        Swal.fire({
+            allowEscapeKey: false,
+            allowOutsideClick: false,
+            didOpen: () => {
+                Swal.showLoading();
+            },
+
+        })
+    }
+
+    $('.btn_new-roles').on('click', function () {
+        const isValid = checkTable()
+        console.log('gia tri isvalid', isValid)
+        if (!isValid){
+            return false
+        }
+        const grouped = loadCheckbox()
+        console.log(grouped)
+
+        const groupLength = Object.keys(grouped).length;
+        if ($("#searchInput").val().length == 0) {
+            error_swal("Input chưa chọn người dùng")
+        } else if (groupLength == 0) {
+            error_swal("Chưa có CHECKBOX nào được chọn!")
+        } else {
+            roles = {
+                "email": $("#searchInput").val(),
+                "roleTick": JSON.stringify(grouped)
+            }
+            console.log(roles)
+            openLoading()
+            $.ajax({
+                url: "/newRole",
+                type: "POST",
+                contentType: "application/json",
+                data: JSON.stringify(roles),
+                dataType: "json",
+                success: function (response) {
+                    if (response.success) {
+                        $("#newModal").modal("hide");
+                        closeLoading()
+                        swal_success("Tạo mới thành công");
+                        fetch('/managementRoles')
+                            .then(response => response.json())
+                            .then(data => {
+                                table.clear();
+                                table.rows.add(data.list);
+                                table.draw();
+                            });
+
+                    } else {
+                        swal_error();
+                    }
+                },
+                error: function (xhr) {
+                    var res = JSON.parse(xhr.responseText);
+                    console.log(res)
+                    console.log(res.success)
+                    Swal.fire({
+                        title: "Lỗi!",
+                        text: res.message || "Có lỗi xảy ra!",
+                        icon: "error",
+                        confirmButtonText: "Quay lại"
+                    });
+                }
+            });
+
+        }
+
+        console.log("Kết quả nhóm theo name:", grouped);
     });
 
 </script>
@@ -596,14 +827,134 @@
             $("#newUserExist").modal("show");
         });
     });
+
+
     $(document).ready(function () {
         $(".btn_newNotExist").click(function () {
-            console.log("da chay vao")
+            $("#block_content").hide();
+            $("#searchInput").val("")
 
+            console.log("da chay vao")
+            loadAllRole("loadCheckbox")
             $("#newUserNotExist").modal("show");
         });
     });
 </script>
+<script src="https://cdn.jsdelivr.net/npm/@tarekraafat/autocomplete.js@10.2.9/dist/autoComplete.min.js"></script>
+
+<script>
+    function error_swal(message) {
+        Swal.fire({
+            title: "Lỗi!",
+            text: message,
+            icon: "error",
+            confirmButtonText: "Quay lại"
+        });
+    }
+
+    let selectedEmail = "";
+    const autoCompleteJS = new autoComplete({
+        selector: "#searchInput",
+        placeHolder: "Tìm kiếm theo Email...",
+        data: {
+            src: async (query) => {
+                if (!query) return [];
+                try {
+                    const response = await fetch("/searchByEmail?keyword=" + query, {
+                        method: 'GET',
+                        headers: {'Content-Type': 'application/x-www-form-urlencoded'},
+                    });
+                    const result = await response.json();
+                    return result.list || [];
+                } catch (error) {
+                    console.error("Lỗi khi fetch dữ liệu:", error);
+                    return [];
+                }
+            },
+            keys: ["email"],
+            cache: false,
+        },
+        resultItem: {
+            highlight: true
+        },
+        resultsList: {
+            noResults: true,
+            element: (list, data) => {
+                if (!data.results.length) {
+                    const message = document.createElement("div");
+                    message.setAttribute("class", "no_result");
+                    message.innerHTML = `<span>Không tìm thấy kết quả</span>`;
+                    list.appendChild(message);
+                }
+            }
+        },
+        events: {
+            input: {
+                selection(event) {
+                    const selection = event.detail.selection.value;
+                    document.querySelector("#searchInput").value = selection.email;
+
+                }
+            }
+        }
+    });
+    function getInfoUser(email){
+        var user = {
+            "email": email,
+
+        }
+
+        $.ajax({
+            url: "/infoUser",
+            type: "POST",
+            contentType: "application/json",
+            data: JSON.stringify(user),
+            dataType: "json",
+            success: function (response) {
+                if (response.success) {
+
+                    clearTable()
+                    insertTable(response)
+
+                } else {
+                    swal_error();
+                }
+            },
+            error: function (xhr) {
+                var res = JSON.parse(xhr.responseText);
+                console.log(res)
+                console.log(res.success)
+                Swal.fire({
+                    title: "Lỗi!",
+                    text: res.message || "Có lỗi xảy ra!",
+                    icon: "error",
+                    confirmButtonText: "Thử lại"
+                });
+            }
+        });
+
+    }
+    document.querySelector("#searchInput").addEventListener("keydown", function (event) {
+        if (event.key === "Enter") {
+            event.preventDefault();
+            const value = this.value.trim();
+            // Nếu có selectedEmail, ưu tiên dùng
+            const emailToUse = selectedEmail || value;
+            if (emailToUse) {
+
+                console.log("Email được dùng để xử lý:", emailToUse);
+                getInfoUser(emailToUse)
+                if ($("#block_content").is(":hidden")) {
+                    $("#block_content").show(); // Chỉ hiển thị nếu đang ẩn
+                }
+
+            }
+        }
+    });
+
+
+</script>
+
 
 <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 </body>

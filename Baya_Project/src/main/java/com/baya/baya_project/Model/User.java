@@ -18,7 +18,7 @@ public class User implements Serializable {
     @ColumnName("phoneNumber")
     private String phoneNumber;
     @ColumnName("roleID")
-    private int roleID;
+    private Integer roleID;
     @ColumnName("createAt")
     private LocalDateTime createAt;
 

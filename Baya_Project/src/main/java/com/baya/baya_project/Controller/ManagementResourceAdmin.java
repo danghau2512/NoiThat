@@ -19,7 +19,6 @@ public class ManagementResourceAdmin extends HttpServlet {
         System.out.println(list.toString());
         JSONObject jsonObject = new JSONObject();
         jsonObject.put("list",list.toArray());
-
         response.setContentType("application/json");
         response.setCharacterEncoding("UTF-8");
         response.getWriter().write(jsonObject.toString());

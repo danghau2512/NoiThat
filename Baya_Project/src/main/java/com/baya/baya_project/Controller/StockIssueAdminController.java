@@ -22,10 +22,10 @@ public class StockIssueAdminController extends HttpServlet {
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
         User user = (User) request.getSession(true).getAttribute("user");
 
-        if(user == null || user.getRoleID() != 0) {
-            response.sendRedirect("login");
-            return;
-        }
+//        if(user == null || user.getRoleID() != 0) {
+//            response.sendRedirect("login");
+//            return;
+//        }
         ProductDao productDao = new ProductDao();
         List<Product> products = productDao.selectAllProducts();
         request.setAttribute("products", products);

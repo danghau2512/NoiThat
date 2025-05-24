@@ -14,7 +14,6 @@ import java.util.List;
 public class SearchRecom extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-        System.out.println("da chay vao controller");
         String keyword = request.getParameter("keyword");
         ProductDao productDao = new ProductDao();
         List<String> listKeyword = productDao.searchRecom(keyword);
