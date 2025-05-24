@@ -560,7 +560,7 @@
             <div class="card-body d-block justify-content-center">
                 <input id="searchInput" style="width: 600px !important; " autocomplete="off" class="autoComplete_highlighted ">
 
-
+            <div id="block_content">
                 <div class="relative overflow-x-auto " style="margin: 30px 0">
                     <table class="w-full text-sm text-left rtl:text-right text-gray-500 dark:text-gray-400">
                         <thead class="text-base text-gray-700 uppercase bg-gray-50 dark:bg-gray-700 dark:text-gray-400">
@@ -610,7 +610,7 @@
 
 
                 </div>
-
+            </div>
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Hủy</button>
@@ -720,6 +720,7 @@ console.log("item")
 <script src="https://cdn.jsdelivr.net/npm/@tarekraafat/autocomplete.js@10.2.9/dist/autoComplete.min.js"></script>
 
 <script>
+    let selectedEmail = "";
     const autoCompleteJS = new autoComplete({
         selector: "#searchInput",
         placeHolder: "Tìm kiếm theo Email...",
@@ -765,6 +766,67 @@ console.log("item")
             }
         }
     });
+    function getInfoUser(email){
+        var user = {
+            "email": email,
+
+        }
+
+        $.ajax({
+            url: "/infoUser",
+            type: "POST",
+            contentType: "application/json",
+            data: JSON.stringify(user),
+            dataType: "json",
+            success: function (response) {
+                if (response.success) {
+                    console.log("user nhận ề",response)
+                    // $("#editModal").modal("hide");
+                    // swal_success("Dữ liệu đã cập nhập thành công");
+                    // fetch('/managementResource')
+                    //     .then(response => response.json())
+                    //     .then(data => {
+                    //         table.clear();
+                    //         table.rows.add(data.list);
+                    //         table.draw();
+                    //     });
+
+                } else {
+                    swal_error();
+                }
+            },
+            error: function (xhr) {
+                var res = JSON.parse(xhr.responseText);
+                console.log(res)
+                console.log(res.success)
+                Swal.fire({
+                    title: "Lỗi!",
+                    text: res.message || "Có lỗi xảy ra!",
+                    icon: "error",
+                    confirmButtonText: "Thử lại"
+                });
+            }
+        });
+
+    }
+    document.querySelector("#searchInput").addEventListener("keydown", function (event) {
+        if (event.key === "Enter") {
+            event.preventDefault();
+            const value = this.value.trim();
+            // Nếu có selectedEmail, ưu tiên dùng
+            const emailToUse = selectedEmail || value;
+            if (emailToUse) {
+
+                console.log("Email được dùng để xử lý:", emailToUse);
+                getInfoUser(emailToUse)
+
+
+                // Thực hiện hành động tại đây
+            }
+        }
+    });
+
+
 </script>
 
 

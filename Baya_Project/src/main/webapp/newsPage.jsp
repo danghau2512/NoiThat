@@ -393,7 +393,7 @@
     <div class="modal-dialog">
 
         <div class="modal-content">
-            <h5 class="modal-title">Thêm mới tin tức</h5>
+            <h5 class="modal-title">Chỉnh sửa tin tức</h5>
 
 
             <div class="card-body">
