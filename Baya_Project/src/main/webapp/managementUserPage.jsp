@@ -724,14 +724,12 @@ console.log("item")
         }
     }
     function loadCheckbox(){
-        const grouped = {}
+        const grouped = []
         $('input[type="checkbox"]:checked').each(function () {
+
             const name = $(this).attr('name');
-            const value = $(this).val();
-            if (!grouped[name]) {
-                grouped[name] = [];
-            }
-            grouped[name].push(value);
+            grouped.push(name)
+
         });
         return grouped
     }
@@ -765,6 +763,7 @@ console.log("item")
             return false
         }
         const grouped = loadCheckbox()
+        console.log(grouped)
 
         const groupLength = Object.keys(grouped).length;
         if ($("#searchInput").val().length == 0) {
@@ -773,45 +772,46 @@ console.log("item")
             error_swal("Chưa có CHECKBOX nào được chọn!")
         } else {
             roles = {
-                "roleName": $("#newNameRole").val(),
+                "email": $("#searchInput").val(),
                 "roleTick": JSON.stringify(grouped)
             }
+            console.log(roles)
             openLoading()
-            // $.ajax({
-            //     url: "/newRole",
-            //     type: "POST",
-            //     contentType: "application/json",
-            //     data: JSON.stringify(roles),
-            //     dataType: "json",
-            //     success: function (response) {
-            //         if (response.success) {
-            //             $("#newModal").modal("hide");
-            //             closeLoading()
-            //             swal_success("Tạo mới thành công");
-            //             fetch('/managementRoles')
-            //                 .then(response => response.json())
-            //                 .then(data => {
-            //                     table.clear();
-            //                     table.rows.add(data.list);
-            //                     table.draw();
-            //                 });
-            //
-            //         } else {
-            //             swal_error();
-            //         }
-            //     },
-            //     error: function (xhr) {
-            //         var res = JSON.parse(xhr.responseText);
-            //         console.log(res)
-            //         console.log(res.success)
-            //         Swal.fire({
-            //             title: "Lỗi!",
-            //             text: res.message || "Có lỗi xảy ra!",
-            //             icon: "error",
-            //             confirmButtonText: "Quay lại"
-            //         });
-            //     }
-            // });
+            $.ajax({
+                url: "/newRole",
+                type: "POST",
+                contentType: "application/json",
+                data: JSON.stringify(roles),
+                dataType: "json",
+                success: function (response) {
+                    if (response.success) {
+                        $("#newModal").modal("hide");
+                        closeLoading()
+                        swal_success("Tạo mới thành công");
+                        fetch('/managementRoles')
+                            .then(response => response.json())
+                            .then(data => {
+                                table.clear();
+                                table.rows.add(data.list);
+                                table.draw();
+                            });
+
+                    } else {
+                        swal_error();
+                    }
+                },
+                error: function (xhr) {
+                    var res = JSON.parse(xhr.responseText);
+                    console.log(res)
+                    console.log(res.success)
+                    Swal.fire({
+                        title: "Lỗi!",
+                        text: res.message || "Có lỗi xảy ra!",
+                        icon: "error",
+                        confirmButtonText: "Quay lại"
+                    });
+                }
+            });
 
         }
 

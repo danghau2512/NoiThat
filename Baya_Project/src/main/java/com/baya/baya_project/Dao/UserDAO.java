@@ -43,6 +43,15 @@ public class UserDAO implements DaoInterface<User> {
         });
         return user;
     }
+    public List<Integer> listRoleByUserId(int userId) {
+        return idbi.withHandle(handle ->
+                handle.createQuery("SELECT roleID " +
+                                "FROM user_role where userID=?"
+                                ).bind(0, userId)
+                        .mapTo(Integer.class)
+                        .list()
+        );
+    }
 
     @Override
     public int insert(User user) {
@@ -235,6 +244,14 @@ public class UserDAO implements DaoInterface<User> {
     public int delete(String id) {
         return 0;
     }
+    public int deleteRolebyUserID(int userID) {
+        return idbi.withHandle(handle ->
+                handle.createUpdate("DELETE FROM user_role WHERE userID = ?")
+                        .bind(0, userID)
+                        .execute()
+        );
+    }
+
     public int updateActiveMail(String email, String code) {
         return idbi.withHandle(handle ->
                         handle.createUpdate("UPDATE users\n" +
