@@ -95,13 +95,70 @@
             <%--              abc--%>
           </div>
 
-          <form  class="d-flex search-container">
-            <input class="form-control custom-search me-2" type="search" placeholder="Tìm kiếm..."
-                   aria-label="Search" id="searchInput">
-            <button class="btn btn-search" type="submit"><i class="fa-solid fa-magnifying-glass"></i></button>
+          <form action="${pageContext.request.contextPath}/ListProductAdmin" method="get" class="d-flex search-container">
+            <div class="col-md-8 d-flex position-relative">
+              <input type="text" name="search" class="form-control search-input"
+                     placeholder="Nhập tên sản phẩm..."
+                     value="${searchQuery != null ? searchQuery : ''}">
+              <button type="button" class="btn-clear" onclick="clearSearch()">×</button>
+            </div>
+            <button type="submit" class="btn btn-primary search-btn">
+              <i class="fa-solid fa-magnifying-glass"></i>
+            </button>
           </form>
-        </div>
 
+
+
+        </div>
+<style>
+  .search-container {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end; /* Đẩy các phần tử sang phải */
+    width: 100%;
+  }
+
+  .search-input {
+    width: 100%;
+    padding: 0.5rem;
+    border-radius: 0.25rem;
+    border: 1px solid #ccc;
+    padding-right: 30px; /* Khoảng trống cho nút "x" */
+  }
+
+  .search-btn {
+    margin-left: 10px;
+    padding: 0.5rem 1rem;
+    border-radius: 0.25rem;
+  }
+
+  .search-input:focus {
+    border-color: #007bff;
+    outline: none;
+  }
+
+  .search-btn .fa-solid {
+    font-size: 1.2rem;
+  }
+
+  .search-container .btn-clear {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    font-size: 18px;
+    color: #aaa; /* Đảm bảo rằng nút x có màu dễ nhìn */
+    cursor: pointer;
+  }
+
+  .search-container .btn-clear:hover {
+    color: #007bff; /* Chỉnh màu khi hover */
+  }
+
+
+</style>
       </div>
     </div>
     <div class="row button-center-container">
@@ -136,7 +193,7 @@
           <thead class="table-dark">
           <tr>
             <th>Mã SP</th>
-            <th>Ảnh </th>
+            <th>Ảnh</th>
             <th>Tên sản phẩm</th>
             <th>Danh Mục chính</th>
             <th>Danh mục Con</th>
@@ -146,61 +203,64 @@
             <th>Tùy chọn</th>
           </tr>
           </thead>
-          <% List<ProductAdminCateDTO> listProductPage = (List<ProductAdminCateDTO>) request.getAttribute("listProductsPage");
-            if(listProductPage==null){
-              return;
-            }
-            System.out.println(listProductPage);
-            ProductAdminCateDTO pro= null;
-            for (int i = 0; i< listProductPage.size(); i++){
-              pro = listProductPage.get(i);
 
-              int numberPage = (int) request.getAttribute("numberPage") - 1;
-          %>
           <tbody>
+          <%
+            List<ProductAdminCateDTO> listProductPage = (List<ProductAdminCateDTO>) request.getAttribute("listProductsPage");
+            if (listProductPage != null) {
+              for (ProductAdminCateDTO pro : listProductPage) {
+          %>
           <tr>
             <td name="pcode"><%=pro.getProduct().getProductID()%></td>
-            <td><img src="<%=pro.getProduct().getThumbnail()%>" alt="Image" style="width: 50px; height: 50px;">
-            </td> <!-- Thay # bằng ảnh -->
+            <td>
+              <img src="<%=pro.getProduct().getThumbnail()%>" alt="Image" style="width: 50px; height: 50px;">
+            </td>
             <td><%=pro.getProduct().getName()%></td>
             <td><%=pro.getCategory().getName()%></td>
             <td><%=pro.getSubCategory().getName()%></td>
-            <td><%=pro.getProduct().formatPrice(pro.getProduct().getPrice())%>đ </td>
+            <td><%=pro.getProduct().formatPrice(pro.getProduct().getPrice())%>đ</td>
             <td><%=pro.getProduct().getCreateAt()%></td>
             <td><%=pro.getProduct().getQuanlityStock()%></td>
             <td>
-              <!-- <button class="btn btn-info btn-sm"><i class="fa-solid fa-circle-info"></i></button> -->
-              <a href="EditProduct?id=<%=pro.getProduct().getProductID()%>"><button class="btn btn-warning btn-sm"><i
-                      class="fa-solid fa-pen-to-square"></i></button></a>
-              <button class="btn btn-danger btn-sm btn-delete" data-bs-toggle="modal" data-bs-target="#proModal" data-proId="<%=pro.getProduct().getProductID()%>">
+              <a href="EditProduct?id=<%=pro.getProduct().getProductID()%>">
+                <button class="btn btn-warning btn-sm"><i class="fa-solid fa-pen-to-square"></i></button>
+              </a>
+              <button class="btn btn-danger btn-sm btn-delete" data-bs-toggle="modal" data-bs-target="#proModal"
+                      data-proid="<%=pro.getProduct().getProductID()%>">
                 <i class="fa-solid fa-trash"></i>
               </button>
             </td>
           </tr>
+          <%
+              }
+            }
+          %>
           </tbody>
-          <!-- Phần modal popup thông báo xác nhận xóa -->
-          <div class="modal fade" id="proModal" tabindex="-1" aria-labelledby="deleteModalLabel" aria-hidden="true">
-            <div class="modal-dialog">
-              <div class="modal-content">
-                <div class="modal-header">
-                  <h5 class="modal-title" id="deleteModalLabel" style="color: #2b2b2b">Xác Nhận Xóa</h5>
-                  <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                </div>
-                <div class="modal-body" style="color: #2b2b2b">
-                  Bạn có chắc chắn muốn xóa sản phẩm này không?
-                </div>
-                <div class="modal-footer">
-                  <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Không</button>
-                  <form action="${pageContext.request.contextPath}/ListProductAdmin" method="post" style="display:inline;">
-                    <input type="hidden" name="action" value="delete"/>
-                    <input type="hidden" name="id" id="productIdToDelete"/>
-                    <button type="submit" class="btn btn-danger">Đồng ý</button>
-                  </form>
-                </div>
+        </table>
+
+        <!-- Modal Xác nhận Xóa (chỉ tạo 1 lần) -->
+        <div class="modal fade" id="proModal" tabindex="-1" aria-labelledby="deleteModalLabel" aria-hidden="true">
+          <div class="modal-dialog">
+            <div class="modal-content">
+              <div class="modal-header">
+                <h5 class="modal-title" id="deleteModalLabel" style="color: #2b2b2b">Xác Nhận Xóa</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+              </div>
+              <div class="modal-body" style="color: #2b2b2b">
+                Bạn có chắc chắn muốn xóa sản phẩm này không?
+              </div>
+              <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Không</button>
+                <form action="${pageContext.request.contextPath}/ListProductAdmin" method="post" style="display:inline;">
+                  <input type="hidden" name="action" value="delete"/>
+                  <input type="hidden" name="id" id="productIdToDelete"/>
+                  <button type="submit" class="btn btn-danger">Đồng ý</button>
+                </form>
               </div>
             </div>
-              <%}  %>
-        </table>
+          </div>
+        </div>
+
       </div>
       <script>
         document.addEventListener("DOMContentLoaded", function () {
@@ -264,22 +324,10 @@
   </div>
 </div>
 <script>
-  document.addEventListener("DOMContentLoaded", function () {
-    const searchInput = document.getElementById("searchInput");
-    const tableRows = document.querySelectorAll("#listProducts tbody tr");
-    searchInput.addEventListener("input", function () {
-      let filter = searchInput.value.toLowerCase();
-      tableRows.forEach(row => {
-        let productName = row.cells[2].textContent.toLowerCase();
-
-        if (productName.includes(filter)) {
-          row.style.display = "";
-        } else {
-          row.style.display = "none";
-        }
-      });
-    });
-  });
+  function clearSearch() {
+    document.querySelector('input[name="search"]').value = '';
+    document.querySelector('form').submit();
+  }
 </script>
 <script>
   const urlParams = new URLSearchParams(window.location.search);

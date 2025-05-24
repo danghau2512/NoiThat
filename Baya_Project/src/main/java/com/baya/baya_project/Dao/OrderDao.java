@@ -594,6 +594,14 @@ public class OrderDao implements DaoInterface<Order> {
                 ))
                 .list());
     }
+    public void updateOrderStatus(int orderId) {
+        jdbi.useHandle(handle -> handle.createUpdate(
+                        "UPDATE orders SET orderStatusID = 2 WHERE orderID = :orderId"
+                )
+                .bind("orderId", orderId)
+                .execute());
+    }
+
     public List<ProductBestSeller> getNonSellingProducts(Date startDate, Date endDate) {
         return jdbi.withHandle(handle -> handle.createQuery(
                         "SELECT p.productID, p.name, 0 AS totalSold " +

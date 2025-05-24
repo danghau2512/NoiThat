@@ -26,7 +26,9 @@ public class Product {
 
 
     private int quantity;
+
 public Product() {}
+
     public Product(String productID, String name, int price, int discountDefault, String description, String subCategoryID,
                    int quanlityStock, int quanlitySell, String thumbnail, double rating, LocalDateTime createAt) {
         this.productID = productID;

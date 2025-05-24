@@ -63,6 +63,52 @@ public ProductAdminService(){
             }
         });
     }
+    public List<ProductAdminCateDTO> searchProductsByName(String keyword) {
+        return jdbi.withHandle(handle ->
+                handle.createQuery("""
+            SELECT p.productID, p.name AS productName, p.price, p.discountDefault, 
+                   p.description, p.quanlityStock, p.quanlitySell, p.thumbnail, 
+                   p.createAt, sc.name AS subCategoryName, c.name AS categoryName
+            FROM products p
+            JOIN subcategory sc ON p.subCategoryID = sc.subcategoryID
+            JOIN category c ON sc.categoryID = c.categoryID
+            WHERE LOWER(p.name) LIKE CONCAT('%', LOWER(:keyword), '%')
+        """)
+                        .bind("keyword", keyword)
+                        .map((rs, ctx) -> {
+                            // Tạo đối tượng Category
+                            Category category = new Category();
+                            category.setName(rs.getString("categoryName"));
+
+                            // Tạo đối tượng SubCategory
+                            SubCategory subCategory = new SubCategory();
+                            subCategory.setName(rs.getString("subCategoryName"));
+
+                            // Tạo đối tượng Product
+                            Product product = new Product();
+                            product.setProductID(rs.getString("productID"));
+                            product.setName(rs.getString("productName"));
+                            product.setPrice((int) rs.getDouble("price"));
+                            product.setDiscountDefault((int) rs.getDouble("discountDefault"));
+                            product.setDescription(rs.getString("description"));
+                            product.setQuanlityStock(rs.getInt("quanlityStock"));
+                            product.setQuanlitySell(rs.getInt("quanlitySell"));
+                            product.setThumbnail(rs.getString("thumbnail"));
+                            product.setCreateAt(LocalDate.parse(rs.getString("createAt")).atStartOfDay());
+
+                            // Tạo lớp DTO để chứa dữ liệu từ Product, Category và SubCategory
+                            ProductAdminCateDTO dto = new ProductAdminCateDTO();
+                            dto.setProduct(product);
+                            dto.setCategory(category);
+                            dto.setSubCategory(subCategory);
+
+                            return dto;
+                        }).list()
+        );
+    }
+
+
+
     public List<Product> getProductsToImport() {
         List<Product> products = jdbi.withHandle(handle -> {
             return handle.createQuery(
@@ -105,38 +151,103 @@ public ProductAdminService(){
                     ).mapToBean(Product.class)
                     .list();
         });
+        // Ghi vào bảng thống kê
+//        for (Product product : products) {
+//            String note;
+//            if (product.getQuantityToImport() > 0 && product.getReturnCount() > 0) {
+//                note = "Trả hàng, Hết hàng";
+//            } else if (product.getReturnCount() > 0) {
+//                note = "Trả hàng";
+//            } else if (product.getQuantityToImport() > 0) {
+//                note = "Hết hàng";
+//            } else {
+//                note = "-";
+//            }
+//
+//            jdbi.useHandle(handle -> {
+//                handle.createUpdate("INSERT INTO stock_import_log (productID, name, totalQuantity, note, isVisible) " +
+//                                "VALUES (:productID, :name, :totalQuantity, :note, TRUE)")
+//                        .bind("productID", product.getProductID())
+//                        .bind("name", product.getName())
+//                        .bind("totalQuantity", product.getTotalQuantity())
+//                        .bind("note", note)
+//                        .execute();
+//            });
+//        }
         return products;
     }
 
+    public List<Product> getVisibleStockImportLogs() {
+        return jdbi.withHandle(handle ->
+                handle.createQuery("SELECT productID, name, totalQuantity, note FROM stock_import_log WHERE isVisible = TRUE")
+                        .mapToBean(Product.class)
+                        .list()
+        );
+    }
 
 
 
     public List<Product> getProductsToExport() {
-        return jdbi.withHandle(handle -> {
+        List<Product> products = jdbi.withHandle(handle -> {
             return handle.createQuery(
-                    "SELECT " +
-                            "p.productID, " +
-                            "p.name, " +
-                            "SUM(od.quantity) AS quantityToExport, " +
-                            "o.orderID " +
-                            "FROM products p " +
-                            "JOIN order_detail od ON od.productID = p.productID " +
-                            "JOIN orders o ON o.orderID = od.orderID " +
-                            "WHERE o.orderStatusID = 1 " +
-                            "GROUP BY p.productID, p.name, o.orderID " +
-                            "HAVING quantityToExport > 0"
-            ).map((rs, ctx) -> {
-                Product product = new Product();
-                product.setProductID(rs.getString("productID"));
-                product.setName(rs.getString("name"));
-                product.setQuantityToExport(rs.getInt("quantityToExport"));
-                String orderID = rs.getString("orderID");
-                product.setNote("DH" + orderID);
-                return product;
-            }).list();
+                            "SELECT " +
+                                    "p.productID, " +
+                                    "p.name, " +
+                                    "SUM(od.quantity) AS quantityToExport, " +
+                                    "o.orderID " +
+                                    "FROM products p " +
+                                    "JOIN order_detail od ON od.productID = p.productID " +
+                                    "JOIN orders o ON o.orderID = od.orderID " +
+                                    "WHERE o.orderStatusID = 1 " +  // trạng thái đơn hàng cần xuất kho
+                                    "GROUP BY p.productID, p.name, o.orderID " +
+                                    "HAVING quantityToExport > 0"
+                    )
+                    .map((rs, ctx) -> {
+                        Product product = new Product();
+                        product.setProductID(rs.getString("productID"));
+                        product.setName(rs.getString("name"));
+                        product.setQuantityToExport(rs.getInt("quantityToExport"));
+                        String orderID = rs.getString("orderID");
+                        product.setNote("DH" + orderID);
+                        return product;
+                    }).list();
         });
+
+        // Ghi vào bảng stock_export_log
+//        for (Product product : products) {
+//            jdbi.useHandle(handle -> {
+//                handle.createUpdate("INSERT INTO stock_export_log (productID, name, totalQuantity, note, isVisible, createdAt) " +
+//                                "VALUES (:productID, :name, :totalQuantity, :note, TRUE, CURRENT_TIMESTAMP)")
+//                        .bind("productID", product.getProductID())
+//                        .bind("name", product.getName())
+//                        .bind("totalQuantity", product.getQuantityToExport())
+//                        .bind("note", product.getNote())
+//                        .execute();
+//            });
+//        }
+        return products;
     }
 
+    public List<Product> getVisibleStockExportLogs() {
+        return jdbi.withHandle(handle ->
+                handle.createQuery("SELECT productID, name, totalQuantity, note FROM stock_export_log WHERE isVisible = TRUE")
+                        .mapToBean(Product.class)
+                        .list()
+        );
+    }
+
+
+    public boolean isProductCodeExists(String productCode) {
+        return jdbi.withHandle(handle -> {
+            String query = "SELECT COUNT(*) FROM products WHERE product_code = ?";
+            int count = handle.createQuery(query)
+                    .bind(0, productCode)
+                    .mapTo(Integer.class)
+                    .one();
+
+            return count > 0;
+        });
+    }
 
 
 

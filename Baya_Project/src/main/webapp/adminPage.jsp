@@ -11,6 +11,9 @@
     <meta name="author" content="AdminKit">
     <meta name="keywords"
           content="adminkit, bootstrap, bootstrap 5, admin, dashboard, template, responsive, css, sass, html, theme, front-end, ui kit, web">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 
     <%--    <link rel="preconnect" href="https://fonts.gstatic.com">--%>
     <link rel="shortcut icon" href="img/icons/icon-48x48.png"/>
@@ -77,7 +80,7 @@
                                 <a class="dropdown-item" href="profileAdmin.jsp"><i class="align-middle me-1" data-feather="user"></i> Profile</a>
 
                                 <div class="dropdown-divider"></div>
-                                <a class="dropdown-item" href="#">Log out</a>
+                                <a class="dropdown-item" href="logoutAD">Log out</a>
                             </div>
                         </li>
                     </ul>
@@ -96,12 +99,20 @@
 
                             </div>
 
-                            <div class="col-xl-4 col-xxl-4 d-flex">
-                                <select id="orderFilter" class="form-select mb-3">
+
+                            <div  class="col-xl-4 col-xxl-4 d-flex align-items-start gap-2">
+                                <button id="exportExcelBtn"
+                                        class="btn btn-success export-btn d-flex align-items-center gap-2"
+                                        data-bs-toggle="tooltip"
+                                        data-bs-placement="top"
+                                        title="Xuất dữ liệu ra Excel">
+                                    <i class="bi bi-file-earmark-excel-fill fs-5"></i>
+                                </button>
+                                <select id="orderFilter" class="form-select filter-select">
                                     <option value="today">Hôm nay</option>
                                     <option value="week">Tuần này</option>
                                     <option value="month">Tháng này</option>
-                                    <option value="year">Năm này</option>
+                                    <option value="year">Năm nay</option>
                                 </select>
                             </div>
 
@@ -318,10 +329,90 @@
                                             tableBody.innerHTML = '<tr><td colspan="4" class="text-center text-danger">Không thể tải dữ liệu</td></tr>';
                                         });
                                 }
-
                                 document.addEventListener('DOMContentLoaded', function () {
                                     loadStockProducts();
                                 });
+                                document.getElementById('exportExcelBtn').addEventListener('click', function () {
+                                    const filter = document.getElementById('stockProductSelect').value;
+                                    let title = '';
+                                    switch (filter) {
+                                        case 'low-stock':
+                                            title = 'Sản phẩm cần nhập kho';
+                                            break;
+                                        case 'overstock':
+                                            title = 'Sản phẩm cần xuất kho';
+                                            break;
+                                        default:
+                                            title = 'Danh sách sản phẩm';
+                                    }
+
+                                    const table = document.getElementById('stockSellingProducts');
+                                    const rows = table.querySelectorAll('tr');
+
+                                    const data = [
+                                        [title],
+                                        ["Mã SP", "Tên sản phẩm", "Số lượng", "Ghi chú"]
+                                    ];
+
+                                    let hasData = false;
+
+                                    rows.forEach(row => {
+                                        const cells = row.querySelectorAll('td');
+                                        if (cells.length === 4) {
+                                            hasData = true;
+                                            data.push([
+                                                cells[0].innerText,
+                                                cells[1].innerText,
+                                                cells[2].innerText,
+                                                cells[3].innerText
+                                            ]);
+                                        }
+                                    });
+
+                                    // Nếu không có dữ liệu thì hiển thị thông báo và dừng lại
+                                    if (!hasData) {
+                                        alert("Không có dữ liệu để xuất Excel.");
+                                        return;
+                                    }
+
+                                    const ws = XLSX.utils.aoa_to_sheet(data);
+
+                                    // === KẺ BẢNG (viền cho toàn bộ ô có dữ liệu) ===
+                                    const range = XLSX.utils.decode_range(ws['!ref']);
+                                    for (let R = range.s.r; R <= range.e.r; ++R) {
+                                        for (let C = range.s.c; C <= range.e.c; ++C) {
+                                            const cell_address = { c: C, r: R };
+                                            const cell_ref = XLSX.utils.encode_cell(cell_address);
+                                            if (!ws[cell_ref]) continue;
+
+                                            ws[cell_ref].s = ws[cell_ref].s || {};
+                                            ws[cell_ref].s.border = {
+                                                top: { style: "thin", color: { auto: 1 } },
+                                                bottom: { style: "thin", color: { auto: 1 } },
+                                                left: { style: "thin", color: { auto: 1 } },
+                                                right: { style: "thin", color: { auto: 1 } }
+                                            };
+                                        }
+                                    }
+
+                                    ws['!merges'] = [{ s: { r: 0, c: 0 }, e: { r: 0, c: 3 } }];
+
+                                    const wb = XLSX.utils.book_new();
+                                    XLSX.utils.book_append_sheet(wb, ws, "Danh sách SP");
+
+                                    const safeFileName = toSafeFileName(title);
+                                    XLSX.writeFile(wb, safeFileName + ".xlsx");
+                                });
+
+                                function toSafeFileName(str) {
+                                    return str
+                                        .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+                                        .replace(/[^a-zA-Z0-9]/g, "_")
+                                        .replace(/_+/g, "_")
+                                        .replace(/^_|_$/g, "");
+                                }
+
+
                             </script>
 
 
@@ -335,7 +426,14 @@
 
                             </div>
 
-                            <div class="col-xl-4 col-xxl-4 d-flex">
+                            <div class="col-xl-4 col-xxl-4 d-flex gap-2" >
+                                <button id="exportExcelBtnn"
+                                        class="btn btn-success export-btn d-flex align-items-center gap-2"
+                                        data-bs-toggle="tooltip"
+                                        data-bs-placement="top"
+                                        title="Xuất dữ liệu ra Excel">
+                                    <i class="bi bi-file-earmark-excel-fill fs-5"></i>
+                                </button>
                                 <select class="form-select mb-3" id="filterSelect">
                                     <option value="week">Tuần này</option>
                                     <option value="month">Tháng này</option>
@@ -423,30 +521,105 @@
                                                 });
                                         }
 
-                                        document.getElementById('filterSelect').addEventListener('change', function() {
+                                        document.getElementById('filterSelect').addEventListener('change', function () {
                                             loadProducts();
                                         });
 
-                                        document.getElementById('filterProductSelect').addEventListener('change', function() {
-                                            var productType = this.value;
-                                            var filterSelect = document.getElementById('filterSelect');
+                                        document.getElementById('exportExcelBtnn').addEventListener('click', function () {
+                                            const productType = document.getElementById('filterProductSelect').value;
+                                            const timeFilter = document.getElementById('filterSelect').value;
 
+                                            let title = '';
                                             if (productType === 'non-seller') {
-                                                filterSelect.disabled = true;
+                                                title = 'Danh sách sản phẩm không bán chạy trong một tháng';
                                             } else {
-                                                filterSelect.disabled = false;
+                                                switch (timeFilter) {
+                                                    case 'week':
+                                                        title = 'Danh sách sản phẩm bán chạy trong tuần';
+                                                        break;
+                                                    case 'month':
+                                                        title = 'Danh sách sản phẩm bán chạy trong tháng';
+                                                        break;
+                                                    case 'year':
+                                                        title = 'Danh sách sản phẩm bán chạy trong năm';
+                                                        break;
+                                                    default:
+                                                        title = 'Danh sách sản phẩm bán chạy';
+                                                }
                                             }
 
-                                            loadProducts();
+                                            const tableBody = document.getElementById('bestSellingProducts');
+                                            const rows = tableBody.querySelectorAll('tr');
+
+                                            const data = [
+                                                [title],
+                                                ["Tên sản phẩm", "Đã bán"]
+                                            ];
+
+                                            let hasData = false;
+
+                                            rows.forEach(row => {
+                                                const cells = row.querySelectorAll('td');
+                                                if (cells.length === 2 && cells[0].textContent !== 'Không có sản phẩm nào') {
+                                                    hasData = true;
+                                                    data.push([
+                                                        cells[0].textContent.trim(),
+                                                        cells[1].textContent.trim()
+                                                    ]);
+                                                }
+                                            });
+
+                                            if (!hasData) {
+                                                alert("Không có dữ liệu để xuất Excel.");
+                                                return;
+                                            }
+
+                                            const ws = XLSX.utils.aoa_to_sheet(data);
+
+                                            ws['!merges'] = [{ s: { r: 0, c: 0 }, e: { r: 0, c: 1 } }];
+
+                                            ws['A1'].s = {
+                                                font: { bold: true, sz: 14 },
+                                                alignment: { horizontal: "center", vertical: "center" }
+                                            };
+
+                                            // Kẻ viền cho toàn bộ dữ liệu
+                                            const range = XLSX.utils.decode_range(ws['!ref']);
+                                            for (let R = range.s.r; R <= range.e.r; ++R) {
+                                                for (let C = range.s.c; C <= range.e.c; ++C) {
+                                                    const cell_address = { c: C, r: R };
+                                                    const cell_ref = XLSX.utils.encode_cell(cell_address);
+                                                    if (!ws[cell_ref]) continue;
+
+                                                    ws[cell_ref].s = ws[cell_ref].s || {};
+                                                    ws[cell_ref].s.border = {
+                                                        top: { style: "thin", color: { auto: 1 } },
+                                                        bottom: { style: "thin", color: { auto: 1 } },
+                                                        left: { style: "thin", color: { auto: 1 } },
+                                                        right: { style: "thin", color: { auto: 1 } }
+                                                    };
+                                                }
+                                            }
+
+                                            const wb = XLSX.utils.book_new();
+                                            XLSX.utils.book_append_sheet(wb, ws, "Top Sản Phẩm");
+
+                                            const safeFileName = toSafeFileName(title);
+                                            XLSX.writeFile(wb, safeFileName + ".xlsx");
                                         });
 
-                                        document.addEventListener('DOMContentLoaded', function() {
-                                            loadProducts();
-                                        });
-                                    </script>
+                                        function toSafeFileName(str) {
+                                            return str
+                                                .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+                                                .replace(/[^a-zA-Z0-9]/g, "_")
+                                                .replace(/_+/g, "_")
+                                                .replace(/^_|_$/g, "");
+                                        }
+
+                                        </script>
+                                    </div>
                                 </div>
                             </div>
-                        </div>
 
                         </div>
 
@@ -490,17 +663,19 @@
                     options: {
                         maintainAspectRatio: false,
                         responsive: true,
-                        legend: { display: false },
-                        tooltips: { intersect: false },
+                        legend: {display: false},
+                        tooltips: {intersect: false},
                         scales: {
-                            x: { reverse: false, grid: { display: false } },
+                            x: {reverse: false, grid: {display: false}},
                             y: {
                                 ticks: {
                                     stepSize: 500,
                                     beginAtZero: true,
-                                    callback: function(value) { return '$' + value.toLocaleString(); }
+                                    callback: function (value) {
+                                        return '$' + value.toLocaleString();
+                                    }
                                 },
-                                grid: { color: "rgba(0,0,0,0.1)" }
+                                grid: {color: "rgba(0,0,0,0.1)"}
                             }
                         }
                     }
