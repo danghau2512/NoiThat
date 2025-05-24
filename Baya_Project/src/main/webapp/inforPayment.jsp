@@ -383,22 +383,26 @@
                         <strong>Voucher Giảm Giá:</strong>
                         <c:forEach var="v" items="${requestScope.vouchers}">
                             <c:if test="${v.category_voucher eq 'discount'}">
-                                <div class="form-check">
-                                    <div class="voucher-card">
-                                        <img style="border-radius: 10px" src="./assets/images/favicons/shopee_voucher.jpg" alt="">
-                                        <div class="content-voucher">
-                                            <p> Mã : <span class="bold">${v.code}</span></p>
-                                            <p>${v.description}</p>
-                                            <p>Tối đa : ${v.maximumValue} đ</p>
-                                            <p>HSD : ${v.endDate}</p>
+                                <div class="form-check2" >
 
-                                            <div class="progress-container">
-                                                <div class="progress-bar" style="width:${v.voucher_percentUsed()}%"></div>
+                                    <label class="form-check-label" for="discountVoucher_${v.code}" style="min-width: 500px">
+                                        <div class="voucher-card">
+                                            <img style="border-radius: 10px" src="./assets/images/favicons/shopee_voucher.jpg" alt="">
+                                            <div class="content-voucher">
+                                                <p> Mã : <span class="bold">${v.code}</span></p>
+                                                <p>${v.description}</p>
+                                                <p>Tối đa : ${v.maximumValue} đ</p>
+                                                <p>HSD : ${v.endDate}</p>
+                                                <div class="progress-container">
+                                                    <div class="progress-bar" style="width:${v.voucher_percentUsed()}%"></div>
+                                                </div>
+                                                <div class="progress-text">${v.voucher_percentUsed()} % đã được sử dụng</div>
                                             </div>
-                                            <div class="progress-text">${v.voucher_percentUsed()} % đã được sử dụng</div>
                                         </div>
-                                    </div>
+                                    </label>
 
+                                    <input  class="radio_class" type="radio" name="discountVoucher"
+                                           id="discountVoucher_${v.code}" value="${v.code}">
                                 </div>
                             </c:if>
                         </c:forEach>
@@ -408,21 +412,27 @@
                         <strong>Voucher Vận Chuyển:</strong>
                         <c:forEach var="v" items="${requestScope.vouchers}">
                             <c:if test="${v.category_voucher eq 'delivery'}">
-                                <div class="voucher-card">
-                                    <img style="border-radius: 10px" src="./assets/images/favicons/shoppe_voucher_shipping.jpg" alt="">
-                                    <div class="content-voucher">
-                                        <p> Mã : <span class="bold">${v.code}</span></p>
-                                        <p>${v.description}</p>
-                                        <p>Tối đa : ${v.maximumValue} đ</p>
-                                        <p>HSD : ${v.endDate}</p>
+                                <div class="form-check2">
 
-                                        <div class="progress-container">
-                                            <div class="progress-bar" style="width:${v.voucher_percentUsed()}%"></div>
+                                    <label class="form-check-label" for="deliveryVoucher_${v.code}" style="min-width: 500px">
+                                        <div class="voucher-card">
+                                            <img style="border-radius: 10px" src="./assets/images/favicons/shoppe_voucher_shipping.jpg" alt="">
+                                            <div class="content-voucher">
+                                                <p> Mã : <span class="bold">${v.code}</span></p>
+                                                <p>${v.description}</p>
+                                                <p>Tối đa : ${v.maximumValue} đ</p>
+                                                <p>HSD : ${v.endDate}</p>
+                                                <div class="progress-container">
+                                                    <div class="progress-bar" style="width:${v.voucher_percentUsed()}%"></div>
+                                                </div>
+                                                <div class="progress-text">${v.voucher_percentUsed()} % đã được sử dụng</div>
+                                            </div>
                                         </div>
-                                        <div class="progress-text">${v.voucher_percentUsed()} % đã được sử dụng</div>
-                                    </div>
-                                </div>
+                                    </label>
 
+                                    <input class="radio_class" type="radio" name="deliveryVoucher"
+                                           id="deliveryVoucher_${v.code}" value="${v.code}">
+                                </div>
                             </c:if>
                         </c:forEach>
                     </div>
@@ -432,12 +442,10 @@
                         <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Đóng</button>
                     </div>
                 </form>
-
             </div>
         </div>
     </div>
 </div>
-
 
 </body>
 
