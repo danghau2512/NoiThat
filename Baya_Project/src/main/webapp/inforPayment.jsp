@@ -93,19 +93,19 @@
                             <div class="row">
                                 <div class="col-md-4 mb-3">
                                     <label for="province" class="form-label">Tỉnh/Thành phố:</label>
-                                    <select id="province" class="form-select">
+                                    <select id="province" name="province" class="form-select">
                                         <option value="">Chọn Tỉnh/Thành phố</option>
                                     </select>
                                 </div>
                                 <div class="col-md-4 mb-3">
-                                    <label for="district" class="form-label">Quận/Huyện:</label>
+                                    <label for="district" name="district" class="form-label">Quận/Huyện:</label>
                                     <select id="district" class="form-select" disabled>
                                         <option value="">Chọn Quận/Huyện</option>
                                     </select>
                                 </div>
                                 <div class="col-md-4 mb-3">
                                     <label for="ward" class="form-label">Phường/Xã:</label>
-                                    <select id="ward" class="form-select" disabled>
+                                    <select id="ward" class="form-select" name="ward" disabled>
                                         <option value="">Chọn Phường/Xã</option>
                                     </select>
                                 </div>
@@ -164,6 +164,15 @@
 
                             <span id="feeValue">
                               <f:formatNumber value="${sessionScope.cart.getFee()}" type="number" groupingUsed="true"
+                                              maxFractionDigits="0"/> đ
+                            </span>
+                        </div>
+
+                        <div class="summary-ship">
+                            <span>Giảm giá vận chuyển</span>
+
+                            <span id="discount_shipping">
+                              <f:formatNumber value="${sessionScope.cart.discountShipping}" type="number" groupingUsed="true"
                                               maxFractionDigits="0"/> đ
                             </span>
                         </div>
@@ -408,7 +417,7 @@
                         </c:forEach>
                     </div>
 
-                    <div class="mb-3 mt-4">
+                    <div class="mb-3 mt-4" id="deliveryVoucherSection" style="display: none;">
                         <strong>Voucher Vận Chuyển:</strong>
                         <c:forEach var="v" items="${requestScope.vouchers}">
                             <c:if test="${v.category_voucher eq 'delivery'}">
@@ -556,6 +565,7 @@
     const apiToken = 'db44e853-cc14-11ef-b1ed-769685acafa5';
     const baseURL = 'https://dev-online-gateway.ghn.vn';
     checkFirst =true;
+    checkChooseLocation = false;
 
     function loadProvinces() {
 
@@ -574,6 +584,7 @@
                 data.data.forEach(province => {
                     const option = document.createElement('option');
                     option.value = province.ProvinceID;
+                    option.name = province.ProvinceID;
                     option.textContent = province.ProvinceName;
                     provinceSelect.appendChild(option);
                 });
@@ -601,10 +612,13 @@
                     const option = document.createElement('option');
                     option.value = district.DistrictID;
                     option.textContent = district.DistrictName;
+                    option.name = province.DistrictID;
+
                     districtSelect.appendChild(option);
                     console.log(district.DistrictID+' ' + district.DistrictName)
                 });
                 districtSelect.disabled = false;
+                checkChooseLocation = false;
             })
             .catch(error => console.error('Error loading districts:', error));
     }
@@ -629,10 +643,14 @@
                     const option = document.createElement('option');
                     option.value = ward.WardCode;
                     option.textContent = ward.WardName;
+                    option.name = province.WardName;
+
                     wardSelect.appendChild(option);
                     console.log(ward.WardCode+' '+ward.WardName)
                 });
                 wardSelect.disabled = false;
+                checkChooseLocation = false;
+
 
             })
             .catch(error => console.error('Error loading wards:', error));
@@ -723,6 +741,7 @@
                 if(data.success){
                     $('#feeValue').text(fee.toLocaleString()+" đ")  ;
                     $('.price-detail').text(data.totalPrice.toLocaleString()+ "đ")
+                    checkChooseLocation = true
                 }
 
             })
@@ -745,9 +764,29 @@
             })
             .then(data => {
                 console.log(data)
+
+
+
+                $('#discount_shipping').text(new Intl.NumberFormat('vi-VN').format(data.discountShipping) + " đ");
+                $('#discount-value').text(new Intl.NumberFormat('vi-VN').format(data.discount) + " đ");
+                $('.price-detail').text(new Intl.NumberFormat('vi-VN').format(data.totalPrice) + " đ")
+
+
             })
             .catch(error => console.error('Error:', error));
     })
+
+
+
+    $('#voucherModal').on('shown.bs.modal', function () {
+        if (checkChooseLocation === true) {
+            $('#deliveryVoucherSection').show();
+        } else {
+            $('#deliveryVoucherSection').hide();
+        }
+    });
+
+</script>
 </script>
 
 
