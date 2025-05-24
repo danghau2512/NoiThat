@@ -32,7 +32,6 @@ public class ArticleAdmin extends HttpServlet {
         }
         try {
             LogService logService = new LogService();
-
             JSONObject json = new JSONObject(sb.toString());
             int id = json.getInt("id");
 

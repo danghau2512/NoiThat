@@ -778,7 +778,7 @@ console.log("item")
             console.log(roles)
             openLoading()
             $.ajax({
-                url: "/newRole",
+                url: "/newUserRole",
                 type: "POST",
                 contentType: "application/json",
                 data: JSON.stringify(roles),

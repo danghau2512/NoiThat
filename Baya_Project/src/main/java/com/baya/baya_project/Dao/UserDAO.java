@@ -25,6 +25,8 @@ public class UserDAO implements DaoInterface<User> {
                         .list()
         );
     }
+
+
     @Override
     public User selectById(String id) {
         return null;
@@ -43,6 +45,8 @@ public class UserDAO implements DaoInterface<User> {
         });
         return user;
     }
+
+
     public List<Integer> listRoleByUserId(int userId) {
         return idbi.withHandle(handle ->
                 handle.createQuery("SELECT roleID " +
