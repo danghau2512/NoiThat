@@ -28,9 +28,9 @@ public class VoucherService {
         return voucherDao.selectByCodeHasCondition(code, totalPrice);
     }
 
-    public List<Voucher> getVoucherTop3BestByCondition(int totalPrice)
+    public List<Voucher> getVoucherTop3BestByCondition(int totalPrice,String category)
     {
-            return voucherDao.selectByCondition(totalPrice).stream()
+            return voucherDao.selectByCondition(totalPrice,category).stream()
                 .sorted((v1, v2) -> Integer.compare(
                         getDiscountValue(v2, totalPrice),
                         getDiscountValue(v1, totalPrice)
@@ -40,7 +40,7 @@ public class VoucherService {
     }
 
     public static void main(String[] args) {
-        System.out.println(new VoucherService().getVoucherTop3BestByCondition(30000000));
+        System.out.println(new VoucherService().getVoucherTop3BestByCondition(30000000,"discount"));
     }
 
     private int getDiscountValue(Voucher voucher, double cartTotal) {

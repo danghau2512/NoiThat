@@ -62,43 +62,24 @@
                                 return response.json();
                             })
                             .then(function (data) {
-
-
-                                //hien thi ra item tu json do
                                 console.log('chay vao trong fetch');
-                                console.log(data); // Danh sách gợi ý từ API
-
-                                // Xóa nội dung cũ trước khi thêm mới
-
-
-                                // Hiển thị danh sách gợi ý
+                                console.log(data);
                                 var result = "";
                                 for (var i = 0; i < data.list.length; i++) {
                                     var item = data.list[i];
                                     console.log('hien thi item ' + item);
-
-                                    // Sử dụng chuỗi thông thường để nối
                                     var html = '<a class="recom_item" href="/search?keySearch=' + item + '&o=0&f=10&pi=0">' +
                                         '<p>' + item + '</p>' +
                                         '</a>';
                                     console.log(html);
                                     result += html;
-                                }
-
-
-                                // document.getElementById('search_recom').insertAdjacentHTML('beforeend', result);
-                                document.getElementById('search_recom').innerHTML = result;
+                                }  document.getElementById('search_recom').innerHTML = result;
                             })
-
-
                             .catch(function (error) {
                                 console.error('Lỗi:', error);
                                 alert('Đã xảy ra lỗi, vui lòng thử lại.');
-
-
                             });
                     })
-
                 </script>
 
 

@@ -23,6 +23,7 @@ import java.util.Locale;
 @MultipartConfig
 @WebServlet(name = "AddProduct", value = "/AddProduct")
 public class AddProductAdmin extends HttpServlet {
+
     private static final long serialVersionUID = 1L;
 
 
