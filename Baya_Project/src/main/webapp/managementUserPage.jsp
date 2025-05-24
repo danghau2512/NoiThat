@@ -560,14 +560,12 @@
             <div class="card-body d-block justify-content-center">
                 <input id="searchInput" style="width: 600px !important; " autocomplete="off" class="autoComplete_highlighted ">
 
-            <div id="block_content">
+            <div id="block_content" style="display: none">
                 <div class="relative overflow-x-auto " style="margin: 30px 0">
-                    <table class="w-full text-sm text-left rtl:text-right text-gray-500 dark:text-gray-400">
+                    <table class="w-full text-sm  px-2 py-2 text-gray-500 dark:text-gray-400">
                         <thead class="text-base text-gray-700 uppercase bg-gray-50 dark:bg-gray-700 dark:text-gray-400">
                         <tr>
-                            <th scope="col" class="px-2 py-2">
-                                ID
-                            </th>
+
                             <th scope="col" class="px-2 py-2">
                                 Họ và tên
                             </th>
@@ -581,18 +579,15 @@
                         </thead>
                         <tbody>
                         <tr class="bg-white border-b dark:bg-gray-800 dark:border-gray-700 border-gray-200">
-                            <th scope="row"
-                                class=" text-base px-2 py-2 font-medium text-gray-900 whitespace-nowrap dark:text-white">
-                                1
-                            </th>
-                            <td class=" text-base px-2 py-2">
-                                Tài 2k8
+
+                            <td class=" text-base px-2 py-2" id="name_user">
+
                             </td>
-                            <td class="text-base px-2 py-2">
-                                em@gmail.com
+                            <td class="text-base px-2 py-2" id="email_user">
+
                             </td>
-                            <td class="text-base px-2 py-2">
-                                08667899111
+                            <td class="text-base px-2 py-2"  id="phone_user">
+
                             </td>
                         </tr>
 
@@ -614,7 +609,7 @@
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Hủy</button>
-                <button type="button" class="btn btn-danger" id="confirm-open">Đồng ý</button>
+                <button type="button" class="btn btn-danger btn_new-roles" >Đồng ý</button>
             </div>
 
         </div>
@@ -647,7 +642,7 @@
                     console.log('Dữ liệu nhận được:', data);
                     block_resource.innerHTML = ''
                     data.list.forEach(function (resource) {
-                        var productHTML = '<label><input type="checkbox" class="form-check-input mr-2"value = "' + resource.roleID + '">' +
+                        var productHTML = '<label><input type="checkbox" class="form-check-input mr-2"value = "' + resource.roleID + '" name="'+resource.roleID+'">' +
                             ' <p class="rmh">' + resource.roleName + '</p></label>'
                         block_resource.insertAdjacentHTML('beforeend', productHTML);
 console.log("item")
@@ -687,9 +682,62 @@ console.log("item")
 <script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
 <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
 <script>
+    function clearTable(){
+        $("#name_user").text('')
+        $("#phone_user").text('')
+        $("#email_user").text('')
+    }
+    function validateTable(){
+        const name  = $('#name_user').text().length
+        const phone  = $('#phone_user').text().length
+        const email  = $('#email_user').text().length
+
+        if(name==0 || phone ==0 || email == 0){
+            error_swal("Lỗi chưa chọn người dùng")
+            console.log('truong hop sai')
+            return false
+        }
+        console.log('truong hop dung')
+        return true
+
+    }
+    function insertTable(user) {
+
+        $("#name_user").text(``+user.fullName+``);
+        $("#phone_user").text(``+user.phoneNumber+``);
+        $("#email_user").text(``+user.email+``);
+    }
+    function checkTable(){
+        if ($("#block_content").is(":hidden")) {
+
+            error_swal("Vui lòng tìm kiếm người dùng")
+           return false
+        }
+
+        return true
+    }
+    function removeCheckedCheckbox(){
+        const checkboxes = document.querySelectorAll('input[type="checkbox"]');
+
+        for (let i = 0; i < checkboxes.length; i++) {
+            checkboxes[i].checked = false;
+        }
+    }
+    function loadCheckbox(){
+        const grouped = {}
+        $('input[type="checkbox"]:checked').each(function () {
+            const name = $(this).attr('name');
+            const value = $(this).val();
+            if (!grouped[name]) {
+                grouped[name] = [];
+            }
+            grouped[name].push(value);
+        });
+        return grouped
+    }
     $(document).ready(function () {
         $("#btn-edit").click(function () {
-
+            removeCheckedCheckbox()
             $("#editUserModal").modal("show");
         });
     });
@@ -698,6 +746,76 @@ console.log("item")
 
             $("#openModal").modal("show");
         });
+    });
+    function openLoading() {
+        Swal.fire({
+            allowEscapeKey: false,
+            allowOutsideClick: false,
+            didOpen: () => {
+                Swal.showLoading();
+            },
+
+        })
+    }
+
+    $('.btn_new-roles').on('click', function () {
+        const isValid = checkTable()
+        console.log('gia tri isvalid', isValid)
+        if (!isValid){
+            return false
+        }
+        const grouped = loadCheckbox()
+
+        const groupLength = Object.keys(grouped).length;
+        if ($("#searchInput").val().length == 0) {
+            error_swal("Input chưa chọn người dùng")
+        } else if (groupLength == 0) {
+            error_swal("Chưa có CHECKBOX nào được chọn!")
+        } else {
+            roles = {
+                "roleName": $("#newNameRole").val(),
+                "roleTick": JSON.stringify(grouped)
+            }
+            openLoading()
+            // $.ajax({
+            //     url: "/newRole",
+            //     type: "POST",
+            //     contentType: "application/json",
+            //     data: JSON.stringify(roles),
+            //     dataType: "json",
+            //     success: function (response) {
+            //         if (response.success) {
+            //             $("#newModal").modal("hide");
+            //             closeLoading()
+            //             swal_success("Tạo mới thành công");
+            //             fetch('/managementRoles')
+            //                 .then(response => response.json())
+            //                 .then(data => {
+            //                     table.clear();
+            //                     table.rows.add(data.list);
+            //                     table.draw();
+            //                 });
+            //
+            //         } else {
+            //             swal_error();
+            //         }
+            //     },
+            //     error: function (xhr) {
+            //         var res = JSON.parse(xhr.responseText);
+            //         console.log(res)
+            //         console.log(res.success)
+            //         Swal.fire({
+            //             title: "Lỗi!",
+            //             text: res.message || "Có lỗi xảy ra!",
+            //             icon: "error",
+            //             confirmButtonText: "Quay lại"
+            //         });
+            //     }
+            // });
+
+        }
+
+        console.log("Kết quả nhóm theo name:", grouped);
     });
 
 </script>
@@ -709,8 +827,13 @@ console.log("item")
             $("#newUserExist").modal("show");
         });
     });
+
+
     $(document).ready(function () {
         $(".btn_newNotExist").click(function () {
+            $("#block_content").hide();
+            $("#searchInput").val("")
+
             console.log("da chay vao")
             loadAllRole("loadCheckbox")
             $("#newUserNotExist").modal("show");
@@ -720,6 +843,15 @@ console.log("item")
 <script src="https://cdn.jsdelivr.net/npm/@tarekraafat/autocomplete.js@10.2.9/dist/autoComplete.min.js"></script>
 
 <script>
+    function error_swal(message) {
+        Swal.fire({
+            title: "Lỗi!",
+            text: message,
+            icon: "error",
+            confirmButtonText: "Quay lại"
+        });
+    }
+
     let selectedEmail = "";
     const autoCompleteJS = new autoComplete({
         selector: "#searchInput",
@@ -780,16 +912,9 @@ console.log("item")
             dataType: "json",
             success: function (response) {
                 if (response.success) {
-                    console.log("user nhận ề",response)
-                    // $("#editModal").modal("hide");
-                    // swal_success("Dữ liệu đã cập nhập thành công");
-                    // fetch('/managementResource')
-                    //     .then(response => response.json())
-                    //     .then(data => {
-                    //         table.clear();
-                    //         table.rows.add(data.list);
-                    //         table.draw();
-                    //     });
+
+                    clearTable()
+                    insertTable(response)
 
                 } else {
                     swal_error();
@@ -819,9 +944,10 @@ console.log("item")
 
                 console.log("Email được dùng để xử lý:", emailToUse);
                 getInfoUser(emailToUse)
+                if ($("#block_content").is(":hidden")) {
+                    $("#block_content").show(); // Chỉ hiển thị nếu đang ẩn
+                }
 
-
-                // Thực hiện hành động tại đây
             }
         }
     });

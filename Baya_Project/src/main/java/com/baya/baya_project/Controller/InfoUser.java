@@ -41,6 +41,7 @@ public class InfoUser extends HttpServlet {
                 JSONObject jsonObject = new JSONObject();
                 jsonObject.put("success", true);
                 jsonObject.put("userID", user.getUserID());
+                jsonObject.put("fullName", user.getFullName());
                 jsonObject.put("email", user.getEmail());
                 jsonObject.put("phoneNumber", user.getPhoneNumber());
 
