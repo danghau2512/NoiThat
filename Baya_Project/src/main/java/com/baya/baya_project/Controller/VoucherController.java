@@ -17,11 +17,11 @@ public class VoucherController extends HttpServlet {
 
 
     }
-
     @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+        String discountCode = request.getParameter("discountCode");
+        String deliveryCode = request.getParameter("deliveryCode");
 
-        String code = request.getParameter("code");
         VoucherService voucherService = new VoucherService();
         HttpSession session = request.getSession(true);
         Cart cart = (Cart) session.getAttribute("cart");
@@ -33,22 +33,30 @@ public class VoucherController extends HttpServlet {
 
         JSONObject jsonResponse = new JSONObject();
 
-
-        Voucher voucher = voucherService.searchVoucher(code, cart.totalPriceCartItemInCart());
-
-        String status = voucher == null ? "Mã không tồn tại hoặc không thể áp dụng" : "Áp dụng voucher  " + code + " thành công";
-        if (voucher != null) {
-            cart.setDiscount(voucher);
-            jsonResponse.put("discount", cart.getDiscount());
-
-        } else {
-            cart.setDiscount(0);
-            jsonResponse.put("discount", 0);
+        if (discountCode != null && !discountCode.isEmpty()) {
+            Voucher discountVoucher = voucherService.searchVoucher(discountCode, cart.totalPriceCartItemInCart());
+            if (discountVoucher != null) {
+                cart.setDiscount(discountVoucher);
+                jsonResponse.put("discount", cart.getDiscount());
+            } else {
+                cart.setDiscount(0);
+                jsonResponse.put("discount", 0);
+            }
         }
 
-        jsonResponse.put("status", status);
-        jsonResponse.put("totalPrice", cart.totalPriceCart());
+        if (deliveryCode != null && !deliveryCode.isEmpty()) {
+            Voucher deliveryVoucher = voucherService.searchVoucher(deliveryCode, cart.totalPriceCartItemInCart());
+            if (deliveryVoucher != null) {
+                cart.setDiscountShipping(deliveryVoucher);
+                jsonResponse.put("discountShipping", cart.getDiscountShipping());
+            } else {
+                cart.setDiscountShipping(0);
+                jsonResponse.put("discountShipping", 0);
+            }
+        }
 
+        jsonResponse.put("totalPrice", cart.totalPriceCart());
+        jsonResponse.put("status", "Áp dụng voucher thành công");
 
         response.setContentType("application/json");
         response.setCharacterEncoding("UTF-8");
