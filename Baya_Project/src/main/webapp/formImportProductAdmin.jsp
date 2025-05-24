@@ -94,6 +94,7 @@
                 <th>Số lượng</th>
                 <th>Giá</th>
                 <th>Tổng giá</th>
+                <th>Hành động</th>
             </tr>
             </thead>
             <tbody id="itemTableBody">
