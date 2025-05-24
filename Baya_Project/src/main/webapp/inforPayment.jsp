@@ -402,7 +402,7 @@
                                     </label>
 
                                     <input  class="radio_class" type="radio" name="discountVoucher"
-                                           id="discountVoucher_${v.code}" value="${v.code}">
+                                           id="discountVoucher_${v.code}" value="${v.code}" >
                                 </div>
                             </c:if>
                         </c:forEach>
@@ -438,7 +438,7 @@
                     </div>
 
                     <div class="modal-footer">
-                        <button type="submit" class="btn btn-success">Áp dụng</button>
+                        <button type="button" id="btn_apply" class="btn btn-success">Áp dụng</button>
                         <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Đóng</button>
                     </div>
                 </form>
@@ -730,8 +730,25 @@
                 console.error('Error updating session fee:', error);
             });
     }
-</script>
+    $('#btn_apply').on('click',function(){
 
+        let discountCode = $("input[name='discountVoucher']:checked").val();
+        let deliveryCode = $("input[name='deliveryVoucher']:checked").val();
+
+        fetch('/voucher', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/x-www-form-urlencoded'},
+            body: 'discountCode=' + discountCode + '&deliveryCode=' + deliveryCode
+        })
+            .then(response => {
+                return response.json();
+            })
+            .then(data => {
+                console.log(data)
+            })
+            .catch(error => console.error('Error:', error));
+    })
+</script>
 
 
 </html>
