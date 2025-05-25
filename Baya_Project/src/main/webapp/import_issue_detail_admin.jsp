@@ -101,7 +101,6 @@
 </div>
 <script>
 
-
     const notyf = new Notyf();
 
     document.getElementById("importExcelBtn").addEventListener("click", function () {
@@ -155,24 +154,38 @@
                 }
 
                 let receiptType = "Bán cho khách hàng";
-                    $('#receiptType').val(receiptType);
+                $('#receiptType').val(receiptType);
+
                 const match = note.match(/dh(\d+)/i);
-                if (match) {
+                if (match && match[1]) {
                     const orderId = parseInt(match[1]);
+                    console.log("Debug orderId:", orderId);
+                    if (!isNaN(orderId)) {
+                        const params = new URLSearchParams();
+                        params.append("orderID", orderId);
 
-                    fetch(`/update-order-status?orderId=${orderId}&status=Đã xuất kho`, {
-                        method: 'POST'
-                    })
-                        .then(res => {
-                            if (!res.ok) throw new Error("Lỗi khi cập nhật đơn hàng");
-                            console.log(`Cập nhật đơn hàng #${orderId} thành công`);
+                        fetch(`/updateOrderStatus`, {
+                            method: 'POST',
+                            headers: {
+                                'Content-Type': 'application/x-www-form-urlencoded'
+                            },
+                            body: params.toString()
                         })
-                        .catch(err => {
-                            console.error(err);
-                            notyf.error(`Cập nhật đơn hàng #${orderId} thất bại`);
-                        });
-                }
+                            .then(res => {
+                                if (!res.ok) throw new Error("Lỗi khi cập nhật đơn hàng");
+                                return res.text();
+                            })
+                            .then(text => {
+                                console.log(`Cập nhật đơn hàng #${orderId} thành công`);
+                                console.log("Server response:", text);
+                            })
+                            .catch(err => {
+                                console.error(err);
+                                notyf.error(`Cập nhật đơn hàng #${orderId} thất bại`);
+                            });
 
+                    }
+                }
                 const total = quantity * price;
 
                 var newRow = "<tr>" +
@@ -191,6 +204,7 @@
 
         reader.readAsArrayBuffer(file);
     });
+
     $(document).ready(function () {
         $('#btn-add-item').click(function () {
             const select = $('#productId');
@@ -206,8 +220,6 @@
                 notyf.error(`Vui lòng nhập tên và số lượng phù hợp`);
                 return
             }
-
-
 
             const total = quantity * price;
 
@@ -298,8 +310,6 @@
                     $('#xuatKhoModal').on('hidden.bs.modal', function () {
                         $('#issue_table', window.parent.document).DataTable().ajax.reload();
                     });
-
-
 
                 } else {
                     notyf.error(data.message);
