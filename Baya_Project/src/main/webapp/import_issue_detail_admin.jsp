@@ -22,6 +22,7 @@
     </style>
 
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/notyf@3/notyf.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 
     <script src="https://cdn.jsdelivr.net/npm/notyf@3/notyf.min.js"></script>
     <script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
@@ -70,9 +71,15 @@
 
         </div>
 
-        <button type="button" class="btn btn-success mb-3" id="btn-add-item">+ Thêm mục đã chọn</button>
+        <div class="button-row">
+            <button type="button" class="btn btn-success" id="btn-add-item">+ Thêm mục đã chọn</button>
 
+            <input type="file" name="excelFile" id="excelFileInput" style="display: none;" accept=".xls,.xlsx">
+            <button type="button" class="btn btn-success" id="importExcelBtn">
+                <i class="fa-solid fa-file-excel me-2"></i>
+            </button>
 
+        </div>
 
         <table class="table table-bordered"  id="itemTable">
             <thead class="thead-light">
@@ -81,6 +88,7 @@
                 <th>Số lượng</th>
                 <th>Giá</th>
                 <th>Tổng giá</th>
+                <th>Hành động</th>
             </tr>
             </thead>
             <tbody id="itemTableBody">
@@ -92,6 +100,97 @@
     </form>
 </div>
 <script>
+
+
+    const notyf = new Notyf();
+
+    document.getElementById("importExcelBtn").addEventListener("click", function () {
+        document.getElementById("excelFileInput").click();
+    });
+
+    document.getElementById("excelFileInput").addEventListener("change", function () {
+        const file = this.files[0];
+        if (!file) {
+            notyf.error("Vui lòng chọn file Excel");
+            return;
+        }
+
+        const reader = new FileReader();
+        reader.onload = function (e) {
+            const data = new Uint8Array(e.target.result);
+            const workbook = XLSX.read(data, { type: "array" });
+            const sheet = workbook.Sheets[workbook.SheetNames[0]];
+            const jsonData = XLSX.utils.sheet_to_json(sheet, { header: 1 });
+
+            console.log("🔍 Dữ liệu Excel:", jsonData);
+
+            for (let i = 1; i < jsonData.length; i++) {
+                const row = jsonData[i];
+
+                const productId = (row[0] || "").toString().trim();
+                const quantity = parseInt(row[2]);
+                const note = (row[3] || "").toLowerCase();
+
+                if (!productId || isNaN(quantity) || quantity <= 0) {
+                    console.warn(`Bỏ qua dòng ${i + 1} vì dữ liệu không hợp lệ`);
+                    continue;
+                }
+
+                const option = $('#productId option').filter(function () {
+                    return $(this).val().trim() === productId;
+                });
+
+                if (option.length === 0) {
+                    notyf.error(`Sản phẩm ID ${productId} không tồn tại`);
+                    continue;
+                }
+
+                const rawPrice = option.attr("data-price");
+                const price = parseFloat(rawPrice);
+                const name = option.text();
+
+                if (isNaN(price) || price <= 0) {
+                    notyf.error(`Không có giá hợp lệ cho sản phẩm ${productId}`);
+                    continue;
+                }
+
+                let receiptType = "Bán cho khách hàng";
+                    $('#receiptType').val(receiptType);
+                const match = note.match(/dh(\d+)/i);
+                if (match) {
+                    const orderId = parseInt(match[1]);
+
+                    fetch(`/update-order-status?orderId=${orderId}&status=Đã xuất kho`, {
+                        method: 'POST'
+                    })
+                        .then(res => {
+                            if (!res.ok) throw new Error("Lỗi khi cập nhật đơn hàng");
+                            console.log(`Cập nhật đơn hàng #${orderId} thành công`);
+                        })
+                        .catch(err => {
+                            console.error(err);
+                            notyf.error(`Cập nhật đơn hàng #${orderId} thất bại`);
+                        });
+                }
+
+                const total = quantity * price;
+
+                var newRow = "<tr>" +
+                    "<td><input type='hidden' name='productIds' value='" + productId + "'>" + name + "</td>" +
+                    "<td><input type='hidden' name='quantities' value='" + quantity + "'>" + quantity + "</td>" +
+                    "<td><input type='hidden' name='prices' value='" + price + "'>" + price.toLocaleString() + " đ</td>" +
+                    "<td>" + total.toLocaleString() + " đ</td>" +
+                    "<td><button type='button' class='btn btn-danger btn-delete'>Xóa</button></td>" +
+                    "</tr>";
+
+                $("#itemTableBody").append(newRow);
+            }
+
+            document.getElementById("excelFileInput").value = '';
+        };
+
+        reader.readAsArrayBuffer(file);
+    });
     $(document).ready(function () {
         $('#btn-add-item').click(function () {
             const select = $('#productId');

@@ -152,28 +152,28 @@ public ProductAdminService(){
                     .list();
         });
         // Ghi vào bảng thống kê
-        for (Product product : products) {
-            String note;
-            if (product.getQuantityToImport() > 0 && product.getReturnCount() > 0) {
-                note = "Trả hàng, Hết hàng";
-            } else if (product.getReturnCount() > 0) {
-                note = "Trả hàng";
-            } else if (product.getQuantityToImport() > 0) {
-                note = "Hết hàng";
-            } else {
-                note = "-";
-            }
-
-            jdbi.useHandle(handle -> {
-                handle.createUpdate("INSERT INTO stock_import_log (productID, name, totalQuantity, note, isVisible) " +
-                                "VALUES (:productID, :name, :totalQuantity, :note, TRUE)")
-                        .bind("productID", product.getProductID())
-                        .bind("name", product.getName())
-                        .bind("totalQuantity", product.getTotalQuantity())
-                        .bind("note", note)
-                        .execute();
-            });
-        }
+//        for (Product product : products) {
+//            String note;
+//            if (product.getQuantityToImport() > 0 && product.getReturnCount() > 0) {
+//                note = "Trả hàng, Hết hàng";
+//            } else if (product.getReturnCount() > 0) {
+//                note = "Trả hàng";
+//            } else if (product.getQuantityToImport() > 0) {
+//                note = "Hết hàng";
+//            } else {
+//                note = "-";
+//            }
+//
+//            jdbi.useHandle(handle -> {
+//                handle.createUpdate("INSERT INTO stock_import_log (productID, name, totalQuantity, note, isVisible) " +
+//                                "VALUES (:productID, :name, :totalQuantity, :note, TRUE)")
+//                        .bind("productID", product.getProductID())
+//                        .bind("name", product.getName())
+//                        .bind("totalQuantity", product.getTotalQuantity())
+//                        .bind("note", note)
+//                        .execute();
+//            });
+//        }
         return products;
     }
 
@@ -214,17 +214,17 @@ public ProductAdminService(){
         });
 
         // Ghi vào bảng stock_export_log
-        for (Product product : products) {
-            jdbi.useHandle(handle -> {
-                handle.createUpdate("INSERT INTO stock_export_log (productID, name, totalQuantity, note, isVisible, createdAt) " +
-                                "VALUES (:productID, :name, :totalQuantity, :note, TRUE, CURRENT_TIMESTAMP)")
-                        .bind("productID", product.getProductID())
-                        .bind("name", product.getName())
-                        .bind("totalQuantity", product.getQuantityToExport())
-                        .bind("note", product.getNote())
-                        .execute();
-            });
-        }
+//        for (Product product : products) {
+//            jdbi.useHandle(handle -> {
+//                handle.createUpdate("INSERT INTO stock_export_log (productID, name, totalQuantity, note, isVisible, createdAt) " +
+//                                "VALUES (:productID, :name, :totalQuantity, :note, TRUE, CURRENT_TIMESTAMP)")
+//                        .bind("productID", product.getProductID())
+//                        .bind("name", product.getName())
+//                        .bind("totalQuantity", product.getQuantityToExport())
+//                        .bind("note", product.getNote())
+//                        .execute();
+//            });
+//        }
         return products;
     }
 
