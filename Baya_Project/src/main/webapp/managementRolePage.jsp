@@ -534,6 +534,14 @@
         });
     });
 
+    function swal_error() {
+        Swal.fire({
+            title: "Lỗi!",
+            text: "Đã xảy ra lỗi",
+            icon: "error",
+            confirmButtonText: "Thử lại"
+        });
+    }
     function swal_success(message) {
         Swal.fire({
             title: "Thành công",

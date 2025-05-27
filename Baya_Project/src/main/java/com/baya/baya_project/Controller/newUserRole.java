@@ -52,16 +52,15 @@ public class newUserRole extends HttpServlet {
             List<Integer> exists = service.checkExist(userID, roleTickList);
             if(exists.size() > 0) {
                 List<String> roleNames =service.getRoleName(exists);
-
                 jsonObject.put("success", true);
-                jsonObject.put("roleNameExists",roleNames);
+                jsonObject.put("exists",roleNames);
 
             }
             else {
                 int count = service.insert(userID, roleTickList);
                 if(count ==-1) {
                     ResponseStatus.sendErrorResponse(response, HttpServletResponse.SC_INTERNAL_SERVER_ERROR, "Đã xảy ra lỗi trong quá trình thêm vào hệ thống ");
-
+                    return;
                 }
                 else {
                     jsonObject.put("success", true);

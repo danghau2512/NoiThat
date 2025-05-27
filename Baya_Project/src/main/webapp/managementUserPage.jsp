@@ -556,7 +556,9 @@
         <div class="modal-content  d-block">
             <h5 class="modal-title">Thêm mới người quản trị</h5>
 
+            <div class="alert alert-danger" role="alert" id="alert_button" style="display: none">
 
+            </div>
             <div class="card-body d-block justify-content-center">
                 <input id="searchInput" style="width: 600px !important; " autocomplete="off" class="autoComplete_highlighted ">
 
@@ -755,6 +757,30 @@ console.log("item")
 
         })
     }
+    function closeLoading() {
+        Swal.close();
+    }
+
+    function swal_success(message) {
+        Swal.fire({
+            title: "Thành công",
+            text: message,
+            icon: "success",
+            draggable: true,
+            confirmButtonText: "Quay về",
+            timer: 1500
+
+        });
+    }
+
+    function swal_error() {
+        Swal.fire({
+            title: "Lỗi!",
+            text: "Đã xảy ra lỗi",
+            icon: "error",
+            confirmButtonText: "Thử lại"
+        });
+    }
 
     $('.btn_new-roles').on('click', function () {
         const isValid = checkTable()
@@ -784,21 +810,32 @@ console.log("item")
                 data: JSON.stringify(roles),
                 dataType: "json",
                 success: function (response) {
+                    closeLoading()
                     if (response.success) {
-                        $("#newModal").modal("hide");
-                        closeLoading()
-                        swal_success("Tạo mới thành công");
-                        fetch('/managementRoles')
-                            .then(response => response.json())
-                            .then(data => {
-                                table.clear();
-                                table.rows.add(data.list);
-                                table.draw();
-                            });
+                        if(response.message !=null){
+                            $("#newModal").modal("hide");
+                            closeLoading()
+                            swal_success("Tạo mới thành công");
+                            fetch('/managementRoles')
+                                .then(response => response.json())
+                                .then(data => {
+                                    table.clear();
+                                    table.rows.add(data.list);
+                                    table.draw();
+                                });
 
+                        }
+                        if(response.exists && response.exists.length > 0){
+                            console.log("truong hop da ton tai")
+                            $("#alert_button").show()
+                            $("#alert_button").html("User đã đã bị trùng các Role: " + response.exists.join(", "));
+// $("#text_button").innerHTML(response.exists)
+                            // swal_success("Bị trùng role");
+                        }
                     } else {
                         swal_error();
                     }
+                    console.log(response)
                 },
                 error: function (xhr) {
                     var res = JSON.parse(xhr.responseText);
@@ -831,7 +868,9 @@ console.log("item")
 
     $(document).ready(function () {
         $(".btn_newNotExist").click(function () {
+            $("#alert_button").hide()
             $("#block_content").hide();
+
             $("#searchInput").val("")
 
             console.log("da chay vao")
