@@ -443,9 +443,9 @@
                                 <table class="table table-hover my-0" style="font-size: 14px">
                                     <thead>
                                     <tr>
-                                        <th style="width: 10%">STT</th>
-                                        <th class="d-none d-md-table-cell">Tên tài khoản</th>
-                                        <th class="d-none d-md-table-cell">Email</th>
+                                        <th style="width: 5%">STT</th>
+                                        <th class="d-none d-md-table-cell" style="width: 15%">Tên tài khoản</th>
+                                        <th class="d-none d-md-table-cell" style="width: 20%">Email</th>
                                         <th class="d-none d-md-table-cell">Các chức năng</th>
                                         <th style="width: 5%">Sửa</th>
                                         <th style="width: 5%">Xóa</th>
@@ -813,7 +813,7 @@ console.log("item")
                     closeLoading()
                     if (response.success) {
                         if(response.message !=null){
-                            $("#newModal").modal("hide");
+                            $("#newUserNotExist").modal("hide");
                             closeLoading()
                             swal_success("Tạo mới thành công");
                             fetch('/managementRoles')
@@ -826,7 +826,7 @@ console.log("item")
 
                         }
                         if(response.exists && response.exists.length > 0){
-                            console.log("truong hop da ton tai")
+
                             $("#alert_button").show()
                             $("#alert_button").html("User đã đã bị trùng các Role: " + response.exists.join(", "));
 // $("#text_button").innerHTML(response.exists)

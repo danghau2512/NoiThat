@@ -1,5 +1,6 @@
 package com.baya.baya_project.Model;
 
+import com.baya.baya_project.service.ActiveAccount;
 import com.baya.baya_project.service.CongratulationMail;
 import com.baya.baya_project.service.VetifyAccount;
 
@@ -47,7 +48,6 @@ public class JavaMail {
     }
 
     public static void main(String[] args) {
-       new JavaMail().sendEmail("22130242@st.hcmuaf.edu.vn", new VetifyAccount().getSubject(), new VetifyAccount("1111111", "22130242@st.hcmuaf.edu.vn").getContent());
 
     }
 

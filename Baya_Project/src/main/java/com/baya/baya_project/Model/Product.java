@@ -10,7 +10,7 @@ public class Product {
     private int price;
     private int discountDefault;
     private String description;
-    private String subCategoryID;
+    private String categoryID;
     private int quanlityStock;
     private int quanlitySell;
     private String thumbnail;
@@ -34,7 +34,7 @@ public Product() {}
         this.price = price;
         this.discountDefault = discountDefault;
         this.description = description;
-        this.subCategoryID = subCategoryID;
+        this.categoryID = subCategoryID;
         this.quanlityStock = quanlityStock;
         this.quanlitySell = quanlitySell;
         this.thumbnail = thumbnail;
@@ -73,8 +73,8 @@ public Product() {}
     public void setDiscountDefault(int discountDefault) { this.discountDefault = discountDefault; }
     public String getDescription() { return description; }
     public void setDescription(String description) { this.description = description; }
-    public String getSubCategoryID() { return subCategoryID; }
-    public void setSubCategoryID(String subCategoryID) { this.subCategoryID = subCategoryID; }
+    public String getSubCategoryID() { return categoryID; }
+    public void setSubCategoryID(String subCategoryID) { this.categoryID = subCategoryID; }
     public int getQuanlityStock() { return quanlityStock; }
     public void setQuanlityStock(int quanlityStock) { this.quanlityStock = quanlityStock; }
     public int getQuanlitySell() { return quanlitySell; }
@@ -129,7 +129,7 @@ public Product() {}
                 ", price=" + price +
                 ", discountDefault=" + discountDefault +
                 ", description='" + description + '\'' +
-                ", subCategoryID='" + subCategoryID + '\'' +
+                ", subCategoryID='" + categoryID + '\'' +
                 ", quanlityStock=" + quanlityStock +
                 ", quanlitySell=" + quanlitySell +
                 ", thumbnail='" + thumbnail + '\'' +
