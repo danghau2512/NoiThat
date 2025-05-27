@@ -23,6 +23,7 @@ public class Product {
     private String note;
     private int totalQuantity;
     private int returnCount;
+    private Integer returnOrderID;
 
 
     private int quantity;
@@ -122,6 +123,13 @@ public Product() {}
     public void setQuantity(int quantity) {
         this.quantity = quantity;
     }
+    public Integer getReturnOrderID() {
+        return returnOrderID;
+    }
+
+    public void setReturnOrderID(Integer returnOrderID) {
+        this.returnOrderID = returnOrderID;
+    }
 
     @Override
     public String toString() {
@@ -139,7 +147,8 @@ public Product() {}
                 ", createAt=" + createAt +
                 ", quantityToImport=" + quantityToImport +
                 ", quantityToExport=" + quantityToExport +
-                ", returnCount=" + returnCount +  // In ra returnCount
+                ", returnCount=" + returnCount +
+                ", returnOrderID=" + returnOrderID +// In ra returnCount
                 ", totalQuantity=" + totalQuantity +
                 ", note='" + note + '\'' +
                 '}';

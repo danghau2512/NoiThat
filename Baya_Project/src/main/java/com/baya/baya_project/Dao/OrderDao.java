@@ -601,6 +601,14 @@ public class OrderDao implements DaoInterface<Order> {
                 .bind("orderId", orderId)
                 .execute());
     }
+    public void updateReturnStatus(int orderId) {
+        jdbi.useHandle(handle -> {
+            handle.createUpdate(
+                    "UPDATE return_request_order SET status = 'Hoàn trả' WHERE orderID = :orderId"
+            ).bind("orderId", orderId).execute();
+
+        });
+    }
 
     public List<ProductBestSeller> getNonSellingProducts(Date startDate, Date endDate) {
         return jdbi.withHandle(handle -> handle.createQuery(

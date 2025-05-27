@@ -107,14 +107,13 @@ public ProductAdminService(){
         );
     }
 
-
-
     public List<Product> getProductsToImport() {
         List<Product> products = jdbi.withHandle(handle -> {
             return handle.createQuery(
                             "SELECT " +
                                     "p.productID, " +
                                     "p.name, " +
+                                    "returns.returnOrderID, " +
                                     "COALESCE(sales.totalPro, 0) AS monthlySales, " +
                                     "COALESCE(proc.processingQuantity, 0) AS processingQuantity, " +
                                     "COALESCE(returns.returnCount, 0) AS returnCount, " +
@@ -141,10 +140,10 @@ public ProductAdminService(){
                                     "    GROUP BY od.productID " +
                                     ") sales ON p.productID = sales.productID " +
                                     "LEFT JOIN ( " +
-                                    "    SELECT od.productID, SUM(od.quantity) AS returnCount " +
+                                    "    SELECT od.productID, SUM(od.quantity) AS returnCount, MAX(o.orderID) AS returnOrderID " +
                                     "    FROM order_detail od " +
-                                    "    JOIN orders o ON o.orderID = od.orderID " +
-                                    "    WHERE o.orderStatusID = 5 " +
+                                    "    JOIN return_request_order  o ON o.orderID = od.orderID " +
+                                    "    WHERE o.status = 'Đang xử lý' " +
                                     "    GROUP BY od.productID " +
                                     ") returns ON p.productID = returns.productID " +
                                     "HAVING totalQuantity > 0"
