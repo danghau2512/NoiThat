@@ -21,7 +21,7 @@ public class ProductDao implements DaoInterface<Product> {
     @Override
     public List<Product> selectAll() {
         return jdbi.withHandle(ha -> {
-            return ha.createQuery("SELECT  productID,  name,  price,  discountDefault,  description, subCategoryID, quanlityStock,  quanlitySell,  thumbnail,  createAt\n" +
+            return ha.createQuery("SELECT  productID,  name,  price,  discountDefault,  description, categoryID, quanlityStock,  quanlitySell,  thumbnail,  createAt\n" +
                     "FROM products\n" +
 
                     "LIMIT 20"
@@ -41,7 +41,7 @@ public class ProductDao implements DaoInterface<Product> {
         String orderBy = filterProd(idFilter);
         return jdbi.withHandle(ha -> {
             return ha.createQuery(
-                            "SELECT  productID,  name,  price,  discountDefault,  description, subCategoryID, quanlityStock,  quanlitySell,  thumbnail,  createAt\n" +
+                            "SELECT  productID,  name,  price,  discountDefault,  description, categoryID, quanlityStock,  quanlitySell,  thumbnail,  createAt\n" +
                                     "FROM products\n" +
                                     "WHERE NAME LIKE ? \n" +
 //                                    "order by productID, " +
@@ -57,7 +57,7 @@ public class ProductDao implements DaoInterface<Product> {
 
     public List<Product> listTopComboProd() {
         return jdbi.withHandle(ha -> {
-            return ha.createQuery("SELECT  productID,  name,  price,  discountDefault,  description, subCategoryID, quanlityStock,  quanlitySell,  thumbnail,  createAt\n" +
+            return ha.createQuery("SELECT  productID,  name,  price,  discountDefault,  description, categoryID, quanlityStock,  quanlitySell,  thumbnail,  createAt\n" +
                     "FROM products\n" +
                     "where name like '%Combo%' " +
                     "LIMIT 10"
@@ -102,7 +102,7 @@ public class ProductDao implements DaoInterface<Product> {
 
         List<Product> list = jdbi.withHandle(ha -> {
             return ha.createQuery(
-                            "SELECT productID,  name,  price,  discountDefault,  description, subCategoryID, quanlityStock,  quanlitySell,  thumbnail,  createAt\n" +
+                            "SELECT productID,  name,  price,  discountDefault,  description, categoryID, quanlityStock,  quanlitySell,  thumbnail,  createAt\n" +
                                     "FROM products\n" +
                                     "WHERE NAME LIKE ? \n" +
 
@@ -121,7 +121,7 @@ public class ProductDao implements DaoInterface<Product> {
 //
 //        List<Product> list = jdbi.withHandle(ha -> {
 //            return ha.createQuery(
-//                            "SELECT productID,  name,  price,  discountDefault,  description, subCategoryID, quanlityStock,  quanlitySell,  thumbnail,  createAt\n" +
+//                            "SELECT productID,  name,  price,  discountDefault,  description, categoryID, quanlityStock,  quanlitySell,  thumbnail,  createAt\n" +
 //                                    "FROM products\n" +
 //                                    "WHERE NAME LIKE ? \n" +
 //
@@ -143,7 +143,7 @@ public class ProductDao implements DaoInterface<Product> {
     public List<Product> loadProd(String keyword, int pageIndex ) {
         List<Product> list = jdbi.withHandle(ha -> {
             return ha.createQuery(
-                            "SELECT p.productID,  name,  price,  discountDefault,  description, subCategoryID, quanlityStock,  quanlitySell,  thumbnail,  createAt, i.quantity\n" +
+                            "SELECT p.productID,  name,  price,  discountDefault,  description, categoryID, quanlityStock,  quanlitySell,  thumbnail,  createAt, i.quantity\n" +
                                     "FROM products p JOIN inventory i ON p.productID = i.productID " +
                                     "WHERE NAME LIKE ? \n" +
                                     "LIMIT 20 OFFSET ? \n"
@@ -288,7 +288,7 @@ public class ProductDao implements DaoInterface<Product> {
     public List<Product> searchProduct(String keyword, int offset) {
         return jdbi.withHandle(ha -> {
             return ha.createQuery(" \n" +
-                    "SELECT  productID,  name,  price,  discountDefault,  description, subCategoryID, quanlityStock,  quanlitySell,  thumbnail,  createAt\n" +
+                    "SELECT  productID,  name,  price,  discountDefault,  description, categoryID, quanlityStock,  quanlitySell,  thumbnail,  createAt\n" +
                     "FROM products\n" +
                     "WHERE NAME LIKE ? \n" +
                     "LIMIT 20 OFFSET 0"
@@ -300,7 +300,7 @@ public class ProductDao implements DaoInterface<Product> {
     @Override
     public Product selectById(String id) {
         return jdbi.withHandle(ha -> {
-            return ha.createQuery("SELECT  p.productID,  name,  price,  discountDefault,  description, subCategoryID, quanlityStock,  quanlitySell,  thumbnail,  createAt,i.quantity \n" +
+            return ha.createQuery("SELECT  p.productID,  name,  price,  discountDefault,  description, categoryID, quanlityStock,  quanlitySell,  thumbnail,  createAt,i.quantity \n" +
                     "FROM products p JOIN inventory i ON p.productID = i.productID" +
                     "WHERE productID = ?"
             ).bind(0, id).mapToBean(Product.class).findOne().orElse(null);
@@ -314,7 +314,7 @@ public class ProductDao implements DaoInterface<Product> {
 
     public List<Product> topProductSell() {
         return jdbi.withHandle(ha -> {
-            return ha.createQuery("SELECT  p.productID,  name,  price,  discountDefault,  description, subCategoryID, quanlityStock,  quanlitySell,  thumbnail,  createAt,i.quantity \n" +
+            return ha.createQuery("SELECT  p.productID,  name,  price,  discountDefault,  description, categoryID, quanlityStock,  quanlitySell,  thumbnail,  createAt,i.quantity \n" +
                     "    FROM products p JOIN inventory i ON p.productID = i.productID\n " +
                     "    ORDER BY quanlitySell DESC\n" +
                     "    LIMIT 10"
@@ -324,7 +324,7 @@ public class ProductDao implements DaoInterface<Product> {
 
     public List<Product> selectTopLastDate() {
         return jdbi.withHandle(ha -> {
-            return ha.createQuery("SELECT  p.productID,  name,  price,  discountDefault,  description, subCategoryID, quanlityStock,  quanlitySell,  thumbnail,  createAt,i.quantity \n" +
+            return ha.createQuery("SELECT  p.productID,  name,  price,  discountDefault,  description, categoryID, quanlityStock,  quanlitySell,  thumbnail,  createAt,i.quantity \n" +
                     "    FROM products p JOIN inventory i ON p.productID = i.productID\n " +
                     "ORDER BY createAt desc\n" +
                     "LIMIT 10"
@@ -341,7 +341,7 @@ public class ProductDao implements DaoInterface<Product> {
 
     public Product selectByID(String productID) {
         return jdbi.withHandle(ha -> {
-            return ha.createQuery("SELECT p.productID,  name,  price,  discountDefault,  description, subCategoryID, quanlityStock,  quanlitySell,  thumbnail,  createAt,i.quantity \n" +
+            return ha.createQuery("SELECT p.productID,  name,  price,  discountDefault,  description, categoryID, quanlityStock,  quanlitySell,  thumbnail,  createAt,i.quantity \n" +
                     "FROM products p JOIN inventory i ON i.productID= p.productID " +
                     "WHERE p.productID = ?"
             ).bind(0, productID).mapToBean(Product.class).findFirst().orElse(null);
@@ -368,7 +368,7 @@ public class ProductDao implements DaoInterface<Product> {
 
     public List<Product> pagingProduct(int index) {
         return jdbi.withHandle(ha -> {
-            return ha.createQuery("SELECT  p.productID,  name,  price,  discountDefault,  description, subCategoryID, quanlityStock,  quanlitySell,  thumbnail,  createAt,i.quantity \n" +
+            return ha.createQuery("SELECT  p.productID,  name,  price,  discountDefault,  description, categoryID, quanlityStock,  quanlitySell,  thumbnail,  createAt,i.quantity \n" +
                     "    FROM products p JOIN inventory i ON p.productID = i.productID\n " +
                     "ORDER BY createAt desc\n" +
                     "LIMIT 10"
@@ -381,7 +381,7 @@ public class ProductDao implements DaoInterface<Product> {
 
         return jdbi.withHandle(ha -> {
             return ha.createQuery(
-                            "SELECT productID,  name,  price,  discountDefault,  description, subCategoryID, quanlityStock,  quanlitySell,  thumbnail,  createAt\n" +
+                            "SELECT productID,  name,  price,  discountDefault,  description, categoryID, quanlityStock,  quanlitySell,  thumbnail,  createAt\n" +
                                     "FROM products\n" +
 
                                     "order by  ? , discountDefault desc " +
@@ -399,7 +399,7 @@ public class ProductDao implements DaoInterface<Product> {
         String orderBy = filterProd(idFilter);
         return jdbi.withHandle(ha -> {
             return ha.createQuery(
-                            "SELECT productID,  name,  price,  discountDefault,  description, subCategoryID, quanlityStock,  quanlitySell,  thumbnail,  createAt\n" +
+                            "SELECT productID,  name,  price,  discountDefault,  description, categoryID, quanlityStock,  quanlitySell,  thumbnail,  createAt\n" +
                                     "FROM products\n" +
 
                                     "order by  ? , quanlitySell desc " +
@@ -418,7 +418,7 @@ public class ProductDao implements DaoInterface<Product> {
 
         return jdbi.withHandle(ha -> {
             return ha.createQuery(
-                            "SELECT productID,  name,  price,  discountDefault,  description, subCategoryID, quanlityStock,  quanlitySell,  thumbnail,  createAt\n" +
+                            "SELECT productID,  name,  price,  discountDefault,  description, categoryID, quanlityStock,  quanlitySell,  thumbnail,  createAt\n" +
                                     "FROM products\n" +
                                     "where name like ' %Combo%'" +
                                     "order by  ?  " +

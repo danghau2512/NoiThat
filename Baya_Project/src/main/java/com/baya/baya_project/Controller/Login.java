@@ -68,7 +68,7 @@ public class Login extends HttpServlet {
                 session.setAttribute("user", user);
                 userDAO.updateFailPassword(email, 0);
 
-                if (user.getRoleID() == 1) {
+                if (user.getAccountType() == 1) {
                     response.sendRedirect("/");
                     log.infor(user.getUserID(), "Đăng nhập", "Chưa đăng nhập", "Đăng nhập thành công");
                     return;

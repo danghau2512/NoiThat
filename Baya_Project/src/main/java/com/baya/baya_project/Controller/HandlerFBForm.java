@@ -39,7 +39,7 @@ public class HandlerFBForm extends HttpServlet {
 
         //
         user.setPassword( new HashPasswords().hashPassword(password));
-        user.setRoleID(1);
+        user.setAccountType(1);
         user.setCreateAt(LocalDateTime.now());
         user.setStatusID(1);
 

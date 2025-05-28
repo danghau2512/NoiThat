@@ -12,7 +12,7 @@ public class UserAdminService {
 
     public static User selectByID(int id) {
         User user = jdbi.withHandle(ha -> {
-            return ha.createQuery("SELECT userID, fullName, email, password, phoneNumber, roleID, createAt " +
+            return ha.createQuery("SELECT userID, fullName, email, password, phoneNumber, accountType, createAt " +
                             "FROM users WHERE userID = ?")  // Câu truy vấn với tham số
                     .bind(0, id)  // Liên kết tham số đầu tiên (userID) với giá trị id
                     .mapToBean(User.class)
@@ -22,7 +22,7 @@ public class UserAdminService {
     }
     public static List<Roles> selectByRoleName(){
         return jdbi.withHandle(handle -> {
-            return handle.createQuery("SELECT roleID, name, description " +
+            return handle.createQuery("SELECT accountType, name, description " +
                             "FROM role").
                             mapToBean(Roles.class).list();
         });
@@ -33,7 +33,7 @@ public class UserAdminService {
     public static List<User> selectAll() {
 
         return jdbi.withHandle(ha -> {
-            return ha.createQuery("SELECT userID, fullName, email, password, phoneNumber, roleID, createAt " +
+            return ha.createQuery("SELECT userID, fullName, email, password, phoneNumber, accountType, createAt " +
                     "FROM users").mapToBean(User.class).list();
         });
     }
@@ -54,14 +54,14 @@ public class UserAdminService {
     }
     public static int insertUser(User user) {
         return jdbi.withHandle(handle -> {
-            return handle.createUpdate("INSERT INTO users (userID, fullName, email, password, phoneNumber, roleID, createAt) " +
-                            "VALUES (:userID, :fullName, :email, :password, :phoneNumber, :roleID, :createAt)")
+            return handle.createUpdate("INSERT INTO users (userID, fullName, email, password, phoneNumber, accountType, createAt) " +
+                            "VALUES (:userID, :fullName, :email, :password, :phoneNumber, :accountType, :createAt)")
                     .bind("userID", user.getUserID())
                     .bind("fullName", user.getFullName())
                     .bind("email", user.getEmail())
                     .bind("password", user.getPassword())
                     .bind("phoneNumber", user.getPhoneNumber())
-                    .bind("roleID", user.getRoleID())
+                    .bind("accountType", user.getAccountType())
                     .bind("createAt", user.getCreateAt())
                     .execute();
         });
@@ -87,7 +87,7 @@ public class UserAdminService {
 
     public static void updateRole(Roles roles) {
         jdbi.withHandle(handle -> {
-            return handle.createUpdate("UPDATE roles SET name = :name, description = :description WHERE roleID = :roleID")
+            return handle.createUpdate("UPDATE roles SET name = :name, description = :description WHERE accountType = :accountType")
                     .bindBean(roles)  // Sử dụng bean roles để bind các giá trị từ roles vào câu lệnh
                     .execute();  // Thực thi câu lệnh update
         });
@@ -96,12 +96,12 @@ public class UserAdminService {
     public static void updateUser(User user) {
         jdbi.withHandle(handle -> {
             return handle.createUpdate("UPDATE users SET fullName = :fullName, email = :email, " +
-                            "phoneNumber = :phoneNumber, roleID = :roleID WHERE userID = :userID")
+                            "phoneNumber = :phoneNumber, accountType = :accountType WHERE userID = :userID")
                     .bind("userID", user.getUserID())
                     .bind("fullName", user.getFullName())
                     .bind("email", user.getEmail())
                     .bind("phoneNumber", user.getPhoneNumber())
-                    .bind("roleID", user.getRoleID())
+                    .bind("accountType", user.getAccountType())
                     .execute();
         });
     }

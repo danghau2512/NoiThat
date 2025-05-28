@@ -440,17 +440,15 @@
 
                                     <h5 class="card-title mb-0">Sản phẩm bán chạy</h5>
                                 </div>
-                                <table class="table table-hover my-0" style="font-size: 14px">
+                                <table class="table table-hover my-0"  id="myTable" style="font-size: 14px">
                                     <thead>
                                     <tr>
                                         <th style="width: 5%">STT</th>
                                         <th class="d-none d-md-table-cell" style="width: 15%">Tên tài khoản</th>
                                         <th class="d-none d-md-table-cell" style="width: 20%">Email</th>
-                                        <th class="d-none d-md-table-cell">Các chức năng</th>
+                                        <th class="d-none d-md-table-cell">Vai trò</th>
                                         <th style="width: 5%">Sửa</th>
                                         <th style="width: 5%">Xóa</th>
-
-
                                     </tr>
                                     </thead>
                                     <tbody>
@@ -826,7 +824,6 @@ console.log("item")
 
                         }
                         if(response.exists && response.exists.length > 0){
-
                             $("#alert_button").show()
                             $("#alert_button").html("User đã đã bị trùng các Role: " + response.exists.join(", "));
 // $("#text_button").innerHTML(response.exists)
@@ -880,8 +877,11 @@ console.log("item")
     });
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@tarekraafat/autocomplete.js@10.2.9/dist/autoComplete.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
 
 <script>
+    let table
+
     function error_swal(message) {
         Swal.fire({
             title: "Lỗi!",
@@ -940,7 +940,6 @@ console.log("item")
     function getInfoUser(email){
         var user = {
             "email": email,
-
         }
 
         $.ajax({

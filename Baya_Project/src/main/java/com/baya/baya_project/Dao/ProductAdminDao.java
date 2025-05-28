@@ -18,7 +18,7 @@ public class ProductAdminDao implements DaoInterface{
     @Override
     public  List<Product> selectAll() {
         return jdbi.withHandle(ha -> {
-            return ha.createQuery("SELECT  productID,  name,  price,  discountDefault,  description, subCategoryID, quanlityStock,  quanlitySell,  thumbnail,  createAt\n" +
+            return ha.createQuery("SELECT  productID,  name,  price,  discountDefault,  description, categoryID, quanlityStock,  quanlitySell,  thumbnail,  createAt\n" +
                     "FROM products\n" +
 
                     "LIMIT 20"
@@ -55,7 +55,7 @@ public class ProductAdminDao implements DaoInterface{
     }
     public static Product findProductById(String productId) {
         return jdbi.withHandle(handle -> {
-            return handle.createQuery("SELECT productID, name, price, discountDefault, description, subCategoryID, quanlityStock, quanlitySell, thumbnail, createAt " +
+            return handle.createQuery("SELECT productID, name, price, discountDefault, description, categoryID, quanlityStock, quanlitySell, thumbnail, createAt " +
                             "FROM products WHERE productID = :productId")
                     .bind("productId", productId) // Bind tham số productId vào truy vấn
                     .mapToBean(Product.class) // Ánh xạ kết quả truy vấn thành đối tượng Product

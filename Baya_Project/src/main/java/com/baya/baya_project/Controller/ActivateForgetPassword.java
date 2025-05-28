@@ -52,7 +52,6 @@ public class ActivateForgetPassword extends HttpServlet {
                     }
                 } else {
 
-
                     session.setAttribute("email", email);
                     log.warning(user.getUserID(), "Tokens Quên mật khẩu", "Nhận tokens", "Đã hết thời gian kích hoạt tokens");
 

@@ -24,6 +24,7 @@ public class UserRoleDao {
 
 
 
+
     public static void main(String[] args) {
         UserRoleDao dao = new UserRoleDao();
         System.out.println(dao.insert(1, 24));

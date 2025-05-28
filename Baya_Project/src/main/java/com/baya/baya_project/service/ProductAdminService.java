@@ -23,7 +23,7 @@ public ProductAdminService(){
         return jdbi.withHandle(handle -> {
             try {
                 // Truy vấn sản phẩm từ bảng products
-                String sqlProduct = "SELECT productID, name, price, discountDefault, description, subCategoryID, quanlityStock, quanlitySell, thumbnail, createAt " +
+                String sqlProduct = "SELECT productID, name, price, discountDefault, description, categoryID, quanlityStock, quanlitySell, thumbnail, createAt " +
                         "FROM products WHERE productID = :productID";
                 ProductListImg product = handle.createQuery(sqlProduct)
                         .bind("productID", productID)
@@ -156,7 +156,7 @@ public ProductAdminService(){
                         "sc.name AS subCategoryName, " +
                         "c.name AS categoryName " +
                         "FROM products p " +
-                        "JOIN subcategory sc ON p.subCategoryID = sc.subcategoryID " +
+                        "JOIN subcategory sc ON p.categoryID = sc.categoryID " +
                         "JOIN category c ON sc.categoryID = c.categoryID "
 
                 ).map((rs, ctx) -> {
@@ -220,15 +220,15 @@ public ProductAdminService(){
         jdbi.useTransaction(handle -> {
             try {
                 // Thêm sản phẩm vào bảng products
-                String sqlProduct = "INSERT INTO products (productID, name, price, discountDefault, description, subCategoryID, quanlityStock, quanlitySell, thumbnail, createAt) " +
-                        "VALUES (:productID, :name, :price, :discountDefault, :description, :subCategoryID, :quanlityStock, :quanlitySell, :thumbnail, :createAt)";
+                String sqlProduct = "INSERT INTO products (productID, name, price, discountDefault, description, categoryID, quanlityStock, quanlitySell, thumbnail, createAt) " +
+                        "VALUES (:productID, :name, :price, :discountDefault, :description, :categoryID, :quanlityStock, :quanlitySell, :thumbnail, :createAt)";
                 handle.createUpdate(sqlProduct)
                         .bind("productID", product.getProductID())
                         .bind("name", product.getName())
                         .bind("price", product.getPrice())
                         .bind("discountDefault", product.getDiscountDefault())
                         .bind("description", product.getDescription())
-                        .bind("subCategoryID", product.getSubCategoryID())
+                        .bind("categoryID", product.getcategoryID())
                         .bind("quanlityStock", product.getQuanlityStock())
                         .bind("quanlitySell", product.getQuanlitySell())
                         .bind("thumbnail", product.getThumbnail())
@@ -247,15 +247,15 @@ public ProductAdminService(){
         jdbi.useTransaction(handle -> {
             try {
                 // Thêm sản phẩm vào bảng products
-                String sqlProduct = "INSERT INTO products (productID, name, price, discountDefault, description, subCategoryID, quanlityStock, quanlitySell, thumbnail, createAt) " +
-                        "VALUES (:productID, :name, :price, :discountDefault, :description, :subCategoryID, :quanlityStock, :quanlitySell, :thumbnail, :createAt)";
+                String sqlProduct = "INSERT INTO products (productID, name, price, discountDefault, description, categoryID, quanlityStock, quanlitySell, thumbnail, createAt) " +
+                        "VALUES (:productID, :name, :price, :discountDefault, :description, :categoryID, :quanlityStock, :quanlitySell, :thumbnail, :createAt)";
                 handle.createUpdate(sqlProduct)
                         .bind("productID", product.getProductID())
                         .bind("name", product.getName())
                         .bind("price", product.getPrice())
                         .bind("discountDefault", product.getDiscountDefault())
                         .bind("description", product.getDescription())
-                        .bind("subCategoryID", product.getSubCategoryID())
+                        .bind("categoryID", product.getcategoryID())
                         .bind("quanlityStock", product.getQuanlityStock())
                         .bind("quanlitySell", product.getQuanlitySell())
                         .bind("thumbnail", product.getThumbnail())
@@ -333,7 +333,7 @@ public static void updateProduct(ProductListImg product) {
         try {
             // Cập nhật sản phẩm vào bảng products
             String sqlProduct = "UPDATE products SET name = :name, price = :price, discountDefault = :discountDefault, description = :description, " +
-                    "subCategoryID = :subCategoryID, quanlityStock = :quanlityStock, quanlitySell = :quanlitySell, " +
+                    "categoryID = :categoryID, quanlityStock = :quanlityStock, quanlitySell = :quanlitySell, " +
                     "thumbnail = :thumbnail, createAt = :createAt WHERE productID = :productID";
             handle.createUpdate(sqlProduct)
                     .bind("productID", product.getProductID())
@@ -341,7 +341,7 @@ public static void updateProduct(ProductListImg product) {
                     .bind("price", product.getPrice())
                     .bind("discountDefault", product.getDiscountDefault())
                     .bind("description", product.getDescription())
-                    .bind("subCategoryID", product.getSubCategoryID())
+                    .bind("categoryID", product.getcategoryID())
                     .bind("quanlityStock", product.getQuanlityStock())
                     .bind("quanlitySell", product.getQuanlitySell())
                     .bind("thumbnail", product.getThumbnail())
@@ -393,7 +393,7 @@ public static void updateProduct(ProductListImg product) {
     public static List<SubCategory> getListSubCategory() {
         try (Handle handle = jdbi.open()) {
             // Thực thi truy vấn và ánh xạ kết quả sang các đối tượng TypeOfCake
-            return handle.createQuery("SELECT subcategoryID, name, thumbnail,categoryID FROM subcategory")
+            return handle.createQuery("SELECT categoryID, name, thumbnail,categoryID FROM subcategory")
                     .mapToBean(SubCategory.class)  // Tự động ánh xạ các cột vào lớp TypeOfCake
                     .list(); // Trả về một danh sách các đối tượng TypeOfCake
         } catch (Exception e) {
@@ -575,7 +575,7 @@ public static List<Category> getListCategory() {
 //        product.setPrice(5000000);
 //        product.setDiscountDefault(10);
 //        product.setDescription("Bàn làm việc gỗ tự nhiên");
-//        product.setSubCategoryID("LV-GVP");
+//        product.setcategoryID("LV-GVP");
 //        product.setQuanlityStock(100);
 //        product.setQuanlitySell(0);
 //        product.setThumbnail("/images/thumbnail.jpg");
