@@ -16,8 +16,7 @@ public class SubCategoryDao implements DaoInterface<SubCategory>{
         return jdbi.withHandle(ha ->{
             return ha.createQuery("\n" +
                     "SELECT subcategoryID, name,  thumbnail,    categoryID\n" +
-                    "FROM subcategory\n" +
-                    "LIMIT 15"
+                    "FROM subcategory\n"
             ).mapToBean(SubCategory.class).list();
         });
     }

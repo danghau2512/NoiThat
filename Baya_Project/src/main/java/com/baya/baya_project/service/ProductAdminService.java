@@ -238,7 +238,7 @@ public ProductAdminService(){
 
     public boolean isProductCodeExists(String productCode) {
         return jdbi.withHandle(handle -> {
-            String query = "SELECT COUNT(*) FROM products WHERE product_code = ?";
+            String query = "SELECT COUNT(*) FROM products WHERE productID = ?";
             int count = handle.createQuery(query)
                     .bind(0, productCode)
                     .mapTo(Integer.class)
