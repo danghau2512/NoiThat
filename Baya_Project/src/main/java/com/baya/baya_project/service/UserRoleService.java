@@ -57,7 +57,7 @@ public class UserRoleService {
         UserRoleDao userRoleDao = new UserRoleDao();
         List<UserRoleDTO> result = new ArrayList<>();
         UserDAO userDao = new UserDAO();
-        List<User> distinceUser = userDao.selectDistinctUser();
+        List<User> distinceUser = userDao.selectDistinctAdmin();
         for (User user : distinceUser) {
             UserRoleDTO dto = new UserRoleDTO();
             dto.setUserID(user.getUserID());

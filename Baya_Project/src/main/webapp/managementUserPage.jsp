@@ -64,7 +64,7 @@
          color: #212529;
          border-radius: 5px;
          font-family: sans-serif;
-         text-align: center;   
+         text-align: center;
      }
 
     .input_recom-wrap {
@@ -674,17 +674,19 @@ console.log("item")
     }
 
 </script>
+
 <div class="loader"></div>
 <script src="assets/js/scriptAdmin.js"></script>
 <div class="modal fade" id="openModal" tabindex="-1" aria-labelledby="openModalLabel" aria-hidden="true">
     <div class="modal-dialog">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title" id="openModalLabel">Xác nhận xóa người dùng</h5>
+                <input type="hidden" id="hidden_remove">
+                <h5 class="modal-title" id="openModalLabel">Xác nhận xóa </h5>
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <div class="modal-body">
-                Bạn có chắc chắn xóa người dùng này?
+                Bạn có chắc chắn xóa người quản trị này khỏi hệ thống?
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Hủy</button>
@@ -733,12 +735,10 @@ console.log("item")
                             }
                         },
                         {
-                            data: 'featureID',
+                            data: 'userID',
 
                             render: function (data, type, row) {
-                                console.log('data:', data);
-                                console.log('type:', type);
-                                console.log('row:', row);
+
                                 return `
                 <button class="btn btn-outline-warning btn-edit" onclick="edit_btn(` + data + `)" data-toggle="modal" data-id="` + data + `">
                   <i class="fa-solid fa-pen-to-square"></i>
@@ -746,7 +746,7 @@ console.log("item")
                             }
                         },
                         {
-                            data: 'featureID',
+                            data: 'userID',
                             title: 'Xóa',
                             className: 'd-none d-md-table-cell text-center',
                             render: function (data, type, row) {
@@ -761,6 +761,8 @@ console.log("item")
             })
 
     });
+
+
     function clearTable(){
         $("#name_user").text('')
         $("#phone_user").text('')
@@ -818,12 +820,45 @@ console.log("item")
             $("#editUserModal").modal("show");
         });
     });
-    $(document).ready(function () {
-        $("#btn-delete").click(function () {
 
-            $("#openModal").modal("show");
-        });
-    });
+
+    function remove_btn (id){
+        $("#openModal").modal("show");
+        $("#hidden_remove").val(id);
+    }
+    $(document).ready(function () {
+        $(document).on("click", "#confirm-open", function () {
+            console.log("da chay vao function")
+            var userID = {
+                userID: $("#hidden_remove").val(),
+            }
+            $.ajax({
+                url: "/deleteAccount",
+                type: "POST",
+                contentType: "application/json",
+                data: JSON.stringify(userID),
+                dataType: "json",
+                success: function (response) {
+                    if (response.success) {
+                        $("#openModal").modal("hide");
+                        swal_success("Đã xóa thành công");
+                        fetch('/loadAllManagementUser')
+                            .then(response => response.json())
+                            .then(data => {
+                                table.clear();
+                                table.rows.add(data.list);
+                                table.draw();
+                            });
+
+                    } else {
+                        swal_error();
+                    }
+                },
+
+            });
+
+        })
+    })
     function openLoading() {
         Swal.fire({
             allowEscapeKey: false,
@@ -892,7 +927,7 @@ console.log("item")
                             $("#newUserNotExist").modal("hide");
                             closeLoading()
                             swal_success("Tạo mới thành công");
-                            fetch('/managementRoles')
+                            fetch('/loadAllManagementUser')
                                 .then(response => response.json())
                                 .then(data => {
                                     table.clear();

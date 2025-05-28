@@ -26,11 +26,11 @@ public class UserDAO implements DaoInterface<User> {
         );
     }
 
-    public List<User> selectDistinctUser() {
+    public List<User> selectDistinctAdmin() {
         return idbi.withHandle(handle ->
                 handle.createQuery(" SELECT DISTINCT userID, fullName, email, password, phoneNumber, accountType, createAt\n" +
                                 "    FROM users\n" +
-                                "    WHERE statusID =1 and userID in (SELECT DISTINCT userID\n" +
+                                "    WHERE statusID =1  and accountType =1 and userID in (SELECT DISTINCT userID\n" +
                                 "FROM user_role) ")
                         .mapToBean(User.class)
                         .list()
@@ -119,6 +119,16 @@ public class UserDAO implements DaoInterface<User> {
                                 .bind(0, user.getPhoneNumber())
                                 .bind(1, user.getUserID())
 
+                                .execute()
+                // Thực thi câu lệnh update
+        );
+    }
+    public int deleteUser(int userID) {
+        return idbi.withHandle(handle ->
+                        handle.createUpdate("UPDATE USERs\n" +
+                                        "SET statusID = 4 \n" +
+                                        "WHERE userID = ?")
+                                .bind(0,userID)
                                 .execute()
                 // Thực thi câu lệnh update
         );
