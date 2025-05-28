@@ -31,23 +31,20 @@ public class Login extends HttpServlet {
             response.sendRedirect("profile");
             return;
         }
-
-
         String email = request.getParameter("email");
         String password = request.getParameter("password");
         if (email == null || password == null) {
             response.sendRedirect("login.jsp");
-
             return;
         }
-
         UserDAO userDAO = new UserDAO();
         String url = null;
         String message = null;
 
         User user = userDAO.findUserByEmail(email);
+        System.out.println("user: " + user);
 
-        if (user != null) {
+        if (user != null  && user.getStatusID() != 4) {
 
             HashPasswords hashPasswords = new HashPasswords();
             int failPassword = userDAO.failPassword(email);
@@ -58,29 +55,29 @@ public class Login extends HttpServlet {
                 message = "Tài khoản này hiện đang bị khóa, hãy nhập tài khoản khác";
                 url = "login.jsp";
                 log.warning(user.getUserID(), "Đăng nhập", "Tài khoản bị khóa", "Vẫn đăng nhập lại khi tài khoản bị khóa");
+            }
+            else if (userDAO.checkStatus(email) == 3) {
+                message = "Tài khoản đang chờ kích hoạt, vui lòng kiểm tra Email";
+                url = "login.jsp";
+                log.warning(user.getUserID(), "Đăng nhập", "Tài khoản chờ kích hoạt ", "Vẫn đăng nhập lại khi tài khoản đang chờ kích hoạt");
 
-            } else if (lockUntil != null && lockUntil.isAfter(LocalDateTime.now())) {
+            }else if (lockUntil != null && lockUntil.isAfter(LocalDateTime.now())) {
                 long minutesDifference = Duration.between(LocalDateTime.now(), lockUntil).toMinutes();
                 message = "Vui lòng thử lại sau " + minutesDifference + " phút";
             }
             else if (hashPasswords.checkPassword(password, hash)) {
-
                 session.setAttribute("user", user);
                 userDAO.updateFailPassword(email, 0);
-
                 if (user.getAccountType() == 1) {
                     response.sendRedirect("/");
-                    log.infor(user.getUserID(), "Đăng nhập", "Chưa đăng nhập", "Đăng nhập thành công");
+                    log.infor(user.getUserID(), "Đăng nhập", "Chưa đăng nhập", "Đăng nhập thành công với tài khoản User");
                     return;
                 } else {
-                    log.infor(user.getUserID(), "Đăng nhập", "Chưa đăng nhập", "Đăng nhập thành công");
-
+                    log.infor(user.getUserID(), "Đăng nhập", "Chưa đăng nhập", "Đăng nhập thành công với tài khoản Người Quản Trị");
                     response.sendRedirect("/adminPage.jsp");
                     return;
                 }
-
             } else {
-
                 if (failPassword < 2) {
                     message = "Sai mật khẩu";
                 } else if (failPassword == 2) {
@@ -96,10 +93,7 @@ public class Login extends HttpServlet {
 
                 userDAO.updateFailPassword(email, failPassword + 1);
             }
-
             url = "login.jsp";
-
-
         } else {
             message = "Không tìm thấy người dùng";
             url = "login.jsp";

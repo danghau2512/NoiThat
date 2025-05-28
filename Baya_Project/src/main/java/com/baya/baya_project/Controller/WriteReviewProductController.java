@@ -53,17 +53,7 @@ public class WriteReviewProductController extends HttpServlet {
         String location ="Bình luận";
         String afterData="";
 
-        if (user.getBanned()==1) {
-            json.put("error", true);
-            json.put("success", false);
-            json.put("message", "Bạn đã bị cấm bình luận/đánh giá.");
-            afterData = "Bình luận thất bại do user bị cấm bình luận.";
-            logService.infor(user.getUserID(), location, beforeData, afterData);
-            response.setContentType("application/json");
-            response.setCharacterEncoding("UTF-8");
-            response.getWriter().write(json.toString());
-            return;
-        }
+
 
         if(!service.checkUserPurchasedProduct(productId,user.getUserID())){
             json.put("error", true);

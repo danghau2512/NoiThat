@@ -109,36 +109,39 @@
 <script>
 
   function checkForm() {
-
     var password = document.getElementById('password').value;
     var passwordContinue = document.getElementById('passwordC').value;
     var fullName = document.getElementById('fullName').value;
     var phoneNumber = document.getElementById('phoneNumber').value;
     var email = document.getElementById('email').value;
-
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (!fullName.trim() || !phoneNumber.trim() || !email.trim() || !password.trim() || !passwordContinue.trim()) {
       document.getElementById('block_error').style.display = 'flex'
       document.getElementById('error_text').innerHTML = 'Các trường dữ liệu không được bỏ trống'
       return false;
     }
-    if (password.length < 10) {
+    else if (password.length < 10) {
       document.getElementById('block_error').style.display = 'flex'
       document.getElementById('error_text').innerHTML = 'Mật khẩu phải ít nhất 10 kí tự'
       return false
     }
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!emailRegex.test(email)) {
+    else if (password.includes(' ')) {
+      document.getElementById('block_error').style.display = 'flex';
+      document.getElementById('error_text').innerHTML = 'Mật khẩu không được có khoảng trắng';
+      return false;
+    }
+
+  else if (!emailRegex.test(email)) {
       document.getElementById('block_error').style.display = 'flex';
       document.getElementById('error_text').innerHTML = 'Email không hợp lệ';
       return false
     }
-    if (password != passwordContinue) {
+    else if (password != passwordContinue) {
       document.getElementById('block_error').style.display = 'flex'
       document.getElementById('error_text').innerHTML = 'Mật khẩu không khớp. Vui lòng nhập lại'
       return false
     }
-    else {
-
+    else{
       return true;
     }
 

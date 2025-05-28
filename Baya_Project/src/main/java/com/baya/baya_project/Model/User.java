@@ -25,11 +25,6 @@ public class User implements Serializable {
     @ColumnName("statusID")
     private int statusID;
 
-    @ColumnName("description")
-    private String description;
-
-    @ColumnName("banned")
-    private int banned;
 
     public User(int userID, String fullName, String email, String password, String phoneNumber, int accountType, LocalDateTime createAt,int statusID,String description,int banned) {
         this.userID = userID;
@@ -40,8 +35,7 @@ public class User implements Serializable {
         this.accountType = accountType;
         this.createAt = createAt;
         this.statusID = statusID;
-        this.description = description;
-        this.banned = banned;
+
     }
 
     public User() {
@@ -112,22 +106,6 @@ public class User implements Serializable {
         this.statusID = statusID;
     }
 
-    public String getDescription() {
-        return description;
-    }
-
-    public void setDescription(String description) {
-        this.description = description;
-    }
-
-    public int getBanned() {
-        return banned;
-    }
-
-    public void setBanned(int banned) {
-        this.banned = banned;
-    }
-
     @Override
     public String toString() {
         return "User{" +
@@ -139,8 +117,6 @@ public class User implements Serializable {
                 ", accountType=" + accountType +
                 ", createAt=" + createAt +
                 ", statusID=" + statusID +
-                ", description='" + description + '\'' +
-                ", banned=" + banned +
                 '}';
     }
 

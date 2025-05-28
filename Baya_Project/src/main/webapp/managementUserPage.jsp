@@ -524,14 +524,14 @@
                     <div class="col-sm-12">
                         <div class="form-group">
                             <!-- <label for="name">Name</label> --> <input class="form-control" type="text"
-                                                                           placeholder="Họ và tên"></div>
+                                                                           placeholder="Họ và tên" id="inFullName"></div>
                     </div>
                 </div>
                 <p style="margin-bottom: 10px; padding: 0">Email:</p>
                 <div class="row">
                     <div class="col-sm-12">
                         <div class="form-group">
-                            <div class="input-group"><input class="form-control" type="password" placeholder="Email">
+                            <div class="input-group"><input class="form-control" type="email" placeholder="Email" id="inEmail">
                             </div>
                         </div>
                     </div>
@@ -540,16 +540,12 @@
                 <div class="row">
                     <div class="col-sm-12">
                         <div class="form-group">
-                            <div class="input-group"><input class="form-control" type="number" placeholder="SDT"></div>
+                            <div class="input-group"><input class="form-control" type="text" placeholder="SDT" id="inPhoneNumber"></div>
                         </div>
                     </div>
                 </div>
                 <p style="margin-bottom: 10px; padding: 0; font-weight: bold">Chọn vai trò</p>
-                <div class="checkbox-container " style="padding-left: 20px;padding-right: 20px" >
-                    <label><input type="checkbox" class="form-check-input mr-2" name="option1">
-                        <p class="rmh">Option 1</p></label>
-                    <label><input type="checkbox" class="form-check-input mr-2" name="option1"> Option 1</label>
-
+                <div class="checkbox-container " style="padding-left: 20px;padding-right: 20px" id="checkbox_exists">
 
                 </div>
 
@@ -642,6 +638,48 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Ladda/1.0.6/ladda.min.js"></script>
 <script src="./assets/js/app.js"></script>
 <script>
+    function validateForm() {
+        const fullName = $("#inFullName").val().trim();
+        const emailInput = $("#inEmail").val().trim();
+        const phoneNumber = $("#inPhoneNumber").val().trim();
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+        if (!fullName) {
+            swal_error("Vui lòng nhập Họ và tên");
+            return false;
+        }
+        if (fullName.length < 5) {
+            swal_error("Họ tên phải có ít nhất 5 kí tự");
+            return false;
+        }
+
+        if (!emailInput) {
+            swal_error("Vui lòng nhập địa chỉ Email");
+            return false;
+        }
+        if (!emailRegex.test(emailInput)) {
+            swal_error("Email không đúng định dạng");
+            return false;
+        }
+
+        if (!phoneNumber) {
+            swal_error("Vui lòng nhập số điện thoại");
+            return false;
+        }
+
+        if (!/^\d+$/.test(phoneNumber)) {
+            swal_error("Số điện thoại chỉ được chứa các ký tự số");
+            return false;
+        }
+
+        if (phoneNumber.length < 10 || phoneNumber.length > 11) {
+            swal_error("Số điện thoại phải có từ 10 đến 11 chữ số");
+            return false;
+        }
+
+        return true;
+    }
+
     function loadAllRole(id){
         return new Promise(function (resolve, reject) {
             var block_resource = document.getElementById(id)
@@ -704,9 +742,6 @@ console.log("item")
         fetch('/loadAllManagementUser')
             .then(response => response.json())
             .then(data => {
-                console.log(data)
-
-
                 table = $('#myTable').DataTable({
 
                     data: data.list,
@@ -893,6 +928,14 @@ console.log("item")
             confirmButtonText: "Thử lại"
         });
     }
+    function swal_error(message) {
+        Swal.fire({
+            title: "Lỗi!",
+            text: message,
+            icon: "error",
+            confirmButtonText: "Thử lại"
+        });
+    }
 
     $('.btn_new-roles').on('click', function () {
         const isValid = checkTable()
@@ -968,12 +1011,20 @@ console.log("item")
 </script>
 <script>
     $(document).ready(function () {
+        $("#confirm").click(function () {
+            console.log("da chay vao conf")
+            validateForm()
+        });
+    });
+
+    $(document).ready(function () {
         $(".new-UserExist").click(function () {
             console.log("da chay vao")
-
+            loadAllRole("checkbox_exists")
             $("#newUserExist").modal("show");
         });
     });
+
 
 
     $(document).ready(function () {
@@ -1064,7 +1115,6 @@ console.log("item")
 
                     clearTable()
                     insertTable(response)
-
                 } else {
                     swal_error();
                 }
@@ -1081,7 +1131,6 @@ console.log("item")
                 });
             }
         });
-
     }
     document.querySelector("#searchInput").addEventListener("keydown", function (event) {
         if (event.key === "Enter") {
@@ -1090,7 +1139,6 @@ console.log("item")
             // Nếu có selectedEmail, ưu tiên dùng
             const emailToUse = selectedEmail || value;
             if (emailToUse) {
-
                 console.log("Email được dùng để xử lý:", emailToUse);
                 getInfoUser(emailToUse)
                 if ($("#block_content").is(":hidden")) {
@@ -1100,8 +1148,6 @@ console.log("item")
             }
         }
     });
-
-
 </script>
 
 
