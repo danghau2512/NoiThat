@@ -28,9 +28,10 @@ public class UserDAO implements DaoInterface<User> {
 
     public List<User> selectDistinctUser() {
         return idbi.withHandle(handle ->
-                handle.createQuery(" SELECT DISTINCT userID\n" +
+                handle.createQuery(" SELECT DISTINCT userID, fullName, email, password, phoneNumber, accountType, createAt\n" +
                                 "    FROM users\n" +
-                                "    WHERE statusID =1")
+                                "    WHERE statusID =1 and userID in (SELECT DISTINCT userID\n" +
+                                "FROM user_role) ")
                         .mapToBean(User.class)
                         .list()
         );

@@ -1,7 +1,9 @@
 package com.baya.baya_project.Dao;
 
+import com.baya.baya_project.Model.Roles;
 import org.jdbi.v3.core.Jdbi;
 
+import java.util.ArrayList;
 import java.util.List;
 
 public class UserRoleDao {
@@ -22,11 +24,25 @@ public class UserRoleDao {
         );
     }
 
+    public List<Roles> listRolesByUser(int userID){
+        return idbi.withHandle(handle ->
+                handle.createQuery(" SELECT r.roleID, r.roleName\n" +
+                                "    FROM roles r JOIN user_role ur\n" +
+                                "    ON r.roleID = ur.roleID\n" +
+                                "    WHERE ur.userID = ?"
+                        ).bind(0, userID)
+                        .mapToBean(Roles.class)
+                        .list()
+        );
+    }
+
+
 
 
 
     public static void main(String[] args) {
         UserRoleDao dao = new UserRoleDao();
-        System.out.println(dao.insert(1, 24));
+//        System.out.println(dao.insert(1, 24));
+        System.out.println(dao.listRolesByUser(1));
     }
 }

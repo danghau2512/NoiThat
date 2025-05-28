@@ -6,6 +6,7 @@ import java.util.List;
 public class UserRoleDTO {
     private int userID;
     String fullName;
+    String email;
     List<Roles> roles;
     public UserRoleDTO() {
 
@@ -27,6 +28,14 @@ public class UserRoleDTO {
         this.fullName = fullName;
     }
 
+    public String getEmail() {
+        return email;
+    }
+
+    public void setEmail(String email) {
+        this.email = email;
+    }
+
     public List<Roles> getRoles() {
         return roles;
     }
@@ -40,6 +49,7 @@ public class UserRoleDTO {
         return "UserRoleDTO{" +
                 "userID=" + userID +
                 ", fullName='" + fullName + '\'' +
+                ", email='" + email + '\'' +
                 ", roles=" + roles +
                 '}';
     }

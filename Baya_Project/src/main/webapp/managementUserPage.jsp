@@ -55,6 +55,18 @@
 
     }
 
+     .warning-box {
+         font-size: 13px;
+         margin: 3px 2px;
+         display: inline-block;
+         padding: 5px 10px;
+         background-color: #ffc107;
+         color: #212529;
+         border-radius: 5px;
+         font-family: sans-serif;
+         text-align: center;   
+     }
+
     .input_recom-wrap {
 
         position: relative;
@@ -436,12 +448,9 @@
                     <div class="row">
                         <div class="col-12 col-lg-12 col-xxl-12 d-flex">
                             <div class="card flex-fill">
-                                <div class="card-header">
 
-                                    <h5 class="card-title mb-0">Sản phẩm bán chạy</h5>
-                                </div>
-                                <table class="table table-hover my-0"  id="myTable" style="font-size: 14px">
-                                    <thead>
+                                <table class="table table-bordered table-striped dataTable no-footer"  id="myTable" style="font-size: 14px">
+                                    <thead class="table-dark">
                                     <tr>
                                         <th style="width: 5%">STT</th>
                                         <th class="d-none d-md-table-cell" style="width: 15%">Tên tài khoản</th>
@@ -453,27 +462,33 @@
                                     </thead>
                                     <tbody>
 
-                                    <tr>
+<%--                                    <tr>--%>
+<%--                                        <td class="d-none d-md-table-cell ">20</td>--%>
+<%--                                        <td class="d-none d-md-table-cell ">Tai 2k8</td>--%>
+<%--                                        <td class="d-none d-md-table-cell ">duck@gmail.com</td>--%>
+<%--                                        <td class="d-none d-md-table-cell ">--%>
 
 
-                                        <td class="d-none d-md-table-cell ">20</td>
-                                        <td class="d-none d-md-table-cell ">Tai 2k8</td>
-                                        <td class="d-none d-md-table-cell ">duck@gmail.com</td>
-                                        <td class="d-none d-md-table-cell ">
-                                            <div class="btn btn-outline-danger">Info</div>
-                                        </td>
-                                        <%--                                        $(".btn-edit").click(function () {--%>
-                                        <td class="d-none d-md-table-cell ">
-                                            <button class="btn btn-outline-warning " id="btn-edit" data-toggle="modal">
-                                                <i
-                                                        class="fa-solid fa-pen-to-square"></i></button>
-                                        </td>
-                                        <td class="d-none d-md-table-cell ">
-                                            <button class="btn btn-outline-danger" id="btn-delete"><i
-                                                    class="fa-solid fa-trash"
-                                                    aria-hidden="true"></i></button>
-                                        </td>
-                                    </tr>
+<%--                                            <div class="warning-box">--%>
+<%--                                                Warning--%>
+<%--                                            </div>--%>
+<%--                                            <div class="warning-box">--%>
+<%--                                                Warning--%>
+<%--                                            </div>--%>
+
+<%--                                        </td>--%>
+<%--                                        &lt;%&ndash;                                        $(".btn-edit").click(function () {&ndash;%&gt;--%>
+<%--                                        <td class="d-none d-md-table-cell ">--%>
+<%--                                            <button class="btn btn-outline-warning " id="btn-edit" data-toggle="modal">--%>
+<%--                                                <i--%>
+<%--                                                        class="fa-solid fa-pen-to-square"></i></button>--%>
+<%--                                        </td>--%>
+<%--                                        <td class="d-none d-md-table-cell ">--%>
+<%--                                            <button class="btn btn-outline-danger" id="btn-delete"><i--%>
+<%--                                                    class="fa-solid fa-trash"--%>
+<%--                                                    aria-hidden="true"></i></button>--%>
+<%--                                        </td>--%>
+<%--                                    </tr>--%>
 
                                     </tbody>
                                 </table>
@@ -596,7 +611,6 @@
                     </table>
                 </div>
 
-
                 <p style="margin-bottom: 10px; padding: 0; font-weight: bold">Chọn vai trò</p>
                 <div class="checkbox-container " style="padding-left: 20px;padding-right: 20px" id="loadCheckbox">
                     <label><input type="checkbox" class="form-check-input mr-2" name="option1">
@@ -682,6 +696,71 @@ console.log("item")
 <script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
 <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
 <script>
+    let table
+    $(document).ready(function () {
+
+        fetch('/loadAllManagementUser')
+            .then(response => response.json())
+            .then(data => {
+                console.log(data)
+
+
+                table = $('#myTable').DataTable({
+
+                    data: data.list,
+
+                    columns: [
+                        {
+                            title: "STT",
+                            data: null,
+                            render: function (data, type, row, meta) {
+                                return meta.row + 1;
+                            },
+                        },
+                        {data: 'fullName'},
+                        {data: 'email'},
+                        {
+                            data: 'roles',
+                            render: function (data, type, row) {
+                                // data là mảng các role
+
+                                    return data.map(role => `
+               <div class="warning-box">
+                                               `+role.roleName+`
+                                            </div>
+            `).join('');
+
+                            }
+                        },
+                        {
+                            data: 'featureID',
+
+                            render: function (data, type, row) {
+                                console.log('data:', data);
+                                console.log('type:', type);
+                                console.log('row:', row);
+                                return `
+                <button class="btn btn-outline-warning btn-edit" onclick="edit_btn(` + data + `)" data-toggle="modal" data-id="` + data + `">
+                  <i class="fa-solid fa-pen-to-square"></i>
+                </button>`;
+                            }
+                        },
+                        {
+                            data: 'featureID',
+                            title: 'Xóa',
+                            className: 'd-none d-md-table-cell text-center',
+                            render: function (data, type, row) {
+                                return `
+                <button class="btn btn-outline-danger btn-delete" onclick="remove_btn(` + data + `)" data-userid="${data}">
+                  <i class="fa-solid fa-trash" aria-hidden="true"></i>
+                </button>`;
+                            }
+                        }
+                    ]
+                });
+            })
+
+    });
     function clearTable(){
         $("#name_user").text('')
         $("#phone_user").text('')
@@ -788,7 +867,6 @@ console.log("item")
         }
         const grouped = loadCheckbox()
         console.log(grouped)
-
         const groupLength = Object.keys(grouped).length;
         if ($("#searchInput").val().length == 0) {
             error_swal("Input chưa chọn người dùng")
@@ -880,8 +958,6 @@ console.log("item")
 <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
 
 <script>
-    let table
-
     function error_swal(message) {
         Swal.fire({
             title: "Lỗi!",
