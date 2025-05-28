@@ -247,6 +247,23 @@ public ProductAdminService(){
             return count > 0;
         });
     }
+    public List<Product> getProductsBySubcategory(String subCategoryID) {
+        return jdbi.withHandle(handle ->
+                handle.createQuery("SELECT * FROM products WHERE subCategoryID = :subCategoryID")
+                        .bind("subCategoryID", subCategoryID)
+                        .mapToBean(Product.class)
+                        .list()
+        );
+    }
+    public String getSubcategoryNameById(String subCategoryID) {
+        return jdbi.withHandle(handle ->
+                handle.createQuery("SELECT name FROM subcategory WHERE subCategoryID = :subcategoryID")
+                        .bind("subcategoryID", subCategoryID)
+                        .mapTo(String.class)
+                        .findOne()
+                        .orElse("Tất cả sản phẩm")
+        );
+    }
 
 
 

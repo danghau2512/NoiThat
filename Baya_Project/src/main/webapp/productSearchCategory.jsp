@@ -1,11 +1,4 @@
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
-<%--
-  Created by IntelliJ IDEA.
-  User: PHAMTAI
-  Date: 12/28/2024
-  Time: 12:05 AM
-  To change this template use File | Settings | File Templates.
---%>
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/notyf@3/notyf.min.css">
 <script src="https://cdn.jsdelivr.net/npm/notyf@3/notyf.min.js"></script>
@@ -21,7 +14,6 @@
   <link rel="stylesheet" href="./assets/css/reset/reset.css">
   <link rel="stylesheet" href="./assets/fonts/stylesheet.css">
   <link rel="stylesheet" href="./assets/css/styles.css">
-  <%--    <script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>--%>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/fetch/3.6.20/fetch.min.js"></script>
   <link rel="stylesheet" href="./assets/css/pages/home.css">
   <link rel="stylesheet" href="./assets/css/pages/productDetail.css">
@@ -147,7 +139,7 @@
         <div class="filter-bar">
           <div class="filter-options">
             <button class="filter-button"><i class="fa-solid fa-filter"></i>
-              Tất cả sản phẩm
+              Danh mục ${subcategoryName}
             </button>
 
           </div>
@@ -220,68 +212,51 @@
 
           <c:choose>
             <c:when test="${message != null}">
-              <h1 style="color: #9c3328">Vui lòng nhập từ khóa tìm kếm</h1>
+              <h1 style="color: #9c3328">${message}</h1>
             </c:when>
-            <c:when test="${list.isEmpty()}">
+            <c:when test="${products == null || products.isEmpty()}">
               <h1 style="color: #9c3328">Không tìm thấy sản phẩm nào</h1>
-
-
             </c:when>
             <c:otherwise>
-
-              <c:forEach var="itemProduct" items="${list}">
-
-
-                <div class="product_card " onclick="goToProDetail('${itemProduct.productID}')">
+              <c:forEach var="itemProduct" items="${products}">
+                <div class="product_card" onclick="goToProDetail('${itemProduct.productID}')">
                   <div class="card_image">
-                    <img src="${itemProduct.thumbnail}"
-                         alt="product">
+                    <img src="${itemProduct.thumbnail}" alt="product">
                   </div>
-                  <div class="card_tilte">
+                  <div class="card_title">
                     <h4>${itemProduct.name}</h4>
                   </div>
-
                   <p class="card_price-show">
-                      ${itemProduct.formatPrice(itemProduct.getPriceAfterDiscount())}
-                    đ</p>
-
+                      ${itemProduct.formatPrice(itemProduct.getPriceAfterDiscount())} đ
+                  </p>
                   <div class="card_price-discount">
-                    <p class="card_price-through">${itemProduct.formatPrice(itemProduct.price)}
-                      đ</p>
+                    <p class="card_price-through">${itemProduct.formatPrice(itemProduct.price)} đ</p>
                     <b>${itemProduct.discountDefault}%</b>
                   </div>
-
-
                   <div class="card_bottom">
                     <div class="card_vote">
                       <i class="fa-solid fa-star"></i>
                       <p class="magin-right">(${itemProduct.quanlitySell})</p>
-
                     </div>
-                    <div class="card_add-cart
-                      ${itemProduct.quantity == 0 ? 'disabled' : ''}"
-                         onclick="AddCart('${itemProduct.productID}',event,${itemProduct.quantity})">
-                      <c:if test="${itemProduct.quantity == 0}">
-                        <span class="out-of-stock">Hết hàng</span>
-                      </c:if>
-
-                      <c:if test="${itemProduct.quantity != 0}">
-                        <i class="fa-solid fa-cart-arrow-down">
-                        </i>
-                      </c:if>
-
+                    <div class="card_add-cart ${itemProduct.quantity == 0 ? 'disabled' : ''}"
+                         onclick="AddCart('${itemProduct.productID}', event, ${itemProduct.quantity})">
+                      <c:choose>
+                        <c:when test="${itemProduct.quantity == 0}">
+                          <span class="out-of-stock">Hết hàng</span>
+                        </c:when>
+                        <c:otherwise>
+                          <i class="fa-solid fa-cart-arrow-down"></i>
+                        </c:otherwise>
+                      </c:choose>
                     </div>
-
                   </div>
-
                 </div>
               </c:forEach>
-
             </c:otherwise>
           </c:choose>
 
-
         </div>
+
         <c:choose>
           <c:when test="${message!= null || list.size()<20}">
             <div class="see_more-product" style="display: none" id="see_more-product">

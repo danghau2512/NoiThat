@@ -96,7 +96,7 @@
         </div>
 
         <c:forEach var="item" items="${subCategoryList}">
-          <a class="category_item" href="productSearch.html?subcategoryID=${item.subCategoryID}" target="_blank">
+          <a class="category_item" href="productSearchCategory?subcategoryID=${item.subCategoryID}" target="_blank">
             <img src="${item.thumbnail}" alt="${item.name}">
             <p>${item.name}</p>
           </a>
