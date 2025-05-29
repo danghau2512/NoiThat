@@ -16,13 +16,14 @@ import java.io.BufferedReader;
 import java.io.IOException;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
+import java.util.Base64;
 import java.util.List;
 
 @WebServlet(name = "NewManagerNotExits", value = "/newManagerNotExits")
 public class NewManagerNotExits extends HttpServlet {
     Server server = new Server();
     public static String paramURL(String email, String tokens){
-        return "/ActivateManager?tokens="+tokens+ "&email="+email+"";
+        return "/activateManager?tokens="+tokens+ "&email="+email+"";
     }
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
@@ -81,11 +82,12 @@ public class NewManagerNotExits extends HttpServlet {
                 }
                 else {
                     String listRoleName = service.getRoleName(roleTickList).toString();
-                    String tokens = new RandomTokens().generateToken();
-                    String hashTokens =  HashTokens.hashTokens(tokens);
+                    String res =  Base64.getUrlEncoder().withoutPadding().encodeToString(new RandomTokens().generateToken().getBytes());
+                    String hashTokens =  HashTokens.hashTokens(res);
                     userDAO.updateActiveMail(email, hashTokens);
+                    System.out.println("Tokens gửi đi: "+ res+"Độ dài: "+ res.length());
 
-                    new JavaMail().sendEmail(email, "KÍCH HOẠT TÀI KHOẢN NGƯỜI QUẢN TRỊ BAYA-STORE",new ActiveAccount().sendEmailAdminActive(email,user.getFullName(),   resultURL(   paramURL(email,tokens)) ,  listRoleName));
+                    new JavaMail().sendEmail(email, "KÍCH HOẠT TÀI KHOẢN NGƯỜI QUẢN TRỊ BAYA-STORE",new ActiveAccount().sendEmailAdminActive(email,user.getFullName(),   resultURL(   paramURL(email,res)) ,  listRoleName));
                     jsonObject.put("success", true);
                     jsonObject.put("message", "Vui lòng kiểm tra email để kích hoạt tài khoản");
                 }
@@ -93,7 +95,6 @@ public class NewManagerNotExits extends HttpServlet {
             response.setCharacterEncoding("UTF-8");
             response.getWriter().write(jsonObject.toString());
             response.setStatus(HttpServletResponse.SC_OK);
-            System.out.println(jsonObject.toString());
 
         }catch (Exception e) {
             ResponseStatus.sendErrorResponse(response, HttpServletResponse.SC_INTERNAL_SERVER_ERROR, "Lỗi hệ thống");

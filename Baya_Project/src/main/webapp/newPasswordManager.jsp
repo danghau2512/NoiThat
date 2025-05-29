@@ -56,9 +56,7 @@
                 </div>
             </c:otherwise>
         </c:choose>
-
-
-        <form class="block_main" action="/confirmPassword" method="get" onsubmit="return checkForm()"
+        <form class="block_main" action="/confirmPasswordManager" method="post" onsubmit="return checkForm()"
               autocomplete="off">
             <p>Nhập mật khẩu: </p>
             <input type="password" class="bg_form-input" placeholder="Nhập mật khẩu" id="password" name="password">
