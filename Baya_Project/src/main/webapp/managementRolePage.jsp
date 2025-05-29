@@ -549,7 +549,6 @@
             icon: "success",
             draggable: true,
             confirmButtonText: "Quay về",
-            timer: 1500
 
         });
     }

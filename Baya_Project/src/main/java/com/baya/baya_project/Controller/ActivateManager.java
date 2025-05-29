@@ -49,10 +49,11 @@ public class ActivateManager extends HttpServlet {
             if (new HashTokens().checkTokens(activeTokens, userDAO.getActiveCode(email))) {
                 LocalDateTime timeCreated = userDAO.getTimeActiveMail(email);
                 if (Duration.between(now, timeCreated).toHours() < 24) {
+                    request.setAttribute("email", email);
                         log.warning(user.getUserID(), "Kiểm tra Tokens khi kích hoạt với tài khoản NGƯỜI QUẢN TRỊ", "Nhận tokens", "Tokens hợp lệ, chuyển sang trang nhập mật khẩu");
                         response.sendRedirect("/successTokensManager");
                 } else {
-                    log.warning(user.getUserID(), "Tokens Quên mật khẩu", "Nhận tokens", "Đã hết thời gian kích hoạt tokens");
+                    log.warning(user.getUserID(), "Kiểm tra Tokens khi kích hoạt với tài khoản NGƯỜI QUẢN TRỊ", "Nhận tokens", "Đã hết thời gian kích hoạt tokens");
                     response.sendRedirect("/expiredTokens");
                 }
             }

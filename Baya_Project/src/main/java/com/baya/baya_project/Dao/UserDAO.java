@@ -255,9 +255,7 @@ public class UserDAO implements DaoInterface<User> {
                                         "WHERE email = ?")
                                 .bind(0, time)
                                 .bind(1, email)
-
                                 .execute()
-                // Thực thi câu lệnh update
         );
     }
 

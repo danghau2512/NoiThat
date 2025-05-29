@@ -26,6 +26,10 @@
     <link rel="stylesheet" href="./assets/css/layout/modal.css">
     <link rel="stylesheet" href="./assets/css/pages/fogetPassword.css">
     <link rel="shortcut icon" href="./assets/images/favicons/favicon_logo.png" type="image/x-icon">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11.7.6/dist/sweetalert2.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.7.6/dist/sweetalert2.min.js"></script>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 </head>
 <style>
 
@@ -56,17 +60,17 @@
                 </div>
             </c:otherwise>
         </c:choose>
-        <form class="block_main" action="/confirmPasswordManager" method="post" onsubmit="return checkForm()"
+        <div class="block_main"
               autocomplete="off">
             <p>Nhập mật khẩu: </p>
             <input type="password" class="bg_form-input" placeholder="Nhập mật khẩu" id="password" name="password">
             <p>Nhập lại mật khẩu: </p>
             <input type="password" class="bg_form-input" placeholder="Nhập lại mật khẩu" id="passwordC"
                    name="passwordC">
-
+            <input type="hidden" value="${email}" id="email">
             <button class="btn_submit-form">Hoàn tất</button>
 
-        </form>
+        </div>
 
 
     </div>
@@ -76,6 +80,7 @@
 
 
 </body>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
 <script>
 
@@ -92,24 +97,112 @@
         } else if (password.length < 10) {
             document.getElementById('block_error').style.display = 'flex'
             document.getElementById('error_text').innerHTML = 'Mật khẩu phải ít nhất 10 kí tự'
+
             return false
         }
         else if (password.includes(' ')) {
             document.getElementById('block_error').style.display = 'flex'
             document.getElementById('error_text').innerHTML = 'Mật khẩu không được chứa phím cách'
+
             return false
         }else if (password != passwordContinue) {
             console.log("da chay vao mat khau ko trung nhau")
             document.getElementById('block_error').style.display = 'flex'
             document.getElementById('error_text').innerHTML = 'Mật khẩu không khớp. Vui lòng nhập lại'
+
             return false
         } else {
             console.log("da chay vao truong hop dung")
             console.log('pass:', password)
-            return false;
+            return true;
         }
 
     }
+    function openLoading() {
+        Swal.fire({
+            allowEscapeKey: false,
+            allowOutsideClick: false,
+            didOpen: () => {
+                Swal.showLoading();
+            },
+
+        })
+    }
+
+    function closeLoading() {
+        Swal.close();
+    }
+    function swal_error(message) {
+        Swal.fire({
+            title: "Lỗi!",
+            text: message,
+            icon: "error",
+            confirmButtonText: "Thử lại"
+        });
+    }
+    function swal_success(message) {
+        Swal.fire({
+            title: "Thành công",
+            text: message,
+            icon: "success",
+            draggable: true,
+            confirmButtonText: "Đến trang đăng nhập",
+            allowOutsideClick: false,   // Không cho click ra ngoài để đóng
+            // allowEscapeKey: false,      // Không cho nhấn ESC để đóng
+
+        }).then((result) => {
+            if (result.isConfirmed) {
+                window.location.href = "/login.jsp";
+            }
+        });;
+    }
+
+    $(document).ready(function () {
+        $(".btn_submit-form").click(function () {
+            console.log("chay vao btn submit form")
+            const check = checkForm()
+            console.log(check)
+            if( $("#email").val().length ==0){
+                console.log("trim =0")
+                swal_error("Đã có lỗi xảy ra. Vào Email để kích hoạt tài khoản")
+                return
+            }
+            else
+            if(check) {
+                var result = {
+                    "email": $("#email").val(),
+                    "password": $("#password").val()
+                }
+                console.log(result)
+                openLoading()
+                $.ajax({
+                    url: "/confirmPasswordManager",
+                    type: "POST",
+                    contentType: "application/json",
+                    data: JSON.stringify(result),
+                    dataType: "json",
+                    success: function (response) {
+                        if (response.success) {
+                            closeLoading()
+                            swal_success("Đã cập nhập thành công");
+                        }
+
+                    },
+                    error: function (xhr) {
+                        closeLoading()
+                        var res = JSON.parse(xhr.responseText);
+                        Swal.fire({
+                            title: "Lỗi!",
+                            text: res.message || "Có lỗi xảy ra!",
+                            icon: "error",
+                            confirmButtonText: "Thử lại"
+                        });
+                    }
+                });
+            }
+        });
+    });
+
 </script>
 
 
