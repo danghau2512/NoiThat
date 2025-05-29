@@ -55,11 +55,10 @@ public class UserDAO implements DaoInterface<User> {
         return user;
     }
 
-
     public List<Integer> listRoleByUserId(int userId) {
         return idbi.withHandle(handle ->
                 handle.createQuery("SELECT roleID " +
-                                "FROM user_role where userID=? and statusID=1"
+                                "FROM user_role where userID=? "
                         ).bind(0, userId)
                         .mapTo(Integer.class)
                         .list()
@@ -77,6 +76,20 @@ public class UserDAO implements DaoInterface<User> {
                                 .bind(3, user.getPhoneNumber())
                                 .bind(4, user.getCreateAt())
                                 .bind(5, user.getStatusID())
+                                .execute()
+        );
+    }
+    public int insertManager(User user) {
+        return idbi.withHandle(handle ->
+                        handle.createUpdate("INSERT INTO users (fullName, email, phoneNumber, createAt, statusID, accountType) VALUE(\n" +
+                                        " ?, ?,?, ?, ?, ?)")
+                                .bind(0, user.getFullName())
+                                .bind(1, user.getEmail())
+
+                                .bind(2, user.getPhoneNumber())
+                                .bind(3, user.getCreateAt())
+                                .bind(4, user.getStatusID())
+                                .bind(5, user.getAccountType())
                                 .execute()
                 // Thực thi câu lệnh update
         );
@@ -345,11 +358,6 @@ public class UserDAO implements DaoInterface<User> {
         );
     }
 
-    public static void main(String[] args) {
-
-        UserDAO dao = new UserDAO();
-        System.out.println(dao.getListUserDTO("tai"));
-    }
 
     public int getTotalUsers() {
 
@@ -357,6 +365,7 @@ public class UserDAO implements DaoInterface<User> {
             return hanlder.createQuery("SELECT COUNT(*) as total from users").mapTo(Integer.class).findOne().orElse(0);
         });
     }
+
 
 
 }

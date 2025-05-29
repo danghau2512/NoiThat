@@ -982,8 +982,7 @@ console.log("item")
                         if(response.exists && response.exists.length > 0){
                             $("#alert_button").show()
                             $("#alert_button").html("User đã đã bị trùng các Role: " + response.exists.join(", "));
-// $("#text_button").innerHTML(response.exists)
-                            // swal_success("Bị trùng role");
+
                         }
                     } else {
                         swal_error();
@@ -1004,7 +1003,6 @@ console.log("item")
             });
 
         }
-
         console.log("Kết quả nhóm theo name:", grouped);
     });
 
@@ -1013,13 +1011,83 @@ console.log("item")
     $(document).ready(function () {
         $("#confirm").click(function () {
             console.log("da chay vao conf")
-            validateForm()
+           const validate = validateForm()
+            if(validate){
+                const fullName = $("#inFullName").val();
+                const emailInput = $("#inEmail").val();
+                const phoneNumber = $("#inPhoneNumber").val();
+                console.log("phone number", phoneNumber)
+                const grouped = loadCheckbox()
+                console.log(grouped)
+                const groupLength = Object.keys(grouped).length;
+                if (groupLength == 0) {
+                    error_swal("Chưa có CHECKBOX nào được chọn!")
+                } else {
+                    user = {
+                        "fullName":  $("#inFullName").val(),
+                        "email":  $("#inEmail").val(),
+                        "phoneNumber" : $("#inPhoneNumber").val(),
+                        "roleTick": JSON.stringify(grouped)
+                    }
+
+                    openLoading()
+                    $.ajax({
+                        url: "/newManagerNotExits",
+                        type: "POST",
+                        contentType: "application/json",
+                        data: JSON.stringify(user),
+                        dataType: "json",
+                        success: function (response) {
+                            closeLoading()
+                            if (response.success) {
+                                if(response.message !=null){
+                                    $("#newUserNotExist").modal("hide");
+                                    closeLoading()
+                                    swal_success("Tạo mới thành công");
+                                    fetch('/loadAllManagementUser')
+                                        .then(response => response.json())
+                                        .then(data => {
+                                            table.clear();
+                                            table.rows.add(data.list);
+                                            table.draw();
+                                        });
+
+                                }
+                                if(response.exists && response.exists.length > 0){
+                                    $("#alert_button").show()
+                                    $("#alert_button").html("User đã đã bị trùng các Role: " + response.exists.join(", "));
+
+                                }
+                            } else {
+                                swal_error();
+                            }
+                            console.log(response)
+                        },
+                        error: function (xhr) {
+                            var res = JSON.parse(xhr.responseText);
+                            console.log(res)
+                            console.log(res.success)
+                            Swal.fire({
+                                title: "Lỗi!",
+                                text: res.message || "Có lỗi xảy ra!",
+                                icon: "error",
+                                confirmButtonText: "Quay lại"
+                            });
+                        }
+                    });
+
+                }
+                console.log("Kết quả nhóm theo name:", grouped);
+
+            }
+
         });
     });
 
     $(document).ready(function () {
         $(".new-UserExist").click(function () {
             console.log("da chay vao")
+            removeCheckedCheckbox()
             loadAllRole("checkbox_exists")
             $("#newUserExist").modal("show");
         });

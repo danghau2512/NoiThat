@@ -71,8 +71,12 @@ public class UserRoleService {
 
     public static void main(String[] args) {
         UserRoleService userRoleService = new UserRoleService();
-        List<UserRoleDTO>  list =userRoleService.findAll();
-        System.out.println(list);
+        List<Integer> listRol = new ArrayList<>();
+        listRol.add(24);
+        listRol.add(90);
+        listRol.add(89);
+//        List<UserRoleDTO>  list =userRoleService.findAll();
+        System.out.println(userRoleService.getRoleName(listRol).toString());
 //        UserDAO userDao = new UserDAO();
 //        List<User> distinceUser = userDao.selectDistinctUser();
 //        System.out.println(distinceUser);
