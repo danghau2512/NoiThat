@@ -10,7 +10,7 @@ public class Product {
     private int price;
     private int discountDefault;
     private String description;
-    private String subCategoryID;
+    private String categoryID;
     private int quanlityStock;
     private int quanlitySell;
     private String thumbnail;
@@ -30,14 +30,14 @@ public class Product {
 
 public Product() {}
 
-    public Product(String productID, String name, int price, int discountDefault, String description, String subCategoryID,
+    public Product(String productID, String name, int price, int discountDefault, String description, String categoryID,
                    int quanlityStock, int quanlitySell, String thumbnail, double rating, LocalDateTime createAt) {
         this.productID = productID;
         this.name = name;
         this.price = price;
         this.discountDefault = discountDefault;
         this.description = description;
-        this.subCategoryID = subCategoryID;
+        this.categoryID = categoryID;
         this.quanlityStock = quanlityStock;
         this.quanlitySell = quanlitySell;
         this.thumbnail = thumbnail;
@@ -76,8 +76,8 @@ public Product() {}
     public void setDiscountDefault(int discountDefault) { this.discountDefault = discountDefault; }
     public String getDescription() { return description; }
     public void setDescription(String description) { this.description = description; }
-    public String getSubCategoryID() { return subCategoryID; }
-    public void setSubCategoryID(String subCategoryID) { this.subCategoryID = subCategoryID; }
+    public String getCategoryID() { return categoryID; }
+    public void setCategoryID(String categoryID) { this.categoryID = categoryID; }
     public int getQuanlityStock() { return quanlityStock; }
     public void setQuanlityStock(int quanlityStock) { this.quanlityStock = quanlityStock; }
     public int getQuanlitySell() { return quanlitySell; }
@@ -139,7 +139,7 @@ public Product() {}
                 ", price=" + price +
                 ", discountDefault=" + discountDefault +
                 ", description='" + description + '\'' +
-                ", subCategoryID='" + subCategoryID + '\'' +
+                ", subCategoryID='" + categoryID + '\'' +
                 ", quanlityStock=" + quanlityStock +
                 ", quanlitySell=" + quanlitySell +
                 ", thumbnail='" + thumbnail + '\'' +

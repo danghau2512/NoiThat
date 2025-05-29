@@ -46,22 +46,22 @@ public class SubCategoryDao implements DaoInterface<SubCategory>{
         return 0;
     }
 
-    public List<SubCategory> selectTop15(){
-        return jdbi.withHandle(ha ->{
-            return ha.createQuery("\n" +
-                    "SELECT subcategoryID, name,  thumbnail,    categoryID\n" +
-                    "FROM subcategory\n" +
-                    "LIMIT 15"
-            ).mapToBean(SubCategory.class).list();
-        });
-    }
+//    public List<SubCategory> selectTop15(){
+//        return jdbi.withHandle(ha ->{
+//            return ha.createQuery("\n" +
+//                    "SELECT subcategoryID, name,  thumbnail,    categoryID\n" +
+//                    "FROM subcategory\n" +
+//                    "LIMIT 15"
+//            ).mapToBean(SubCategory.class).list();
+//        });
+//    }
 
 
     public static void main(String[] args) {
-        SubCategoryDao dao = new SubCategoryDao();
-
-
-        List<SubCategory> subCategories = dao.selectTop15();
-        System.out.println(subCategories);
+//        SubCategoryDao dao = new SubCategoryDao();
+//
+//
+//        List<SubCategory> subCategories = dao.selectTop15();
+//        System.out.println(subCategories);
     }
 }

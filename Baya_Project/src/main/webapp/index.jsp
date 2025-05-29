@@ -95,8 +95,8 @@
           <img src="https://cdnv2.tgdd.vn/webmwg/2024/ContentMwg/images/noel/2024/dmx/icon-promo-l.png" alt="">
         </div>
 
-        <c:forEach var="item" items="${subCategoryList}">
-          <a class="category_item" href="productSearchCategory?subcategoryID=${item.subCategoryID}" target="_blank">
+        <c:forEach var="item" items="${categoryList}">
+          <a class="category_item" href="productSearchCategory?subcategoryID=${item.categoryID}" target="_blank">
             <img src="${item.thumbnail}" alt="${item.name}">
             <p>${item.name}</p>
           </a>

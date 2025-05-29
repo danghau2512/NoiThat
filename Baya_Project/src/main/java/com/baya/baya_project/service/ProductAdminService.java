@@ -249,16 +249,16 @@ public ProductAdminService(){
     }
     public List<Product> getProductsBySubcategory(String subCategoryID) {
         return jdbi.withHandle(handle ->
-                handle.createQuery("SELECT * FROM products WHERE subCategoryID = :subCategoryID")
-                        .bind("subCategoryID", subCategoryID)
+                handle.createQuery("SELECT * FROM products WHERE CategoryID = :categoryID")
+                        .bind("categoryID", subCategoryID)
                         .mapToBean(Product.class)
                         .list()
         );
     }
-    public String getSubcategoryNameById(String subCategoryID) {
+    public String getSubcategoryNameById(String CategoryID) {
         return jdbi.withHandle(handle ->
-                handle.createQuery("SELECT name FROM subcategory WHERE subCategoryID = :subcategoryID")
-                        .bind("subcategoryID", subCategoryID)
+                handle.createQuery("SELECT name FROM category WHERE CategoryID = :categoryID")
+                        .bind("categoryID", CategoryID)
                         .mapTo(String.class)
                         .findOne()
                         .orElse("Tất cả sản phẩm")
@@ -355,7 +355,7 @@ public ProductAdminService(){
                         .bind("price", product.getPrice())
                         .bind("discountDefault", product.getDiscountDefault())
                         .bind("description", product.getDescription())
-                        .bind("subCategoryID", product.getSubCategoryID())
+                        .bind("subCategoryID", product.getCategoryID())
                         .bind("quanlityStock", product.getQuanlityStock())
                         .bind("quanlitySell", product.getQuanlitySell())
                         .bind("thumbnail", product.getThumbnail())
