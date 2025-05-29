@@ -1,7 +1,5 @@
 package com.baya.baya_project.service;
 
-import com.baya.baya_project.config.ServerName;
-
 public class ActiveAccount {
     String message;
 
@@ -103,7 +101,7 @@ public class ActiveAccount {
                 "  <div class=\"container\">\n" +
                 "    <div class=\"content\">\n" +
                 "      <p class=\"header\">Kính gửi: "+name+" </p>\n" +
-                "      <p>CÔNG TY <span class=\"highlight-text\">BAYA-STORE</span> đã mời bạn vào sử dụng quản trị tài khoản ADMIN.</p>\n" +
+                "      <p>CÔNG TY <span class=\"highlight-text\">BAYA-STORE</span> đã mời bạn vào sử dụng quản trị tài khoản ADMIN với vai trò: "+roleName+"</p>\n" +
                 "      <p>Tài khoản đăng nhập: <a href=\"mailto:\\" + email +"\">"+email+"</a></p>\n" +
                 "\n" +
                 "      <div class=\"button-container\">\n" +

@@ -4,7 +4,7 @@ import com.baya.baya_project.Dao.UserDAO;
 import com.baya.baya_project.Model.HashTokens;
 import com.baya.baya_project.Model.JavaMail;
 import com.baya.baya_project.Model.User;
-import com.baya.baya_project.config.ServerName;
+import com.baya.baya_project.config.Server;
 import com.baya.baya_project.service.*;
 import jakarta.servlet.*;
 import jakarta.servlet.http.*;
@@ -20,10 +20,9 @@ import java.util.List;
 
 @WebServlet(name = "NewManagerNotExits", value = "/newManagerNotExits")
 public class NewManagerNotExits extends HttpServlet {
-
-    ServerName serverName;
+    Server server = new Server();
     public static String paramURL(String email, String tokens){
-        return "/activate?tokens="+tokens+ "&email="+email+"";
+        return "/ActivateManager?tokens="+tokens+ "&email="+email+"";
     }
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
@@ -31,11 +30,12 @@ public class NewManagerNotExits extends HttpServlet {
     }
     public String resultURL(String para){
         StringBuilder builder = new StringBuilder();
-        builder.append(serverName);
+        builder.append(server.getServerName());
         builder.append(para);
+        System.out.println(builder.toString());
         return builder.toString();
     }
-   
+
 
     @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
@@ -84,15 +84,11 @@ public class NewManagerNotExits extends HttpServlet {
                     String tokens = new RandomTokens().generateToken();
                     String hashTokens =  HashTokens.hashTokens(tokens);
                     userDAO.updateActiveMail(email, hashTokens);
-                    String resultTokens = HashTokens.hashTokens(tokens);
 
-                    new JavaMail().sendEmail(email, new VetifyAccount().getSubject(), new VetifyAccount(tokens, email).getContent());
-
-
+                    new JavaMail().sendEmail(email, "KÍCH HOẠT TÀI KHOẢN NGƯỜI QUẢN TRỊ BAYA-STORE",new ActiveAccount().sendEmailAdminActive(email,user.getFullName(),   resultURL(   paramURL(email,tokens)) ,  listRoleName));
                     jsonObject.put("success", true);
-                    jsonObject.put("message", "Đã thêm thành công");
+                    jsonObject.put("message", "Vui lòng kiểm tra email để kích hoạt tài khoản");
                 }
-
             response.setContentType("application/json");
             response.setCharacterEncoding("UTF-8");
             response.getWriter().write(jsonObject.toString());

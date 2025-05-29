@@ -37,7 +37,6 @@ public class ActivateForgetPassword extends HttpServlet {
         else{
             if(typeChange==1 & user== null){
                 request.setAttribute("type", 8);
-
                 request.getRequestDispatcher("/resultRegister.jsp").forward(request, response);
                 return;
             }

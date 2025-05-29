@@ -1013,10 +1013,7 @@ console.log("item")
             console.log("da chay vao conf")
            const validate = validateForm()
             if(validate){
-                const fullName = $("#inFullName").val();
-                const emailInput = $("#inEmail").val();
-                const phoneNumber = $("#inPhoneNumber").val();
-                console.log("phone number", phoneNumber)
+
                 const grouped = loadCheckbox()
                 console.log(grouped)
                 const groupLength = Object.keys(grouped).length;
@@ -1038,12 +1035,12 @@ console.log("item")
                         data: JSON.stringify(user),
                         dataType: "json",
                         success: function (response) {
-                            closeLoading()
+                            openLoading()
                             if (response.success) {
                                 if(response.message !=null){
                                     $("#newUserNotExist").modal("hide");
                                     closeLoading()
-                                    swal_success("Tạo mới thành công");
+                                    swal_success("Đã gửi email kích hoạt tài khoản");
                                     fetch('/loadAllManagementUser')
                                         .then(response => response.json())
                                         .then(data => {
