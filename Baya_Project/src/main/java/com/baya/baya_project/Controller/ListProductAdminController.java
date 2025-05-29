@@ -22,12 +22,12 @@ public class ListProductAdminController extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
         HttpSession session = request.getSession(false);
-
-        User admin = (session != null) ? (User) session.getAttribute("user") : null;
-        if (admin == null) {
-           response.sendRedirect("login.jsp");
-            return;
-       }
+//
+//        User admin = (session != null) ? (User) session.getAttribute("user") : null;
+//        if (admin == null) {
+//           response.sendRedirect("login.jsp");
+//            return;
+//       }
 
         ProductAdminService service = new ProductAdminService();
         String searchQuery = request.getParameter("search");

@@ -162,11 +162,39 @@
                 let receiptType = "";
                 if (note.includes("hết hàng")) {
                     receiptType = "nhập từ nhà cung cấp";
-                } else if (note.includes("trả hàng")) {
+                } else if (note.includes("trả hàng từ dh")) {
                     receiptType = "trả từ khách hàng";
-                }
+                    const match = note.match(/DH\d+/i);
+
+                    if (match) {
+                        const orderCode = match[0].toUpperCase();
+                        const orderIdNum = orderCode.replace(/DH/i, "");
+                        console.log("Đơn hàng cần cập nhật:", orderCode);
+
+                        // Gọi API cập nhật đơn hàng
+                        $.ajax({
+                            url: `/updateReturnStatus`,
+                            method: 'POST',
+                            data: {
+                                orderID: orderIdNum,
+                                status: 'returned',
+                                note: note
+                            },
+                            success: function(response) {
+                                console.log("Cập nhật thành công đơn hàng trả:", response);
+                            },
+                            error: function(error) {
+                                console.error("Lỗi cập nhật đơn hàng:", error);
+                            }
+                        });
+                    } else {
+                        console.warn("Không tìm thấy mã đơn hàng trong ghi chú.");
+                    }
+
                 if (receiptType) {
                     $('#receiptType').val(receiptType);
+                }
+
                 }
 
                 const total = quantity * price;

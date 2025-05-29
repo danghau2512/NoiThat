@@ -107,14 +107,13 @@ public ProductAdminService(){
         );
     }
 
-
-
     public List<Product> getProductsToImport() {
         List<Product> products = jdbi.withHandle(handle -> {
             return handle.createQuery(
                             "SELECT " +
                                     "p.productID, " +
                                     "p.name, " +
+                                    "returns.returnOrderID, " +
                                     "COALESCE(sales.totalPro, 0) AS monthlySales, " +
                                     "COALESCE(proc.processingQuantity, 0) AS processingQuantity, " +
                                     "COALESCE(returns.returnCount, 0) AS returnCount, " +
@@ -141,10 +140,10 @@ public ProductAdminService(){
                                     "    GROUP BY od.productID " +
                                     ") sales ON p.productID = sales.productID " +
                                     "LEFT JOIN ( " +
-                                    "    SELECT od.productID, SUM(od.quantity) AS returnCount " +
+                                    "    SELECT od.productID, SUM(od.quantity) AS returnCount, MAX(o.orderID) AS returnOrderID " +
                                     "    FROM order_detail od " +
-                                    "    JOIN orders o ON o.orderID = od.orderID " +
-                                    "    WHERE o.orderStatusID = 5 " +
+                                    "    JOIN return_request_order  o ON o.orderID = od.orderID " +
+                                    "    WHERE o.status = 'Đang xử lý' " +
                                     "    GROUP BY od.productID " +
                                     ") returns ON p.productID = returns.productID " +
                                     "HAVING totalQuantity > 0"
@@ -239,7 +238,7 @@ public ProductAdminService(){
 
     public boolean isProductCodeExists(String productCode) {
         return jdbi.withHandle(handle -> {
-            String query = "SELECT COUNT(*) FROM products WHERE product_code = ?";
+            String query = "SELECT COUNT(*) FROM products WHERE productID = ?";
             int count = handle.createQuery(query)
                     .bind(0, productCode)
                     .mapTo(Integer.class)
@@ -247,6 +246,23 @@ public ProductAdminService(){
 
             return count > 0;
         });
+    }
+    public List<Product> getProductsBySubcategory(String subCategoryID) {
+        return jdbi.withHandle(handle ->
+                handle.createQuery("SELECT * FROM products WHERE CategoryID = :categoryID")
+                        .bind("categoryID", subCategoryID)
+                        .mapToBean(Product.class)
+                        .list()
+        );
+    }
+    public String getSubcategoryNameById(String CategoryID) {
+        return jdbi.withHandle(handle ->
+                handle.createQuery("SELECT name FROM category WHERE CategoryID = :categoryID")
+                        .bind("categoryID", CategoryID)
+                        .mapTo(String.class)
+                        .findOne()
+                        .orElse("Tất cả sản phẩm")
+        );
     }
 
 
@@ -339,7 +355,7 @@ public ProductAdminService(){
                         .bind("price", product.getPrice())
                         .bind("discountDefault", product.getDiscountDefault())
                         .bind("description", product.getDescription())
-                        .bind("subCategoryID", product.getSubCategoryID())
+                        .bind("subCategoryID", product.getCategoryID())
                         .bind("quanlityStock", product.getQuanlityStock())
                         .bind("quanlitySell", product.getQuanlitySell())
                         .bind("thumbnail", product.getThumbnail())

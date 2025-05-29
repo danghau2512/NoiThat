@@ -301,7 +301,7 @@
                                                         if (item.quantityToImport > 0 && item.returnCount > 0) {
                                                             note = 'Trả hàng, Hết hàng';
                                                         } else if (item.returnCount > 0) {
-                                                            note = 'Trả hàng';
+                                                            note = 'Trả hàng từ DH' + item.returnOrderID;
                                                         } else if (item.quantityToImport > 0) {
                                                             note = 'Hết hàng';
                                                         } else {

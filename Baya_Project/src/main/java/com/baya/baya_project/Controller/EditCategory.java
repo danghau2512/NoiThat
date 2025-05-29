@@ -37,6 +37,7 @@ public class EditCategory extends HttpServlet {
     protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
         String categoryID = request.getParameter("categoryID");
         String categoryName = request.getParameter("categoryName");
+        String thumail = request.getParameter("thumail");
 
         if (categoryID == null || categoryName == null || categoryName.trim().isEmpty()) {
             response.getWriter().write("error");
@@ -49,7 +50,7 @@ public class EditCategory extends HttpServlet {
         CategoryDao categoryDao = new CategoryDao();
         Category oldCategory = categoryDao.selectById(categoryID);
 
-        Category newCategory = new Category(categoryID, categoryName);
+        Category newCategory = new Category(categoryID, categoryName,thumail);
         int result = categoryDao.update(newCategory);
 
         if (result > 0) {

@@ -11,7 +11,7 @@ import java.io.IOException;
 import java.util.List;
 
 @WebServlet("/inventoryHistory")
-public class Inventory_HisController extends HttpServlet {
+public class InventoryHisTController extends HttpServlet {
 
     ProductAdminService productAdminService = new ProductAdminService();
 
