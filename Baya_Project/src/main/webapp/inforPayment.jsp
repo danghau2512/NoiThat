@@ -458,25 +458,23 @@
     </div>
 </div>
 
-<!-- Modal -->
 <div class="modal fade" id="mapModal" tabindex="-1" aria-labelledby="mapModalLabel" aria-hidden="true">
     <div class="modal-dialog modal-lg modal-dialog-centered">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title">Chọn vị trí trên bản đồ</h5>
-                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                <h5 class="modal-title" id="mapModalLabel">Chọn vị trí trên bản đồ</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Đóng"></button>
             </div>
             <div class="modal-body">
                 <div id="leaflet-map" style="height: 400px;"></div>
-                <div class="mt-2" id="map-address-info">📍 Chưa chọn vị trí</div>
+                <p id="map-address-info" class="mt-3">📍 </p>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Đóng</button>
+                <button type="button" id="confirmLocationBtn" class="btn btn-success" disabled>Xác nhận vị trí</button>
             </div>
         </div>
     </div>
 </div>
-
 
 </body>
 
@@ -819,41 +817,117 @@
         const modal = $('#mapModal');
 
         modal.on('shown.bs.modal', function () {
+            const province = $('#province option:selected').text();
+            const district = $('#district option:selected').text();
+            const ward = $('#ward option:selected').text();
+
+            const fullAddress = ward+ ' ' + district+ ' '+ province;
+
+            if(ward.isEmpty() || district.isEmpty() || province.isEmpty()){
+                notyf.error('Vui long chon khu vuc truoc')
+                return;
+            }
+
             if (!map) {
-                map = L.map('leaflet-map').setView([10.8700, 106.8032], 16); //  ĐH Nông Lâm
+                map = L.map('leaflet-map').setView([10.8700, 106.8032], 16); // fallback nếu không tìm thấy địa chỉ
 
                 L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
                     attribution: '&copy; OpenStreetMap contributors'
                 }).addTo(map);
 
-                map.on('click', function (e) {
+                geocodeAndInitMap(fullAddress);
+
+                map.on('click', async function (e) {
                     const lat = e.latlng.lat.toFixed(6);
                     const lng = e.latlng.lng.toFixed(6);
 
-                    if (marker) {
-                        map.removeLayer(marker);
+                    if (marker) map.removeLayer(marker);
+                    marker = L.marker([lat, lng]).addTo(map);
+                    try {
+                        const url = 'https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat='+lat+'&lon='+lng;
+
+                        const res = await fetch(url);
+                        const data = await res.json();
+                        const address = data.display_name || "Không tìm thấy địa chỉ";
+
+                        alert(address)
+
+
+                        $('#map-address-info').html( '<b>📍 Tọa độ:</b> ' + lat + ', ' + lng + '<br>' +
+                            '<b>Địa chỉ gần nhất:</b> ' + address );
+
+                    } catch (error) {
                     }
 
-                    marker = L.marker([lat, lng]).addTo(map);
-
-                    $.getJSON(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${lat}&lon=${lng}`, function (data) {
-                        const address = data.display_name || "Không xác định địa chỉ";
-
-                        $('#address-display').val(address);
-                        $('#address').val(address);
-
-                        $('#map-address-info').text(`📍 ${address}`);
-                    });
                 });
             } else {
-                // Fix lỗi map không hiển thị đúng kích thước khi mở lại modal
                 setTimeout(() => {
                     map.invalidateSize();
+                    geocodeAndInitMap(fullAddress);
                 }, 100);
             }
         });
     });
+
+
+    async function geocodeAndInitMap(address) {
+        const url = 'https://nominatim.openstreetmap.org/search?q=' + encodeURIComponent(address) + '&format=json';
+        try {
+            const res = await fetch(url);
+            const data = await res.json();
+            if (data.length === 0) {
+                alert("Không tìm thấy địa chỉ: " + address);
+            } else {
+                const lat = parseFloat(data[0].lat);
+                const lon = parseFloat(data[0].lon);
+
+                map.setView([lat, lon], 16);
+
+                if (marker) map.removeLayer(marker);
+                marker = L.marker([lat, lon]).addTo(map).bindPopup(address).openPopup();
+                $('#map-address-info').text('📍 '+ address );
+            }
+        } catch (error) {
+            alert("Lỗi khi tìm địa chỉ: " + address);
+        }
+    }
+
+    async function reverseGeocode(lat, lng) {
+        const url = 'https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat='+lat+'&lon='+lng;
+
+        try {
+            fetch(url, {
+                headers: {
+                    method: 'GET',
+                    headers: {'Content-Type': 'application/x-www-form-urlencoded'},
+                }})
+                .then(data => {
+                    const address = data.display_name || "Không xác định địa chỉ";
+                    $('#address-display').val(address);
+                    $('#address').val(address);
+                    $('#map-address-info').text('📍 ' + address);
+
+                    console.log("Địa chỉ lấy được:", address);
+                } );
+
+
+
+            const data = await response.json();
+            const address = data.display_name || "Không xác định địa chỉ";
+
+            $('#address-display').val(address);
+            $('#address').val(address);
+            $('#map-address-info').text('📍 ' + address);
+
+            console.log("Địa chỉ lấy được:", address);
+        } catch (error) {
+
+        }
+    }
+
 </script>
+
+
 
 
 
