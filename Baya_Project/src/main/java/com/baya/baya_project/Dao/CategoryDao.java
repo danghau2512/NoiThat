@@ -43,12 +43,14 @@ public class CategoryDao implements DaoInterface<Category> {
     @Override
     public int insert(Category category) {
         return jdbi.withHandle(handle ->
-                handle.createUpdate("INSERT INTO category (categoryID, name) VALUES (?, ?)")
+                handle.createUpdate("INSERT INTO category (categoryID, name, thumbnail) VALUES (?, ?, ?)")
                         .bind(0, category.getCategoryID())
                         .bind(1, category.getName())
+                        .bind(2, category.getThumbnail())
                         .execute()
         );
     }
+
     @Override
     public int update(Category category) {
         return jdbi.withHandle(handle ->

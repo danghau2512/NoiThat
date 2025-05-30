@@ -104,31 +104,62 @@
         <div class="modal fade" id="addCategoryModal" tabindex="-1" aria-labelledby="addCategoryModalLabel" aria-hidden="true">
             <div class="modal-dialog">
                 <div class="modal-content">
+
                     <div class="modal-header">
                         <h5 class="modal-title" id="addCategoryModalLabel">Thêm Danh Mục</h5>
                         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                     </div>
+
                     <div class="modal-body">
-                        <form id="categoryForm">
+                        <form id="categoryForm" enctype="multipart/form-data">
                             <div class="mb-3">
                                 <label for="categoryID" class="form-label">Mã Danh Mục</label>
-                                <input type="text" class="form-control" id="categoryID" required>
+                                <input type="text" class="form-control" id="categoryID" name="categoryID" required>
                             </div>
+
                             <div class="mb-3">
                                 <label for="categoryName" class="form-label">Tên Danh Mục</label>
-                                <input type="text" class="form-control" id="categoryName" required>
+                                <input type="text" class="form-control" id="categoryName" name="categoryName" required>
                             </div>
+                            <div class="mb-3">
+                                <label for="categoryThumbnail" class="form-label">Chọn Ảnh</label>
+                                <input type="file" class="form-control" id="categoryThumbnail" name="categoryThumbnail" accept="image/*" />
+                                <img id="thumbnailPreview" alt="Xem trước ảnh" style="display:none; max-width: 100%; margin-top: 10px; border: 1px solid #ccc; padding: 5px; border-radius: 5px;" />
+                            </div>
+
                             <button type="submit" class="btn btn-primary">Thêm</button>
                         </form>
                     </div>
+
                 </div>
             </div>
         </div>
+    <script>
+        const inputFile = document.getElementById('categoryThumbnail');
+        const previewImg = document.getElementById('thumbnailPreview');
+
+        inputFile.addEventListener('change', function() {
+        const file = this.files[0];
+        if (file) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+        previewImg.setAttribute('src', e.target.result);
+        previewImg.style.display = 'block';
+    }
+        reader.readAsDataURL(file);
+    } else {
+        previewImg.setAttribute('src', '');
+        previewImg.style.display = 'none';
+    }
+    });
+
+        </script>
         <style>
             .modal {
                 align-items: center;
                 justify-content: center;
             }
+
             .modal-dialog {
                 max-width: 500px;
             }
@@ -316,26 +347,36 @@
         $("#btn-add").click(function () {
             $("#addCategoryModal").modal("show");
         });
+
+        $("#categoryThumbnail").change(function () {
+            const file = this.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function (e) {
+                    $("#previewImg").attr("src", e.target.result).show();
+                };
+                reader.readAsDataURL(file);
+            } else {
+                $("#previewImg").hide();
+            }
+        });
+
         $("#categoryForm").submit(function (event) {
             event.preventDefault();
-            var categoryID = $("#categoryID").val();
-            var categoryName = $("#categoryName").val();
+
+            var formData = new FormData(this);
+
             $("#addCategoryModal").modal("hide");
 
             $.ajax({
                 type: "POST",
                 url: "addCategory",
-                data: { categoryID: categoryID, categoryName: categoryName },
+                data: formData,
+                processData: false,
+                contentType: false,
                 beforeSend: function () {
-                    Swal.fire({
-                        title: "Đang xử lý...",
-                        text: "Vui lòng đợi trong giây lát",
-                        allowOutsideClick: false,
-                        didOpen: () => {
-                            Swal.showLoading();
-                        }
-                    });
-                },
+                        openLoading();
+                    },
                 success: function (response) {
                     Swal.close();
                     if (response === "success") {
@@ -355,6 +396,7 @@
                                     }
                                 });
                                 $("#categoryForm")[0].reset();
+                                $("#previewImg").hide();
                             }
                         });
                     } else {
@@ -378,6 +420,7 @@
             });
         });
     });
+
     $(document).ready(function () {
         window.openEditModal = function (categoryID, categoryName) {
             $("#editCategoryID").val(categoryID);
@@ -457,6 +500,18 @@
             });
         });
     });
+    function openLoading() {
+        Swal.fire({
+            title: "Đang xử lý...",
+            text: "Vui lòng đợi trong giây lát",
+            allowEscapeKey: false,
+            allowOutsideClick: false,
+            didOpen: () => {
+                Swal.showLoading();
+            }
+        });
+    }
+
 </script>
 <!-- Phần modal popup thông báo xác nhận xóa -->
 <!-- Modal xác nhận xóa -->
