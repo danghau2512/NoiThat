@@ -35,6 +35,16 @@ public class UserRoleDao {
                         .list()
         );
     }
+    public List<Integer> listRoles(int userID){
+        return idbi.withHandle(handle ->
+                handle.createQuery(" SELECT roleID\n" +
+                                "FROM user_role\n" +
+                                "WHERE userID = ?"
+                        ).bind(0, userID)
+                        .mapTo(Integer.class)
+                        .list()
+        );
+    }
 
 
 
@@ -43,6 +53,6 @@ public class UserRoleDao {
     public static void main(String[] args) {
         UserRoleDao dao = new UserRoleDao();
 //        System.out.println(dao.insert(1, 24));
-        System.out.println(dao.listRolesByUser(1));
+        System.out.println(dao.listRoles(30));
     }
 }

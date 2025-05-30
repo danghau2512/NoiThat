@@ -649,9 +649,7 @@
                                 <th scope="col" class="px-2 py-2">
                                     Email
                                 </th>
-                                <th scope="col" class="px-2 py-2">
-                                    Số điện thoại
-                                </th>
+
                             </tr>
                             </thead>
                             <tbody>
@@ -663,9 +661,7 @@
                                 <td class="text-base px-2 py-2" id="email_edit-user">
 
                                 </td>
-                                <td class="text-base px-2 py-2"  id="phone_edit-user">
 
-                                </td>
                             </tr>
 
 
@@ -781,6 +777,51 @@ console.log("item")
                     alert('Đã xảy ra lỗi, vui lòng thử lại.');
                 });
         })
+    }
+    function loadRoleByUser(id){
+        console.log("chay vao fay")
+        var userID = {
+            userID: id,
+        }
+
+        $.ajax({
+            url: "/loadUserRole",
+            type: "POST",
+            contentType: "application/json",
+            data: JSON.stringify(userID),
+            dataType: "json",
+            success: function (response) {
+                console.log(response)
+                var lists = JSON.parse(response.lists)
+                console.log("day la list", lists)
+                const keys = Object.keys(lists);
+                for (let i = 0; i < keys.length; i++) {
+                    const key = keys[i];
+                    const arr = lists[key];
+                        console.log("arr", arr )
+                        const checkbox = document.querySelector(`input[type="checkbox"][name="`+arr+`"][value="`+arr+`"]`);
+                        console.log(`input[type="checkbox"][name="`+arr+`"][value="`+arr+`"]`)
+                        if (checkbox) {
+                            checkbox.checked = true;
+                        } else {
+                            console.log(`Checkbox not found for name="${arr}" and value="${arr}"`);
+                        }
+
+                }
+
+            },
+            error: function (xhr) {
+                var res = JSON.parse(xhr.responseText);
+                console.log(res)
+                console.log(res.success)
+                Swal.fire({
+                    title: "Lỗi!",
+                    text: res.message || "Có lỗi xảy ra!",
+                    icon: "error",
+                    confirmButtonText: "Thử lại"
+                });
+            }
+        });
     }
 
 </script>
@@ -1131,11 +1172,11 @@ console.log("item")
         $("#name_edit-user").text(fullname)
         $("#email_edit-user").text(email)
 
-
-        removeCheckedCheckbox()
-
         loadAllRole("loadAllCheckbox")
-
+            .then(function () {
+                removeCheckedCheckbox()
+                loadRoleByUser(id)
+            });
         $("#edit_btn").modal("show")
 
     }
