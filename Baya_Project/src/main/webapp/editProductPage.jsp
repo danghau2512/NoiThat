@@ -103,15 +103,15 @@
                         <%--                        </div>--%>
 
                         <!-- Chọn Danh Mục Con -->
-                        <div class="mt-3 mb-1">
-                            <label for="subCategory" class="form-label">Danh Mục Con</label>
-                            <select class="form-select" id="subCategory" name="catebaby"  >
-                                <% List<SubCategory> listSub = ProductAdminService.getListSubCategory();
-                                    for(SubCategory s: listSub){%>
-                                <option value="<%=s.getSubCategoryID()%>"><%=s.getName()%></option>
-                                <%}%>
-                            </select>
-                        </div>
+<%--                        <div class="mt-3 mb-1">--%>
+<%--                            <label for="subCategory" class="form-label">Danh Mục Con</label>--%>
+<%--                            <select class="form-select" id="subCategory" name="catebaby"  >--%>
+<%--                                <% List<SubCategory> listSub = ProductAdminService.getListSubCategory();--%>
+<%--                                    for(SubCategory s: listSub){%>--%>
+<%--                                <option value="<%=s.getSubCategoryID()%>"><%=s.getName()%></option>--%>
+<%--                                <%}%>--%>
+<%--                            </select>--%>
+<%--                        </div>--%>
 
 
                         <!-- Nhập Danh Mục Con Mới (Hiển thị khi chọn 'Khác') -->

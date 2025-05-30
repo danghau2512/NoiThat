@@ -256,37 +256,38 @@
                 <thead class="table-dark">
                 <tr>
                     <th>STT</th>
-                    <th>Mã </th>
+                    <th>Mã</th>
                     <th>Tên Danh mục</th>
-
+                    <th>Ảnh danh mục</th> <!-- ✅ Thêm cột ảnh -->
                     <th>Tùy Chọn</th>
                 </tr>
                 </thead>
                 <tbody>
-                <!-- Dữ liệu giả -->
-                <c:set  var="count" value="0"></c:set>
+                <c:set var="count" value="0"></c:set>
                 <c:forEach items="${list}" var="items">
-                    <c:set  var="count" value="${count+1}"></c:set>
-
+                    <c:set var="count" value="${count + 1}"></c:set>
                     <tr>
                         <td>${count}</td>
-                        <td >${items.categoryID}</td>
+                        <td>${items.categoryID}</td>
                         <td>${items.name}</td>
-
-
                         <td>
-
-                            <button class="btn btn-warning btn-sm" onclick="openEditModal('${items.categoryID}', '${items.name}')">
+                            <img src="${items.thumbnail}" alt="Ảnh danh mục" style="width: 80px; height: 60px; object-fit: cover; border-radius: 8px;">
+                        </td>
+                        <td>
+                            <button class="btn btn-warning btn-sm" onclick="openEditModal('${items.categoryID}', '${items.name}', '${items.thumbnail}')">
                                 <i class="fa-solid fa-pen-to-square"></i>
                             </button>
-                            <a href="/removeCategory?id=${items.categoryID}"> <button class="btn btn-danger btn-sm btn-delete"><i
-                                    class="fa-solid fa-trash"></i></button> </a>
+                            <a href="/removeCategory?id=${items.categoryID}">
+                                <button class="btn btn-danger btn-sm btn-delete">
+                                    <i class="fa-solid fa-trash"></i>
+                                </button>
+                            </a>
                         </td>
                     </tr>
                 </c:forEach>
-
                 </tbody>
             </table>
+
         </div>
         <div class="d-flex justify-content-start mt-3">
             <button class="btn btn-primary btn-print">
@@ -486,7 +487,8 @@
         let dataTable = $('#list').DataTable();
         $(".btn-print").click(function () {
             dataTable.page.len(-1).draw();
-            $("#list th:nth-child(4), #list td:nth-child(4)").hide();
+            $("#list th:nth-child(5), #list td:nth-child(5)").hide();
+
             html2canvas(document.querySelector("#list")).then(canvas => {
                 const imgData = canvas.toDataURL("image/png");
                 const { jsPDF } = window.jspdf;
@@ -495,11 +497,12 @@
                 let imgHeight = (canvas.height * imgWidth) / canvas.width;
                 pdf.addImage(imgData, 'PNG', 10, 10, imgWidth, imgHeight);
                 pdf.save("DanhSachDanhMuc.pdf");
-                $("#list th:nth-child(4), #list td:nth-child(4)").show();
+                $("#list th:nth-child(5), #list td:nth-child(5)").show();
                 dataTable.page.len(10).draw();
             });
         });
     });
+
     function openLoading() {
         Swal.fire({
             title: "Đang xử lý...",
@@ -513,9 +516,7 @@
     }
 
 </script>
-<!-- Phần modal popup thông báo xác nhận xóa -->
-<!-- Modal xác nhận xóa -->
-<!-- Thêm Popper.js và Bootstrap JS Bundle cho các tính năng JavaScript của Bootstrap -->
+
 <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.6/dist/umd/popper.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 <script src="assets/js/scriptAdmin.js"></script>

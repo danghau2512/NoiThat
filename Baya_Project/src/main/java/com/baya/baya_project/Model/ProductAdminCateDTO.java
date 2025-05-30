@@ -5,13 +5,11 @@ import java.text.DecimalFormat;
 public class ProductAdminCateDTO {
     private Product product;
     private Category category;
-    private SubCategory subCategory;
 
     // Constructor
-    public ProductAdminCateDTO(Product product, Category category, SubCategory subCategory) {
+    public ProductAdminCateDTO(Product product, Category category) {
         this.product = product;
         this.category = category;
-        this.subCategory = subCategory;
     }
     public ProductAdminCateDTO(){
 
@@ -34,20 +32,11 @@ public class ProductAdminCateDTO {
         this.category = category;
     }
 
-    public SubCategory getSubCategory() {
-        return subCategory;
-    }
-
-    public void setSubCategory(SubCategory subCategory) {
-        this.subCategory = subCategory;
-    }
-
     @Override
     public String toString() {
         return "ProductWithCategory{" +
                 "product=" + product +
                 ", category=" + category +
-                ", subCategory=" + subCategory +
                 '}';
     }
 

@@ -62,7 +62,6 @@ public class EditProductAdmin extends HttpServlet {
         String size = request.getParameter("psize");
         String tieuchuan = request.getParameter("ptieuchuan");
         String category = request.getParameter("catefather");
-        String subCategory = request.getParameter("catebaby");
         String origin = request.getParameter("porigin");
         String quanlity = request.getParameter("pquanlity");
         String price = request.getParameter("pprice");
@@ -131,7 +130,7 @@ public class EditProductAdmin extends HttpServlet {
             String thumbnailImage = (subImageList.isEmpty()) ? "Khong có ảnh" : subImageList.get(0).getImage();
             ProductListImg productListImg = new ProductListImg(
                     id,name,douPrice,description,
-                    subCategory,
+                    category,
                     quanlityInt,
                     0,thumbnailImage,
                     createAt,subImageList,

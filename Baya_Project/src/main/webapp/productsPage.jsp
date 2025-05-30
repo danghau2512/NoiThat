@@ -196,7 +196,6 @@
             <th>Ảnh</th>
             <th>Tên sản phẩm</th>
             <th>Danh Mục chính</th>
-            <th>Danh mục Con</th>
             <th>Giá</th>
             <th>Ngày Tạo</th>
             <th>Tồn kho</th>
@@ -217,7 +216,6 @@
             </td>
             <td><%=pro.getProduct().getName()%></td>
             <td><%=pro.getCategory().getName()%></td>
-            <td><%=pro.getSubCategory().getName()%></td>
             <td><%=pro.getProduct().formatPrice(pro.getProduct().getPrice())%>đ</td>
             <td><%=pro.getProduct().getCreateAt()%></td>
             <td><%=pro.getProduct().getQuanlityStock()%></td>
