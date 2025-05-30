@@ -31,6 +31,8 @@ public class ConfirmPasswordManager extends HttpServlet {
             sb.append(line);
         }
         try {
+            HttpSession session = request.getSession();
+            session.removeAttribute("email");
             LogService logService = new LogService();
             JSONObject json = new JSONObject(sb.toString());
             String password = json.getString("password");
@@ -54,6 +56,7 @@ public class ConfirmPasswordManager extends HttpServlet {
                 ResponseStatus.sendErrorResponse(response, HttpServletResponse.SC_INTERNAL_SERVER_ERROR, "Đã xảy ra lỗi trong quá trình thêm vào hệ thống");
 
             }
+
         } catch (Exception e) {
             ResponseStatus.sendErrorResponse(response, HttpServletResponse.SC_INTERNAL_SERVER_ERROR, "Lỗi hệ thống: ");
 

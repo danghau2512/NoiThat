@@ -381,6 +381,7 @@
                     <input type="text" class="form-control" id="inputRoleName">
                     <input type="hidden" class="form-control" id="inputRoleID">
                 </div>
+
                 <div class="block_resource" id="edit_resource">
 
                 </div>
@@ -404,6 +405,11 @@
                 <label class="col-sm-2 col-form-label fw-semibold">Tên quyền: </label>
                 <div class="col-sm-5">
                     <input type="text" class="form-control" id="newNameRole">
+                </div>
+
+                    <label for="exampleFormControlTextarea1" class="fw-semibold mt-2">Mô tả ngắn: </label>
+                <div class="col-sm-12">
+                    <textarea class="form-control" id="exampleFormControlTextarea1" rows="3"></textarea>
                 </div>
                 <div class="block_resource" id="block_resource">
 
