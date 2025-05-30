@@ -11,7 +11,7 @@ import java.io.IOException;
 import java.util.List;
 
 @WebServlet("/inventoryHistory")
-public class Inventory_HisController extends HttpServlet {
+public class InventoryHisTController extends HttpServlet {
 
     ProductAdminService productAdminService = new ProductAdminService();
 
@@ -25,7 +25,7 @@ public class Inventory_HisController extends HttpServlet {
         }
         List<Inventory_History> historyList = productAdminService.selectAll();
         request.setAttribute("historyList", historyList);
-        request.getRequestDispatcher("HistoryWareHouse.jsp").forward(request, response);
+        request.getRequestDispatcher("inventory_History.jsp").forward(request, response);
 
     }
     @Override

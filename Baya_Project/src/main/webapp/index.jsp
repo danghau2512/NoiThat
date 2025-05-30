@@ -88,7 +88,26 @@
         </div>
 
       </div>
-<%--      <div class="block_category bg-while">--%>
+
+      <!-- subcategory.jsp -->
+      <div class="block_category bg-white">
+        <div class="category_img img_top_left">
+          <img src="https://cdnv2.tgdd.vn/webmwg/2024/ContentMwg/images/noel/2024/dmx/icon-promo-l.png" alt="">
+        </div>
+
+        <c:forEach var="item" items="${categoryList}">
+          <a class="category_item" href="productSearchCategory?subcategoryID=${item.categoryID}" target="_blank">
+            <img src="${item.thumbnail}" alt="${item.name}">
+            <p>${item.name}</p>
+          </a>
+        </c:forEach>
+
+        <div class="category_img img_right_bottom">
+          <img src="https://cdnv2.tgdd.vn/webmwg/2024/ContentMwg/images/noel/2024/dmx/icon-promo-r.png" alt="">
+        </div>
+      </div>
+
+    <%--      <div class="block_category bg-while">--%>
 <%--        <div class="category_img img_top_left">--%>
 <%--          <img src="https://cdnv2.tgdd.vn/webmwg/2024/ContentMwg/images/noel/2024/dmx/icon-promo-l.png"--%>
 <%--               alt="">--%>

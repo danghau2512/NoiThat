@@ -84,7 +84,7 @@
         <c:set var="count" value="0" />
         <c:forEach items="${importedProducts}" var="product">
           <c:set var="count" value="${count + 1}" />
-          <tr>
+          <tr data-code="${product.code}">
             <td>${count}</td>
             <td>${product.name}</td>
             <td>
@@ -116,10 +116,9 @@
                 <i class="fas fa-plus"></i>
               </button>
             </td>
-
-
           </tr>
         </c:forEach>
+
         </tbody>
       </table>
     </div>
@@ -219,24 +218,25 @@
 
 <script>
   $(document).ready(function () {
-    $('#productList').DataTable();
-  });
+    const table = $('#productList').DataTable();
 
-  $(document).ready(function () {
     $(".add-btn").on("click", function () {
+      const button = $(this);
+      const row = button.closest("tr");
+
       const data = {
-        code: $(this).data("id"),
-        name: $(this).data("name"),
-        price: $(this).data("price"),
-        stock: $(this).data("stock"),
-        description: $(this).data("description"),
-        standard: $(this).data("standard"),
-        material: $(this).data("material"),
-        size: $(this).data("size"),
-        origin: $(this).data("origin"),
-        image: $(this).data("thumbnail"),
-        relatedImages: $(this).data("related-images") ?
-                $(this).data("related-images").replace(/\[|\]/g, "").split(",").map(s => s.trim()) : []
+        code: button.data("id"),
+        name: button.data("name"),
+        price: button.data("price"),
+        stock: button.data("stock"),
+        description: button.data("description"),
+        standard: button.data("standard"),
+        material: button.data("material"),
+        size: button.data("size"),
+        origin: button.data("origin"),
+        image: button.data("thumbnail"),
+        relatedImages: button.data("related-images") ?
+                button.data("related-images").replace(/\[|\]/g, "").split(",").map(s => s.trim()) : []
       };
 
       $.ajax({
@@ -251,7 +251,13 @@
             text: 'Sản phẩm đã được thêm vào cơ sở dữ liệu.',
             confirmButtonText: 'OK'
           }).then(() => {
-            loadProductList();
+            const rowCode = button.data("id");
+            table.rows().every(function () {
+              const rowNode = this.node();
+              if ($(rowNode).data("code") === rowCode) {
+                this.remove().draw();
+              }
+            });
           });
         },
         error: function (xhr) {
@@ -274,9 +280,8 @@
       });
     });
   });
-
-
 </script>
+
 </body>
 
 

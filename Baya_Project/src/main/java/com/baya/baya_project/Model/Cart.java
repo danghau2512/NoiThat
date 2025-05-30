@@ -9,6 +9,8 @@ public class Cart {
     private Map<String, CartItem> carts;
     int fee = 0;
     int discount = 0;
+    int discountShipping = 0;
+
     ProductDao dao;
 
     public Cart() {
@@ -78,7 +80,11 @@ public class Cart {
     }
 
     public int totalDiscountCart() {
-        return discount;
+        return discount+discountShipping;
+    }
+
+    public int getDiscountShipping() {
+        return discountShipping;
     }
 
     public int totalPriceCart() {
@@ -130,6 +136,20 @@ public class Cart {
         } else {
             setDiscount(voucher.getVoucherCash());
         }
+    }
+
+    public void setDiscountShipping(Voucher voucher){
+        int rs = 0;
+        if (voucher.getTypeID() == 1) {
+            rs =(getFee() * voucher.getVoucherPercent()) / 100;
+            setDiscountShipping(rs);
+        } else {
+            setDiscountShipping(voucher.getVoucherCash());
+        }
+    }
+
+    public void setDiscountShipping(int discountShipping) {
+        this.discountShipping = discountShipping;
     }
 
     public int getFee() {

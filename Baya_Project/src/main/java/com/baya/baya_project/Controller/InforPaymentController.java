@@ -26,8 +26,11 @@ public class InforPaymentController extends HttpServlet {
         Cart cart = (Cart) session.getAttribute("cart");
 
 
-        List<Voucher> vouchers =  voucherService.getVoucherTop3BestByCondition(cart.totalPriceCartItemInCart());
+        List<Voucher> vouchers =  voucherService.getVoucherTop3BestByCondition(cart.totalPriceCartItemInCart(),"discount");
 
+        List<Voucher> voucher_delivery =  voucherService.getVoucherTop3BestByCondition(cart.totalPriceCartItemInCart(),"delivery");
+
+        vouchers.addAll(voucher_delivery);
         if (cart == null) {
             cart = new Cart();
             session.setAttribute("cart", cart);

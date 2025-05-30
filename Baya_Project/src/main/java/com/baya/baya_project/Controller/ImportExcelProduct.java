@@ -8,17 +8,26 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.Part;
 import com.baya.baya_project.Model.ProductExcel;
+import com.baya.baya_project.service.ProductAdminService;
 import org.apache.poi.ss.usermodel.*;
 
+import java.io.File;
+import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
+import java.net.URL;
+import java.security.MessageDigest;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.stream.Collectors;
+
 @WebServlet("/ImportExcelProduct")
 @MultipartConfig
 public class ImportExcelProduct extends HttpServlet {
+
+    private ProductAdminService productAdminService = new ProductAdminService();
+
     protected void doPost(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
 
@@ -33,6 +42,9 @@ public class ImportExcelProduct extends HttpServlet {
         InputStream inputStream = filePart.getInputStream();
         List<ProductExcel> productList = new ArrayList<>();
 
+        // Đường dẫn thư mục để lưu ảnh tải về
+        String saveFolderPath = getServletContext().getRealPath("/assets/images/product/");
+
         try (Workbook workbook = WorkbookFactory.create(inputStream)) {
             Sheet sheet = workbook.getSheetAt(0);
 
@@ -40,12 +52,16 @@ public class ImportExcelProduct extends HttpServlet {
                 Row row = sheet.getRow(i);
                 if (row == null) continue;
 
-                ProductExcel product = new ProductExcel();
+                String productCode = getStringCell(row, 3);
+                if (productAdminService.isProductCodeExists(productCode)) {
+                    continue;
+                }
 
+                ProductExcel product = new ProductExcel();
                 product.setName(getStringCell(row, 0));
                 product.setMainCategory(getStringCell(row, 1));
                 product.setSubCategory(getStringCell(row, 2));
-                product.setCode(getStringCell(row, 3));
+                product.setCode(productCode);
                 product.setDescription(getStringCell(row, 4));
                 product.setStandard(getStringCell(row, 5));
                 product.setMaterial(getStringCell(row, 6));
@@ -53,15 +69,18 @@ public class ImportExcelProduct extends HttpServlet {
                 product.setOrigin(getStringCell(row, 8));
                 product.setStock((int) getNumericCell(row, 9));
                 product.setPrice(getNumericCell(row, 10));
-                product.setImage(getStringCell(row, 11));
 
-                // Xử lý dữ liệu ảnh liên quan và tách thành danh sách
+                // Xử lý ảnh chính
+                String mainImageUrl = getStringCell(row, 11);
+                String mainImagePath = downloadAndSaveImage(mainImageUrl, saveFolderPath);
+                product.setImage(mainImagePath);
+
+                // Xử lý ảnh liên quan
                 String relatedImages = getStringCell(row, 12);
                 if (relatedImages != null && !relatedImages.isEmpty()) {
-                    // Loại bỏ dấu ngoặc vuông và tách thành mảng
                     List<String> relatedImageList = Arrays.stream(relatedImages.split(","))
-                            .map(String::trim) // Xử lý loại bỏ dấu trắng
-                            .map(s -> s.replace("[", "").replace("]", "")) // Loại bỏ dấu ngoặc vuông
+                            .map(String::trim)
+                            .map(url -> downloadAndSaveImage(url, saveFolderPath))
                             .collect(Collectors.toList());
                     product.setRelatedImages(relatedImageList);
                 } else {
@@ -100,6 +119,43 @@ public class ImportExcelProduct extends HttpServlet {
             } catch (Exception ex) {
                 return 0;
             }
+        }
+    }
+
+    // Hàm tải ảnh từ link và lưu vào thư mục chỉ định
+    private String downloadAndSaveImage(String imageUrl, String saveFolderPath) {
+        try {
+            // Tạo tên ảnh từ SHA-256 hash của URL
+            MessageDigest md = MessageDigest.getInstance("SHA-256");
+            byte[] hashBytes = md.digest(imageUrl.getBytes());
+            StringBuilder sb = new StringBuilder();
+            for (byte b : hashBytes) sb.append(String.format("%02x", b));
+            String fileName = sb.toString() + ".jpg";
+
+            // Mở stream từ URL ảnh
+            URL url = new URL(imageUrl);
+            InputStream inputStream = url.openStream();
+
+            // Tạo thư mục nếu chưa có
+            File folder = new File(saveFolderPath);
+            if (!folder.exists()) folder.mkdirs();
+
+            // Lưu ảnh vào file
+            File file = new File(folder, fileName);
+            try (FileOutputStream outputStream = new FileOutputStream(file)) {
+                byte[] buffer = new byte[4096];
+                int bytesRead;
+                while ((bytesRead = inputStream.read(buffer)) != -1) {
+                    outputStream.write(buffer, 0, bytesRead);
+                }
+            }
+
+            inputStream.close();
+            return "assets/images/product/" + fileName;
+
+        } catch (Exception e) {
+            e.printStackTrace();
+            return null;
         }
     }
 }

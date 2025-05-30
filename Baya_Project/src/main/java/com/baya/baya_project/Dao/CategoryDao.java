@@ -16,13 +16,13 @@ public class CategoryDao implements DaoInterface<Category> {
 
     @Override
     public List<Category> selectAll() {
-        return jdbi.withHandle(ha ->{
-            return ha.createQuery("\n" +
-                    "select categoryID,  NAME\n" +
-                    "FROM category"
-            ).mapToBean(Category.class).list();
-        });
+        return jdbi.withHandle(ha ->
+                ha.createQuery("SELECT categoryID , name, thumbnail FROM category")
+                        .mapToBean(Category.class)
+                        .list()
+        );
     }
+
 
     @Override
     public Category selectById(String id) {
@@ -86,7 +86,7 @@ public class CategoryDao implements DaoInterface<Category> {
     }
     public static void main(String[] args) {
         CategoryDao dao = new CategoryDao();
-        Category category = new Category("B", "okê");
+        Category category = new Category("B", "okê", "");
        int check=   dao.update(category);
         System.out.println(check);
     }

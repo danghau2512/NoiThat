@@ -40,6 +40,8 @@ public class Home extends HttpServlet {
         List<Product> productSell = productDao.topProductSell();
         request.setAttribute("topProductSell", productSell);
 
+
+
         RequestDispatcher rd = request.getRequestDispatcher("index.jsp");
         rd.forward(request, response);
 
