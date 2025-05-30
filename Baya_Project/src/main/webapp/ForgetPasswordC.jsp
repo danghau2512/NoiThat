@@ -58,7 +58,6 @@
             </c:otherwise>
         </c:choose>
 
-
         <form class="block_main" action="/confirmPassword" method="get" onsubmit="return checkForm()"
               autocomplete="off">
             <p>Nhập mật khẩu mới: </p>
@@ -86,8 +85,6 @@
         console.log("da chay vao function")
         var password = document.getElementById('password').value;
         var passwordContinue = document.getElementById('passwordC').value;
-
-
         if (!password.trim() || !passwordContinue.trim()) {
             document.getElementById('block_error').style.display = 'flex'
             document.getElementById('error_text').innerHTML = 'Các trường dữ liệu không được bỏ trống'
@@ -107,6 +104,8 @@
         }
 
     }
+
+
 </script>
 
 

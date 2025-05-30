@@ -5,10 +5,7 @@ import org.jdbi.v3.core.Jdbi;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import java.util.ArrayList;
-import java.util.Comparator;
-import java.util.Iterator;
-import java.util.List;
+import java.util.*;
 
 public class ProductDao implements DaoInterface<Product> {
     private static final Logger log = LoggerFactory.getLogger(ProductDao.class);
@@ -54,6 +51,7 @@ public class ProductDao implements DaoInterface<Product> {
         });
 
     }
+
 
     public List<Product> listTopComboProd() {
         return jdbi.withHandle(ha -> {
@@ -121,7 +119,7 @@ public class ProductDao implements DaoInterface<Product> {
 //
 //        List<Product> list = jdbi.withHandle(ha -> {
 //            return ha.createQuery(
-//                            "SELECT productID,  name,  price,  discountDefault,  description, subCategoryID, quanlityStock,  quanlitySell,  thumbnail,  createAt\n" +
+//                            "SELECT productID,  name,  price,  discountDefault,  description, categoryID, quanlityStock,  quanlitySell,  thumbnail,  createAt\n" +
 //                                    "FROM products\n" +
 //                                    "WHERE NAME LIKE ? \n" +
 //
@@ -461,8 +459,24 @@ public class ProductDao implements DaoInterface<Product> {
 
     public int setQuatityForProduct(String id) {
         return jdbi.withHandle(handle -> {
+            return handle.createUpdate("UPDATE products\n" +
+                    "SET NAME = ?" +
+                    "WHERE NAME LIKE 'Sản phẩm%';").bind(0,"Baya-Signature Năm 2025 " +id).execute();
+        });
+    }
+    private static String generateRandomCode() {
+        String letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+        Random rand = new Random();
+        StringBuilder code = new StringBuilder();
+        for (int i = 0; i < 8; i++) {
+            code.append(letters.charAt(rand.nextInt(letters.length())));
+        }
+        return code.toString();
+    }
+    public int updateName(String name){
+        return jdbi.withHandle(handle -> {
             return handle.createUpdate("UPDATE products p SET p.QuanlitySell =  p.QuanlitySell+1 ,p.QuanlityStock=p.QuanlityStock-1\n" +
-                    "where p.productID= ?").bind(0, id).execute();
+                    "where p.productID= ?").bind(0, name).execute();
         });
     }
 
@@ -475,8 +489,34 @@ public class ProductDao implements DaoInterface<Product> {
                     bind(0,orderID).mapToBean(Product.class).list();
         });
     }
+    public void updateProductNamesWithRandomCodes() {
+        jdbi.useHandle(handle -> {
+            // 1. Lấy danh sách ID các sản phẩm cần cập nhật
+            List<String> productIds = handle
+                    .createQuery("SELECT productID FROM products WHERE NAME LIKE 'Baya-Signature%'")
+                    .mapTo(String.class)
+                    .list();
+
+            // 2. Chuẩn bị câu lệnh update
+            var update = handle.createUpdate("UPDATE products SET NAME = :newName WHERE productID = :id");
+
+            // 3. Cập nhật từng sản phẩm với mã riêng
+            for (String id : productIds) {
+                String randomCode = generateRandomCode();
+                String newName = "Baya-Signature Năm 2025 - " + randomCode;
+                update.bind("newName", newName)
+                        .bind("id", id)
+                        .execute();
+
+                System.out.println("Cập nhật ID " + id + " thành '" + newName + "'");
+            }
+        });
+    }
 
     public static void main(String[] args) {
-        System.out.println(new ProductDao().topProductSell().get(1).getQuantity());
+        ProductDao productDao = new ProductDao();
+        productDao.updateProductNamesWithRandomCodes();
+//        System.out.println(productDao.updateProductNamesWithRandomCodes());
+//        System.out.println(new ProductDao().topProductSell().get(1).getQuantity());
     }
 }

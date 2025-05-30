@@ -3,7 +3,7 @@ package com.baya.baya_project.service;
 import java.util.Random;
 
 public class RandomTokens {
-    private static int LENGHT = 20;
+    private static int LENGHT = 60;
     private static final String CHARACTERS = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
 
     public String generateToken() {

@@ -469,7 +469,6 @@
                             }
                         },
                         {
-
                             data: 'featureID',
                             title: 'Xóa',
                             className: 'd-none d-md-table-cell text-center',
@@ -480,7 +479,6 @@
                 </button>`;
                             }
                         }
-
                     ]
                 });
             })
@@ -522,7 +520,6 @@
     }
 
     function edit_btn(featureID) {
-
         console.log(featureID)
         $.ajax({
             url: "/getResourceByID",
@@ -530,8 +527,6 @@
             data: {featureID: featureID},
             dataType: "json",
             success: function (response) {
-
-
                 $("#featureID").val(response.featureID);
                 $("#featureName").val(response.featureName);
 
@@ -550,9 +545,6 @@
     }
 </script>
 <script>
-    //thêm mới
-
-
     $(document).ready(function () {
         $(document).on("click", ".btn_new-resource", function () {
             $("#newModal").modal("show");
@@ -694,8 +686,6 @@
                     },
                     error: function (xhr) {
                         var res = JSON.parse(xhr.responseText);
-                        console.log(res)
-                        console.log(res.success)
                         Swal.fire({
                             title: "Lỗi!",
                             text: res.message || "Có lỗi xảy ra!",

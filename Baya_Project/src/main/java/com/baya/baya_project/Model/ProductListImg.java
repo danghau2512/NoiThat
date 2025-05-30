@@ -13,7 +13,7 @@ public class ProductListImg {
     private int price;
     private int discountDefault;
     private String description;
-    private String subCategoryID;
+    private String categoryID;
     private int quanlityStock;
     private int quanlitySell;
     private String thumbnail;
@@ -24,13 +24,13 @@ public class ProductListImg {
     private Specification specification;
 
 
-    public ProductListImg(String productID, String name, int price, String description, String subCategoryID, int quanlityStock, int quanlitySell, String thumbnail, LocalDateTime createAt,  List<SubImage> subImageList, Specification specification) {
+    public ProductListImg(String productID, String name, int price, String description, String categoryID, int quanlityStock, int quanlitySell, String thumbnail, LocalDateTime createAt,  List<SubImage> subImageList, Specification specification) {
         this.productID = productID;
         this.name = name;
         this.price = price;
         this.discountDefault = 0;
         this.description = description;
-        this.subCategoryID = subCategoryID;
+        this.categoryID = categoryID;
         this.quanlityStock = quanlityStock;
         this.quanlitySell = quanlitySell;
         this.thumbnail = thumbnail;
@@ -39,13 +39,13 @@ public class ProductListImg {
         this.subImageList = subImageList;
         this.specification = specification;
     }
-//    public ProductListImg(String productID, String name, int price, int discountDefault, String description, String subCategoryID, int quanlityStock, int quanlitySell, String thumbnail, double rating, LocalDateTime createAt,List<SubImage> subImageList) {
+//    public ProductListImg(String productID, String name, int price, int discountDefault, String description, String categoryID, int quanlityStock, int quanlitySell, String thumbnail, double rating, LocalDateTime createAt,List<SubImage> subImageList) {
 //        this.productID = productID;
 //        this.name = name;
 //        this.price = price;
 //        this.discountDefault = discountDefault;
 //        this.description = description;
-//        this.subCategoryID = subCategoryID;
+//        this.categoryID = categoryID;
 //        this.quanlityStock = quanlityStock;
 //        this.quanlitySell = quanlitySell;
 //        this.thumbnail = thumbnail;
@@ -84,8 +84,8 @@ public class ProductListImg {
         return description;
     }
 
-    public String getSubCategoryID() {
-        return subCategoryID;
+    public String getcategoryID() {
+        return categoryID;
     }
 
     public int getQuanlityStock() {
@@ -124,8 +124,8 @@ public class ProductListImg {
         this.description = description;
     }
 
-    public void setSubCategoryID(String subCategoryID) {
-        this.subCategoryID = subCategoryID;
+    public void setcategoryID(String categoryID) {
+        this.categoryID = categoryID;
     }
 
     public void setQuanlityStock(int quanlityStock) {
@@ -179,7 +179,7 @@ public class ProductListImg {
                 ", price=" + price +
                 ", discountDefault=" + discountDefault +
                 ", description='" + description + '\'' +
-                ", subCategoryID='" + subCategoryID + '\'' +
+                ", categoryID='" + categoryID + '\'' +
                 ", quanlityStock=" + quanlityStock +
                 ", quanlitySell=" + quanlitySell +
                 ", thumbnail='" + thumbnail + '\'' +

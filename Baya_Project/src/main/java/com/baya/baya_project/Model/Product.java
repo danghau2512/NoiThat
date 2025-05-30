@@ -76,8 +76,10 @@ public Product() {}
     public void setDiscountDefault(int discountDefault) { this.discountDefault = discountDefault; }
     public String getDescription() { return description; }
     public void setDescription(String description) { this.description = description; }
-    public String getCategoryID() { return categoryID; }
-    public void setCategoryID(String categoryID) { this.categoryID = categoryID; }
+
+    public String getcategoryID() { return categoryID; }
+    public void setcategoryID(String categoryID) { this.categoryID = categoryID; }
+
     public int getQuanlityStock() { return quanlityStock; }
     public void setQuanlityStock(int quanlityStock) { this.quanlityStock = quanlityStock; }
     public int getQuanlitySell() { return quanlitySell; }
@@ -139,7 +141,9 @@ public Product() {}
                 ", price=" + price +
                 ", discountDefault=" + discountDefault +
                 ", description='" + description + '\'' +
-                ", subCategoryID='" + categoryID + '\'' +
+
+                ", categoryID='" + categoryID + '\'' +
+
                 ", quanlityStock=" + quanlityStock +
                 ", quanlitySell=" + quanlitySell +
                 ", thumbnail='" + thumbnail + '\'' +

@@ -17,52 +17,29 @@ public class User implements Serializable {
     private String password;
     @ColumnName("phoneNumber")
     private String phoneNumber;
-    @ColumnName("roleID")
-    private Integer roleID;
+    @ColumnName("accountType")
+    private Integer accountType;
     @ColumnName("createAt")
     private LocalDateTime createAt;
 
     @ColumnName("statusID")
     private int statusID;
 
-    @ColumnName("description")
-    private String description;
 
-    @ColumnName("banned")
-    private int banned;
-
-    public User(int userID, String fullName, String email, String password, String phoneNumber, int roleID, LocalDateTime createAt,int statusID,String description,int banned) {
+    public User(int userID, String fullName, String email, String password, String phoneNumber, int accountType, LocalDateTime createAt,int statusID,String description,int banned) {
         this.userID = userID;
         this.fullName = fullName;
         this.email = email;
         this.password = password;
         this.phoneNumber = phoneNumber;
-        this.roleID = roleID;
+        this.accountType = accountType;
         this.createAt = createAt;
         this.statusID = statusID;
-        this.description = description;
-        this.banned = banned;
+
     }
 
     public User() {
 
-    }
-
-
-    public String getFullName() {
-        return fullName;
-    }
-
-    public String getPassword() {
-        return password;
-    }
-
-    public String getEmail() {
-        return email;
-    }
-
-    public String getPhoneNumber() {
-        return phoneNumber;
     }
 
     public int getUserID() {
@@ -73,56 +50,60 @@ public class User implements Serializable {
         this.userID = userID;
     }
 
-    public int getRoleID() {
-        return roleID;
+    public String getFullName() {
+        return fullName;
     }
-
-    public LocalDateTime getCreateAt() {
-        return createAt;
-    }
-    public int getStatusID() {
-        return statusID;
-    }
-    public String getDescription() {
-        return description;
-    }
-
-
 
     public void setFullName(String fullName) {
         this.fullName = fullName;
     }
 
-    public void setPassword(String password) {
-        this.password = password;
+    public String getEmail() {
+        return email;
     }
 
     public void setEmail(String email) {
         this.email = email;
     }
 
+    public String getPassword() {
+        return password;
+    }
+
+    public void setPassword(String password) {
+        this.password = password;
+    }
+
+    public String getPhoneNumber() {
+        return phoneNumber;
+    }
+
     public void setPhoneNumber(String phoneNumber) {
         this.phoneNumber = phoneNumber;
     }
-    public void setStatusID(int statusID) {
-        this.statusID = statusID;
+
+    public Integer getAccountType() {
+        return accountType;
     }
-    public void setDescription(String description) {
-        this.description = description;
+
+    public void setAccountType(Integer accountType) {
+        this.accountType = accountType;
     }
-    public void setRoleID(int roleID) {
-        this.roleID = roleID;
+
+    public LocalDateTime getCreateAt() {
+        return createAt;
     }
 
     public void setCreateAt(LocalDateTime createAt) {
         this.createAt = createAt;
     }
-    public int getBanned() {
-        return banned;
+
+    public int getStatusID() {
+        return statusID;
     }
 
-    public void setBanned(int banned) {
-        this.banned = banned;
+    public void setStatusID(int statusID) {
+        this.statusID = statusID;
     }
 
     @Override
@@ -133,10 +114,12 @@ public class User implements Serializable {
                 ", email='" + email + '\'' +
                 ", password='" + password + '\'' +
                 ", phoneNumber='" + phoneNumber + '\'' +
-                ", roleID=" + roleID +
+                ", accountType=" + accountType +
                 ", createAt=" + createAt +
+                ", statusID=" + statusID +
                 '}';
     }
+
     public static void main(String[] args) {
         LocalDateTime before = LocalDateTime.of(2020, 1, 1, 0, 0);
         LocalDateTime time = LocalDateTime.now();

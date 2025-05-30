@@ -37,7 +37,6 @@ public class ActivateForgetPassword extends HttpServlet {
         else{
             if(typeChange==1 & user== null){
                 request.setAttribute("type", 8);
-
                 request.getRequestDispatcher("/resultRegister.jsp").forward(request, response);
                 return;
             }
@@ -51,7 +50,6 @@ public class ActivateForgetPassword extends HttpServlet {
                         return;
                     }
                 } else {
-
 
                     session.setAttribute("email", email);
                     log.warning(user.getUserID(), "Tokens Quên mật khẩu", "Nhận tokens", "Đã hết thời gian kích hoạt tokens");

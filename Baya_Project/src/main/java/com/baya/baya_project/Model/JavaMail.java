@@ -1,7 +1,6 @@
 package com.baya.baya_project.Model;
 
-import com.baya.baya_project.service.CongratulationMail;
-import com.baya.baya_project.service.VetifyAccount;
+import com.baya.baya_project.service.ActiveAccount;
 
 import javax.mail.*;
 import javax.mail.internet.InternetAddress;
@@ -46,8 +45,23 @@ public class JavaMail {
         }
     }
 
+    public static String paramURL(String email, String tokens){
+        return "/activate?tokens="+tokens+ "&email="+email+"";
+    }
+    public static String resultURL(String para, String serverName){
+        StringBuilder builder = new StringBuilder();
+        builder.append(serverName);
+        builder.append(para);
+        return builder.toString();
+    }
+
     public static void main(String[] args) {
-       new JavaMail().sendEmail("22130242@st.hcmuaf.edu.vn", new VetifyAccount().getSubject(), new VetifyAccount("1111111", "22130242@st.hcmuaf.edu.vn").getContent());
+        String serverName = "http://localhost:8080";
+
+        resultURL(   paramURL("22130242@gmail.com","abcxyzhahah"),serverName);
+        System.out.println(  resultURL(   paramURL("22130242@gmail.com","abcxyzhahah"),serverName));
+        new JavaMail().sendEmail("22130321@st.hcmuaf.edu.vn", "KÍCH HOẠT TÀI KHOẢN NGƯỜI QUẢN TRỊ BAYA-STORE",new ActiveAccount().sendEmailAdminActive("22130242@st.hcmuaf.edu.vn","Ghệ IUUU CUA E A VÀNG ĐẸP TRAI",    resultURL(   paramURL("22130242@gmail.com","abcxyzhahah"),serverName) ,  "lÀM GHỆ CỦA E"));
+
 
     }
 
