@@ -27,6 +27,8 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
     <link rel="stylesheet" href="./assets/css/layout/modal.css">
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
 
 </head>
 
@@ -75,11 +77,11 @@
                             </div>
                         </div>
                         <div class="input-group">
-                            <label for="address">Địa chỉ</label>
-                            <input type="text" name="address" class="form-input-item" id="address" placeholder="Địa chỉ"
-                                   required>
-
-                            <span id="error_address"></span>
+                            <label for="address-display">Địa chỉ</label>
+                            <input type="text" id="address-display" class="form-input-item" placeholder="Chọn vị trí trên bản đồ" readonly required>
+                            <button type="button" class="btn btn-primary mt-2" data-bs-toggle="modal" data-bs-target="#mapModal">
+                                Chọn vị trí trên bản đồ
+                            </button>
 
                         </div>
 
@@ -456,6 +458,26 @@
     </div>
 </div>
 
+<!-- Modal -->
+<div class="modal fade" id="mapModal" tabindex="-1" aria-labelledby="mapModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Chọn vị trí trên bản đồ</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <div id="leaflet-map" style="height: 400px;"></div>
+                <div class="mt-2" id="map-address-info">📍 Chưa chọn vị trí</div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Đóng</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
 </body>
 
 
@@ -788,6 +810,51 @@
 
 </script>
 </script>
+
+
+<script>
+    let map, marker;
+
+    $(document).ready(function () {
+        const modal = $('#mapModal');
+
+        modal.on('shown.bs.modal', function () {
+            if (!map) {
+                map = L.map('leaflet-map').setView([10.8700, 106.8032], 16); //  ĐH Nông Lâm
+
+                L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                    attribution: '&copy; OpenStreetMap contributors'
+                }).addTo(map);
+
+                map.on('click', function (e) {
+                    const lat = e.latlng.lat.toFixed(6);
+                    const lng = e.latlng.lng.toFixed(6);
+
+                    if (marker) {
+                        map.removeLayer(marker);
+                    }
+
+                    marker = L.marker([lat, lng]).addTo(map);
+
+                    $.getJSON(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${lat}&lon=${lng}`, function (data) {
+                        const address = data.display_name || "Không xác định địa chỉ";
+
+                        $('#address-display').val(address);
+                        $('#address').val(address);
+
+                        $('#map-address-info').text(`📍 ${address}`);
+                    });
+                });
+            } else {
+                // Fix lỗi map không hiển thị đúng kích thước khi mở lại modal
+                setTimeout(() => {
+                    map.invalidateSize();
+                }, 100);
+            }
+        });
+    });
+</script>
+
 
 
 </html>

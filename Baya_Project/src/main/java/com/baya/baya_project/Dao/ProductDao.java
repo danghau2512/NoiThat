@@ -498,7 +498,7 @@ public class ProductDao implements DaoInterface<Product> {
                     .list();
 
             // 2. Chuẩn bị câu lệnh update
-            var update = handle.createUpdate("UPDATE products SET NAME = :newName WHERE productID = :id");
+            org.jdbi.v3.core.statement.Update update = handle.createUpdate("UPDATE products SET NAME = :newName WHERE productID = :id");
 
             // 3. Cập nhật từng sản phẩm với mã riêng
             for (String id : productIds) {
