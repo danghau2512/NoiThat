@@ -28,7 +28,7 @@ public class CategoryDao implements DaoInterface<Category> {
     public Category selectById(String id) {
         return jdbi.withHandle(ha ->{
             return ha.createQuery("\n" +
-                    "select categoryID,  NAME\n" +
+                    "select categoryID,  NAME, thumbnail\n" +
                     "FROM category " +
                             "where categoryID = ? "
             )
@@ -54,12 +54,14 @@ public class CategoryDao implements DaoInterface<Category> {
     @Override
     public int update(Category category) {
         return jdbi.withHandle(handle ->
-                handle.createUpdate("UPDATE Category SET name = ? WHERE categoryID = ?")
+                handle.createUpdate("UPDATE category SET name = ?, thumbnail = ? WHERE categoryID = ?")
                         .bind(0, category.getName())
-                        .bind(1, category.getCategoryID())
+                        .bind(1, category.getThumbnail())
+                        .bind(2, category.getCategoryID())
                         .execute()
         );
     }
+
     @Override
     public int delete(String id) {
         return jdbi.withHandle(handle ->

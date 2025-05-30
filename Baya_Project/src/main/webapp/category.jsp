@@ -324,24 +324,34 @@
         <div class="modal-content">
             <div class="modal-header">
                 <h5 class="modal-title" id="editCategoryModalLabel">Chỉnh Sửa Danh Mục</h5>
-                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Đóng"></button>
             </div>
             <div class="modal-body">
-                <form id="editCategoryForm">
+                <form id="editCategoryForm" enctype="multipart/form-data">
                     <div class="mb-3">
                         <label for="editCategoryID" class="form-label">Mã Danh Mục</label>
-                        <input type="text" class="form-control" id="editCategoryID" readonly>
+                        <input type="text" class="form-control" id="editCategoryID" name="categoryID" readonly>
                     </div>
+
                     <div class="mb-3">
                         <label for="editCategoryName" class="form-label">Tên Danh Mục</label>
-                        <input type="text" class="form-control" id="editCategoryName" required>
+                        <input type="text" class="form-control" id="editCategoryName" name="categoryName" required>
                     </div>
+
+                    <div class="mb-3">
+                        <label for="editCategoryImage" class="form-label">Ảnh danh mục</label>
+                        <input type="file" class="form-control" id="editCategoryImage" name="thumail" accept="image/*">
+                        <img id="thumbnailPreviewEd" alt="Xem trước ảnh" style="display:block; max-width: 100%; margin-top: 10px; border: 1px solid #ccc; padding: 5px; border-radius: 5px;" />
+                    </div>
+
                     <button type="submit" class="btn btn-primary">Cập Nhật</button>
                 </form>
             </div>
         </div>
     </div>
 </div>
+
+
 
 <script>
     $(document).ready(function () {
@@ -423,30 +433,55 @@
     });
 
     $(document).ready(function () {
-        window.openEditModal = function (categoryID, categoryName) {
+        window.openEditModal = function (categoryID, categoryName, thumbnail) {
+            console.log("Open edit modal:", categoryID, categoryName, thumbnail);  // Log khi mở modal
             $("#editCategoryID").val(categoryID);
             $("#editCategoryName").val(categoryName);
+            $("#thumbnailPreviewEd").attr("src", thumbnail).show();
+            $("#editCategoryImage").val("");
             $("#editCategoryModal").modal("show");
         };
+
+        $("#editCategoryImage").on("change", function () {
+            const file = this.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function (e) {
+                    console.log("Preview image changed");  // Log khi thay đổi ảnh
+                    $("#thumbnailPreviewEd").attr("src", e.target.result).show();
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+
         $("#editCategoryForm").submit(function (event) {
             event.preventDefault();
-            var categoryID = $("#editCategoryID").val();
-            var categoryName = $("#editCategoryName").val();
+
+            const form = $("#editCategoryForm")[0];
+            const formData = new FormData(form);
+
+            console.log("Submitting form with data:");
+            for (const pair of formData.entries()) {
+                console.log(pair[0] + ": ", pair[1]);
+            }
+
+            Swal.fire({
+                title: "Đang cập nhật...",
+                text: "Vui lòng đợi trong giây lát",
+                allowOutsideClick: false,
+                didOpen: () => {
+                    Swal.showLoading();
+                }
+            });
+
             $.ajax({
                 type: "POST",
                 url: "/editCategory",
-                data: { categoryID: categoryID, categoryName: categoryName },
-                beforeSend: function () {
-                    Swal.fire({
-                        title: "Đang cập nhật...",
-                        text: "Vui lòng đợi trong giây lát",
-                        allowOutsideClick: false,
-                        didOpen: () => {
-                            Swal.showLoading();
-                        }
-                    });
-                },
+                data: formData,
+                contentType: false,
+                processData: false,
                 success: function (response) {
+                    console.log("Server response:", response);  // Log response thành công hoặc lỗi từ server
                     Swal.close();
                     if (response.trim() === "success") {
                         $("#editCategoryModal").modal("hide");
@@ -459,7 +494,7 @@
                                 allowOutsideClick: false,
                                 allowEscapeKey: false
                             }).then(() => {
-                                location.reload()
+                                location.reload();
                             });
                         }, 300);
                     } else {
@@ -471,7 +506,9 @@
                         });
                     }
                 },
-                error: function () {
+                error: function (jqXHR, textStatus, errorThrown) {
+                    console.error("AJAX error:", textStatus, errorThrown);
+                    console.error("Response Text:", jqXHR.responseText);
                     Swal.close();
                     Swal.fire({
                         icon: "error",
@@ -483,6 +520,8 @@
             });
         });
     });
+
+
     $(document).ready(function () {
         let dataTable = $('#list').DataTable();
         $(".btn-print").click(function () {
