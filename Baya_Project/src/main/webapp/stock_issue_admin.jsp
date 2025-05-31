@@ -28,6 +28,10 @@
     <link rel="stylesheet" href="assets/css/pages/stockReceiptAdmin.css">
     <link href="https://cdn.datatables.net/2.2.1/css/dataTables.bootstrap5.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/exceljs/dist/exceljs.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
 
     <title>Xuất kho</title>
 
@@ -72,6 +76,14 @@
 
             </tbody>
         </table>
+        <div class="d-flex justify-content-start mt-3 gap-2">
+            <button class="btn btn-danger btn-print-pdf">
+                <i class="fa-solid fa-file-pdf"></i> PDF
+            </button>
+            <button class="btn btn-success btn-export-excel">
+                <i class="fa-solid fa-file-excel"></i> Excel
+            </button>
+        </div>
     </div>
 
 
@@ -222,6 +234,167 @@
 
     $('#min-date, #max-date').on('change keyup', function () {
         table.draw();
+    });
+</script>
+<script>
+    $(document).ready(function () {
+        let dataTable = $('#issue_table').DataTable({
+            pageLength: 5
+        });
+
+        function waitForImagesToLoad(container, callback) {
+            const images = container.querySelectorAll('img');
+            let loaded = 0;
+            const total = images.length;
+            if (total === 0) return callback();
+
+            images.forEach(img => {
+                if (img.complete) {
+                    if (++loaded === total) callback();
+                } else {
+                    img.onload = img.onerror = () => {
+                        if (++loaded === total) callback();
+                    };
+                }
+            });
+        }
+
+        function centerTableContent() {
+            $('#issue_table th, #issue_table td').css({
+                'text-align': 'center',
+                'vertical-align': 'middle',
+                'font-family': 'Arial, sans-serif'
+            });
+        }
+        centerTableContent();
+
+        $(".btn-print-pdf").click(function () {
+            let originalLength = dataTable.page.len();
+            let originalPage = dataTable.page();
+
+            dataTable.page.len(-1).draw();
+
+            setTimeout(() => {
+                let tableElement = document.querySelector("#issue_table");
+
+                waitForImagesToLoad(tableElement, () => {
+                    html2canvas(tableElement, { scale: 2 }).then(canvas => {
+                        const { jsPDF } = window.jspdf;
+                        let pdf = new jsPDF('l', 'mm', 'a4');
+                        let pageWidth = pdf.internal.pageSize.getWidth();
+                        let pageHeight = pdf.internal.pageSize.getHeight();
+                        let margin = 10;
+
+                        const title = "Danh Sách Xuất Kho";
+                        pdf.setFontSize(18);
+                        pdf.setTextColor(40);
+                        pdf.text(title, pageWidth / 2, margin, { align: 'center' });
+
+                        let imgWidth = pageWidth - margin * 2;
+                        let imgHeight = (canvas.height * imgWidth) / canvas.width;
+                        const maxContentHeight = pageHeight - 25;
+                        let y = 15;
+
+                        if (imgHeight > maxContentHeight) {
+                            const totalPages = Math.ceil(imgHeight / maxContentHeight);
+                            for (let i = 0; i < totalPages; i++) {
+                                let srcY = (canvas.height / totalPages) * i;
+                                let srcHeight = canvas.height / totalPages;
+
+                                let pageCanvas = document.createElement("canvas");
+                                pageCanvas.width = canvas.width;
+                                pageCanvas.height = srcHeight;
+
+                                let ctx = pageCanvas.getContext("2d");
+                                ctx.drawImage(canvas, 0, srcY, canvas.width, srcHeight, 0, 0, canvas.width, srcHeight);
+
+                                let pageImgData = pageCanvas.toDataURL("image/png");
+                                let h = (srcHeight * imgWidth) / canvas.width;
+
+                                if (i !== 0) pdf.addPage();
+                                pdf.addImage(pageImgData, 'PNG', margin, y, imgWidth, h);
+                            }
+                        } else {
+                            pdf.addImage(canvas.toDataURL("image/png"), 'PNG', margin, y, imgWidth, imgHeight);
+                        }
+
+                        pdf.save("DanhSachXuatKho.pdf");
+
+                        dataTable.page.len(originalLength).draw();
+                        dataTable.page(originalPage).draw('page');
+                    });
+                });
+            }, 500);
+        });
+
+        $(".btn-export-excel").click(async function () {
+            let originalLength = dataTable.page.len();
+            let originalPage = dataTable.page();
+
+            dataTable.page.len(-1).draw();
+
+            setTimeout(async () => {
+                const table = document.getElementById('issue_table');
+
+                const workbook = new ExcelJS.Workbook();
+                const sheet = workbook.addWorksheet("DanhSachXuatKho");
+
+                const colCount = table.rows[0].cells.length;
+
+                sheet.mergeCells(1, 1, 1, colCount);
+                const titleCell = sheet.getCell('A1');
+                titleCell.value = "Danh Sách Xuất Kho";
+                titleCell.alignment = { vertical: 'middle', horizontal: 'center' };
+                titleCell.font = { bold: true, size: 16 };
+
+                let headerRow = [];
+                for (let i = 0; i < colCount; i++) {
+                    headerRow.push(table.tHead.rows[0].cells[i].innerText.trim());
+                }
+                const header = sheet.addRow(headerRow);
+
+                const borderStyle = {
+                    top: { style: 'thin', color: { argb: 'FF000000' } },
+                    left: { style: 'thin', color: { argb: 'FF000000' } },
+                    bottom: { style: 'thin', color: { argb: 'FF000000' } },
+                    right: { style: 'thin', color: { argb: 'FF000000' } }
+                };
+
+                header.alignment = { vertical: 'middle', horizontal: 'center' };
+                header.font = { bold: true };
+                header.eachCell(cell => {
+                    cell.border = borderStyle;
+                    cell.fill = {
+                        type: 'pattern',
+                        pattern: 'solid',
+                        fgColor: { argb: 'FFD9E1F2' }
+                    };
+                });
+
+                for (let i = 0; i < table.tBodies[0].rows.length; i++) {
+                    const row = table.tBodies[0].rows[i];
+                    let rowData = [];
+                    for (let j = 0; j < colCount; j++) {
+                        rowData.push(row.cells[j].innerText.trim());
+                    }
+                    let excelRow = sheet.addRow(rowData);
+                    excelRow.alignment = { vertical: 'middle', horizontal: 'center', wrapText: true };
+                    excelRow.eachCell(cell => {
+                        cell.border = borderStyle;
+                    });
+                }
+
+                for (let i = 1; i <= colCount; i++) {
+                    sheet.getColumn(i).width = 20;
+                }
+
+                const buffer = await workbook.xlsx.writeBuffer();
+                saveAs(new Blob([buffer]), "DanhSachXuatKho.xlsx");
+
+                dataTable.page.len(originalLength).draw();
+                dataTable.page(originalPage).draw('page');
+            }, 500);
+        });
     });
 </script>
 </body>

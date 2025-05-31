@@ -105,7 +105,7 @@ public class AddProductAdmin extends HttpServlet {
                     0,thumbnailImage,
                     createAuto,subImageList,
                     new Specification(id,size,material,origin,tieuchuan));
-            ProductAdminService.addProduct(productListImg);
+//            ProductAdminService.addProduct(productListImg);
             HttpSession session = request.getSession(true);
             User user = (User) session.getAttribute("auth");
             System.out.println("Đường dẫn lưu ảnh2: " + realPa);

@@ -30,6 +30,8 @@
     <link rel="stylesheet" href="assets/css/layout/styleAdmin.css">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdn.sheetjs.com/xlsx-latest/package/dist/xlsx.full.min.js"></script>
+    <script src="https://cdn.sheetjs.com/xlsx-latest/package/dist/xlsx.full.min.js"></script>
 </head>
 
 <body>
@@ -88,9 +90,12 @@
                     </thead>
                 </table>
             </div>
-            <div class="d-flex justify-content-start mt-3">
-                <button class="btn btn-primary btn-print">
-                    <i class="fa-solid fa-print"></i> In
+            <div class="d-flex justify-content-start mt-3 gap-2">
+                <button class="btn btn-danger btn-print-pdf">
+                    <i class="fa-solid fa-file-pdf"></i> PDF
+                </button>
+                <button class="btn btn-success btn-export-excel">
+                    <i class="fa-solid fa-file-excel"></i> Excel
                 </button>
             </div>
         </div>
@@ -269,22 +274,153 @@
 
     $(document).ready(function () {
         let dataTable = $('#table-order').DataTable();
-        $(".btn-print").click(function () {
-            dataTable.page.len(-1).draw();
-            $("#table-order th:nth-child(8), #list td:nth-child(8)").hide();
-            html2canvas(document.querySelector("#table-order")).then(canvas => {
-                const imgData = canvas.toDataURL("image/png");
-                const { jsPDF } = window.jspdf;
-                let pdf = new jsPDF('l', 'mm', 'a4');
-                let imgWidth = 290;
-                let imgHeight = (canvas.height * imgWidth) / canvas.width;
-                pdf.addImage(imgData, 'PNG', 10, 10, imgWidth, imgHeight);
-                pdf.save("DanhSachDonHang.pdf");
-                $("#table-order th:nth-child(8), #table-order td:nth-child(8)").show();
-                dataTable.page.len(10).draw();
+
+        function waitForImagesToLoad(container, callback) {
+            const images = container.querySelectorAll('img');
+            let loaded = 0;
+            const total = images.length;
+            if (total === 0) return callback();
+
+            images.forEach(img => {
+                if (img.complete) {
+                    if (++loaded === total) callback();
+                } else {
+                    img.onload = img.onerror = () => {
+                        if (++loaded === total) callback();
+                    };
+                }
             });
+        }
+
+        function centerTableContent() {
+            $('#table-order th, #table-order td').css({
+                'text-align': 'center',
+                'vertical-align': 'middle',
+                'font-family': 'Arial, sans-serif'
+            });
+        }
+
+        centerTableContent();
+
+        $(".btn-print-pdf").click(function () {
+            let originalLength = dataTable.page.len();
+            let originalPage = dataTable.page();
+
+            dataTable.column(7).visible(false);
+            dataTable.page.len(-1).draw();
+
+            setTimeout(() => {
+                let listElement = document.querySelector("#table-order");
+
+                waitForImagesToLoad(listElement, () => {
+                    html2canvas(listElement, { scale: 2 }).then(canvas => {
+                        const { jsPDF } = window.jspdf;
+                        let pdf = new jsPDF('l', 'mm', 'a4');
+                        let pageWidth = pdf.internal.pageSize.getWidth();
+                        let pageHeight = pdf.internal.pageSize.getHeight();
+                        let margin = 10;
+
+                        const title = "Danh Sách Đơn Hàng";
+                        pdf.setFontSize(18);
+                        pdf.setTextColor(40);
+                        pdf.text(title, pageWidth / 2, margin, { align: 'center' });
+
+                        let imgWidth = pageWidth - margin * 2;
+                        let imgHeight = (canvas.height * imgWidth) / canvas.width;
+
+                        const maxContentHeight = pageHeight - 25;
+                        let y = 15;
+
+                        if (imgHeight > maxContentHeight) {
+                            const totalPages = Math.ceil(imgHeight / maxContentHeight);
+                            for (let i = 0; i < totalPages; i++) {
+                                let srcY = (canvas.height / totalPages) * i;
+                                let srcHeight = canvas.height / totalPages;
+
+                                let pageCanvas = document.createElement("canvas");
+                                pageCanvas.width = canvas.width;
+                                pageCanvas.height = srcHeight;
+
+                                let ctx = pageCanvas.getContext("2d");
+                                ctx.drawImage(canvas, 0, srcY, canvas.width, srcHeight, 0, 0, canvas.width, srcHeight);
+
+                                let pageImgData = pageCanvas.toDataURL("image/png");
+                                let h = (srcHeight * imgWidth) / canvas.width;
+
+                                if (i !== 0) pdf.addPage();
+                                pdf.addImage(pageImgData, 'PNG', margin, y, imgWidth, h);
+                            }
+                        } else {
+                            pdf.addImage(canvas.toDataURL("image/png"), 'PNG', margin, y, imgWidth, imgHeight);
+                        }
+
+                        pdf.save("DanhSachDonHang.pdf");
+
+                        dataTable.column(7).visible(true);
+                        dataTable.page.len(originalLength).draw();
+                        dataTable.page(originalPage).draw('page');
+                    });
+                });
+            }, 500);
+        });
+
+        $(".btn-export-excel").click(function () {
+            if (typeof XLSX === 'undefined') {
+                alert("Chưa load thư viện SheetJS (xlsx). Vui lòng thêm vào.");
+                return;
+            }
+
+            let originalLength = dataTable.page.len();
+            let originalPage = dataTable.page();
+
+            dataTable.page.len(-1).draw();
+
+            setTimeout(() => {
+                let table = document.getElementById('table-order');
+                let clonedTable = table.cloneNode(true);
+
+                [...clonedTable.querySelectorAll('tr')].forEach(tr => {
+                    if (tr.children.length >= 8) tr.removeChild(tr.children[7]); // Xóa cột "Tùy Chọn"
+                });
+
+                let ws = XLSX.utils.table_to_sheet(clonedTable, { raw: true, origin: "A2" });
+                let colCount = clonedTable.querySelector('tr').children.length;
+
+                let titleRow = new Array(colCount).fill("");
+                titleRow[0] = "Danh Sách Đơn Hàng";
+                XLSX.utils.sheet_add_aoa(ws, [titleRow], { origin: "A1" });
+
+                ws['!merges'] = [{ s: { r: 0, c: 0 }, e: { r: 0, c: colCount - 1 } }];
+
+                let titleCell = ws["A1"];
+                if (titleCell) {
+                    titleCell.s = {
+                        alignment: { horizontal: "center", vertical: "center" },
+                        font: { bold: true, sz: 16 }
+                    };
+                }
+
+                let range = XLSX.utils.decode_range(ws['!ref']);
+                for (let R = 1; R <= range.e.r; ++R) {
+                    for (let C = range.s.c; C <= range.e.c; ++C) {
+                        let addr = XLSX.utils.encode_cell({ r: R, c: C });
+                        if (!ws[addr]) continue;
+                        if (!ws[addr].s) ws[addr].s = {};
+                        ws[addr].s.alignment = { vertical: "center", horizontal: "center" };
+                        if (R === 1) ws[addr].s.font = { bold: true };
+                    }
+                }
+
+                let wb = XLSX.utils.book_new();
+                XLSX.utils.book_append_sheet(wb, ws, "DonHang");
+                XLSX.writeFile(wb, "DanhSachDonHang.xlsx");
+
+                dataTable.page.len(originalLength).draw();
+                dataTable.page(originalPage).draw('page');
+            }, 500);
         });
     });
+
 
     $(document).on('click', '.btn-return-order', function () {
         const id = $(this).data('id');
