@@ -57,7 +57,7 @@ public class StockIssueAdminController extends HttpServlet {
 
             User user = (User) request.getSession(true).getAttribute("user");
 
-            if(user == null || user.getRoleID() != 0) {
+            if(user == null || user.getAccountType() != 0) {
                 response.sendRedirect("login");
                 return;
 

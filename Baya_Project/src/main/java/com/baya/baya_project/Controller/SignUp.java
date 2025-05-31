@@ -55,7 +55,6 @@ public class SignUp extends HttpServlet {
             user.setStatusID(3);
 
             if(  userDAO.insert(user) >=1){
-
                 String tokens = new RandomTokens().generateToken();
                 String hashTokens =  HashTokens.hashTokens(tokens);
                 userDAO.updateActiveMail(email, hashTokens);

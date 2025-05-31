@@ -34,7 +34,7 @@ public class HandlerGGForm extends HttpServlet {
 
         //
         user.setPassword( new HashPasswords().hashPassword(password));
-        user.setRoleID(1);
+        user.setAccountType(1);
         user.setCreateAt(LocalDateTime.now());
         String url;
         String message;

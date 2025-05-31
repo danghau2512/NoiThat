@@ -55,6 +55,18 @@
 
     }
 
+     .warning-box {
+         font-size: 13px;
+         margin: 3px 2px;
+         display: inline-block;
+         padding: 5px 10px;
+         background-color: #ffc107;
+         color: #212529;
+         border-radius: 5px;
+         font-family: sans-serif;
+         text-align: center;
+     }
+
     .input_recom-wrap {
 
         position: relative;
@@ -436,46 +448,47 @@
                     <div class="row">
                         <div class="col-12 col-lg-12 col-xxl-12 d-flex">
                             <div class="card flex-fill">
-                                <div class="card-header">
 
-                                    <h5 class="card-title mb-0">Sản phẩm bán chạy</h5>
-                                </div>
-                                <table class="table table-hover my-0" style="font-size: 14px">
-                                    <thead>
+                                <table class="table table-bordered table-striped dataTable no-footer"  id="myTable" style="font-size: 14px">
+                                    <thead class="table-dark">
                                     <tr>
-                                        <th style="width: 10%">STT</th>
-                                        <th class="d-none d-md-table-cell">Tên tài khoản</th>
-                                        <th class="d-none d-md-table-cell">Email</th>
-                                        <th class="d-none d-md-table-cell">Các chức năng</th>
+                                        <th style="width: 5%">STT</th>
+                                        <th class="d-none d-md-table-cell" style="width: 15%">Tên tài khoản</th>
+                                        <th class="d-none d-md-table-cell" style="width: 20%">Email</th>
+                                        <th class="d-none d-md-table-cell">Vai trò</th>
                                         <th style="width: 5%">Sửa</th>
                                         <th style="width: 5%">Xóa</th>
-
-
                                     </tr>
                                     </thead>
                                     <tbody>
 
-                                    <tr>
+<%--                                    <tr>--%>
+<%--                                        <td class="d-none d-md-table-cell ">20</td>--%>
+<%--                                        <td class="d-none d-md-table-cell ">Tai 2k8</td>--%>
+<%--                                        <td class="d-none d-md-table-cell ">duck@gmail.com</td>--%>
+<%--                                        <td class="d-none d-md-table-cell ">--%>
 
 
-                                        <td class="d-none d-md-table-cell ">20</td>
-                                        <td class="d-none d-md-table-cell ">Tai 2k8</td>
-                                        <td class="d-none d-md-table-cell ">duck@gmail.com</td>
-                                        <td class="d-none d-md-table-cell ">
-                                            <div class="btn btn-outline-danger">Info</div>
-                                        </td>
-                                        <%--                                        $(".btn-edit").click(function () {--%>
-                                        <td class="d-none d-md-table-cell ">
-                                            <button class="btn btn-outline-warning " id="btn-edit" data-toggle="modal">
-                                                <i
-                                                        class="fa-solid fa-pen-to-square"></i></button>
-                                        </td>
-                                        <td class="d-none d-md-table-cell ">
-                                            <button class="btn btn-outline-danger" id="btn-delete"><i
-                                                    class="fa-solid fa-trash"
-                                                    aria-hidden="true"></i></button>
-                                        </td>
-                                    </tr>
+<%--                                            <div class="warning-box">--%>
+<%--                                                Warning--%>
+<%--                                            </div>--%>
+<%--                                            <div class="warning-box">--%>
+<%--                                                Warning--%>
+<%--                                            </div>--%>
+
+<%--                                        </td>--%>
+<%--                                        &lt;%&ndash;                                        $(".btn-edit").click(function () {&ndash;%&gt;--%>
+<%--                                        <td class="d-none d-md-table-cell ">--%>
+<%--                                            <button class="btn btn-outline-warning " id="btn-edit" data-toggle="modal">--%>
+<%--                                                <i--%>
+<%--                                                        class="fa-solid fa-pen-to-square"></i></button>--%>
+<%--                                        </td>--%>
+<%--                                        <td class="d-none d-md-table-cell ">--%>
+<%--                                            <button class="btn btn-outline-danger" id="btn-delete"><i--%>
+<%--                                                    class="fa-solid fa-trash"--%>
+<%--                                                    aria-hidden="true"></i></button>--%>
+<%--                                        </td>--%>
+<%--                                    </tr>--%>
 
                                     </tbody>
                                 </table>
@@ -511,14 +524,14 @@
                     <div class="col-sm-12">
                         <div class="form-group">
                             <!-- <label for="name">Name</label> --> <input class="form-control" type="text"
-                                                                           placeholder="Họ và tên"></div>
+                                                                           placeholder="Họ và tên" id="inFullName"></div>
                     </div>
                 </div>
                 <p style="margin-bottom: 10px; padding: 0">Email:</p>
                 <div class="row">
                     <div class="col-sm-12">
                         <div class="form-group">
-                            <div class="input-group"><input class="form-control" type="password" placeholder="Email">
+                            <div class="input-group"><input class="form-control" type="email" placeholder="Email" id="inEmail">
                             </div>
                         </div>
                     </div>
@@ -527,16 +540,12 @@
                 <div class="row">
                     <div class="col-sm-12">
                         <div class="form-group">
-                            <div class="input-group"><input class="form-control" type="number" placeholder="SDT"></div>
+                            <div class="input-group"><input class="form-control" type="text" placeholder="SDT" id="inPhoneNumber"></div>
                         </div>
                     </div>
                 </div>
                 <p style="margin-bottom: 10px; padding: 0; font-weight: bold">Chọn vai trò</p>
-                <div class="checkbox-container " style="padding-left: 20px;padding-right: 20px" >
-                    <label><input type="checkbox" class="form-check-input mr-2" name="option1">
-                        <p class="rmh">Option 1</p></label>
-                    <label><input type="checkbox" class="form-check-input mr-2" name="option1"> Option 1</label>
-
+                <div class="checkbox-container " style="padding-left: 20px;padding-right: 20px" id="checkbox_exists">
 
                 </div>
 
@@ -556,7 +565,9 @@
         <div class="modal-content  d-block">
             <h5 class="modal-title">Thêm mới người quản trị</h5>
 
+            <div class="alert alert-danger" role="alert" id="alert_button" style="display: none">
 
+            </div>
             <div class="card-body d-block justify-content-center">
                 <input id="searchInput" style="width: 600px !important; " autocomplete="off" class="autoComplete_highlighted ">
 
@@ -596,7 +607,6 @@
                     </table>
                 </div>
 
-
                 <p style="margin-bottom: 10px; padding: 0; font-weight: bold">Chọn vai trò</p>
                 <div class="checkbox-container " style="padding-left: 20px;padding-right: 20px" id="loadCheckbox">
                     <label><input type="checkbox" class="form-check-input mr-2" name="option1">
@@ -628,6 +638,48 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Ladda/1.0.6/ladda.min.js"></script>
 <script src="./assets/js/app.js"></script>
 <script>
+    function validateForm() {
+        const fullName = $("#inFullName").val().trim();
+        const emailInput = $("#inEmail").val().trim();
+        const phoneNumber = $("#inPhoneNumber").val().trim();
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+        if (!fullName) {
+            swal_error("Vui lòng nhập Họ và tên");
+            return false;
+        }
+        if (fullName.length < 5) {
+            swal_error("Họ tên phải có ít nhất 5 kí tự");
+            return false;
+        }
+
+        if (!emailInput) {
+            swal_error("Vui lòng nhập địa chỉ Email");
+            return false;
+        }
+        if (!emailRegex.test(emailInput)) {
+            swal_error("Email không đúng định dạng");
+            return false;
+        }
+
+        if (!phoneNumber) {
+            swal_error("Vui lòng nhập số điện thoại");
+            return false;
+        }
+
+        if (!/^\d+$/.test(phoneNumber)) {
+            swal_error("Số điện thoại chỉ được chứa các ký tự số");
+            return false;
+        }
+
+        if (phoneNumber.length < 10 || phoneNumber.length > 11) {
+            swal_error("Số điện thoại phải có từ 10 đến 11 chữ số");
+            return false;
+        }
+
+        return true;
+    }
+
     function loadAllRole(id){
         return new Promise(function (resolve, reject) {
             var block_resource = document.getElementById(id)
@@ -660,17 +712,19 @@ console.log("item")
     }
 
 </script>
+
 <div class="loader"></div>
 <script src="assets/js/scriptAdmin.js"></script>
 <div class="modal fade" id="openModal" tabindex="-1" aria-labelledby="openModalLabel" aria-hidden="true">
     <div class="modal-dialog">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title" id="openModalLabel">Xác nhận xóa người dùng</h5>
+                <input type="hidden" id="hidden_remove">
+                <h5 class="modal-title" id="openModalLabel">Xác nhận xóa </h5>
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <div class="modal-body">
-                Bạn có chắc chắn xóa người dùng này?
+                Bạn có chắc chắn xóa người quản trị này khỏi hệ thống?
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Hủy</button>
@@ -682,6 +736,68 @@ console.log("item")
 <script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
 <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
 <script>
+    let table
+    $(document).ready(function () {
+
+        fetch('/loadAllManagementUser')
+            .then(response => response.json())
+            .then(data => {
+                table = $('#myTable').DataTable({
+
+                    data: data.list,
+
+                    columns: [
+                        {
+                            title: "STT",
+                            data: null,
+                            render: function (data, type, row, meta) {
+                                return meta.row + 1;
+                            },
+                        },
+                        {data: 'fullName'},
+                        {data: 'email'},
+                        {
+                            data: 'roles',
+                            render: function (data, type, row) {
+                                // data là mảng các role
+
+                                    return data.map(role => `
+               <div class="warning-box">
+                                               `+role.roleName+`
+                                            </div>
+            `).join('');
+
+                            }
+                        },
+                        {
+                            data: 'userID',
+
+                            render: function (data, type, row) {
+
+                                return `
+                <button class="btn btn-outline-warning btn-edit" onclick="edit_btn(` + data + `)" data-toggle="modal" data-id="` + data + `">
+                  <i class="fa-solid fa-pen-to-square"></i>
+                </button>`;
+                            }
+                        },
+                        {
+                            data: 'userID',
+                            title: 'Xóa',
+                            className: 'd-none d-md-table-cell text-center',
+                            render: function (data, type, row) {
+                                return `
+                <button class="btn btn-outline-danger btn-delete" onclick="remove_btn(` + data + `)" data-userid="${data}">
+                  <i class="fa-solid fa-trash" aria-hidden="true"></i>
+                </button>`;
+                            }
+                        }
+                    ]
+                });
+            })
+
+    });
+
+
     function clearTable(){
         $("#name_user").text('')
         $("#phone_user").text('')
@@ -739,12 +855,45 @@ console.log("item")
             $("#editUserModal").modal("show");
         });
     });
-    $(document).ready(function () {
-        $("#btn-delete").click(function () {
 
-            $("#openModal").modal("show");
-        });
-    });
+
+    function remove_btn (id){
+        $("#openModal").modal("show");
+        $("#hidden_remove").val(id);
+    }
+    $(document).ready(function () {
+        $(document).on("click", "#confirm-open", function () {
+            console.log("da chay vao function")
+            var userID = {
+                userID: $("#hidden_remove").val(),
+            }
+            $.ajax({
+                url: "/deleteAccount",
+                type: "POST",
+                contentType: "application/json",
+                data: JSON.stringify(userID),
+                dataType: "json",
+                success: function (response) {
+                    if (response.success) {
+                        $("#openModal").modal("hide");
+                        swal_success("Đã xóa thành công");
+                        fetch('/loadAllManagementUser')
+                            .then(response => response.json())
+                            .then(data => {
+                                table.clear();
+                                table.rows.add(data.list);
+                                table.draw();
+                            });
+
+                    } else {
+                        swal_error();
+                    }
+                },
+
+            });
+
+        })
+    })
     function openLoading() {
         Swal.fire({
             allowEscapeKey: false,
@@ -755,6 +904,38 @@ console.log("item")
 
         })
     }
+    function closeLoading() {
+        Swal.close();
+    }
+
+    function swal_success(message) {
+        Swal.fire({
+            title: "Thành công",
+            text: message,
+            icon: "success",
+            draggable: true,
+            confirmButtonText: "Quay về",
+            timer: 1500
+
+        });
+    }
+
+    function swal_error() {
+        Swal.fire({
+            title: "Lỗi!",
+            text: "Đã xảy ra lỗi",
+            icon: "error",
+            confirmButtonText: "Thử lại"
+        });
+    }
+    function swal_error(message) {
+        Swal.fire({
+            title: "Lỗi!",
+            text: message,
+            icon: "error",
+            confirmButtonText: "Thử lại"
+        });
+    }
 
     $('.btn_new-roles').on('click', function () {
         const isValid = checkTable()
@@ -764,7 +945,6 @@ console.log("item")
         }
         const grouped = loadCheckbox()
         console.log(grouped)
-
         const groupLength = Object.keys(grouped).length;
         if ($("#searchInput").val().length == 0) {
             error_swal("Input chưa chọn người dùng")
@@ -778,27 +958,36 @@ console.log("item")
             console.log(roles)
             openLoading()
             $.ajax({
-                url: "/newRole",
+                url: "/newUserRole",
                 type: "POST",
                 contentType: "application/json",
                 data: JSON.stringify(roles),
                 dataType: "json",
                 success: function (response) {
+                    closeLoading()
                     if (response.success) {
-                        $("#newModal").modal("hide");
-                        closeLoading()
-                        swal_success("Tạo mới thành công");
-                        fetch('/managementRoles')
-                            .then(response => response.json())
-                            .then(data => {
-                                table.clear();
-                                table.rows.add(data.list);
-                                table.draw();
-                            });
+                        if(response.message !=null){
+                            $("#newUserNotExist").modal("hide");
+                            closeLoading()
+                            swal_success("Tạo mới thành công");
+                            fetch('/loadAllManagementUser')
+                                .then(response => response.json())
+                                .then(data => {
+                                    table.clear();
+                                    table.rows.add(data.list);
+                                    table.draw();
+                                });
 
+                        }
+                        if(response.exists && response.exists.length > 0){
+                            $("#alert_button").show()
+                            $("#alert_button").html("User đã đã bị trùng các Role: " + response.exists.join(", "));
+
+                        }
                     } else {
                         swal_error();
                     }
+                    console.log(response)
                 },
                 error: function (xhr) {
                     var res = JSON.parse(xhr.responseText);
@@ -814,24 +1003,100 @@ console.log("item")
             });
 
         }
-
         console.log("Kết quả nhóm theo name:", grouped);
     });
 
 </script>
 <script>
     $(document).ready(function () {
+        $("#confirm").click(function () {
+            console.log("da chay vao conf")
+           const validate = validateForm()
+            if(validate){
+
+                const grouped = loadCheckbox()
+                console.log(grouped)
+                const groupLength = Object.keys(grouped).length;
+                if (groupLength == 0) {
+                    error_swal("Chưa có CHECKBOX nào được chọn!")
+                } else {
+                    user = {
+                        "fullName":  $("#inFullName").val(),
+                        "email":  $("#inEmail").val(),
+                        "phoneNumber" : $("#inPhoneNumber").val(),
+                        "roleTick": JSON.stringify(grouped)
+                    }
+
+                    openLoading()
+                    $.ajax({
+                        url: "/newManagerNotExits",
+                        type: "POST",
+                        contentType: "application/json",
+                        data: JSON.stringify(user),
+                        dataType: "json",
+                        success: function (response) {
+                            openLoading()
+                            if (response.success) {
+                                if(response.message !=null){
+                                    $("#newUserNotExist").modal("hide");
+                                    closeLoading()
+                                    swal_success("Đã gửi email kích hoạt tài khoản");
+                                    fetch('/loadAllManagementUser')
+                                        .then(response => response.json())
+                                        .then(data => {
+                                            table.clear();
+                                            table.rows.add(data.list);
+                                            table.draw();
+                                        });
+
+                                }
+                                if(response.exists && response.exists.length > 0){
+                                    $("#alert_button").show()
+                                    $("#alert_button").html("User đã đã bị trùng các Role: " + response.exists.join(", "));
+
+                                }
+                            } else {
+                                swal_error();
+                            }
+                            console.log(response)
+                        },
+                        error: function (xhr) {
+                            var res = JSON.parse(xhr.responseText);
+                            console.log(res)
+                            console.log(res.success)
+                            Swal.fire({
+                                title: "Lỗi!",
+                                text: res.message || "Có lỗi xảy ra!",
+                                icon: "error",
+                                confirmButtonText: "Quay lại"
+                            });
+                        }
+                    });
+
+                }
+                console.log("Kết quả nhóm theo name:", grouped);
+
+            }
+
+        });
+    });
+
+    $(document).ready(function () {
         $(".new-UserExist").click(function () {
             console.log("da chay vao")
-
+            removeCheckedCheckbox()
+            loadAllRole("checkbox_exists")
             $("#newUserExist").modal("show");
         });
     });
 
 
+
     $(document).ready(function () {
         $(".btn_newNotExist").click(function () {
+            $("#alert_button").hide()
             $("#block_content").hide();
+
             $("#searchInput").val("")
 
             console.log("da chay vao")
@@ -841,6 +1106,7 @@ console.log("item")
     });
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@tarekraafat/autocomplete.js@10.2.9/dist/autoComplete.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
 
 <script>
     function error_swal(message) {
@@ -901,7 +1167,6 @@ console.log("item")
     function getInfoUser(email){
         var user = {
             "email": email,
-
         }
 
         $.ajax({
@@ -915,7 +1180,6 @@ console.log("item")
 
                     clearTable()
                     insertTable(response)
-
                 } else {
                     swal_error();
                 }
@@ -932,7 +1196,6 @@ console.log("item")
                 });
             }
         });
-
     }
     document.querySelector("#searchInput").addEventListener("keydown", function (event) {
         if (event.key === "Enter") {
@@ -941,7 +1204,6 @@ console.log("item")
             // Nếu có selectedEmail, ưu tiên dùng
             const emailToUse = selectedEmail || value;
             if (emailToUse) {
-
                 console.log("Email được dùng để xử lý:", emailToUse);
                 getInfoUser(emailToUse)
                 if ($("#block_content").is(":hidden")) {
@@ -951,8 +1213,6 @@ console.log("item")
             }
         }
     });
-
-
 </script>
 
 

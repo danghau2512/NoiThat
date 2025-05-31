@@ -99,7 +99,6 @@ client_id=1107088940891688
 
             <p>Email: </p>
             <input type="email" class="bg_form-input" placeholder="Nhập email" name="email" id="email">
-
             <p>Mật khẩu: </p>
 
             <input type="password" class="bg_form-input" placeholder="Nhập mật khẩu" name="password" id="password">
@@ -109,9 +108,7 @@ client_id=1107088940891688
             <div class="g-recaptcha" data-sitekey="6Lcg_gorAAAAALw4HqIHqcriQY0NuEMNla5jU6pv"
                  data-callback="onCaptcha"></div>
             <button class="btn_submit-form">Đăng nhập</button>
-
             <div class="form_links">
-
                 <p>Bạn chưa có tài khoản? <a href="signUp.jsp">Đăng ký ngay</a></p>
 
             </div>
@@ -123,9 +120,7 @@ client_id=1107088940891688
 <script src="https://www.google.com/recaptcha/api.js" async defer></script>
 <script>
     let isCaptchaVerified = false;
-
     async function onCaptcha(token) {
-
         await fetch('/handlerCaptcha?respone=' + token)
             .then(function (response) {
                 return response.json();
@@ -146,7 +141,6 @@ client_id=1107088940891688
 <script>
     function checkForm() {
         var password = document.getElementById('password').value;
-
         var email = document.getElementById('email').value;
 
         if (!email.trim() || !password.trim()) {
@@ -154,7 +148,6 @@ client_id=1107088940891688
             document.getElementById('error_text').innerHTML = 'Các trường dữ liệu không được bỏ trống'
             return false;
         }
-
         const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
         if (!emailRegex.test(email)) {
             document.getElementById('block_error').style.display = 'flex';

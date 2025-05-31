@@ -28,7 +28,6 @@ public class Home extends HttpServlet {
 
         request.setAttribute("listCombo", listCombo);
 
-        List<Category> categoryList = categoryDao.selectAll();
         NewsDao newsDao = new NewsDao();
         List<News> newsList = newsDao.selectTop4();
         request.setAttribute("newsList", newsList);
@@ -40,7 +39,9 @@ public class Home extends HttpServlet {
 //        session.setAttribute("subCategoryList", subCategoryList);
         List<Product> productSell = productDao.topProductSell();
         request.setAttribute("topProductSell", productSell);
-        session.setAttribute("categoryList", categoryList);
+
+
+
         RequestDispatcher rd = request.getRequestDispatcher("index.jsp");
         rd.forward(request, response);
 

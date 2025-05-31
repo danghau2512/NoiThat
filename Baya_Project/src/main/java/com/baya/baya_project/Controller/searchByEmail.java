@@ -16,6 +16,7 @@ public class searchByEmail extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
         String keyword = request.getParameter("keyword");
+        System.out.println("chay vao searchByEmail" + keyword);
         UserDAO userDAO = new UserDAO();
         List<UserDTO> listKeyword = userDAO.getListUserDTO(keyword);
         System.out.println("du lieu tra ve"+listKeyword.toString());
@@ -25,9 +26,6 @@ public class searchByEmail extends HttpServlet {
         response.setCharacterEncoding("UTF-8");
         response.getWriter().write(jsonObject.toString());
         System.out.println("da chuyen qua "+jsonObject.toString());
-
-
-
     }
 
     @Override
