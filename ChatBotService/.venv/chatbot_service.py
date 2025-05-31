@@ -10,6 +10,8 @@ class ChatbotService:
         load_dotenv(dotenv_path='config.env')
         self.tunnel = self._setup_ssh_tunnel()
         self.engine = self._setup_database_connection()
+        self.gemini_model = self._configure_gemini()
+
 
     def _setup_ssh_tunnel(self):
         try:
@@ -39,3 +41,19 @@ class ChatbotService:
         except Exception as e:
             print(f" Kết nối thất bại  database: {e}")
             raise
+
+	
+    def _configure_gemini(self):
+        try:
+            api_key = os.getenv("GEMINI_API_KEY")
+            if not api_key:
+                raise ValueError("GEMINI_API_KEY sai rooif")
+            genai.configure(api_key=api_key)
+            print("Gemini model được ta")
+            return genai.GenerativeModel('gemini-2.0-flash')
+        except Exception as e:
+            print(f" Kết nối thất bại Gemini: {e}")
+            return None
+
+
+
