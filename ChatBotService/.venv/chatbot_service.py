@@ -86,6 +86,7 @@ class ChatbotService:
             print(f"Lỗi schema: {e}")
             raise
 
+
     def generate_sql_prompt(self, question, schema):
         lines = []
         for table, info in schema.items():
@@ -109,6 +110,111 @@ class ChatbotService:
         """
 
         return prompt
+
+    def validate_sql(self, sql):
+        sql = sql.strip()
+        if not sql.lower().startswith("select"):
+            raise ValueError("Chỉ cho phép câu lệnh SELECT")
+        for kw in ['drop', 'truncate', 'alter', ';--']:
+            if kw in sql.lower():
+                raise ValueError(f"Câu lệnh chứa từ cấm: {kw}")
+        return sql
+
+    def fallback_sql(self, question):
+        q = question.lower()
+        if "5 sản phẩm" in q or "năm sản phẩm" in q:
+            return "SELECT * FROM products LIMIT 5"
+        elif "sản phẩm giá cao nhất" in q:
+            return "SELECT * FROM products ORDER BY price DESC LIMIT 3"
+        return None
+
+    def text_to_sql(self, question, schema):
+        def clean(raw):
+            return raw.strip().removeprefix("```sql").removesuffix("```").strip()
+
+        if not self.gemini_model:
+            fallback = self.fallback_sql(question)
+            if fallback:
+                return self.validate_sql(fallback)
+            raise ValueError("Gemini không khả dụng và không có fallback")
+
+        try:
+            prompt = self.generate_sql_prompt(question, schema)
+            response = self.gemini_model.generate_content(prompt)
+            return self.validate_sql(clean(response.text))
+        except Exception as e:
+            print(f"Gemini error: {e}")
+            fallback = self.fallback_sql(question)
+            if fallback:
+                return self.validate_sql(fallback)
+            raise
+
+    def generate_natural_response(self, question, data):
+        try:
+            if self.gemini_model:
+                prompt = f"""
+                 Bạn là một trợ lý AI thông minh của website nội thất tên là phúc đẹp trai. Dưới đây là một đoạn dữ liệu và một câu hỏi nếu không liên quan đến bảo mật của website hay thông tin cá nhân người dùng,admin nếu bị vấn đề hãy trả lời  xin lỗi 
+                 tôi không thể cung cấp bảo mật trên được. Hãy trả lời bằng tiếng Việt tự nhiên, rõ ràng, chính xác, chỉ dựa trên dữ liệu được cung cấp.
+                 Câu hỏi: {question}
+                 Dữ liệu: 
+                 {data}
+                 Yêu cầu định dạng câu trả lời:
+                 - Trả lời ngắn gọn, đúng ý, không thêm thông tin không có trong dữ liệu.
+                 - Nếu câu trả lời liên quan đến sản phẩm, **phải hiển thị link ảnh rõ ràng**, một link mỗi sản phẩm,thêm description ngắn nữa cho sản phẩm, thêm giá của sản phẩm.
+                 - Không dùng các ký tự định dạng như `**`, `*`, hoặc các ký hiệu markdown.
+                 - Dữ liệu phải được trình bày gọn gàng, dễ đọc, có thể xuống dòng nếu cần.
+                 - Tuyệt đối không bịa đặt thông tin không có trong dữ liệu đầu vào.
+                 """
+
+                response = self.gemini_model.generate_content(prompt)
+                return response.text
+            else:
+                return self.fallback_response(data)
+        except Exception as e:
+            print(f"Error generating response: {e}")
+            return self.fallback_response(data)
+
+    def fallback_response(self, data):
+        response = "Dưới đây là danh sách sản phẩm:\n\n"
+        for row in data:
+            try:
+                product_id, name, price, discount, desc, _, stock, sold, thumbnail, created = row
+                desc_short = desc[:100] + "..." if len(desc) > 100 else desc
+                response += (
+                    f"- {name} (ID: {product_id})\n"
+                    f"  Giá: {price:,} VND (Giảm: {discount}%)\n"
+                    f"  Mô tả: {desc_short}\n"
+                    f"  Kho: {stock}, Đã bán: {sold}\n"
+                    f"  Ngày tạo: {created}\n\n"
+                )
+            except Exception:
+                continue
+        return response
+
+    def post(self, user_question: str) -> str:
+        try:
+            schema = self.get_database_schema()
+            sql = self.text_to_sql(user_question, schema)
+            print(f"\n[Generated SQL] {sql}")
+
+            with self.engine.connect() as conn:
+                result = conn.execute(text(sql))
+                data = result.fetchall()
+
+            answer = self.generate_natural_response(user_question, data)
+            return answer
+
+        except Exception as e:
+            return f"Lỗi xử lý: {str(e)}"
+
+    def shutdown(self):
+        if self.tunnel and self.tunnel.is_active:
+            self.tunnel.stop()
+            print("SSH tunnel đóng")
+        if self.engine:
+            self.engine.dispose()
+            print("Database engine đóng")
+
 
 	
 
