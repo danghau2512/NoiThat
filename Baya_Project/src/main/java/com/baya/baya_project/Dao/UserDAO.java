@@ -187,6 +187,17 @@ public class UserDAO implements DaoInterface<User> {
                 // Thực thi câu lệnh update
         );
     }
+    public int deleteByID(int userID) {
+        return idbi.withHandle(handle ->
+                        handle.createUpdate("UPDATE users\n" +
+                                        "SET statusID = 4 \n" +
+                                        "WHERE userID = ?")
+                                .bind(0, userID)
+
+                                .execute()
+                // Thực thi câu lệnh update
+        );
+    }
 
 
     @Override
@@ -362,6 +373,11 @@ public class UserDAO implements DaoInterface<User> {
         return idbi.withHandle(hanlder -> {
             return hanlder.createQuery("SELECT COUNT(*) as total from users").mapTo(Integer.class).findOne().orElse(0);
         });
+    }
+
+    public static void main(String[] args) {
+        UserDAO userDAO = new UserDAO();
+        System.out.println(userDAO.deleteByID(30));
     }
 
 

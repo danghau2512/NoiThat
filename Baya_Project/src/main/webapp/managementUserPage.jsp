@@ -1216,6 +1216,51 @@
 
 
             if (valueUser == 1) {
+                const val = {
+                    "userID": $("#userID").val()
+                }
+                $.ajax({
+                    url: "/editManagerToUser",
+                    type: "POST",
+                    contentType: "application/json",
+                    data: JSON.stringify(val),
+                    dataType: "json",
+                    success: function (response) {
+                        if (response.success) {
+                            if (response.message != null) {
+                                closeLoading()
+                                swal_success("Đã đưa về tài khoản khách hàng");
+                                $("#edit_btn").modal("hide")
+                                fetch('/loadAllManagementUser')
+                                    .then(response => response.json())
+                                    .then(data => {
+                                        table.clear();
+                                        table.rows.add(data.list);
+                                        table.draw();
+                                    });
+
+                            }
+
+                        } else {
+                            swal_error();
+                        }
+                        console.log(response)
+                    },
+                    error: function (xhr) {
+                        var res = JSON.parse(xhr.responseText);
+                        console.log(res)
+                        console.log(res.success)
+                        Swal.fire({
+                            title: "Lỗi!",
+                            text: res.message || "Có lỗi xảy ra!",
+                            icon: "error",
+                            confirmButtonText: "Quay lại"
+                        });
+                    }
+                });
+
+
+
 
             } else {
                 const groupLength = Object.keys(grouped).length;
@@ -1223,14 +1268,54 @@
 
                     error_swal("Chưa có CHECKBOX nào được chọn!")
                 } else {
-
                     console.log(groupLength)
                     const userID = $("#userID").val()
                     const val = {
                         "userID": $("#userID").val(),
-                        "roleTick": groupLength
+                        "roleTick": JSON.stringify(grouped)
 
                     }
+                    openLoading()
+                    $.ajax({
+                        url: "/editRoleManager",
+                        type: "POST",
+                        contentType: "application/json",
+                        data: JSON.stringify(val),
+                        dataType: "json",
+                        success: function (response) {
+
+                            if (response.success) {
+                                if (response.message != null) {
+                                    closeLoading()
+                                    swal_success("Chỉnh sửa thành công");
+                                    $("#edit_btn").modal("hide")
+                                    fetch('/loadAllManagementUser')
+                                        .then(response => response.json())
+                                        .then(data => {
+                                            table.clear();
+                                            table.rows.add(data.list);
+                                            table.draw();
+                                        });
+
+                                }
+
+                            } else {
+                                swal_error();
+                            }
+                            console.log(response)
+                        },
+                        error: function (xhr) {
+                            var res = JSON.parse(xhr.responseText);
+                            console.log(res)
+                            console.log(res.success)
+                            Swal.fire({
+                                title: "Lỗi!",
+                                text: res.message || "Có lỗi xảy ra!",
+                                icon: "error",
+                                confirmButtonText: "Quay lại"
+                            });
+                        }
+                    });
                 }
             }
 

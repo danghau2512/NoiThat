@@ -42,7 +42,6 @@ public class newUserRole extends HttpServlet {
             for (int i = 0; i < roleArray.length(); i++) {
                 roleTickList.add(Integer.parseInt(roleArray.getString(i)));
             }
-
             System.out.println("Email: " + email);
             System.out.println("Roles: " + roleTickList);
             UserDAO userDAO = new UserDAO();

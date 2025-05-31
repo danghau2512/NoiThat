@@ -45,9 +45,13 @@ public class UserRoleDao {
                         .list()
         );
     }
-
-
-
+    public int deleteRoles(int userID, int roleID){
+        return idbi.withHandle(handle ->
+                handle.createUpdate("DELETE FROM user_role WHERE userID = ?")
+                        .bind(0, userID)
+                        .execute()
+        );
+    }
 
 
     public static void main(String[] args) {
