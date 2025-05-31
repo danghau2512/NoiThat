@@ -55,5 +55,62 @@ class ChatbotService:
             print(f" Kết nối thất bại Gemini: {e}")
             return None
 
+    def get_database_schema(self):
+        try:
+            inspector = inspect(self.engine)
+            schema = {}
+            for table_name in inspector.get_table_names():
+                columns = [
+                    {
+                        'name': col['name'],
+                        'type': str(col['type']),
+                        'nullable': col['nullable'],
+                        'primary_key': col.get('primary_key', False)
+                    }
+                    for col in inspector.get_columns(table_name)
+                ]
+                schema[table_name] = {
+                    'columns': columns,
+                    'primary_key': inspector.get_pk_constraint(table_name)['constrained_columns'],
+                    'foreign_keys': [
+                        {
+                            'constrained_columns': fk['constrained_columns'],
+                            'referred_table': fk['referred_table'],
+                            'referred_columns': fk['referred_columns']
+                        }
+                        for fk in inspector.get_foreign_keys(table_name)
+                    ]
+                }
+            return schema
+        except Exception as e:
+            print(f"Lỗi schema: {e}")
+            raise
+
+    def generate_sql_prompt(self, question, schema):
+        lines = []
+        for table, info in schema.items():
+            cols = ", ".join(f"{c['name']} ({c['type']})" for c in info['columns'])
+            pk = ", ".join(info['primary_key'])
+            fk = ", ".join(
+                f"{', '.join(fk['constrained_columns'])} -> {fk['referred_table']}({', '.join(fk['referred_columns'])})"
+                for fk in info['foreign_keys']
+            ) or "Không có"
+            lines.append(f"Bảng {table}:\n- Cột: {cols}\n- Khóa chính: {pk}\n- Khóa ngoại: {fk}")
+        schema_text = "\n".join(lines)
+
+        prompt = f"""\
+        Bạn là chuyên gia chuyển câu hỏi tiếng Việt thành SQL. Dưới đây là schema CSDL:
+        {schema_text}
+        Câu hỏi: "{question}"
+        Yêu cầu:
+        - Trả về duy nhất câu lệnh SQL hợp lệ, bắt đầu bằng SELECT với các table có tên bắt đầu chữ thường.
+        - Lấy tối đa 10 bản ghi cho một câu query.
+        - Không giải thích.
+        """
+
+        return prompt
+
+	
+
 
 
