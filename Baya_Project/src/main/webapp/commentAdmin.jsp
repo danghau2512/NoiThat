@@ -24,6 +24,9 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
     <link rel="stylesheet" href="assets/css/layout/styleAdmin.css">
+    <script src="https://cdn.sheetjs.com/xlsx-latest/package/dist/xlsx.full.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/exceljs/dist/exceljs.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
     <style>
         <jsp:include page="SharedViews/block_error.jsp" />
     </style>
@@ -128,11 +131,14 @@
 
                 </tbody>
             </table>
-            <div class="d-flex justify-content-start mt-3">
-                <button class="btn btn-primary btn-print">
-                    <i class="fa-solid fa-print"></i> In
-                </button>
-            </div>
+            <div class="d-flex justify-content-start mt-3 gap-2">
+            <button class="btn btn-danger btn-print-pdf">
+                <i class="fa-solid fa-file-pdf"></i> PDF
+            </button>
+            <button class="btn btn-success btn-export-excel">
+                <i class="fa-solid fa-file-excel"></i> Excel
+            </button>
+        </div>
         </div>
     </div>
     <div class="row pagination-container">
@@ -195,40 +201,172 @@
     $(document).ready(function () {
         let dataTable = $('#list').DataTable();
 
-        $(".btn-print").click(function () {
+        function waitForImagesToLoad(container, callback) {
+            const images = container.querySelectorAll('img');
+            let loaded = 0;
+            const total = images.length;
+            if (total === 0) return callback();
+
+            images.forEach(img => {
+                if (img.complete) {
+                    if (++loaded === total) callback();
+                } else {
+                    img.onload = img.onerror = () => {
+                        if (++loaded === total) callback();
+                    };
+                }
+            });
+        }
+
+        function centerTableContent() {
+            $('#list th, #list td').css({
+                'text-align': 'center',
+                'vertical-align': 'middle',
+                'font-family': 'Arial, sans-serif'
+            });
+        }
+
+        centerTableContent();
+
+        $(".btn-print-pdf").click(function () {
+            let originalLength = dataTable.page.len();
+            let originalPage = dataTable.page();
+
+            dataTable.column(7).visible(false);
             dataTable.page.len(-1).draw();
 
-            $("#list th:nth-child(7), #list td:nth-child(7)").hide();
+            setTimeout(() => {
+                let listElement = document.querySelector("#list");
 
-            const tableContent = document.querySelector("#list");
+                waitForImagesToLoad(listElement, () => {
+                    html2canvas(listElement, { scale: 2 }).then(canvas => {
+                        const { jsPDF } = window.jspdf;
+                        let pdf = new jsPDF('l', 'mm', 'a4');
+                        let pageWidth = pdf.internal.pageSize.getWidth();
+                        let pageHeight = pdf.internal.pageSize.getHeight();
+                        let margin = 10;
 
-            html2canvas(tableContent, { scale: 2 }).then(canvas => {
-                const imgData = canvas.toDataURL("image/png");
-                const { jsPDF } = window.jspdf;
-                let pdf = new jsPDF('l', 'mm', 'a4');
+                        const title = "Danh Sách Đánh Giá";
+                        pdf.setFontSize(18);
+                        pdf.setTextColor(40);
+                        pdf.text(title, pageWidth / 2, margin, { align: 'center' });
 
-                let imgWidth = 290;
-                let imgHeight = (canvas.height * imgWidth) / canvas.width;
+                        let imgWidth = pageWidth - margin * 2;
+                        let imgHeight = (canvas.height * imgWidth) / canvas.width;
+                        const maxContentHeight = pageHeight - 25;
+                        let y = 15;
 
-                const pageHeight = pdf.internal.pageSize.height;
+                        if (imgHeight > maxContentHeight) {
+                            const totalPages = Math.ceil(imgHeight / maxContentHeight);
+                            for (let i = 0; i < totalPages; i++) {
+                                let srcY = (canvas.height / totalPages) * i;
+                                let srcHeight = canvas.height / totalPages;
 
-                let currentHeight = 0;
+                                let pageCanvas = document.createElement("canvas");
+                                pageCanvas.width = canvas.width;
+                                pageCanvas.height = srcHeight;
 
-                while (currentHeight < canvas.height) {
-                    pdf.addImage(imgData, 'PNG', 10, 10 - currentHeight, imgWidth, imgHeight);
+                                let ctx = pageCanvas.getContext("2d");
+                                ctx.drawImage(canvas, 0, srcY, canvas.width, srcHeight, 0, 0, canvas.width, srcHeight);
 
-                    currentHeight += pageHeight;
+                                let pageImgData = pageCanvas.toDataURL("image/png");
+                                let h = (srcHeight * imgWidth) / canvas.width;
 
-                    if (currentHeight < canvas.height) {
-                        pdf.addPage();
-                    }
-                }
-                pdf.save("DanhSachLiênHệ.pdf");
-                $("#list th:nth-child(7), #list td:nth-child(7)").show();
-                dataTable.page.len(10).draw();
-            });
+                                if (i !== 0) pdf.addPage();
+                                pdf.addImage(pageImgData, 'PNG', margin, y, imgWidth, h);
+                            }
+                        } else {
+                            pdf.addImage(canvas.toDataURL("image/png"), 'PNG', margin, y, imgWidth, imgHeight);
+                        }
+
+                        pdf.save("DanhSachDanhGia.pdf");
+
+                        dataTable.column(7).visible(true);
+                        dataTable.page.len(originalLength).draw();
+                        dataTable.page(originalPage).draw('page');
+                    });
+                });
+            }, 500);
         });
+
+        $(".btn-export-excel").click(async function () {
+            // Lưu trạng thái hiện tại DataTable
+            let originalLength = dataTable.page.len();
+            let originalPage = dataTable.page();
+
+            dataTable.page.len(-1).draw();
+
+            setTimeout(async () => {
+                const table = document.getElementById('list');
+
+                const workbook = new ExcelJS.Workbook();
+                const sheet = workbook.addWorksheet("DanhGia");
+
+                const colCount = table.rows[0].cells.length - 1;
+
+                sheet.mergeCells(1, 1, 1, colCount);
+                const titleCell = sheet.getCell('A1');
+                titleCell.value = "Danh Sách Đánh Giá";
+                titleCell.alignment = { vertical: 'middle', horizontal: 'center' };
+                titleCell.font = { bold: true, size: 16 };
+
+                let headerRow = [];
+                for (let i = 0; i < colCount; i++) {
+                    headerRow.push(table.tHead.rows[0].cells[i].innerText.trim());
+                }
+                const header = sheet.addRow(headerRow);
+
+                const borderStyle = {
+                    top: { style: 'thin', color: { argb: 'FF000000' } },
+                    left: { style: 'thin', color: { argb: 'FF000000' } },
+                    bottom: { style: 'thin', color: { argb: 'FF000000' } },
+                    right: { style: 'thin', color: { argb: 'FF000000' } }
+                };
+
+                header.alignment = { vertical: 'middle', horizontal: 'center' };
+                header.font = { bold: true };
+                header.eachCell(cell => {
+                    cell.border = borderStyle;
+                    cell.fill = {
+                        type: 'pattern',
+                        pattern: 'solid',
+                        fgColor: { argb: 'FFD9E1F2' }
+                    };
+                });
+
+                for (let i = 0; i < table.tBodies[0].rows.length; i++) {
+                    const row = table.tBodies[0].rows[i];
+                    let rowData = [];
+                    for (let j = 0; j < colCount; j++) {
+                        if (j === 4) { // cột "Đánh giá"
+                            const stars = row.cells[j].querySelectorAll('i.fa-star, i.fa-solid.fa-star');
+                            rowData.push(stars.length.toString());
+                        } else {
+                            rowData.push(row.cells[j].innerText.trim());
+                        }
+                    }
+                    let excelRow = sheet.addRow(rowData);
+                    excelRow.alignment = { vertical: 'middle', horizontal: 'center', wrapText: true };
+                    excelRow.eachCell(cell => {
+                        cell.border = borderStyle;
+                    });
+                }
+
+                for (let i = 1; i <= colCount; i++) {
+                    sheet.getColumn(i).width = 20;
+                }
+
+                const buffer = await workbook.xlsx.writeBuffer();
+                saveAs(new Blob([buffer]), "DanhSachDanhGia.xlsx");
+
+                dataTable.page.len(originalLength).draw();
+                dataTable.page(originalPage).draw('page');
+            }, 500);
+        });
+
+
     });
+
 
 </script>
 <script>

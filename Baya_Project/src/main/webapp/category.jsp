@@ -23,6 +23,11 @@
     <script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap5.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <link rel="stylesheet" href="assets/css/layout/styleAdmin.css">
+    <script src="https://cdn.sheetjs.com/xlsx-latest/package/dist/xlsx.full.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/exceljs/dist/exceljs.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
+
+
     <style>
 
         <jsp:include page="SharedViews/block_error.jsp" />
@@ -258,7 +263,7 @@
                     <th>STT</th>
                     <th>Mã</th>
                     <th>Tên Danh mục</th>
-                    <th>Ảnh danh mục</th> <!-- ✅ Thêm cột ảnh -->
+                    <th>Ảnh danh mục</th>
                     <th>Tùy Chọn</th>
                 </tr>
                 </thead>
@@ -289,9 +294,12 @@
             </table>
 
         </div>
-        <div class="d-flex justify-content-start mt-3">
-            <button class="btn btn-primary btn-print">
-                <i class="fa-solid fa-print"></i> In
+        <div class="d-flex justify-content-start mt-3 gap-2">
+            <button class="btn btn-danger btn-print-pdf">
+                <i class="fa-solid fa-file-pdf"></i> PDF
+            </button>
+            <button class="btn btn-success btn-export-excel">
+                <i class="fa-solid fa-file-excel"></i> Excel
             </button>
         </div>
     </div>
@@ -434,7 +442,7 @@
 
     $(document).ready(function () {
         window.openEditModal = function (categoryID, categoryName, thumbnail) {
-            console.log("Open edit modal:", categoryID, categoryName, thumbnail);  // Log khi mở modal
+            console.log("Open edit modal:", categoryID, categoryName, thumbnail);
             $("#editCategoryID").val(categoryID);
             $("#editCategoryName").val(categoryName);
             $("#thumbnailPreviewEd").attr("src", thumbnail).show();
@@ -447,7 +455,7 @@
             if (file) {
                 const reader = new FileReader();
                 reader.onload = function (e) {
-                    console.log("Preview image changed");  // Log khi thay đổi ảnh
+                    console.log("Preview image changed");
                     $("#thumbnailPreviewEd").attr("src", e.target.result).show();
                 };
                 reader.readAsDataURL(file);
@@ -481,7 +489,7 @@
                 contentType: false,
                 processData: false,
                 success: function (response) {
-                    console.log("Server response:", response);  // Log response thành công hoặc lỗi từ server
+                    console.log("Server response:", response);
                     Swal.close();
                     if (response.trim() === "success") {
                         $("#editCategoryModal").modal("hide");
@@ -524,23 +532,178 @@
 
     $(document).ready(function () {
         let dataTable = $('#list').DataTable();
-        $(".btn-print").click(function () {
-            dataTable.page.len(-1).draw();
+
+        function waitForImagesToLoad(container, callback) {
+            const images = container.querySelectorAll('img');
+            let loadedCount = 0;
+            const total = images.length;
+
+            if (total === 0) {
+                callback();
+                return;
+            }
+
+            images.forEach(img => {
+                if (img.complete) {
+                    loadedCount++;
+                    if (loadedCount === total) callback();
+                } else {
+                    img.onload = img.onerror = () => {
+                        loadedCount++;
+                        if (loadedCount === total) callback();
+                    };
+                }
+            });
+        }
+
+        function centerTableContent() {
+            $('#list th, #list td').css({
+                'text-align': 'center',
+                'vertical-align': 'middle',
+                'font-family': 'Arial, sans-serif'
+            });
+        }
+
+        centerTableContent();
+
+        $(".btn-print-pdf").click(function () {
             $("#list th:nth-child(5), #list td:nth-child(5)").hide();
 
-            html2canvas(document.querySelector("#list")).then(canvas => {
-                const imgData = canvas.toDataURL("image/png");
-                const { jsPDF } = window.jspdf;
-                let pdf = new jsPDF('l', 'mm', 'a4');
-                let imgWidth = 290;
-                let imgHeight = (canvas.height * imgWidth) / canvas.width;
-                pdf.addImage(imgData, 'PNG', 10, 10, imgWidth, imgHeight);
-                pdf.save("DanhSachDanhMuc.pdf");
-                $("#list th:nth-child(5), #list td:nth-child(5)").show();
-                dataTable.page.len(10).draw();
-            });
+            dataTable.page.len(-1).draw();
+
+            setTimeout(() => {
+                let listElement = document.querySelector("#list");
+
+                waitForImagesToLoad(listElement, () => {
+                    html2canvas(listElement, { scale: 2, useCORS: true }).then(canvas => {
+                        const imgData = canvas.toDataURL("image/png");
+                        const { jsPDF } = window.jspdf;
+                        let pdf = new jsPDF('l', 'mm', 'a4');
+                        let pageWidth = pdf.internal.pageSize.getWidth();
+
+                        const title = "Danh Sách Danh Mục";
+                        pdf.setFontSize(18);
+                        pdf.setTextColor(40);
+                        pdf.text(title, pageWidth / 2, 15, { align: 'center' });
+
+                        let imgWidth = pageWidth - 20;
+                        let imgHeight = (canvas.height * imgWidth) / canvas.width;
+
+                        pdf.addImage(imgData, 'PNG', 10, 25, imgWidth, imgHeight);
+
+                        pdf.save("DanhSachDanhMuc.pdf");
+
+                        $("#list th:nth-child(5), #list td:nth-child(5)").show();
+                        dataTable.page.len(10).draw();
+                    });
+                });
+            }, 500);
         });
+
+        $(".btn-export-excel").click(async function () {
+            const table = document.querySelector("#list");
+            const workbook = new ExcelJS.Workbook();
+            const sheet = workbook.addWorksheet("Danh Mục");
+
+            sheet.mergeCells("A1:E1");
+            sheet.getCell("A1").value = "Danh Sách Danh Mục";
+            sheet.getCell("A1").font = { size: 16, bold: true };
+            sheet.getCell("A1").alignment = { vertical: "middle", horizontal: "center" };
+
+            const headerCells = table.querySelectorAll("thead th");
+            const headerValues = [];
+            for (let i = 0; i < headerCells.length - 1; i++) {
+                headerValues.push(headerCells[i].innerText.trim());
+            }
+
+            const headerRow = sheet.addRow(headerValues);
+            headerRow.font = { bold: true };
+            headerRow.alignment = { vertical: 'middle', horizontal: 'center' };
+            headerRow.eachCell((cell) => {
+                cell.border = {
+                    top: { style: 'thin' },
+                    left: { style: 'thin' },
+                    bottom: { style: 'thin' },
+                    right: { style: 'thin' }
+                };
+            });
+
+            const rows = table.querySelectorAll("tbody tr");
+
+            for (let i = 0; i < rows.length; i++) {
+                const row = rows[i];
+                const cells = row.querySelectorAll("td");
+
+                const excelRow = [];
+
+                for (let j = 0; j < cells.length - 1; j++) {
+                    const cell = cells[j];
+                    const img = cell.querySelector("img");
+
+                    if (img) {
+                        excelRow.push("");
+                    } else {
+                        excelRow.push(cell.innerText.trim());
+                    }
+                }
+
+                const addedRow = sheet.addRow(excelRow);
+                const currentRowNumber = addedRow.number;
+
+                addedRow.eachCell({ includeEmpty: true }, (cell) => {
+                    cell.alignment = { vertical: 'middle', horizontal: 'center', wrapText: true };
+                    cell.border = {
+                        top: { style: 'thin' },
+                        left: { style: 'thin' },
+                        bottom: { style: 'thin' },
+                        right: { style: 'thin' }
+                    };
+                });
+
+                for (let j = 0; j < cells.length - 1; j++) {
+                    const cell = cells[j];
+                    const img = cell.querySelector("img");
+                    if (img) {
+                        try {
+                            const base64 = await getBase64FromUrl(img.src);
+                            const imageId = workbook.addImage({
+                                base64: base64,
+                                extension: 'png',
+                            });
+
+                            const colIdx = j + 1;
+
+                            sheet.addImage(imageId, {
+                                tl: { col: colIdx - 1, row: currentRowNumber - 1 },
+                                br: { col: colIdx, row: currentRowNumber }
+                            });
+
+                            sheet.getRow(currentRowNumber).height = 80;
+                            sheet.getColumn(colIdx).width = 20;
+                        } catch (err) {
+                            console.warn("Lỗi tải ảnh:", err);
+                        }
+                    }
+                }
+            }
+
+            const buffer = await workbook.xlsx.writeBuffer();
+            saveAs(new Blob([buffer]), "DanhSachDanhMuc.xlsx");
+        });
+
+        async function getBase64FromUrl(url) {
+            const response = await fetch(url);
+            const blob = await response.blob();
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onloadend = () => resolve(reader.result);
+                reader.onerror = reject;
+                reader.readAsDataURL(blob);
+            });
+        }
     });
+
+
 
     function openLoading() {
         Swal.fire({
