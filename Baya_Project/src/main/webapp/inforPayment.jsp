@@ -817,19 +817,20 @@
         const modal = $('#mapModal');
 
         modal.on('shown.bs.modal', function () {
+
             const province = $('#province option:selected').text();
             const district = $('#district option:selected').text();
             const ward = $('#ward option:selected').text();
 
             const fullAddress = ward+ ' ' + district+ ' '+ province;
 
-            if(ward.isEmpty() || district.isEmpty() || province.isEmpty()){
+            if(ward.isEmpty() ||     district.isEmpty() || province.isEmpty()){
                 notyf.error('Vui long chon khu vuc truoc')
                 return;
             }
 
             if (!map) {
-                map = L.map('leaflet-map').setView([10.8700, 106.8032], 16); // fallback nếu không tìm thấy địa chỉ
+                map = L.map('leaflet-map').setView([10.8700, 106.8032], 16);
 
                 L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
                     attribution: '&copy; OpenStreetMap contributors'
