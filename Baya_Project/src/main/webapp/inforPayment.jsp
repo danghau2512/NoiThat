@@ -27,6 +27,8 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
     <link rel="stylesheet" href="./assets/css/layout/modal.css">
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
 
 </head>
 
@@ -75,11 +77,11 @@
                             </div>
                         </div>
                         <div class="input-group">
-                            <label for="address">Địa chỉ</label>
-                            <input type="text" name="address" class="form-input-item" id="address" placeholder="Địa chỉ"
-                                   required>
-
-                            <span id="error_address"></span>
+                            <label for="address-display">Địa chỉ</label>
+                            <input type="text" id="address-display" class="form-input-item" placeholder="Chọn vị trí trên bản đồ" readonly required>
+                            <button type="button" class="btn btn-primary mt-2" data-bs-toggle="modal" data-bs-target="#mapModal">
+                                Chọn vị trí trên bản đồ
+                            </button>
 
                         </div>
 
@@ -456,6 +458,24 @@
     </div>
 </div>
 
+<div class="modal fade" id="mapModal" tabindex="-1" aria-labelledby="mapModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="mapModalLabel">Chọn vị trí trên bản đồ</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Đóng"></button>
+            </div>
+            <div class="modal-body">
+                <div id="leaflet-map" style="height: 400px;"></div>
+                <p id="map-address-info" class="mt-3">📍 </p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" id="confirmLocationBtn" class="btn btn-success" disabled>Xác nhận vị trí</button>
+            </div>
+        </div>
+    </div>
+</div>
+
 </body>
 
 
@@ -788,6 +808,128 @@
 
 </script>
 </script>
+
+
+<script>
+    let map, marker;
+
+    $(document).ready(function () {
+        const modal = $('#mapModal');
+
+        modal.on('shown.bs.modal', function () {
+
+            const province = $('#province option:selected').text();
+            const district = $('#district option:selected').text();
+            const ward = $('#ward option:selected').text();
+
+            const fullAddress = ward+ ' ' + district+ ' '+ province;
+
+            if(ward.isEmpty() ||     district.isEmpty() || province.isEmpty()){
+                notyf.error('Vui long chon khu vuc truoc')
+                return;
+            }
+
+            if (!map) {
+                map = L.map('leaflet-map').setView([10.8700, 106.8032], 16);
+
+                L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                    attribution: '&copy; OpenStreetMap contributors'
+                }).addTo(map);
+
+                geocodeAndInitMap(fullAddress);
+
+                map.on('click', async function (e) {
+                    const lat = e.latlng.lat.toFixed(6);
+                    const lng = e.latlng.lng.toFixed(6);
+
+                    if (marker) map.removeLayer(marker);
+                    marker = L.marker([lat, lng]).addTo(map);
+                    try {
+                        const url = 'https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat='+lat+'&lon='+lng;
+
+                        const res = await fetch(url);
+                        const data = await res.json();
+                        const address = data.display_name || "Không tìm thấy địa chỉ";
+
+                        alert(address)
+
+
+                        $('#map-address-info').html( '<b>📍 Tọa độ:</b> ' + lat + ', ' + lng + '<br>' +
+                            '<b>Địa chỉ gần nhất:</b> ' + address );
+
+                    } catch (error) {
+                    }
+
+                });
+            } else {
+                setTimeout(() => {
+                    map.invalidateSize();
+                    geocodeAndInitMap(fullAddress);
+                }, 100);
+            }
+        });
+    });
+
+
+    async function geocodeAndInitMap(address) {
+        const url = 'https://nominatim.openstreetmap.org/search?q=' + encodeURIComponent(address) + '&format=json';
+        try {
+            const res = await fetch(url);
+            const data = await res.json();
+            if (data.length === 0) {
+                alert("Không tìm thấy địa chỉ: " + address);
+            } else {
+                const lat = parseFloat(data[0].lat);
+                const lon = parseFloat(data[0].lon);
+
+                map.setView([lat, lon], 16);
+
+                if (marker) map.removeLayer(marker);
+                marker = L.marker([lat, lon]).addTo(map).bindPopup(address).openPopup();
+                $('#map-address-info').text('📍 '+ address );
+            }
+        } catch (error) {
+            alert("Lỗi khi tìm địa chỉ: " + address);
+        }
+    }
+
+    async function reverseGeocode(lat, lng) {
+        const url = 'https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat='+lat+'&lon='+lng;
+
+        try {
+            fetch(url, {
+                headers: {
+                    method: 'GET',
+                    headers: {'Content-Type': 'application/x-www-form-urlencoded'},
+                }})
+                .then(data => {
+                    const address = data.display_name || "Không xác định địa chỉ";
+                    $('#address-display').val(address);
+                    $('#address').val(address);
+                    $('#map-address-info').text('📍 ' + address);
+
+                    console.log("Địa chỉ lấy được:", address);
+                } );
+
+
+
+            const data = await response.json();
+            const address = data.display_name || "Không xác định địa chỉ";
+
+            $('#address-display').val(address);
+            $('#address').val(address);
+            $('#map-address-info').text('📍 ' + address);
+
+            console.log("Địa chỉ lấy được:", address);
+        } catch (error) {
+
+        }
+    }
+
+</script>
+
+
+
 
 
 </html>

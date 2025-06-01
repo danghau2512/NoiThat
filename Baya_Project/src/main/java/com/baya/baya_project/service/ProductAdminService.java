@@ -65,6 +65,7 @@ public ProductAdminService(){
     }
     public List<ProductAdminCateDTO> searchProductsByName(String keyword) {
         return jdbi.withHandle(handle ->
+
                 handle.createQuery("""
             SELECT p.productID, p.name AS productName, p.price, p.discountDefault, 
                    p.description, p.quanlityStock, p.quanlitySell, p.thumbnail, 

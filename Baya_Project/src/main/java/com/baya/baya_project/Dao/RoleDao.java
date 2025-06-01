@@ -99,13 +99,7 @@ public class RoleDao {
 
     public HashMap<Integer, List<Integer>> getFeatureAndAction(int roleID) {
         Map<Integer, List<Integer>> result = jdbi.withHandle(handle ->
-                handle.createQuery("""
-            SELECT featureID, actionID
-            FROM roles r
-            JOIN role_permission rp ON r.roleID = rp.roleID
-            JOIN permissions p ON p.permissionID = rp.permissionID
-            WHERE r.roleID = :roleID
-        """)
+                handle.createQuery(" SELECT featureID, actionID FROM roles r JOIN role_permission rp ON r.roleID = rp.roleID JOIN permissions p ON p.permissionID = rp.permissionID WHERE r.roleID = :roleID ")
                         .bind("roleID", roleID)
                         .reduceRows(new LinkedHashMap<>(), (map, rowView) -> {
                             Integer featureID = rowView.getColumn("featureID", Integer.class);
