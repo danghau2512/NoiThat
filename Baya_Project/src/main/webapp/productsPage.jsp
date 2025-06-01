@@ -14,9 +14,21 @@
         integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
   <script src="https://kit.fontawesome.com/68512d5542.js" crossorigin="anonymous"></script>
   <link rel="stylesheet" href="assets/css/layout/styleAdmin.css">
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdn.sheetjs.com/xlsx-latest/package/dist/xlsx.full.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/exceljs/dist/exceljs.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/exceljs/dist/exceljs.min.js"></script>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
+
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
   <style>
     <jsp:include page="SharedViews/block_error.jsp" />
   </style>
@@ -196,7 +208,6 @@
             <th>Ảnh</th>
             <th>Tên sản phẩm</th>
             <th>Danh Mục chính</th>
-            <th>Danh mục Con</th>
             <th>Giá</th>
             <th>Ngày Tạo</th>
             <th>Tồn kho</th>
@@ -213,11 +224,10 @@
           <tr>
             <td name="pcode"><%=pro.getProduct().getProductID()%></td>
             <td>
-              <img src="<%=pro.getProduct().getThumbnail()%>" alt="Image" style="width: 50px; height: 50px;">
+              <img src="<%=pro.getProduct().getThumbnail()%>" crossorigin="anonymous" alt="Image" style="width: 50px; height: 50px;">
             </td>
             <td><%=pro.getProduct().getName()%></td>
             <td><%=pro.getCategory().getName()%></td>
-            <td><%=pro.getSubCategory().getName()%></td>
             <td><%=pro.getProduct().formatPrice(pro.getProduct().getPrice())%>đ</td>
             <td><%=pro.getProduct().getCreateAt()%></td>
             <td><%=pro.getProduct().getQuanlityStock()%></td>
@@ -275,9 +285,14 @@
     </div>
     <div class="row pagination-container">
       <div class="col-md-6 pagination-left">
-        <button class="btn btn-primary btn-print33">
-          <i class="fa-solid fa-print me-2"></i> In
-        </button>
+        <div class="d-flex justify-content-start mt-3 gap-2">
+          <button class="btn btn-danger btn-print-pdf">
+            <i class="fa-solid fa-file-pdf"></i> PDF
+          </button>
+          <button class="btn btn-success btn-export-excel">
+            <i class="fa-solid fa-file-excel"></i> Excel
+          </button>
+        </div>
       </div>
       <div class="col-md-6 pagination-right d-flex justify-content-end">
         <table>
@@ -342,41 +357,212 @@
       window.history.replaceState({}, document.title, newUrl);
     });
   }
-  document.querySelector(".btn-print").addEventListener("click", function () {
-    const {jsPDF} = window.jspdf;
-    const table = document.querySelector("#listProducts");
-    const hiddenColumns = document.querySelectorAll("#listProducts td:nth-child(9), #listProducts th:nth-child(9)");
-    hiddenColumns.forEach(cell => cell.style.display = "none");
-    html2canvas(table, {
-      scale: 2,
-      scrollX: 0,
-      scrollY: -window.scrollY,
-      useCORS: true,
-    }).then((canvas) => {
-      hiddenColumns.forEach(cell => cell.style.display = "");
-      const imgData = canvas.toDataURL("image/png");
-      const pdf = new jsPDF("p", "mm", "a4");
-      const imgWidth = 210;
-      const pageHeight = 297;
-      const imgHeight = (canvas.height * imgWidth) / canvas.width;
-      let heightLeft = imgHeight;
-      let position = 0;
+</script>
+<script>
+  $(document).ready(function () {
+    function centerTableContent() {
+      $('#listProducts th, #listProducts td').css({
+        'text-align': 'center',
+        'vertical-align': 'middle',
+        'font-family': 'Arial, sans-serif'
+      });
+    }
+    centerTableContent();
 
-      pdf.addImage(imgData, "PNG", 0, position, imgWidth, imgHeight);
-      heightLeft -= pageHeight;
+    function waitForImagesToLoad(container, callback) {
+      const images = container.querySelectorAll('img');
+      if (images.length === 0) return callback();
 
-      while (heightLeft > 0) {
-        position -= pageHeight;
-        pdf.addPage();
-        pdf.addImage(imgData, "PNG", 0, position, imgWidth, imgHeight);
-        heightLeft -= pageHeight;
+      let loaded = 0;
+      images.forEach(img => {
+        if (img.complete) {
+          if (++loaded === images.length) callback();
+        } else {
+          img.onload = img.onerror = () => {
+            if (++loaded === images.length) callback();
+          };
+        }
+      });
+    }
+    $(".btn-print-pdf").click(function () {
+      const table = document.querySelector("#listProducts");
+
+      $('#listProducts tr').each(function () {
+        $(this).find('td:last-child, th:last-child').hide();
+      });
+
+      function waitForImagesToLoad(container, callback) {
+        const images = container.querySelectorAll('img');
+        if (images.length === 0) return callback();
+
+        let loaded = 0;
+        images.forEach(img => {
+          if (img.complete) {
+            if (++loaded === images.length) callback();
+          } else {
+            img.onload = img.onerror = () => {
+              if (++loaded === images.length) callback();
+            };
+          }
+        });
       }
 
-      pdf.save("DanhSachSanPham.pdf");
+      waitForImagesToLoad(table, () => {
+        html2canvas(table, { scale: 2, useCORS: true }).then(canvas => {
+          const { jsPDF } = window.jspdf;
+          const pdf = new jsPDF('l', 'mm', 'a4');
+
+          const pageWidth = pdf.internal.pageSize.getWidth();
+          const pageHeight = pdf.internal.pageSize.getHeight();
+
+          const margin = 10;
+          const titleHeight = 10;
+
+          const usableHeight = pageHeight - margin * 2 - titleHeight;
+
+          const imgWidth = pageWidth - margin * 2;
+          const imgHeight = (canvas.height * imgWidth) / canvas.width;
+
+          pdf.setFontSize(16);
+          pdf.text("Danh Sách Sản Phẩm", pageWidth / 2, margin + 6, { align: 'center' });
+
+          if (imgHeight > usableHeight) {
+            const ratio = canvas.width / imgWidth;
+            const srcHeight = usableHeight * ratio;
+            let y = 0;
+            let page = 0;
+            while (y < canvas.height) {
+              if (page > 0) pdf.addPage();
+
+              const pageCanvas = document.createElement("canvas");
+              pageCanvas.width = canvas.width;
+              pageCanvas.height = Math.min(srcHeight, canvas.height - y);
+
+              const ctx = pageCanvas.getContext("2d");
+              ctx.drawImage(canvas, 0, y, canvas.width, pageCanvas.height, 0, 0, canvas.width, pageCanvas.height);
+
+              const imgData = pageCanvas.toDataURL("image/png");
+              const thisImgHeight = (pageCanvas.height * imgWidth) / canvas.width;
+
+              pdf.addImage(imgData, 'PNG', margin, margin + titleHeight, imgWidth, thisImgHeight);
+
+              y += srcHeight;
+              page++;
+            }
+          } else {
+            pdf.addImage(canvas.toDataURL("image/png"), 'PNG', margin, margin + titleHeight, imgWidth, imgHeight);
+          }
+          pdf.save("DanhSachSanPham.pdf");
+          $('#listProducts tr').each(function () {
+            $(this).find('td:last-child, th:last-child').show();
+          });
+        });
+      });
     });
+
+
+    $(".btn-export-excel").click(function () {
+      const table = document.querySelector("#listProducts");
+      const rows = table.querySelectorAll("tbody tr");
+
+      const workbook = new ExcelJS.Workbook();
+      const worksheet = workbook.addWorksheet("Danh Sách Sản Phẩm");
+
+      worksheet.mergeCells('A1', 'G1');
+      const titleCell = worksheet.getCell('A1');
+      titleCell.value = 'Danh Sách Sản Phẩm';
+      titleCell.alignment = { vertical: 'middle', horizontal: 'center' };
+      titleCell.font = { bold: true, size: 16 };
+
+      const headers = ["Mã SP", "Hình ảnh", "Tên SP", "Danh mục", "Giá", "Ngày tạo", "Số lượng"];
+      const headerRow = worksheet.addRow(headers);
+      headerRow.font = { bold: true };
+      headerRow.alignment = { vertical: 'middle', horizontal: 'center' };
+
+      headerRow.eachCell(cell => {
+        cell.border = {
+          top: { style: 'thin' },
+          left: { style: 'thin' },
+          bottom: { style: 'thin' },
+          right: { style: 'thin' }
+        };
+      });
+
+      rows.forEach((tr, rowIndex) => {
+        const tds = tr.querySelectorAll("td");
+
+        const rowData = [
+          tds[0].innerText,
+          "",
+          tds[2].innerText,
+          tds[3].innerText,
+          tds[4].innerText,
+          tds[5].innerText,
+          tds[6].innerText
+        ];
+
+        const row = worksheet.addRow(rowData);
+        row.alignment = { vertical: 'middle', horizontal: 'center' };
+
+        row.eachCell(cell => {
+          cell.border = {
+            top: { style: 'thin' },
+            left: { style: 'thin' },
+            bottom: { style: 'thin' },
+            right: { style: 'thin' }
+          };
+        });
+
+        const img = tds[1].querySelector("img");
+        if (img) {
+          const canvas = document.createElement("canvas");
+          canvas.width = img.naturalWidth;
+          canvas.height = img.naturalHeight;
+
+          const ctx = canvas.getContext("2d");
+          ctx.drawImage(img, 0, 0);
+          try {
+            const base64 = canvas.toDataURL("image/png");
+            const imageId = workbook.addImage({
+              base64: base64,
+              extension: "png"
+            });
+
+            worksheet.addImage(imageId, {
+              tl: { col: 1, row: rowIndex + 2 },
+              ext: { width: 50, height: 50 }
+            });
+          } catch (e) {
+            console.warn("Không thể chèn ảnh (có thể do CORS):", e.message);
+          }
+        }
+      });
+      worksheet.columns = [
+        { width: 15 },
+        { width: 12 },
+        { width: 25 },
+        { width: 20 },
+        { width: 15 },
+        { width: 20 },
+        { width: 12 }
+      ];
+
+      worksheet.eachRow((row, rowNumber) => {
+        if (rowNumber > 2) {
+          row.height = 40;
+        }
+      });
+
+      workbook.xlsx.writeBuffer().then(function (data) {
+        const blob = new Blob([data], {
+          type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+        });
+        saveAs(blob, "DanhSachSanPham.xlsx");
+      });
+    });
+
+
   });
-
-
 </script>
 <!-- Thêm Popper.js và Bootstrap JS Bundle cho các tính năng JavaScript của Bootstrap -->
 <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.6/dist/umd/popper.min.js"></script>

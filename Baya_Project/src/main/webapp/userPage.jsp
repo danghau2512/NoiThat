@@ -213,13 +213,13 @@
                 </button>
 
                 <c:choose>
-                  <c:when test="${user.banned == 1}">
+                  <c:when test="${user.statusID == 2}">
                     <button class="btn btn-primary btn-sm px-2 py-1 btn-ban-comment custom-light-blue"
                             data-bs-toggle="modal"
                             data-bs-target="#userModal"
                             data-userid="${user.userID}"
                             data-action="unban_comment"
-                            data-message="Bạn có chắc chắn muốn bỏ cấm người dùng này bình luận/đánh giá?">
+                            data-message="Bạn có chắc chắn muốn mở lại quyền bình luận/đánh giá của người dùng này?">
                       <i class="fa-solid fa-comment-slash"></i>
                     </button>
                   </c:when>
@@ -234,6 +234,7 @@
                     </button>
                   </c:otherwise>
                 </c:choose>
+
 
               </td>
             </tr>

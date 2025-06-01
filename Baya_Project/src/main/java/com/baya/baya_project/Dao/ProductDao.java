@@ -298,10 +298,15 @@ public class ProductDao implements DaoInterface<Product> {
     @Override
     public Product selectById(String id) {
         return jdbi.withHandle(ha -> {
-            return ha.createQuery("SELECT  p.productID,  name,  price,  discountDefault,  description, categoryID, quanlityStock,  quanlitySell,  thumbnail,  createAt,i.quantity \n" +
-                    "FROM products p JOIN inventory i ON p.productID = i.productID" +
-                    "WHERE productID = ?"
-            ).bind(0, id).mapToBean(Product.class).findOne().orElse(null);
+            return ha.createQuery(
+                            "SELECT p.productID, name, price, discountDefault, description, categoryID, quanlityStock, quanlitySell, thumbnail, createAt, i.quantity " +
+                                    "FROM products p JOIN inventory i ON p.productID = i.productID " +
+                                    "WHERE p.productID = ?"
+                    )
+                    .bind(0, id)
+                    .mapToBean(Product.class)
+                    .findOne()
+                    .orElse(null);
         });
     }
 

@@ -65,16 +65,22 @@ public ProductAdminService(){
     }
     public List<ProductAdminCateDTO> searchProductsByName(String keyword) {
         return jdbi.withHandle(handle ->
-                handle.createQuery(" SELECT p.productID, p.name AS productName, p.price, p.discountDefault, p.description, p.quanlityStock, p.quanlitySell, p.thumbnail, p.createAt, sc.name AS subCategoryName, c.name AS categoryName FROM products p JOIN subcategory sc ON p.subCategoryID = sc.subcategoryID JOIN category c ON sc.categoryID = c.categoryID WHERE LOWER(p.name) LIKE CONCAT('%', LOWER(:keyword), '%')")
+
+                handle.createQuery("""
+            SELECT p.productID, p.name AS productName, p.price, p.discountDefault, 
+                   p.description, p.quanlityStock, p.quanlitySell, p.thumbnail, 
+                   p.createAt, c.name AS categoryName
+            FROM products p
+            JOIN category c ON p.categoryID = c.categoryID
+            WHERE LOWER(p.name) LIKE CONCAT('%', LOWER(:keyword), '%')
+        """)
                         .bind("keyword", keyword)
                         .map((rs, ctx) -> {
                             // Tạo đối tượng Category
                             Category category = new Category();
                             category.setName(rs.getString("categoryName"));
 
-                            // Tạo đối tượng SubCategory
-                            SubCategory subCategory = new SubCategory();
-                            subCategory.setName(rs.getString("subCategoryName"));
+
 
                             // Tạo đối tượng Product
                             Product product = new Product();
@@ -92,7 +98,6 @@ public ProductAdminService(){
                             ProductAdminCateDTO dto = new ProductAdminCateDTO();
                             dto.setProduct(product);
                             dto.setCategory(category);
-                            dto.setSubCategory(subCategory);
 
                             return dto;
                         }).list()
@@ -272,9 +277,9 @@ public ProductAdminService(){
                         "p.quanlitySell, " +
                         "p.thumbnail, " +
                         "p.createAt, " +
-                        "sc.name AS subCategoryName, " +
                         "c.name AS categoryName " +
                         "FROM products p " +
+
                         "JOIN subcategory sc ON p.categoryID = sc.categoryID " +
                         "JOIN category c ON sc.categoryID = c.categoryID "
 
@@ -283,9 +288,6 @@ public ProductAdminService(){
                     Category category = new Category();
                     category.setName(rs.getString("categoryName"));
 
-                    // Tạo đối tượng SubCategory
-                    SubCategory subCategory = new SubCategory();
-                    subCategory.setName(rs.getString("subCategoryName"));
 
                     // Tạo đối tượng Product
                     Product product = new Product();
@@ -302,7 +304,6 @@ public ProductAdminService(){
                     ProductAdminCateDTO dto = new ProductAdminCateDTO();
                     dto.setProduct(product);
                     dto.setCategory(category);
-                    dto.setSubCategory(subCategory);
                     return dto;
                 }).list()
         );
@@ -363,6 +364,7 @@ public ProductAdminService(){
         }
     });
     }
+
     public static void addProduct(ProductListImg product) {
         // Sử dụng giao dịch để đảm bảo tính toàn vẹn của dữ liệu
         jdbi.useTransaction(handle -> {
@@ -408,6 +410,7 @@ public ProductAdminService(){
             }
         });
     }
+
 
     private static void addImages(Handle handle, ProductListImg product) {
         String sqlImages = "INSERT INTO subImages (subImagesID, image, createDate, productID) " +
@@ -462,7 +465,9 @@ public static void updateProduct(ProductListImg product) {
                     .bind("price", product.getPrice())
                     .bind("discountDefault", product.getDiscountDefault())
                     .bind("description", product.getDescription())
+
                     .bind("categoryID", product.getcategoryID())
+
                     .bind("quanlityStock", product.getQuanlityStock())
                     .bind("quanlitySell", product.getQuanlitySell())
                     .bind("thumbnail", product.getThumbnail())

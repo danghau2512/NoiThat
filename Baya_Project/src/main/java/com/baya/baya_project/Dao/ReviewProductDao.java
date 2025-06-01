@@ -76,7 +76,11 @@ public class ReviewProductDao implements DaoInterface <ReviewProduct>{
 
         return jdbi.withHandle(handle -> {
             return handle.createQuery(
-                    "SELECT pr.reviewID,pr.productID,pr.hidden,pr.userID,pr.`comment`,pr.createdAt,pr.rating,u.fullName,p.name,p.quanlitySell from product_reviews pr JOIN users u ON PR.userID=U.userID JOIN products p ON p.productID=pr.productID\n" +
+                    "SELECT pr.reviewID, pr.productID, pr.hidden, pr.userID, pr.comment, pr.createdAt, pr.rating, " +
+                            "u.fullName, p.name, p.quanlitySell " +
+                            "FROM product_reviews pr " +
+                            "JOIN users u ON pr.userID = u.userID " +
+                            "JOIN products p ON p.productID = pr.productID " +
                             "WHERE pr.productID = ? AND pr.hidden = 0"
             ).
             bind(0, productId).
@@ -92,7 +96,11 @@ public class ReviewProductDao implements DaoInterface <ReviewProduct>{
     public List<ReviewProduct> selectByStar(String productId, int rating) {
         return jdbi.withHandle(handle -> {
             return handle.createQuery(
-                            "SELECT pr.reviewID,pr.productID,pr.hidden,pr.userID,pr.`comment`,pr.createdAt,pr.rating,u.fullName,p.name,p.quanlitySell from product_reviews pr JOIN users u ON PR.userID=U.userID JOIN products p ON p.productID=pr.productID\n" +
+                            "SELECT pr.reviewID, pr.productID, pr.hidden, pr.userID, pr.comment, pr.createdAt, pr.rating, " +
+                                    "u.fullName, p.name, p.quanlitySell " +
+                                    "FROM product_reviews pr " +
+                                    "JOIN users u ON pr.userID = u.userID " +
+                                    "JOIN products p ON p.productID = pr.productID " +
                                     "WHERE pr.productID = ? AND rating = ? AND pr.hidden = 0"
                     ).
                     bind(0, productId).
