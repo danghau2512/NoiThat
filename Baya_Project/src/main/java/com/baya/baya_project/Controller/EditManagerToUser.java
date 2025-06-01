@@ -58,9 +58,8 @@ public class EditManagerToUser extends HttpServlet {
             response.getWriter().write(jsonObject.toString());
             response.setStatus(HttpServletResponse.SC_OK);
             System.out.println(jsonObject.toString());
-
-
         } catch (Exception e) {
+
             ResponseStatus.sendErrorResponse(response, HttpServletResponse.SC_INTERNAL_SERVER_ERROR, "Lỗi hệ thống");
 
         }

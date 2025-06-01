@@ -1,8 +1,10 @@
 package com.baya.baya_project.Controller;
 
+import com.baya.baya_project.Dao.PermissionDao;
 import com.baya.baya_project.Dao.UserDAO;
 import com.baya.baya_project.Model.HashPasswords;
 import com.baya.baya_project.Model.User;
+import com.baya.baya_project.Model.UserPrincipal;
 import com.baya.baya_project.service.LogService;
 import jakarta.servlet.RequestDispatcher;
 import jakarta.servlet.ServletException;
@@ -15,6 +17,7 @@ import jakarta.servlet.http.HttpSession;
 import java.io.IOException;
 import java.time.Duration;
 import java.time.LocalDateTime;
+import java.util.Set;
 
 @WebServlet(name = "helloServlet", value = "/login")
 public class Login extends HttpServlet {
@@ -66,9 +69,14 @@ public class Login extends HttpServlet {
                 message = "Vui lòng thử lại sau " + minutesDifference + " phút";
             }
             else if (hashPasswords.checkPassword(password, hash)) {
-                session.setAttribute("user", user);
+                PermissionDao permissionDao = new PermissionDao();
+                Set<String> permissions = permissionDao.getPermissionsByUserId(user.getUserID());
+                UserPrincipal userPrincipal = new UserPrincipal();
+                userPrincipal.setUser(user);
+                userPrincipal.setPermissions(permissions);
+                session.setAttribute("user", userPrincipal);
                 userDAO.updateFailPassword(email, 0);
-                if (user.getAccountType() == 1) {
+                if (user.getAccountType() == 0) {
                     response.sendRedirect("/");
                     log.infor(user.getUserID(), "Đăng nhập", "Chưa đăng nhập", "Đăng nhập thành công với tài khoản User");
                     return;
