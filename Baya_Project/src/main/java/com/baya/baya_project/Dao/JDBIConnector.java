@@ -12,7 +12,7 @@ public class JDBIConnector {
 
     public static void connect() {
         MysqlDataSource dataSource = new MysqlDataSource();
-        String url = "jdbc:mysql://localhost:3306/csdl_noithat";
+        String url = "jdbc:mysql://localhost:3306/csdl_noithat2";
         dataSource.setUrl(url);
         dataSource.setUser("root");
         dataSource.setPassword("");

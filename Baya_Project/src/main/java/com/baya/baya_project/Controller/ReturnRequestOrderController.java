@@ -51,13 +51,14 @@ public class ReturnRequestOrderController extends HttpServlet {
                 Integer.parseInt(orderID),
                 reason,
                 savedImagePath,
-                "Đang chờ xử lý",
+                "Đang duyệt",
                 null
         );
         requestOrder.setRequestDate(LocalDateTime.now());
         ReturnRequestOrderDao dao = new ReturnRequestOrderDao();
         int result = dao.insert(requestOrder);
 
+        System.out.println(result);
         if (result > 0) {
             imagePart.write(uploadPath + File.separator + fileName);
             response.setContentType("application/json");
