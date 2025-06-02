@@ -11,14 +11,12 @@ import com.baya.baya_project.Model.ProductExcel;
 import com.baya.baya_project.service.ProductAdminService;
 import org.apache.poi.ss.usermodel.*;
 
-import java.io.File;
-import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.net.URL;
-import java.security.MessageDigest;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Base64;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -28,6 +26,7 @@ public class ImportExcelProduct extends HttpServlet {
 
     private ProductAdminService productAdminService = new ProductAdminService();
 
+    @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
 
@@ -42,9 +41,6 @@ public class ImportExcelProduct extends HttpServlet {
         InputStream inputStream = filePart.getInputStream();
         List<ProductExcel> productList = new ArrayList<>();
 
-        // Đường dẫn thư mục để lưu ảnh tải về
-        String saveFolderPath = getServletContext().getRealPath("/assets/images/product/");
-
         try (Workbook workbook = WorkbookFactory.create(inputStream)) {
             Sheet sheet = workbook.getSheetAt(0);
 
@@ -52,7 +48,7 @@ public class ImportExcelProduct extends HttpServlet {
                 Row row = sheet.getRow(i);
                 if (row == null) continue;
 
-                String productCode = getStringCell(row, 3);
+                String productCode = getStringCell(row, 2);
                 if (productAdminService.isProductCodeExists(productCode)) {
                     continue;
                 }
@@ -60,32 +56,43 @@ public class ImportExcelProduct extends HttpServlet {
                 ProductExcel product = new ProductExcel();
                 product.setName(getStringCell(row, 0));
                 product.setMainCategory(getStringCell(row, 1));
-                product.setSubCategory(getStringCell(row, 2));
                 product.setCode(productCode);
-                product.setDescription(getStringCell(row, 4));
-                product.setStandard(getStringCell(row, 5));
-                product.setMaterial(getStringCell(row, 6));
-                product.setSize(getStringCell(row, 7));
-                product.setOrigin(getStringCell(row, 8));
-                product.setStock((int) getNumericCell(row, 9));
-                product.setPrice(getNumericCell(row, 10));
+                product.setDescription(getStringCell(row, 3));
+                product.setStandard(getStringCell(row, 4));
+                product.setMaterial(getStringCell(row, 5));
+                product.setSize(getStringCell(row, 6));
+                product.setOrigin(getStringCell(row, 7));
+                product.setStock((int) getNumericCell(row, 8));
+                product.setPrice(getNumericCell(row, 9));
 
-                // Xử lý ảnh chính
-                String mainImageUrl = getStringCell(row, 11);
-                String mainImagePath = downloadAndSaveImage(mainImageUrl, saveFolderPath);
-                product.setImage(mainImagePath);
-
-                // Xử lý ảnh liên quan
-                String relatedImages = getStringCell(row, 12);
-                if (relatedImages != null && !relatedImages.isEmpty()) {
-                    List<String> relatedImageList = Arrays.stream(relatedImages.split(","))
-                            .map(String::trim)
-                            .map(url -> downloadAndSaveImage(url, saveFolderPath))
-                            .collect(Collectors.toList());
-                    product.setRelatedImages(relatedImageList);
+                String mainImageUrl = getStringCell(row, 10);
+                if (mainImageUrl != null && !mainImageUrl.isEmpty()) {
+                    String base64 = convertImageUrlToBase64(mainImageUrl);
+                    if (base64 != null) {
+                        product.setImage("data:image/jpeg;base64," + base64);
+                    } else {
+                        product.setImage(null);
+                    }
                 } else {
-                    product.setRelatedImages(new ArrayList<>());
+                    product.setImage(null);
                 }
+
+                // Ảnh phụ (cột 11) - phân tách theo dấu phẩy
+                String relatedImagesStr = getStringCell(row, 11);
+                List<String> relatedBase64List = new ArrayList<>();
+                if (relatedImagesStr != null && !relatedImagesStr.isEmpty()) {
+                    List<String> urls = Arrays.stream(relatedImagesStr.split(","))
+                            .map(String::trim)
+                            .collect(Collectors.toList());
+
+                    for (String url : urls) {
+                        String base64 = convertImageUrlToBase64(url);
+                        if (base64 != null) {
+                            relatedBase64List.add("data:image/jpeg;base64," + base64);
+                        }
+                    }
+                }
+                product.setRelatedImages(relatedBase64List);
 
                 productList.add(product);
             }
@@ -97,6 +104,7 @@ public class ImportExcelProduct extends HttpServlet {
             return;
         }
 
+        // Truyền danh sách sản phẩm đã import có ảnh base64 sang JSP hoặc xử lý tiếp
         request.setAttribute("importedProducts", productList);
         request.getRequestDispatcher("productExcel.jsp").forward(request, response);
     }
@@ -122,37 +130,18 @@ public class ImportExcelProduct extends HttpServlet {
         }
     }
 
-    // Hàm tải ảnh từ link và lưu vào thư mục chỉ định
-    private String downloadAndSaveImage(String imageUrl, String saveFolderPath) {
-        try {
-            // Tạo tên ảnh từ SHA-256 hash của URL
-            MessageDigest md = MessageDigest.getInstance("SHA-256");
-            byte[] hashBytes = md.digest(imageUrl.getBytes());
-            StringBuilder sb = new StringBuilder();
-            for (byte b : hashBytes) sb.append(String.format("%02x", b));
-            String fileName = sb.toString() + ".jpg";
-
-            // Mở stream từ URL ảnh
-            URL url = new URL(imageUrl);
-            InputStream inputStream = url.openStream();
-
-            // Tạo thư mục nếu chưa có
-            File folder = new File(saveFolderPath);
-            if (!folder.exists()) folder.mkdirs();
-
-            // Lưu ảnh vào file
-            File file = new File(folder, fileName);
-            try (FileOutputStream outputStream = new FileOutputStream(file)) {
-                byte[] buffer = new byte[4096];
-                int bytesRead;
-                while ((bytesRead = inputStream.read(buffer)) != -1) {
-                    outputStream.write(buffer, 0, bytesRead);
-                }
+    private String convertImageUrlToBase64(String imageUrl) {
+        try (InputStream is = new URL(imageUrl).openStream()) {
+            byte[] buffer = new byte[8192];
+            int bytesRead;
+            java.io.ByteArrayOutputStream os = new java.io.ByteArrayOutputStream();
+            while ((bytesRead = is.read(buffer)) != -1) {
+                os.write(buffer, 0, bytesRead);
             }
+            byte[] imageBytes = os.toByteArray();
+            os.close();
 
-            inputStream.close();
-            return "assets/images/product/" + fileName;
-
+            return Base64.getEncoder().encodeToString(imageBytes);
         } catch (Exception e) {
             e.printStackTrace();
             return null;

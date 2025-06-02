@@ -173,7 +173,7 @@
               <td id="userPhone_${user.userID}">${user.phoneNumber}</td>
               <td id="userRole_${user.userID}">
                 <c:choose>
-                  <c:when test="${user.roleID == 0}">Quản trị viên</c:when>
+                  <c:when test="${user.accountType == 1}">Quản trị viên</c:when>
                   <c:otherwise>Người dùng</c:otherwise>
                 </c:choose>
               </td>
@@ -213,7 +213,7 @@
                 </button>
 
                 <c:choose>
-                  <c:when test="${user.statusID == 2}">
+                  <c:when test="${user.banned == 1}">
                     <button class="btn btn-primary btn-sm px-2 py-1 btn-ban-comment custom-light-blue"
                             data-bs-toggle="modal"
                             data-bs-target="#userModal"
@@ -295,8 +295,8 @@
               <div class="form-group">
                 <label class="form-label">Vai trò</label>
                 <select id="editRole" class="form-control input-custom">
-                  <option value="0">Quản trị viên</option>
-                  <option value="1">Người dùng</option>
+                  <option value="1">Quản trị viên</option>
+                  <option value="0">Người dùng</option>
                 </select>
               </div>
               <button type="submit" class="btn btn-primary w-100 mt-3">Cập nhật</button>
@@ -324,8 +324,9 @@
               $("#editFullName").val(user.fullName);
               $("#editEmail").val(user.email);
               $("#editPhoneNumber").val(user.phoneNumber);
-              $("#editRole").val(user.roleID);
+              $("#editRole").val(user.accountType);
               $("#editUserModal").modal("show");
+
             },
             error: function (xhr) {
               alert("Lỗi khi tải dữ liệu người dùng!");
@@ -341,7 +342,7 @@
               fullName: $("#editFullName").val(),
               email: $("#editEmail").val(),
               phoneNumber: $("#editPhoneNumber").val(),
-              roleID: parseInt($("#editRole").val())
+              accountType: parseInt($("#editRole").val())
             };
             $.ajax({
               url: "/editUser",
@@ -364,7 +365,7 @@
                       $("#userName_" + userData.userID).text(userData.fullName);
                       $("#userEmail_" + userData.userID).text(userData.email);
                       $("#userPhone_" + userData.userID).text(userData.phoneNumber);
-                      $("#userRole_" + userData.userID).text(userData.roleID == 0 ? "Quản trị viên" : "Người dùng");
+                      $("#userRole_" + userData.userID).text(userData.accountType == 1 ? "Quản trị viên" : "Người dùng");
                     });
                   }, 300);
                 } else {

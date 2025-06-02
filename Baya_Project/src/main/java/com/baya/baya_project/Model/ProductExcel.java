@@ -6,7 +6,6 @@ import java.util.List;
 public class ProductExcel {
     private String name;
     private String mainCategory;
-    private String subCategory;
     private String code;
     private String description;
     private String standard;
@@ -15,8 +14,8 @@ public class ProductExcel {
     private String origin;
     private int stock;
     private double price;
-    private String image; // Ảnh chính, chỉ chứa một link
-    private List<String> relatedImages; // Ảnh liên quan, chuyển thành List<String> để chứa nhiều link
+    private String image;
+    private List<String> relatedImages;
 
 
     public String getName() {
@@ -33,14 +32,6 @@ public class ProductExcel {
 
     public void setMainCategory(String mainCategory) {
         this.mainCategory = mainCategory;
-    }
-
-    public String getSubCategory() {
-        return subCategory;
-    }
-
-    public void setSubCategory(String subCategory) {
-        this.subCategory = subCategory;
     }
 
     public String getCode() {
