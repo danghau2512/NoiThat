@@ -1602,26 +1602,6 @@ i.dandev-plus {
 ul.dandev_attach_view li input {
     display: none;
 }
-.btn-print{
-    margin-top: -52px;
-    display: flex;
-    height: 33px;
-    gap: 6px;
-    width: 60px;
-    align-items: center;
-    justify-content: center;
-    margin-left: 7px;
-}
-.btn-print-pro{
-    margin-top: 20px;
-    display: flex;
-    height: 33px;
-    gap: 6px;
-    width: 60px;
-    align-items: center;
-    justify-content: center;
-    margin-left: 7px;
-}
 .custom-modal {
     border-radius: 1rem;
     box-shadow: 0 5px 30px rgba(0,0,0,0.2);

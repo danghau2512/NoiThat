@@ -24,6 +24,7 @@
     <link rel="stylesheet" href="assets/css/layout/styleAdmin.css">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
     <style>
         <jsp:include page="SharedViews/block_error.jsp" />
         .cke_notification {
@@ -342,12 +343,10 @@
                 </div>
                 <p style="margin-bottom: 10px; margin-top: 10px; padding: 0">Hình ảnh bài viết:</p>
                 <div class="row">
-                    <div class="col-sm-12">
-                        <div class="form-group">
-                            <div class="input-group"><input class="form-control" type="text" placeholder="Hình ảnh"
-                                                            id="img_Modal">
-                            </div>
-                        </div>
+                    <div class="mb-3">
+                        <label for="categoryThumbnail" class="form-label">Chọn Ảnh</label>
+                        <input type="file" class="form-control" id="categoryThumbnail" name="categoryThumbnail" accept="image/*" />
+                        <img id="thumbnailPreview" alt="Xem trước ảnh" style="display:none; max-width: 100%; margin-top: 10px; border: 1px solid #ccc; padding: 5px; border-radius: 5px;" />
                     </div>
                 </div>
                 <p style="margin-bottom: 10px;margin-top: 10px; padding: 0">Lựa chọn bài viết</p>
@@ -410,12 +409,10 @@
                 </div>
                 <p style="margin-bottom: 10px; margin-top: 10px; padding: 0">Hình ảnh bài viết:</p>
                 <div class="row">
-                    <div class="col-sm-12">
-                        <div class="form-group">
-                            <div class="input-group"><input class="form-control" type="text" placeholder="Hình ảnh"
-                                                            id="img_editModal">
-                            </div>
-                        </div>
+                    <div class="mb-3">
+                        <label for="editCategoryImage" class="form-label">Ảnh tin tức</label>
+                        <input type="file" class="form-control" id="editCategoryImage" name="thumail" accept="image/*">
+                        <img id="thumbnailPreviewEd" alt="Xem trước ảnh" style="display:block; max-width: 100%; margin-top: 10px; border: 1px solid #ccc; padding: 5px; border-radius: 5px;" />
                     </div>
                 </div>
                 <p style="margin-bottom: 10px;margin-top: 10px; padding: 0">Lựa chọn bài viết</p>
@@ -684,6 +681,7 @@
                     console.log("data gui ve",response)
 
                     $("#editArticle").modal("show");
+                    $("#thumbnailPreviewEd").attr("src", response.img);
                     $("#title_editModal").val(response.title)
                     $("#img_editModal").val(response.img)
                     $("#edit_newsTypeID").val(response.newsTypeID)
@@ -712,7 +710,7 @@
         if ($("#tiltle_newModal").val().length == 0) {
             error_swal("Không được bỏ trống tên bài viết")
             return false
-        } else if ($("#img_Modal").val().length == 0) {
+        } else if ($("#categoryThumbnail")[0].files.length === 0)  {
             error_swal("Trường hình ảnh không được bỏ trống.")
             return false
         } else if ($("#newsTypeID").val() == 0) {
@@ -755,7 +753,7 @@
         if ($("#title_editModal").val().length == 0) {
             error_swal("Không được bỏ trống tên bài viết")
             return false
-        } else if ($("#img_editModal").val().length == 0) {
+        } else if ($("#editCategoryImage")[0].files.length === 0) {
             error_swal("Trường hình ảnh không được bỏ trống.")
             return false
         } else if ($("#edit_newsTypeID").val() == 0) {
@@ -770,60 +768,71 @@
     }
 
     $(document).ready(function () {
+        $("#categoryThumbnail").change(function () {
+            const file = this.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function (e) {
+                    $("#thumbnailPreview")
+                        .attr("src", e.target.result)
+                        .css("display", "block");
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+
         $("#confirm_Modal").click(function () {
+            const validate = validateForm();
+            if (!validate) return;
 
-            const validate = validateForm()
-            console.log('validate', validate)
-            if (validate) {
-                article = {
-                    "tiltle": $("#tiltle_newModal").val(),
-                    "thumbnail": $("#img_Modal").val(),
-                    "newsTypeID": $("#newsTypeID").val(),
-                    "content": $("#content_value").val(),
+            const title = $("#tiltle_newModal").val();
+            const newsTypeID = $("#newsTypeID").val();
+            const content = CKEDITOR.instances["ckeditor"].getData();
+            const thumbnailFile = $("#categoryThumbnail")[0].files[0];
 
-                }
-                openLoading()
-
-                $.ajax({
-                    url: "/addArticle",
-                    type: "POST",
-                    contentType: "application/json",
-                    data: JSON.stringify(article),
-                    dataType: "json",
-                    success: function (response) {
-                        if (response.success) {
-                            $("#newArticle").modal("hide");
-                            // closeLoading()
-                            swal_success("Tạo mới thành công");
-                            fetch('/newsPage')
-                                .then(response => response.json())
-                                .then(data => {
-                                    dataTable.clear();
-                                    dataTable.rows.add(data.list);
-                                    dataTable.draw();
-                                });
-
-                        } else {
-                            swal_error();
-                        }
-                    },
-                    error: function (xhr) {
-                        var res = JSON.parse(xhr.responseText);
-                        console.log(res)
-                        console.log(res.success)
-                        Swal.fire({
-                            title: "Lỗi!",
-                            text: res.message || "Có lỗi xảy ra!",
-                            icon: "error",
-                            confirmButtonText: "Quay lại"
-                        });
-                    }
-                });
-
+            const formData = new FormData();
+            formData.append("title", title);
+            formData.append("newsTypeID", newsTypeID);
+            formData.append("content", content);
+            if (thumbnailFile) {
+                formData.append("thumbnail", thumbnailFile);
             }
 
-        })
+            openLoading();
+            $.ajax({
+                url: "/addArticle",
+                type: "POST",
+                data: formData,
+                processData: false,
+                contentType: false,
+                success: function (response) {
+                    if (response.success) {
+                        $("#newArticle").modal("hide");
+                        swal_success("Tạo mới thành công");
+                        fetch('/newsPage')
+                            .then(res => res.json())
+                            .then(data => {
+                                dataTable.clear();
+                                dataTable.rows.add(data.list);
+                                dataTable.draw();
+                            });
+                    } else {
+                        swal_error();
+                    }
+                },
+                error: function (xhr) {
+                    const res = JSON.parse(xhr.responseText);
+                    Swal.fire({
+                        title: "Lỗi!",
+                        text: res.message || "Có lỗi xảy ra!",
+                        icon: "error",
+                        confirmButtonText: "Quay lại"
+                    });
+                }
+            });
+        });
     });
+
     $(document).ready(function () {
         $("#confirm_editModal").click(function () {
             const validate = validateEditForm()
@@ -835,7 +844,6 @@
                     "thumbnail": $("#img_editModal").val(),
                     "newsTypeID": $("#edit_newsTypeID").val(),
                     "content": $("#content_editValue").val(),
-
                 }
                 console.log(article)
 

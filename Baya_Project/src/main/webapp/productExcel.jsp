@@ -67,7 +67,6 @@
           <th>Tên sản phẩm</th>
           <th>Ảnh</th>
           <th>Danh mục chính</th>
-          <th>Danh mục con</th>
           <th>Mã sản phẩm</th>
           <th>Mô tả sản phẩm</th>
           <th>Tiêu chuẩn</th>
@@ -91,7 +90,6 @@
               <img src="${product.image}" alt="Product Image" width="100" height="100" />
             </td>
             <td>${product.mainCategory}</td>
-            <td>${product.subCategory}</td>
             <td>${product.code}</td>
             <td>${product.description}</td>
             <td>${product.standard}</td>
@@ -112,7 +110,8 @@
                       data-size="${product.size}"
                       data-origin="${product.origin}"
                       data-thumbnail="${product.image}"
-                      data-related-images="${product.relatedImageLinks}">
+                      data-category-id="${product.mainCategory}"
+                     data-related-images="${product.relatedImageLinks}">
                 <i class="fas fa-plus"></i>
               </button>
             </td>
@@ -235,6 +234,7 @@
         size: button.data("size"),
         origin: button.data("origin"),
         image: button.data("thumbnail"),
+        mainCategory: button.data("category-id"),
         relatedImages: button.data("related-images") ?
                 button.data("related-images").replace(/\[|\]/g, "").split(",").map(s => s.trim()) : []
       };

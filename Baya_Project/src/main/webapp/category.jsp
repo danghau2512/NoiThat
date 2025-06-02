@@ -47,7 +47,7 @@
                                                                             style="margin:2px ;"></i>Tổng Quan</a></li>
 
                     <li class="breadcrumb-item active" aria-current="page"> <i class="fa-solid fa-newspaper"
-                                                                               style="margin:2px ;"></i> Danh Sách Tin Tức</li>
+                                                                               style="margin:2px ;"></i> Danh Sách danh mục</li>
                 </ul>
             </nav>
         </div>
@@ -282,11 +282,9 @@
                             <button class="btn btn-warning btn-sm" onclick="openEditModal('${items.categoryID}', '${items.name}', '${items.thumbnail}')">
                                 <i class="fa-solid fa-pen-to-square"></i>
                             </button>
-                            <a href="/removeCategory?id=${items.categoryID}">
-                                <button class="btn btn-danger btn-sm btn-delete">
-                                    <i class="fa-solid fa-trash"></i>
-                                </button>
-                            </a>
+                            <button class="btn btn-danger btn-sm btn-delete" data-bs-toggle="modal" data-bs-target="#logModal" data-userid="${items.categoryID}">
+                                <i class="fa-solid fa-trash"></i>
+                            </button>
                         </td>
                     </tr>
                 </c:forEach>
@@ -359,8 +357,46 @@
     </div>
 </div>
 
+<div class="modal fade" id="logModal" tabindex="-1" aria-labelledby="deleteModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content custom-modal">
+            <div class="modal-header bg-danger text-white">
+                <h5 class="modal-title" id="deleteModalLabel"><i class="fa-solid fa-triangle-exclamation"></i> Xác Nhận Xóa</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body text-center">
+                <p class="fs-5">Bạn có chắc chắn muốn <span class="fw-bold text-danger">xóa danh mục</span> này không?</p>
+                <i class="fa-solid fa-trash fa-3x text-danger mb-3"></i>
+            </div>
+            <div class="modal-footer d-flex justify-content-center">
+                <button type="button" class="btn btn-outline-secondary me-2" data-bs-dismiss="modal">
+                    <i class="fa-solid fa-xmark"></i> Không
+                </button>
+                <form action="${pageContext.request.contextPath}/categoryAdmin" method="post" style="display:inline;">
+                    <input type="hidden" name="action" value="delete"/>
+                    <input type="hidden" name="id" id="logIdToDelete"/>
+                    <button type="submit" class="btn btn-danger">
+                        <i class="fa-solid fa-check"></i> Đồng ý
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
 
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        const deleteButtons = document.querySelectorAll(".btn-delete");
+        const logIdToDelete = document.getElementById("logIdToDelete");
 
+        deleteButtons.forEach(button => {
+            button.addEventListener("click", function() {
+                const id = this.getAttribute("data-userid");
+                logIdToDelete.value = id;
+            });
+        });
+    });
+</script>
 <script>
     $(document).ready(function () {
         $("#btn-add").click(function () {
@@ -566,46 +602,71 @@
 
         centerTableContent();
 
-        $(".btn-print-pdf").click(function () {
-            $("#list th:nth-child(5), #list td:nth-child(5)").hide();
+        $(".btn-export-pdf").click(function () {
+            const table = document.querySelector("#list");
+            const rows = table.querySelectorAll("tr");
+            rows.forEach(row => {
+                const lastCell = row.lastElementChild;
+                if (lastCell) {
+                    lastCell.style.display = "none";
+                }
+            });
 
-            dataTable.page.len(-1).draw();
+            const tableWrapper = document.querySelector(".dataTables_scrollBody") || document.querySelector(".dataTables_wrapper");
+            tableWrapper.style.overflow = "visible";
+            tableWrapper.style.height = "auto";
 
             setTimeout(() => {
-                let listElement = document.querySelector("#list");
+                html2canvas(table).then((canvas) => {
+                    const imgData = canvas.toDataURL("image/png");
+                    const pdf = new jsPDF("l", "mm", "a4");
 
-                waitForImagesToLoad(listElement, () => {
-                    html2canvas(listElement, { scale: 2, useCORS: true }).then(canvas => {
-                        const imgData = canvas.toDataURL("image/png");
-                        const { jsPDF } = window.jspdf;
-                        let pdf = new jsPDF('l', 'mm', 'a4');
-                        let pageWidth = pdf.internal.pageSize.getWidth();
+                    const pageWidth = pdf.internal.pageSize.getWidth();
+                    const pageHeight = pdf.internal.pageSize.getHeight();
+                    const imgProps = pdf.getImageProperties(imgData);
+                    const pdfWidth = pageWidth - 20;
+                    const pdfHeight = (imgProps.height * pdfWidth) / imgProps.width;
 
-                        const title = "Danh Sách Danh Mục";
-                        pdf.setFontSize(18);
-                        pdf.setTextColor(40);
-                        pdf.text(title, pageWidth / 2, 15, { align: 'center' });
+                    let position = 10;
 
-                        let imgWidth = pageWidth - 20;
-                        let imgHeight = (canvas.height * imgWidth) / canvas.width;
+                    if (pdfHeight < pageHeight) {
+                        pdf.addImage(imgData, "PNG", 10, position, pdfWidth, pdfHeight);
+                    } else {
+                        let heightLeft = pdfHeight;
+                        let pageCount = 0;
 
-                        pdf.addImage(imgData, 'PNG', 10, 25, imgWidth, imgHeight);
+                        while (heightLeft > 0) {
+                            const startY = position - (pageCount * pageHeight);
+                            pdf.addImage(imgData, "PNG", 10, startY, pdfWidth, pdfHeight);
+                            heightLeft -= pageHeight;
+                            pageCount++;
+                            if (heightLeft > 0) {
+                                pdf.addPage();
+                            }
+                        }
+                    }
 
-                        pdf.save("DanhSachDanhMuc.pdf");
+                    pdf.save("DanhSachDanhMuc.pdf");
 
-                        $("#list th:nth-child(5), #list td:nth-child(5)").show();
-                        dataTable.page.len(10).draw();
+                    rows.forEach(row => {
+                        const lastCell = row.lastElementChild;
+                        if (lastCell) {
+                            lastCell.style.display = "";
+                        }
                     });
+                    tableWrapper.style.overflow = "";
+                    tableWrapper.style.height = "";
                 });
-            }, 500);
+            }, 300);
         });
+
 
         $(".btn-export-excel").click(async function () {
             const table = document.querySelector("#list");
             const workbook = new ExcelJS.Workbook();
             const sheet = workbook.addWorksheet("Danh Mục");
 
-            sheet.mergeCells("A1:E1");
+            sheet.mergeCells("A1:D1");
             sheet.getCell("A1").value = "Danh Sách Danh Mục";
             sheet.getCell("A1").font = { size: 16, bold: true };
             sheet.getCell("A1").alignment = { vertical: "middle", horizontal: "center" };
@@ -633,7 +694,6 @@
             for (let i = 0; i < rows.length; i++) {
                 const row = rows[i];
                 const cells = row.querySelectorAll("td");
-
                 const excelRow = [];
 
                 for (let j = 0; j < cells.length - 1; j++) {
@@ -690,6 +750,7 @@
             const buffer = await workbook.xlsx.writeBuffer();
             saveAs(new Blob([buffer]), "DanhSachDanhMuc.xlsx");
         });
+
 
         async function getBase64FromUrl(url) {
             const response = await fetch(url);

@@ -18,9 +18,18 @@ public class UserDAO implements DaoInterface<User> {
     @Override
     public List<User> selectAll() {
         return idbi.withHandle(handle ->
-                handle.createQuery("SELECT u.userID, u.fullName, u.banned, u.email, u.password, u.phoneNumber, u.roleID, u.createAt, u.statusID " +
+                handle.createQuery("SELECT u.userID, u.fullName, u.email, u.password, u.phoneNumber, u.accountType, u.createAt, u.statusID " +
                                 "FROM users u " +
                                 "JOIN status_user s ON u.statusID = s.statusID")
+                        .mapToBean(User.class)
+                        .list()
+        );
+    }
+    public List<User> selectAll1() {
+        return idbi.withHandle(handle ->
+                handle.createQuery("SELECT u.userID, u.banned, u.fullName, u.email, u.password, u.phoneNumber, u.accountType, u.createAt, u.statusID, s.description " +
+                                "FROM users u JOIN status_user s ON u.statusID = s.statusID"
+                        )
                         .mapToBean(User.class)
                         .list()
         );
