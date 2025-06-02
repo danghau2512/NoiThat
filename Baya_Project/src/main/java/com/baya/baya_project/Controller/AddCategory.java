@@ -6,12 +6,9 @@ import jakarta.servlet.*;
 import jakarta.servlet.http.*;
 import jakarta.servlet.annotation.*;
 
-import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
-import java.nio.file.Files;
-import java.nio.file.Path;
-import java.nio.file.StandardCopyOption;
+import java.util.Base64;
 
 @WebServlet(name = "AddCategory", value = "/addCategory")
 @MultipartConfig
@@ -33,29 +30,13 @@ public class AddCategory extends HttpServlet {
         }
 
         Part filePart = request.getPart("categoryThumbnail");
-        String thumbnailUrl = "";
+        String thumbnailBase64 = "";
 
         if (filePart != null && filePart.getSize() > 0) {
-            String fileName = Path.of(filePart.getSubmittedFileName()).getFileName().toString();
-
-            String uploadDir = request.getServletContext().getRealPath("assets/images/category");
-            File uploadDirFile = new File(uploadDir);
-            if (!uploadDirFile.exists()) uploadDirFile.mkdirs();
-
-            String filePath = uploadDir + File.separator + fileName;
-
-            try (InputStream input = filePart.getInputStream()) {
-                Files.copy(input, Path.of(filePath), StandardCopyOption.REPLACE_EXISTING);
-            } catch (Exception e) {
-                e.printStackTrace();
-                response.getWriter().write("error");
-                return;
-            }
-
-            thumbnailUrl = "assets/images/category/" + fileName;
+            thumbnailBase64 = convertToBase64(filePart);
         }
 
-        Category category = new Category(categoryID, categoryName, thumbnailUrl);
+        Category category = new Category(categoryID, categoryName, thumbnailBase64);
 
         int result = categoryDao.insert(category);
 
@@ -63,6 +44,13 @@ public class AddCategory extends HttpServlet {
             response.getWriter().write("success");
         } else {
             response.getWriter().write("error");
+        }
+    }
+
+    private String convertToBase64(Part part) throws IOException {
+        try (InputStream inputStream = part.getInputStream()) {
+            byte[] bytes = inputStream.readAllBytes();
+            return "data:" + part.getContentType() + ";base64," + Base64.getEncoder().encodeToString(bytes);
         }
     }
 }
