@@ -1,5 +1,6 @@
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
-<%@ page import="com.baya.baya_project.Model.User" %><%--
+<%@ page import="com.baya.baya_project.Model.User" %>
+<%@ page import="com.baya.baya_project.Model.UserPrincipal" %><%--
   Created by IntelliJ IDEA.
   User: PHAMTAI
   Date: 12/12/2024

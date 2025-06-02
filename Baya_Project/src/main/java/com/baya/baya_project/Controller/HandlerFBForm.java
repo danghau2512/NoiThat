@@ -25,31 +25,38 @@ public class HandlerFBForm extends HttpServlet {
         UserDAO dao = new UserDAO();
         String url;
         String message;
-        if(dao.checkEmail(email) || dao.checkStatus(email)!= 4) {
-            message = "Email đã tồn tại trong hệ thống vui lòng đăng nhập";
-            request.setAttribute("message", message);
-            RequestDispatcher rd = request.getRequestDispatcher("FormLoginFBHandler.jsp");
-            rd.forward(request, response);
-            return;
+        if(dao.checkEmail(email) ) {
+            if(dao.checkStatus(email)!= 4){
+                message = "Email đã tồn tại trong hệ thống vui lòng chọn email khác";
+                request.setAttribute("message", message);
+                RequestDispatcher rd = request.getRequestDispatcher("/FormLoginFBHandler.jsp");
+                rd.forward(request, response);
+                return;
+            }
+            if(dao.checkStatus(email)== 4){
+                dao.updateStatus(email, 1);
+                User us = dao.findUserByEmail(email);
+                int count = dao.updateStatus(email, 1);
+
+                session.setAttribute("user", us);
+                url = "/";
+
+            }
         }
         User user = new User();
         user.setFullName(name);
         user.setPhoneNumber(phoneNumber);
         user.setEmail(email);
-
-        //
+        user.setAccountType(0);
         user.setPassword( new HashPasswords().hashPassword(password));
         user.setAccountType(1);
         user.setCreateAt(LocalDateTime.now());
         user.setStatusID(1);
 
-
         if(dao.insert(user) >=1){
             message = "Đăng kí thành công";
             session.setAttribute("user", user);
-            new JavaMail().sendEmail(user.getEmail(), new CongratulationMail().getSubject(),  new CongratulationMail().getContent());
             url = "/";
-
         }
         else{
             message = "Đã xảy ra lỗi";
@@ -58,8 +65,6 @@ public class HandlerFBForm extends HttpServlet {
         }
         RequestDispatcher rd = request.getRequestDispatcher(url);
         rd.forward(request, response);
-
-
 
     }
 
