@@ -1095,20 +1095,15 @@
                                 });
 
                         }
-                        if (response.exists && response.exists.length > 0) {
-                            $("#alert_button").show()
-                            $("#alert_button").html("User đã đã bị trùng các Role: " + response.exists.join(", "));
 
-                        }
                     } else {
                         swal_error();
                     }
-                    console.log(response)
+
                 },
                 error: function (xhr) {
                     var res = JSON.parse(xhr.responseText);
-                    console.log(res)
-                    console.log(res.success)
+
                     Swal.fire({
                         title: "Lỗi!",
                         text: res.message || "Có lỗi xảy ra!",
@@ -1131,7 +1126,6 @@
             console.log("da chay vao conf")
             const validate = validateForm()
             if (validate) {
-
                 const grouped = loadCheckbox()
                 console.log(grouped)
                 const groupLength = Object.keys(grouped).length;
@@ -1156,7 +1150,7 @@
                             openLoading()
                             if (response.success) {
                                 if (response.message != null) {
-                                    $("#newUserNotExist").modal("hide");
+                                    $("#newUserExist").modal("hide");
                                     closeLoading()
                                     swal_success("Đã gửi email kích hoạt tài khoản");
                                     fetch('/loadAllManagementUser')

@@ -45,8 +45,6 @@ public class LoginFacebookHandler extends HttpServlet {
           if(dao.checkEmail(acc.getEmail())) {
               User user = dao.findUserByEmail(acc.getEmail());
               if(dao.checkStatus(acc.getEmail()) == 1){
-
-
                   log.infor(user.getUserID(), "Đăng nhập bằng Facebook", "Nhận tokens", "Đăng nhập thành công");
 
                   session.setAttribute("user", user);
@@ -68,8 +66,6 @@ public class LoginFacebookHandler extends HttpServlet {
         }
         RequestDispatcher rd = request.getRequestDispatcher(url);
         rd.forward(request, response);
-
-
     }
 
     @Override

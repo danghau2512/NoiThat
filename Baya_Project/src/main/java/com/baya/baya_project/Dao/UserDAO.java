@@ -156,6 +156,14 @@ public class UserDAO implements DaoInterface<User> {
         });
         return user != null;
     }
+    public boolean checkEmailRegister(String email) {
+        User user = JDBIConnector.jdbi.withHandle(ha -> {
+            return ha.createQuery("SELECT userID, fullName, email, password, phoneNumber, accountType, createAt " +
+                            "FROM users where email=? and statusID =1").bind(0, email).mapToBean(User.class).findFirst()   // Trả về Optional
+                    .orElse(null);
+        });
+        return user != null;
+    }
 
     public int checkStatus(String email) {
         return JDBIConnector.jdbi.withHandle(ha -> {
@@ -230,6 +238,16 @@ public class UserDAO implements DaoInterface<User> {
 
                                 .execute()
                 // Thực thi câu lệnh update
+        );
+    }
+    public int updateLock(String email) {
+        return idbi.withHandle(handle ->
+                        handle.createUpdate("UPDATE users\n" +
+                                        "SET lockUntil = ? \n" +
+                                        "WHERE email = ?")
+                                .bindNull(0,  java.sql.Types.TIMESTAMP)
+                                .bind(1, email)
+                                .execute()
         );
     }
 
@@ -378,7 +396,7 @@ public class UserDAO implements DaoInterface<User> {
 
     public static void main(String[] args) {
         UserDAO userDAO = new UserDAO();
-        System.out.println(userDAO.deleteByID(30));
+        System.out.println(userDAO.updateLockUntil(LocalDateTime.now().plusMinutes(15),"tailam164@gmail.com"));
     }
 
 

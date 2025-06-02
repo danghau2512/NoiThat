@@ -21,7 +21,6 @@ public class newUserRole extends HttpServlet {
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 
     }
-
     @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
         BufferedReader reader = request.getReader();
@@ -47,25 +46,18 @@ public class newUserRole extends HttpServlet {
             UserDAO userDAO = new UserDAO();
             int userID = userDAO.findUserByEmail(email).getUserID();
             JSONObject jsonObject = new JSONObject();
-            UserRoleService   service = new UserRoleService();
-            List<Integer> exists = service.checkExist(userID, roleTickList);
-            if(exists.size() > 0) {
-                List<String> roleNames =service.getRoleName(exists);
-                jsonObject.put("success", true);
-                jsonObject.put("exists",roleNames);
+            UserRoleService service = new UserRoleService();
 
+
+            int count = service.insert(userID, roleTickList);
+            if (count == -1) {
+                ResponseStatus.sendErrorResponse(response, HttpServletResponse.SC_INTERNAL_SERVER_ERROR, "Đã xảy ra lỗi trong quá trình thêm vào hệ thống ");
+                return;
+            } else {
+                jsonObject.put("success", true);
+                jsonObject.put("message", "Đã thêm thành công");
             }
-            else {
-                int count = service.insert(userID, roleTickList);
-                if(count ==-1) {
-                    ResponseStatus.sendErrorResponse(response, HttpServletResponse.SC_INTERNAL_SERVER_ERROR, "Đã xảy ra lỗi trong quá trình thêm vào hệ thống ");
-                    return;
-                }
-                else {
-                    jsonObject.put("success", true);
-                    jsonObject.put("message", "Đã thêm thành công");
-                }
-            }
+
 
             response.setContentType("application/json");
             response.setCharacterEncoding("UTF-8");
@@ -75,7 +67,7 @@ public class newUserRole extends HttpServlet {
 
 
         } catch (Exception e) {
-            ResponseStatus.sendErrorResponse(response, HttpServletResponse.SC_INTERNAL_SERVER_ERROR, "Lỗi hệ thống: ");
+            ResponseStatus.sendErrorResponse(response, HttpServletResponse.SC_INTERNAL_SERVER_ERROR, "Lỗi hệ thống ");
 
         }
 

@@ -340,7 +340,7 @@
                         <div class="col-12 col-lg-12 col-xxl-12 d-flex">
                             <div class="card flex-fill">
 
-                                <table class="table table-hover pt-2 mt-3 table-bordered table-striped"
+                                <table class="table table-bordered table-striped dataTable no-footer"
                                        style="font-size: 14px" id="myTable">
                                     <thead class="table-dark">
                                     <tr>
@@ -406,11 +406,7 @@
                 <div class="col-sm-5">
                     <input type="text" class="form-control" id="newNameRole">
                 </div>
-
-                    <label for="exampleFormControlTextarea1" class="fw-semibold mt-2">Mô tả ngắn: </label>
-                <div class="col-sm-12">
-                    <textarea class="form-control" id="exampleFormControlTextarea1" rows="3"></textarea>
-                </div>
+                
                 <div class="block_resource" id="block_resource">
 
                 </div>
