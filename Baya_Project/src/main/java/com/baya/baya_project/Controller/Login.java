@@ -69,20 +69,22 @@ public class Login extends HttpServlet {
                 message = "Vui lòng thử lại sau " + minutesDifference + " phút";
             }
             else if (hashPasswords.checkPassword(password, hash)) {
-                PermissionDao permissionDao = new PermissionDao();
-                Set<String> permissions = permissionDao.getPermissionsByUserId(user.getUserID());
-                UserPrincipal userPrincipal = new UserPrincipal();
-                userPrincipal.setUser(user);
-                userPrincipal.setPermissions(permissions);
-                session.setAttribute("user", userPrincipal);
+
                 userDAO.updateFailPassword(email, 0);
                 if (user.getAccountType() == 0) {
+                    session.setAttribute("user", user);
                     response.sendRedirect("/");
                     log.infor(user.getUserID(), "Đăng nhập", "Chưa đăng nhập", "Đăng nhập thành công với tài khoản User");
                     return;
                 } else {
+                    PermissionDao permissionDao = new PermissionDao();
+                    Set<String> permissions = permissionDao.getPermissionsByUserId(user.getUserID());
+                    UserPrincipal userPrincipal = new UserPrincipal();
+                    userPrincipal.setUser(user);
+                    userPrincipal.setPermissions(permissions);
+                    session.setAttribute("user", userPrincipal);
                     log.infor(user.getUserID(), "Đăng nhập", "Chưa đăng nhập", "Đăng nhập thành công với tài khoản Người Quản Trị");
-                    response.sendRedirect("/adminPage.jsp");
+                    response.sendRedirect("/admin/dashboard/view");
                     return;
                 }
             } else {
@@ -98,7 +100,6 @@ public class Login extends HttpServlet {
 
                     int updatFailPassword = userDAO.updateLockUntil(LocalDateTime.now().plusMinutes(15), email);
                 }
-
                 userDAO.updateFailPassword(email, failPassword + 1);
             }
             url = "login.jsp";
@@ -106,7 +107,6 @@ public class Login extends HttpServlet {
             message = "Không tìm thấy người dùng";
             url = "login.jsp";
         }
-
         request.setAttribute("message", message);
         RequestDispatcher rd = request.getRequestDispatcher(url);
         rd.forward(request, response);

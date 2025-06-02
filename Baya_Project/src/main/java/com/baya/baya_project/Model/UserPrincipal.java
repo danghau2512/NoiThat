@@ -7,7 +7,7 @@ public class UserPrincipal {
     private User user;
     private Set<String> permissions;
     public UserPrincipal() {
-        this.user = user;
+
         this.permissions = new HashSet<>();;
     }
 

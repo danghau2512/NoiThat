@@ -35,7 +35,6 @@ public class EditManagerToUser extends HttpServlet {
             JSONObject json = new JSONObject(sb.toString());
             int userID = Integer.parseInt(json.getString("userID"));
 
-            System.out.println("usẻ id: " + userID);
             UserDAO userDAO = new UserDAO();
             JSONObject jsonObject = new JSONObject();
             UserRoleService service = new UserRoleService();
