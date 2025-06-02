@@ -18,7 +18,7 @@ public class InforOrderDetailController extends HttpServlet {
 
 
         if(user == null) {
-            response.sendRedirect("login.jsp");
+            response.sendRedirect("login");
             return;
         }
 

@@ -34,7 +34,7 @@ public class StatusPaymentController extends HttpServlet {
         String name = session.getAttribute("name").toString();
         String email = session.getAttribute("email").toString();
         String phone = session.getAttribute("phone").toString();
-        String address = session.getAttribute("address").toString();
+        String address = "Abc";
         User user = (User) session.getAttribute("user");
 
         String note = session.getAttribute("note").toString();

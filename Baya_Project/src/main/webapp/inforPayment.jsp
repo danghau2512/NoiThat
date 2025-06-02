@@ -78,7 +78,7 @@
                         </div>
                         <div class="input-group">
                             <label for="address-display">Địa chỉ</label>
-                            <input type="text" id="address-display" class="form-input-item" placeholder="Chọn vị trí trên bản đồ" readonly required>
+                            <input type="text" id="address-display" class="form-input-item" placeholder="Chọn vị trí trên bản đồ" value="asdf">
                             <button type="button" class="btn btn-primary mt-2" data-bs-toggle="modal" data-bs-target="#mapModal">
                                 Chọn vị trí trên bản đồ
                             </button>
@@ -573,9 +573,10 @@
 
 
     function goToMethodPayment() {
-        if (checkErrorEmail() && checkErrorPhone() && checkErrorAddress()) {
-            document.getElementById("form-infor").submit();
-        }
+        // if (checkErrorEmail() && checkErrorPhone() && checkErrorAddress()) {
+        // }
+        document.getElementById("form-infor").submit();
+
     }
 
 </script>

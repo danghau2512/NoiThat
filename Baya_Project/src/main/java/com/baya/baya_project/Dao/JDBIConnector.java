@@ -12,10 +12,10 @@ public class JDBIConnector {
 
     public static void connect() {
         MysqlDataSource dataSource = new MysqlDataSource();
-        String url = "jdbc:mysql://localhost:3306/csdl_noithat";
+        String url = "jdbc:mysql://103.163.118.95:3306/csdl_noithat";
         dataSource.setUrl(url);
         dataSource.setUser("root");
-        dataSource.setPassword("");
+        dataSource.setPassword("123");
         jdbi = Jdbi.create(dataSource);
         try {
             dataSource.setAutoReconnect(true);

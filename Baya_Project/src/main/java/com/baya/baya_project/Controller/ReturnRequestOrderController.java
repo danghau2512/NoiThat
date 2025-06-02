@@ -51,7 +51,7 @@ public class ReturnRequestOrderController extends HttpServlet {
                 Integer.parseInt(orderID),
                 reason,
                 savedImagePath,
-                "Đang chờ xử lý",
+                "Đang duyệt",
                 null
         );
         requestOrder.setRequestDate(LocalDateTime.now());
