@@ -77,15 +77,17 @@ public class UserDAO implements DaoInterface<User> {
     @Override
     public int insert(User user) {
         return idbi.withHandle(handle ->
-                        handle.createUpdate("INSERT INTO users (fullName, email, password, phoneNumber, createAt, statusID) VALUE(\n" +
-                                        " ?, ?,?, ?, ?, ?)")
+                        handle.createUpdate("INSERT INTO users (fullName, email, password, phoneNumber, createAt, statusID, accountType) VALUE(\n" +
+                                        " ?, ?,?, ?, ?, ?, ?)")
                                 .bind(0, user.getFullName())
                                 .bind(1, user.getEmail())
                                 .bind(2, user.getPassword())
                                 .bind(3, user.getPhoneNumber())
                                 .bind(4, user.getCreateAt())
                                 .bind(5, user.getStatusID())
+                                .bind(6, user.getAccountType())
                                 .execute()
+
         );
     }
     public int insertManager(User user) {
@@ -156,7 +158,6 @@ public class UserDAO implements DaoInterface<User> {
     }
 
     public boolean checkEmail(String email) {
-
         User user = JDBIConnector.jdbi.withHandle(ha -> {
             return ha.createQuery("SELECT userID, fullName, email, password, phoneNumber, accountType, createAt " +
                             "FROM users where email=?").bind(0, email).mapToBean(User.class).findFirst()   // Trả về Optional
@@ -170,7 +171,7 @@ public class UserDAO implements DaoInterface<User> {
             return ha.createQuery("SELECT statusID\n" +
                             "FROM users\n" +
                             "WHERE email = ?").bind(0, email).mapTo(Integer.class).findFirst()   // Trả về Optional
-                    .orElse(null);
+                    .orElse(-1);
         });
     }
 

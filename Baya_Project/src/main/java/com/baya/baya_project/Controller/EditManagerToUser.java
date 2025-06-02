@@ -35,7 +35,6 @@ public class EditManagerToUser extends HttpServlet {
             JSONObject json = new JSONObject(sb.toString());
             int userID = Integer.parseInt(json.getString("userID"));
 
-            System.out.println("usẻ id: " + userID);
             UserDAO userDAO = new UserDAO();
             JSONObject jsonObject = new JSONObject();
             UserRoleService service = new UserRoleService();
@@ -58,9 +57,8 @@ public class EditManagerToUser extends HttpServlet {
             response.getWriter().write(jsonObject.toString());
             response.setStatus(HttpServletResponse.SC_OK);
             System.out.println(jsonObject.toString());
-
-
         } catch (Exception e) {
+
             ResponseStatus.sendErrorResponse(response, HttpServletResponse.SC_INTERNAL_SERVER_ERROR, "Lỗi hệ thống");
 
         }

@@ -82,14 +82,5 @@ public class NewsDao implements DaoInterface<News>{
         News news = new News(7, "dâybsđá", "content", null,"thumbnail", 1 );
         News newssss = dao.selectById(34);
         System.out.println(newssss);
-
-
-//      News news = new News();
-//      news.setTitle("day la bai viet thu 2");
-//      news.setContent("jahfshedg");
-//      news.setThumbnail("agdfusdf");
-//      news.setNewsTypeID(1);
-
-
     }
 }

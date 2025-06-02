@@ -48,8 +48,9 @@ public class ReturnRequestOrderController extends HttpServlet {
         ReturnRequestOrder requestOrder = new ReturnRequestOrder(
                 Integer.parseInt(orderID),
                 reason,
-                base64Image,
-                "Đang chờ xử lý",
+
+                savedImagePath,
+                "Đang duyệt",
                 null
         );
         requestOrder.setRequestDate(LocalDateTime.now());
@@ -57,6 +58,7 @@ public class ReturnRequestOrderController extends HttpServlet {
         ReturnRequestOrderDao dao = new ReturnRequestOrderDao();
         int result = dao.insert(requestOrder);
 
+        System.out.println(result);
         if (result > 0) {
             response.setContentType("application/json");
             response.getWriter().write("{\"message\":\"Yêu cầu hoàn trả đã được gửi!\"}");
