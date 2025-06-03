@@ -29,6 +29,9 @@
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
     <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
     <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/notyf@3/notyf.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/notyf@3/notyf.min.js"></script>
+
 
 </head>
 
@@ -78,11 +81,11 @@
                         </div>
                         <div class="input-group">
                             <label for="address-display">Địa chỉ</label>
-                            <input type="text" id="address-display" class="form-input-item" placeholder="Chọn vị trí trên bản đồ"  required>
-                            <button type="button" class="btn btn-primary mt-2" data-bs-toggle="modal" data-bs-target="#mapModal">
+                            <input type="text" id="address-display"  name="address" class="form-input-item" placeholder="Chọn vị trí trên bản đồ"  readonly required>
+                            <span id="error_address"></span>
+                            <button type="button" class="btn btn-primary mt-2" id="open-map-btn">
                                 Chọn vị trí trên bản đồ
                             </button>
-
                         </div>
 
                         <div class=" note">
@@ -470,7 +473,7 @@
                 <p id="map-address-info" class="mt-3">📍 </p>
             </div>
             <div class="modal-footer">
-                <button type="button" id="confirmLocationBtn" class="btn btn-success" disabled>Xác nhận vị trí</button>
+                <button type="button" id="confirmLocationBtn" class="btn btn-success" >Xác nhận vị trí</button>
             </div>
         </div>
     </div>
@@ -557,13 +560,13 @@
     }
 
     function checkErrorAddress(){
-        var address = document.getElementById("address");
+        var address = document.getElementById("address-display");
         var err = document.getElementById("error_address");
         var province = document.getElementById("province").value;
         var district = document.getElementById("district").value;
         var ward = document.getElementById("ward").value;
 
-        if(address.value== "" || province == '' || district == '' || ward == '' ){
+        if(address.value== '' || province == '' || district == '' || ward == '' ){
             err.innerHTML = `<p style="color:red;margin-top :0.5rem">  Vui lòng nhập đầy đủ địa chỉ </p>`;
             return false;
         }
@@ -573,9 +576,9 @@
 
 
     function goToMethodPayment() {
-        // if (checkErrorEmail() && checkErrorPhone() && checkErrorAddress()) {
+        if (checkErrorEmail() && checkErrorPhone() && checkErrorAddress()) {
             document.getElementById("form-infor").submit();
-        // }
+        }
     }
 
 </script>
@@ -761,6 +764,8 @@
                 if(data.success){
                     $('#feeValue').text(fee.toLocaleString()+" đ")  ;
                     $('.price-detail').text(data.totalPrice.toLocaleString()+ "đ")
+                    $('#discount_shipping').text(new Intl.NumberFormat('vi-VN').format(0) + " đ");
+
                     checkChooseLocation = true
                 }
 
@@ -791,7 +796,7 @@
                 $('#discount-value').text(new Intl.NumberFormat('vi-VN').format(data.discount) + " đ");
                 $('.price-detail').text(new Intl.NumberFormat('vi-VN').format(data.totalPrice) + " đ")
 
-
+                $('#voucherModal').modal('hide')
             })
             .catch(error => console.error('Error:', error));
     })
@@ -812,26 +817,38 @@
 
 <script>
     let map, marker;
+    const notyf = new Notyf();
+    let address='';
 
-    $(document).ready(function () {
-        const modal = $('#mapModal');
+        $('#open-map-btn').on('click', function () {
+            const province = $('#province').val();
+            const district = $('#district').val();
+            const ward = $('#ward').val();
 
-        modal.on('shown.bs.modal', function () {
+            console.log(province+' '+district+' '+ ward)
 
+            if (!province || !district || !ward) {
+                console.log('ok')
+
+                notyf.error('Vui lòng chọn đầy đủ Tỉnh, Huyện, Xã trước khi mở bản đồ.');
+                return false;
+            }else{
+                $('#mapModal').modal('show');
+            }
+        });
+
+        $('#mapModal').on('shown.bs.modal', function () {
             const province = $('#province option:selected').text();
             const district = $('#district option:selected').text();
             const ward = $('#ward option:selected').text();
 
-            const fullAddress = ward+ ' ' + district+ ' '+ province;
 
-            if (!ward || !district || !province) {
-                notyf.error('Vui lòng chọn khu vực trước');
-                return;
-            }
+
+            const fullAddress = ward + ' ' + district + ' ' + province;
+            console.log(fullAddress)
 
             if (!map) {
                 map = L.map('leaflet-map').setView([10.8700, 106.8032], 16);
-
                 L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
                     attribution: '&copy; OpenStreetMap contributors'
                 }).addTo(map);
@@ -844,22 +861,17 @@
 
                     if (marker) map.removeLayer(marker);
                     marker = L.marker([lat, lng]).addTo(map);
-                    try {
-                        const url = 'https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat='+lat+'&lon='+lng;
 
+                    try {
+                        const url = 'https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=' + lat + '&lon=' + lng;
                         const res = await fetch(url);
                         const data = await res.json();
-                        const address = data.display_name || "Không tìm thấy địa chỉ";
+                        address = data.display_name || "Không tìm thấy địa chỉ";
 
-                        alert(address)
-
-
-                        $('#map-address-info').html( '<b>📍 Tọa độ:</b> ' + lat + ', ' + lng + '<br>' +
-                            '<b>Địa chỉ gần nhất:</b> ' + address );
-
+                        $('#map-address-info').html('<b>Địa chỉ gần nhất:</b> ' + address);
                     } catch (error) {
+                        console.error("Lỗi khi reverse geocode:", error);
                     }
-
                 });
             } else {
                 setTimeout(() => {
@@ -867,64 +879,64 @@
                     geocodeAndInitMap(fullAddress);
                 }, 100);
             }
-        });
-    });
 
+            $('#confirmLocationBtn').on('click',function(){
 
-    async function geocodeAndInitMap(address) {
-        const url = 'https://nominatim.openstreetmap.org/search?q=' + encodeURIComponent(address) + '&format=json';
-        try {
-            const res = await fetch(url);
-            const data = await res.json();
-            if (data.length === 0) {
-                alert("Không tìm thấy địa chỉ: " + address);
-            } else {
-                const lat = parseFloat(data[0].lat);
-                const lon = parseFloat(data[0].lon);
+                const province = $('#province option:selected').text().trim();
+                const district = $('#district option:selected').text().trim();
+                const ward = $('#ward option:selected').text().trim();
 
-                map.setView([lat, lon], 16);
-
-                if (marker) map.removeLayer(marker);
-                marker = L.marker([lat, lon]).addTo(map).bindPopup(address).openPopup();
-                $('#map-address-info').text('📍 '+ address );
-            }
-        } catch (error) {
-            alert("Lỗi khi tìm địa chỉ: " + address);
-        }
-    }
-
-    async function reverseGeocode(lat, lng) {
-        const url = 'https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat='+lat+'&lon='+lng;
-
-        try {
-            fetch(url, {
-                headers: {
-                    method: 'GET',
-                    headers: {'Content-Type': 'application/x-www-form-urlencoded'},
-                }})
-                .then(data => {
-                    const address = data.display_name || "Không xác định địa chỉ";
+                if (address.includes(province) && address.includes(district) && address.includes(ward)) {
                     $('#address-display').val(address);
-                    $('#address').val(address);
+                    $('#mapModal').modal('hide');
+                } else {
+                    notyf.error("Địa chỉ không đầy đủ. Vui lòng chọn tỉnh/thành, quận/huyện, phường/xã.");
+                }
+            })
+        });
+
+        async function geocodeAndInitMap(address) {
+            const url = 'https://nominatim.openstreetmap.org/search?q=' + encodeURIComponent(address) + '&format=json';
+            try {
+                const res = await fetch(url);
+                const data = await res.json();
+                if (data.length === 0) {
+                    alert("Không tìm thấy địa chỉ: " + address);
+                } else {
+                    const lat = parseFloat(data[0].lat);
+                    const lon = parseFloat(data[0].lon);
+
+                    map.setView([lat, lon], 16);
+
+                    if (marker) map.removeLayer(marker);
+                    marker = L.marker([lat, lon]).addTo(map).bindPopup(address).openPopup();
                     $('#map-address-info').text('📍 ' + address);
-
-                    console.log("Địa chỉ lấy được:", address);
-                } );
-
-
-
-            const data = await response.json();
-            const address = data.display_name || "Không xác định địa chỉ";
-
-            $('#address-display').val(address);
-            $('#address').val(address);
-            $('#map-address-info').text('📍 ' + address);
-
-            console.log("Địa chỉ lấy được:", address);
-        } catch (error) {
-
+                }
+            } catch (error) {
+                alert("Lỗi khi tìm địa chỉ: " + address);
+            }
         }
-    }
+
+        async function reverseGeocode(lat, lng) {
+            const url = 'https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=' + lat + '&lon=' + lng;
+
+            try {
+                const response = await fetch(url);
+                const data = await response.json();
+
+                const address = data.display_name || "Không xác định địa chỉ";
+
+                $('#address-display').val(address);
+                $('#address').val(address);
+                $('#map-address-info').text('📍 ' + address);
+
+                console.log("Địa chỉ lấy được:", address);
+            } catch (error) {
+                console.error("Lỗi reverseGeocode:", error);
+                alert("Lỗi khi lấy địa chỉ từ tọa độ");
+            }
+        }
+
 
 </script>
 

@@ -48,8 +48,7 @@ public class ReturnRequestOrderController extends HttpServlet {
         ReturnRequestOrder requestOrder = new ReturnRequestOrder(
                 Integer.parseInt(orderID),
                 reason,
-
-                savedImagePath,
+                base64Image,
                 "Đang duyệt",
                 null
         );

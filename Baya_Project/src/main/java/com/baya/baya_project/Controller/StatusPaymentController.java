@@ -29,12 +29,11 @@ public class StatusPaymentController extends HttpServlet {
         HttpSession session = request.getSession(true);
         Date date = Date.from(LocalDate.now().atStartOfDay(ZoneId.systemDefault()).toInstant());
         SimpleDateFormat dateFormat = new SimpleDateFormat("dd/MM/yyyy HH:mm:ss");
-
         session.setAttribute("date", dateFormat.format(date));
         String name = session.getAttribute("name").toString();
         String email = session.getAttribute("email").toString();
         String phone = session.getAttribute("phone").toString();
-        String address = session.getAttribute("address").toString();
+        String address = session.getAttribute("address")==null ? "Đại học Nông Lâm " : session.getAttribute("address").toString();
         User user = (User) session.getAttribute("user");
 
         String note = session.getAttribute("note").toString();

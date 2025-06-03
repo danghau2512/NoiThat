@@ -604,7 +604,7 @@ public class OrderDao implements DaoInterface<Order> {
     public void updateReturnStatus(int orderId) {
         jdbi.useHandle(handle -> {
             handle.createUpdate(
-                    "UPDATE return_request_order SET status = 'Hoàn trả' WHERE orderID = :orderId"
+                    "UPDATE return_request_order SET imported = 1  WHERE orderID = :orderId"
             ).bind("orderId", orderId).execute();
 
         });

@@ -17,12 +17,10 @@ import java.util.Map;
 import java.util.Random;
 import javax.crypto.Mac;
 import javax.crypto.spec.SecretKeySpec;
-
-
 public class ConfigVNPay {
 
     public static String vnp_PayUrl = "https://sandbox.vnpayment.vn/paymentv2/vpcpay.html";
-    public static String vnp_ReturnUrl = "http://localhost:8080/status-payment";
+    public static String vnp_ReturnUrl = "https://bayastore.id.vn/status-payment";
     public static String vnp_TmnCode = "FETQ33PG";
     public static String secretKey = "1JWI9I2PCF3D7V1WQJTRWVFAV3PPF07C";
     public static String vnp_ApiUrl = "https://sandbox.vnpayment.vn/merchant_webapi/api/transaction";

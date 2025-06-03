@@ -39,6 +39,7 @@ public class ReturnRequestOrderAdmin extends HttpServlet {
         ReturnRequestOrder r =  dao.selectByOrderID(orderID);
         r.setAdminNote(note);
         r.setStatus(status);
+        r.setImported(0);
         r.setResponseDate(LocalDateTime.now());
 
         int rs = dao.update(r);

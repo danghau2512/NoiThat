@@ -76,7 +76,7 @@
 
             </tbody>
         </table>
-        <div class="d-flex justify-content-start mt-3 gap-2">
+        <div class="d-flex justify-content-start  gap-2" style="margin-top: 3rem">
             <button class="btn btn-danger btn-print-pdf">
                 <i class="fa-solid fa-file-pdf"></i> PDF
             </button>
