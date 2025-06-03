@@ -39,6 +39,7 @@ public class LoadIssueAdminController extends HttpServlet {
         }else{
 
             StockIssue issue= service.getByIssueId(Integer.valueOf(request.getParameter("id")));
+            System.out.println(issue);
             JsonElement jsonElement = gson.toJsonTree(issue);
             result.add("data", jsonElement);
 

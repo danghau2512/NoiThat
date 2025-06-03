@@ -5,6 +5,7 @@ public class StockIssueDetail {
     private String productID;
     private int quantity;
     private double unit_price;
+    private String issue_type;
 
     public StockIssueDetail() {}
 
@@ -58,5 +59,13 @@ public class StockIssueDetail {
 
     public void setUnit_price(double unit_price) {
         this.unit_price = unit_price;
+    }
+
+    public String getIssue_type() {
+        return issue_type;
+    }
+
+    public void setIssue_type(String issue_type) {
+        this.issue_type = issue_type;
     }
 }

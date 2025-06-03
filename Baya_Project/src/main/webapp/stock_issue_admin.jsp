@@ -64,9 +64,8 @@
             <thead>
             <tr>
                 <th style="width: 10%;">Mã phiếu</th>
-                <th style="width: 10%;">Loại phiếu</th>
                 <th style="width: 10%">Ngày tạo</th>
-                <th style="width: 60%;">Mô tả</th>
+                <th style="width: 30%;">Mô tả</th>
                 <th style="width: 10%;">Chức năng</th>
 
             </tr>
@@ -154,7 +153,6 @@
             "ajax": "load-issue-stock?action=all",
             "columns": [
                 {"data": "id"},
-                {"data": "issue_type"},
                 {"data": "issue_date"},
                 {"data": "note"},
                 {
@@ -188,14 +186,13 @@
         })
             .then(res => res.json())
             .then(data => {
+                console.log(data.data)
 
                 let issue = data.data;
                 $('#title').text('Chi tiết phiếu kho ' + issue.id);
                 $('#receipt-id').text(issue.id);
-                $('#receipt-type').text(issue.issue_type);
                 $('#receipt-date').text(issue.issue_date || 'N/A');
                 $('#receipt-note').text(issue.note);
-
                 let tbody = $('#receipt-detail-body');
                 tbody.empty();
 
@@ -204,6 +201,7 @@
                         '<td>' + item.productID + '</td>' +
                         '<td>' + item.quantity + '</td>' +
                         '<td>' + item.unit_price.toLocaleString() + 'đ</td>' +
+                        '<td>' + item.issue_type + '</td>'
                         '</tr>';
                     tbody.append(row);
                 });

@@ -57,9 +57,8 @@
             <thead>
             <tr>
                 <th style="width: 10%;">Mã phiếu</th>
-                <th style="width: 10%;">Loại phiếu</th>
-                <th style="width: 10%">Ngày tạo</th>
-                <th style="width: 60%;">Mô tả</th>
+               <th style="width: 10%">Ngày tạo</th>
+                <th style="width: 30%;">Mô tả</th>
                 <th style="width: 10%;">Chức năng</th>
 
             </tr>
@@ -140,7 +139,6 @@
             "ajax": "load-receipt-stock?action=all",
             "columns": [
                 { "data": "id" },
-                { "data": "receipt_type" },
                 { "data": "receipt_date" },
                 { "data": "note" },
                 {
@@ -189,7 +187,8 @@
                         '<td>' + item.productID + '</td>' +
                         '<td>' + item.quantity + '</td>' +
                         '<td>' + item.unit_price.toLocaleString() + 'đ</td>' +
-                        '</tr>';
+                        '<td>' + item.receipt_type + '</td>'
+                    '</tr>';
                     tbody.append(row);
                 });
             });

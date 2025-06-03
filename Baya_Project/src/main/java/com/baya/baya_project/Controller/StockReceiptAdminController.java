@@ -22,7 +22,7 @@ public class StockReceiptAdminController extends HttpServlet {
 
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-        User user = (User) request.getSession(true).getAttribute("user");
+//        User user = (User) request.getSession(true).getAttribute("user");
 
 //        if(user == null || user.getRoleID() != 0) {
 //            response.sendRedirect("login");
