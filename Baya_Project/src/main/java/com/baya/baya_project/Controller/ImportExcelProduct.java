@@ -8,17 +8,25 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.Part;
 import com.baya.baya_project.Model.ProductExcel;
+import com.baya.baya_project.service.ProductAdminService;
 import org.apache.poi.ss.usermodel.*;
 
 import java.io.IOException;
 import java.io.InputStream;
+import java.net.URL;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Base64;
 import java.util.List;
 import java.util.stream.Collectors;
+
 @WebServlet("/ImportExcelProduct")
 @MultipartConfig
 public class ImportExcelProduct extends HttpServlet {
+
+    private ProductAdminService productAdminService = new ProductAdminService();
+
+    @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
 
@@ -40,33 +48,51 @@ public class ImportExcelProduct extends HttpServlet {
                 Row row = sheet.getRow(i);
                 if (row == null) continue;
 
-                ProductExcel product = new ProductExcel();
+                String productCode = getStringCell(row, 2);
+                if (productAdminService.isProductCodeExists(productCode)) {
+                    continue;
+                }
 
+                ProductExcel product = new ProductExcel();
                 product.setName(getStringCell(row, 0));
                 product.setMainCategory(getStringCell(row, 1));
-                product.setSubCategory(getStringCell(row, 2));
-                product.setCode(getStringCell(row, 3));
-                product.setDescription(getStringCell(row, 4));
-                product.setStandard(getStringCell(row, 5));
-                product.setMaterial(getStringCell(row, 6));
-                product.setSize(getStringCell(row, 7));
-                product.setOrigin(getStringCell(row, 8));
-                product.setStock((int) getNumericCell(row, 9));
-                product.setPrice(getNumericCell(row, 10));
-                product.setImage(getStringCell(row, 11));
+                product.setCode(productCode);
+                product.setDescription(getStringCell(row, 3));
+                product.setStandard(getStringCell(row, 4));
+                product.setMaterial(getStringCell(row, 5));
+                product.setSize(getStringCell(row, 6));
+                product.setOrigin(getStringCell(row, 7));
+                product.setStock((int) getNumericCell(row, 8));
+                product.setPrice(getNumericCell(row, 9));
 
-                // Xử lý dữ liệu ảnh liên quan và tách thành danh sách
-                String relatedImages = getStringCell(row, 12);
-                if (relatedImages != null && !relatedImages.isEmpty()) {
-                    // Loại bỏ dấu ngoặc vuông và tách thành mảng
-                    List<String> relatedImageList = Arrays.stream(relatedImages.split(","))
-                            .map(String::trim) // Xử lý loại bỏ dấu trắng
-                            .map(s -> s.replace("[", "").replace("]", "")) // Loại bỏ dấu ngoặc vuông
-                            .collect(Collectors.toList());
-                    product.setRelatedImages(relatedImageList);
+                String mainImageUrl = getStringCell(row, 10);
+                if (mainImageUrl != null && !mainImageUrl.isEmpty()) {
+                    String base64 = convertImageUrlToBase64(mainImageUrl);
+                    if (base64 != null) {
+                        product.setImage("data:image/jpeg;base64," + base64);
+                    } else {
+                        product.setImage(null);
+                    }
                 } else {
-                    product.setRelatedImages(new ArrayList<>());
+                    product.setImage(null);
                 }
+
+                // Ảnh phụ (cột 11) - phân tách theo dấu phẩy
+                String relatedImagesStr = getStringCell(row, 11);
+                List<String> relatedBase64List = new ArrayList<>();
+                if (relatedImagesStr != null && !relatedImagesStr.isEmpty()) {
+                    List<String> urls = Arrays.stream(relatedImagesStr.split(","))
+                            .map(String::trim)
+                            .collect(Collectors.toList());
+
+                    for (String url : urls) {
+                        String base64 = convertImageUrlToBase64(url);
+                        if (base64 != null) {
+                            relatedBase64List.add("data:image/jpeg;base64," + base64);
+                        }
+                    }
+                }
+                product.setRelatedImages(relatedBase64List);
 
                 productList.add(product);
             }
@@ -78,6 +104,7 @@ public class ImportExcelProduct extends HttpServlet {
             return;
         }
 
+        // Truyền danh sách sản phẩm đã import có ảnh base64 sang JSP hoặc xử lý tiếp
         request.setAttribute("importedProducts", productList);
         request.getRequestDispatcher("productExcel.jsp").forward(request, response);
     }
@@ -100,6 +127,24 @@ public class ImportExcelProduct extends HttpServlet {
             } catch (Exception ex) {
                 return 0;
             }
+        }
+    }
+
+    private String convertImageUrlToBase64(String imageUrl) {
+        try (InputStream is = new URL(imageUrl).openStream()) {
+            byte[] buffer = new byte[8192];
+            int bytesRead;
+            java.io.ByteArrayOutputStream os = new java.io.ByteArrayOutputStream();
+            while ((bytesRead = is.read(buffer)) != -1) {
+                os.write(buffer, 0, bytesRead);
+            }
+            byte[] imageBytes = os.toByteArray();
+            os.close();
+
+            return Base64.getEncoder().encodeToString(imageBytes);
+        } catch (Exception e) {
+            e.printStackTrace();
+            return null;
         }
     }
 }

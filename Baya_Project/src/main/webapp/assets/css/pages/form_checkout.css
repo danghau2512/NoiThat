@@ -224,7 +224,6 @@ select {
 }
 
 .voucher-card {
-    background-color: #fdf0d1;
     border: 1px solid #f5c6cb;
     display: flex;
     padding: 0.5rem;
@@ -235,9 +234,28 @@ select {
 .voucher-card img {
 
     object-fit: fill;
-    height: 75px;
+    height: 95px;
+    width: 120px;
+}
+.progress-container {
+    width: 100%;
+    background-color: #e0e0e0;
+    border-radius: 20px;
+    overflow: hidden;
+    height: 4px;
+    margin-top: 8px;
 }
 
+.progress-bar {
+    height: 100%;
+    background: linear-gradient(to right, #f44336, #ff9800);
+    transition: width 0.5s ease-in-out;
+}
+
+.progress-text {
+    font-size: 12px;
+    margin-top: 4px;
+}
 .content-voucher {
     margin-left: 1rem;
 }
@@ -277,5 +295,41 @@ select {
 .summary .summary-total .price-detail {
     color: chocolate;
     font-size: 1.5rem;
+}
+
+
+.radio_class {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 20px;
+    height: 20px;
+    border: 2px solid #28a745;
+    border-radius: 50%;
+    background-color: #fff;
+    cursor: pointer;
+    position: relative;
+    margin-left: 1rem;
+    margin-right: 15px;
+    align-self: center;
+    display: inline-block;
+    vertical-align: middle;
+    transition: all 0.2s ease-in-out;
+}
+
+
+.radio_class:checked::before {
+    content: "";
+    position: absolute;
+    top: 4px;
+    left: 5px;
+    width: 8px;
+    height: 8px;
+    background-color: #28a745;
+    border-radius: 50%;
+}
+
+.form-check2{
+    display: flex;
+    justify-items: center;
 }
 

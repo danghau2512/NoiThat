@@ -14,9 +14,21 @@
         integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
   <script src="https://kit.fontawesome.com/68512d5542.js" crossorigin="anonymous"></script>
   <link rel="stylesheet" href="assets/css/layout/styleAdmin.css">
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdn.sheetjs.com/xlsx-latest/package/dist/xlsx.full.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/exceljs/dist/exceljs.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/exceljs/dist/exceljs.min.js"></script>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
+
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
   <style>
     <jsp:include page="SharedViews/block_error.jsp" />
   </style>
@@ -95,13 +107,70 @@
             <%--              abc--%>
           </div>
 
-          <form  class="d-flex search-container">
-            <input class="form-control custom-search me-2" type="search" placeholder="Tìm kiếm..."
-                   aria-label="Search" id="searchInput">
-            <button class="btn btn-search" type="submit"><i class="fa-solid fa-magnifying-glass"></i></button>
+          <form action="${pageContext.request.contextPath}/ListProductAdmin" method="get" class="d-flex search-container">
+            <div class="col-md-8 d-flex position-relative">
+              <input type="text" name="search" class="form-control search-input"
+                     placeholder="Nhập tên sản phẩm..."
+                     value="${searchQuery != null ? searchQuery : ''}">
+              <button type="button" class="btn-clear" onclick="clearSearch()">×</button>
+            </div>
+            <button type="submit" class="btn btn-primary search-btn">
+              <i class="fa-solid fa-magnifying-glass"></i>
+            </button>
           </form>
-        </div>
 
+
+
+        </div>
+<style>
+  .search-container {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end; /* Đẩy các phần tử sang phải */
+    width: 100%;
+  }
+
+  .search-input {
+    width: 100%;
+    padding: 0.5rem;
+    border-radius: 0.25rem;
+    border: 1px solid #ccc;
+    padding-right: 30px; /* Khoảng trống cho nút "x" */
+  }
+
+  .search-btn {
+    margin-left: 10px;
+    padding: 0.5rem 1rem;
+    border-radius: 0.25rem;
+  }
+
+  .search-input:focus {
+    border-color: #007bff;
+    outline: none;
+  }
+
+  .search-btn .fa-solid {
+    font-size: 1.2rem;
+  }
+
+  .search-container .btn-clear {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    font-size: 18px;
+    color: #aaa; /* Đảm bảo rằng nút x có màu dễ nhìn */
+    cursor: pointer;
+  }
+
+  .search-container .btn-clear:hover {
+    color: #007bff; /* Chỉnh màu khi hover */
+  }
+
+
+</style>
       </div>
     </div>
     <div class="row button-center-container">
@@ -111,6 +180,8 @@
           <button type="button" class="btn btn-success">
             <i class="fa-solid fa-file-excel me-2"></i>Import Excel
           </button>
+          <button class="btn btn-light btn-primary" id="btn-add"><a href="addProductPage.jsp" style="color: #fff;">Thêm
+            Sản Phẩm</a></button>
         </form>
       </div>
     </div>
@@ -136,71 +207,88 @@
           <thead class="table-dark">
           <tr>
             <th>Mã SP</th>
-            <th>Ảnh </th>
+            <th>Ảnh</th>
             <th>Tên sản phẩm</th>
             <th>Danh Mục chính</th>
-            <th>Danh mục Con</th>
             <th>Giá</th>
             <th>Ngày Tạo</th>
             <th>Tồn kho</th>
             <th>Tùy chọn</th>
           </tr>
           </thead>
-          <% List<ProductAdminCateDTO> listProductPage = (List<ProductAdminCateDTO>) request.getAttribute("listProductsPage");
-            if(listProductPage==null){
-              return;
-            }
-            System.out.println(listProductPage);
-            ProductAdminCateDTO pro= null;
-            for (int i = 0; i< listProductPage.size(); i++){
-              pro = listProductPage.get(i);
 
-              int numberPage = (int) request.getAttribute("numberPage") - 1;
-          %>
           <tbody>
+          <%
+            List<ProductAdminCateDTO> listProductPage = (List<ProductAdminCateDTO>) request.getAttribute("listProductsPage");
+            if (listProductPage != null) {
+              for (ProductAdminCateDTO pro : listProductPage) {
+          %>
           <tr>
             <td name="pcode"><%=pro.getProduct().getProductID()%></td>
-            <td><img src="<%=pro.getProduct().getThumbnail()%>" alt="Image" style="width: 50px; height: 50px;">
-            </td> <!-- Thay # bằng ảnh -->
+            <td>
+              <%
+                String thumbnail = pro.getProduct().getThumbnail();
+                String imgSrc = "";
+
+                if (thumbnail != null && !thumbnail.isEmpty()) {
+                  if (thumbnail.startsWith("data:image")) {
+                    imgSrc = thumbnail;
+                  } else if (thumbnail.startsWith("http://") || thumbnail.startsWith("https://")) {
+                    imgSrc = thumbnail;
+                  } else {
+                    imgSrc = request.getContextPath() + "/" + thumbnail;
+                  }
+                }
+              %>
+              <img src="<%= imgSrc %>" alt="Image" style="width: 50px; height: 50px;">
+
+            </td>
+
             <td><%=pro.getProduct().getName()%></td>
             <td><%=pro.getCategory().getName()%></td>
-            <td><%=pro.getSubCategory().getName()%></td>
-            <td><%=pro.getProduct().formatPrice(pro.getProduct().getPrice())%>đ </td>
+            <td><%=pro.getProduct().formatPrice(pro.getProduct().getPrice())%>đ</td>
             <td><%=pro.getProduct().getCreateAt()%></td>
             <td><%=pro.getProduct().getQuanlityStock()%></td>
             <td>
-              <!-- <button class="btn btn-info btn-sm"><i class="fa-solid fa-circle-info"></i></button> -->
-              <a href="EditProduct?id=<%=pro.getProduct().getProductID()%>"><button class="btn btn-warning btn-sm"><i
-                      class="fa-solid fa-pen-to-square"></i></button></a>
-              <button class="btn btn-danger btn-sm btn-delete" data-bs-toggle="modal" data-bs-target="#proModal" data-proId="<%=pro.getProduct().getProductID()%>">
+              <a href="EditProduct?id=<%=pro.getProduct().getProductID()%>">
+                <button class="btn btn-warning btn-sm"><i class="fa-solid fa-pen-to-square"></i></button>
+              </a>
+              <button class="btn btn-danger btn-sm btn-delete" data-bs-toggle="modal" data-bs-target="#proModal"
+                      data-proid="<%=pro.getProduct().getProductID()%>">
                 <i class="fa-solid fa-trash"></i>
               </button>
             </td>
           </tr>
+          <%
+              }
+            }
+          %>
           </tbody>
-          <!-- Phần modal popup thông báo xác nhận xóa -->
-          <div class="modal fade" id="proModal" tabindex="-1" aria-labelledby="deleteModalLabel" aria-hidden="true">
-            <div class="modal-dialog">
-              <div class="modal-content">
-                <div class="modal-header">
-                  <h5 class="modal-title" id="deleteModalLabel" style="color: #2b2b2b">Xác Nhận Xóa</h5>
-                  <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                </div>
-                <div class="modal-body" style="color: #2b2b2b">
-                  Bạn có chắc chắn muốn xóa sản phẩm này không?
-                </div>
-                <div class="modal-footer">
-                  <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Không</button>
-                  <form action="${pageContext.request.contextPath}/ListProductAdmin" method="post" style="display:inline;">
-                    <input type="hidden" name="action" value="delete"/>
-                    <input type="hidden" name="id" id="productIdToDelete"/>
-                    <button type="submit" class="btn btn-danger">Đồng ý</button>
-                  </form>
-                </div>
+        </table>
+
+        <!-- Modal Xác nhận Xóa (chỉ tạo 1 lần) -->
+        <div class="modal fade" id="proModal" tabindex="-1" aria-labelledby="deleteModalLabel" aria-hidden="true">
+          <div class="modal-dialog">
+            <div class="modal-content">
+              <div class="modal-header">
+                <h5 class="modal-title" id="deleteModalLabel" style="color: #2b2b2b">Xác Nhận Xóa</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+              </div>
+              <div class="modal-body" style="color: #2b2b2b">
+                Bạn có chắc chắn muốn xóa sản phẩm này không?
+              </div>
+              <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Không</button>
+                <form action="${pageContext.request.contextPath}/ListProductAdmin" method="post" style="display:inline;">
+                  <input type="hidden" name="action" value="delete"/>
+                  <input type="hidden" name="id" id="productIdToDelete"/>
+                  <button type="submit" class="btn btn-danger">Đồng ý</button>
+                </form>
               </div>
             </div>
-              <%}  %>
-        </table>
+          </div>
+        </div>
+
       </div>
       <script>
         document.addEventListener("DOMContentLoaded", function () {
@@ -215,9 +303,14 @@
     </div>
     <div class="row pagination-container">
       <div class="col-md-6 pagination-left">
-        <button class="btn btn-primary btn-print33">
-          <i class="fa-solid fa-print me-2"></i> In
-        </button>
+        <div class="d-flex justify-content-start mt-3 gap-2">
+          <button class="btn btn-danger btn-print-pdf">
+            <i class="fa-solid fa-file-pdf"></i> PDF
+          </button>
+          <button class="btn btn-success btn-export-excel">
+            <i class="fa-solid fa-file-excel"></i> Excel
+          </button>
+        </div>
       </div>
       <div class="col-md-6 pagination-right d-flex justify-content-end">
         <table>
@@ -264,22 +357,10 @@
   </div>
 </div>
 <script>
-  document.addEventListener("DOMContentLoaded", function () {
-    const searchInput = document.getElementById("searchInput");
-    const tableRows = document.querySelectorAll("#listProducts tbody tr");
-    searchInput.addEventListener("input", function () {
-      let filter = searchInput.value.toLowerCase();
-      tableRows.forEach(row => {
-        let productName = row.cells[2].textContent.toLowerCase();
-
-        if (productName.includes(filter)) {
-          row.style.display = "";
-        } else {
-          row.style.display = "none";
-        }
-      });
-    });
-  });
+  function clearSearch() {
+    document.querySelector('input[name="search"]').value = '';
+    document.querySelector('form').submit();
+  }
 </script>
 <script>
   const urlParams = new URLSearchParams(window.location.search);
@@ -294,41 +375,213 @@
       window.history.replaceState({}, document.title, newUrl);
     });
   }
-  document.querySelector(".btn-print").addEventListener("click", function () {
-    const {jsPDF} = window.jspdf;
-    const table = document.querySelector("#listProducts");
-    const hiddenColumns = document.querySelectorAll("#listProducts td:nth-child(9), #listProducts th:nth-child(9)");
-    hiddenColumns.forEach(cell => cell.style.display = "none");
-    html2canvas(table, {
-      scale: 2,
-      scrollX: 0,
-      scrollY: -window.scrollY,
-      useCORS: true,
-    }).then((canvas) => {
-      hiddenColumns.forEach(cell => cell.style.display = "");
-      const imgData = canvas.toDataURL("image/png");
-      const pdf = new jsPDF("p", "mm", "a4");
-      const imgWidth = 210;
-      const pageHeight = 297;
-      const imgHeight = (canvas.height * imgWidth) / canvas.width;
-      let heightLeft = imgHeight;
-      let position = 0;
+</script>
+<script>
+  $(document).ready(function () {
+    function centerTableContent() {
+      $('#listProducts th, #listProducts td').css({
+        'text-align': 'center',
+        'vertical-align': 'middle',
+        'font-family': 'Arial, sans-serif'
+      });
+    }
+    centerTableContent();
 
-      pdf.addImage(imgData, "PNG", 0, position, imgWidth, imgHeight);
-      heightLeft -= pageHeight;
+    function waitForImagesToLoad(container, callback) {
+      const images = container.querySelectorAll('img');
+      if (images.length === 0) return callback();
 
-      while (heightLeft > 0) {
-        position -= pageHeight;
-        pdf.addPage();
-        pdf.addImage(imgData, "PNG", 0, position, imgWidth, imgHeight);
-        heightLeft -= pageHeight;
+      let loaded = 0;
+      images.forEach(img => {
+        if (img.complete) {
+          if (++loaded === images.length) callback();
+        } else {
+          img.onload = img.onerror = () => {
+            if (++loaded === images.length) callback();
+          };
+        }
+      });
+    }
+    $(".btn-print-pdf").click(function () {
+      const table = document.querySelector("#listProducts");
+
+      $('#listProducts tr').each(function () {
+        $(this).find('td:last-child, th:last-child').hide();
+      });
+
+      function waitForImagesToLoad(container, callback) {
+        const images = container.querySelectorAll('img');
+        if (images.length === 0) return callback();
+
+        let loaded = 0;
+        images.forEach(img => {
+          if (img.complete) {
+            if (++loaded === images.length) callback();
+          } else {
+            img.onload = img.onerror = () => {
+              if (++loaded === images.length) callback();
+            };
+          }
+        });
       }
 
-      pdf.save("DanhSachSanPham.pdf");
+      waitForImagesToLoad(table, () => {
+        html2canvas(table, { scale: 2, useCORS: true }).then(canvas => {
+          const { jsPDF } = window.jspdf;
+          const pdf = new jsPDF('l', 'mm', 'a4');
+
+          const pageWidth = pdf.internal.pageSize.getWidth();
+          const pageHeight = pdf.internal.pageSize.getHeight();
+
+          const margin = 10;
+          const titleHeight = 10;
+
+          const usableHeight = pageHeight - margin * 2 - titleHeight;
+
+          const imgWidth = pageWidth - margin * 2;
+          const imgHeight = (canvas.height * imgWidth) / canvas.width;
+
+          pdf.setFontSize(16);
+          pdf.text("Danh Sách Sản Phẩm", pageWidth / 2, margin + 6, { align: 'center' });
+
+          if (imgHeight > usableHeight) {
+            const ratio = canvas.width / imgWidth;
+            const srcHeight = usableHeight * ratio;
+            let y = 0;
+            let page = 0;
+            while (y < canvas.height) {
+              if (page > 0) pdf.addPage();
+
+              const pageCanvas = document.createElement("canvas");
+              pageCanvas.width = canvas.width;
+              pageCanvas.height = Math.min(srcHeight, canvas.height - y);
+
+              const ctx = pageCanvas.getContext("2d");
+              ctx.drawImage(canvas, 0, y, canvas.width, pageCanvas.height, 0, 0, canvas.width, pageCanvas.height);
+
+              const imgData = pageCanvas.toDataURL("image/png");
+              const thisImgHeight = (pageCanvas.height * imgWidth) / canvas.width;
+
+              pdf.addImage(imgData, 'PNG', margin, margin + titleHeight, imgWidth, thisImgHeight);
+
+              y += srcHeight;
+              page++;
+            }
+          } else {
+            pdf.addImage(canvas.toDataURL("image/png"), 'PNG', margin, margin + titleHeight, imgWidth, imgHeight);
+          }
+          pdf.save("DanhSachSanPham.pdf");
+          $('#listProducts tr').each(function () {
+            $(this).find('td:last-child, th:last-child').show();
+          });
+        });
+      });
     });
+
+
+    $(".btn-export-excel").click(async function () {
+      const table = document.querySelector("#listProducts");
+      const rows = table.querySelectorAll("tbody tr");
+
+      const workbook = new ExcelJS.Workbook();
+      const worksheet = workbook.addWorksheet("Danh Sách Sản Phẩm");
+
+      worksheet.mergeCells('A1:G1');
+      const titleCell = worksheet.getCell('A1');
+      titleCell.value = 'Danh Sách Sản Phẩm';
+      titleCell.alignment = { vertical: 'middle', horizontal: 'center' };
+      titleCell.font = { bold: true, size: 16 };
+
+      const headers = ["Mã SP", "Hình ảnh", "Tên SP", "Danh mục", "Giá", "Ngày tạo", "Số lượng"];
+      const headerRow = worksheet.addRow(headers);
+      headerRow.font = { bold: true };
+      headerRow.alignment = { vertical: 'middle', horizontal: 'center' };
+      headerRow.eachCell(cell => {
+        cell.border = {
+          top: { style: 'thin' },
+          left: { style: 'thin' },
+          bottom: { style: 'thin' },
+          right: { style: 'thin' }
+        };
+      });
+
+      for (let i = 0; i < rows.length; i++) {
+        const tds = rows[i].querySelectorAll("td");
+        const rowData = [
+          tds[0].innerText.trim(),
+          "", // ảnh
+          tds[2].innerText.trim(),
+          tds[3].innerText.trim(),
+          tds[4].innerText.trim(),
+          tds[5].innerText.trim(),
+          tds[6].innerText.trim()
+        ];
+
+        const excelRow = worksheet.addRow(rowData);
+        excelRow.alignment = { vertical: 'middle', horizontal: 'center' };
+        excelRow.eachCell(cell => {
+          cell.border = {
+            top: { style: 'thin' },
+            left: { style: 'thin' },
+            bottom: { style: 'thin' },
+            right: { style: 'thin' }
+          };
+        });
+
+        const img = tds[1].querySelector("img");
+        if (img && img.src) {
+          try {
+            const base64 = await getBase64FromUrl(img.src);
+            const imageId = workbook.addImage({
+              base64: base64,
+              extension: 'png'
+            });
+
+            worksheet.addImage(imageId, {
+              tl: { col: 1, row: i + 2 },
+              ext: { width: 50, height: 50 }
+            });
+
+            worksheet.getRow(i + 2).height = 80;
+            worksheet.getColumn(2).width = 15;
+          } catch (e) {
+            console.warn("Không thể chèn ảnh (có thể do CORS):", e.message);
+          }
+        }
+      }
+      worksheet.columns = [
+        { width: 15 },
+        { width: 15 },
+        { width: 25 },
+        { width: 20 },
+        { width: 15 },
+        { width: 20 },
+        { width: 12 }
+      ];
+
+      worksheet.eachRow((row, rowNumber) => {
+        if (rowNumber > 2) {
+          row.height = 80;
+        }
+      });
+
+      const buffer = await workbook.xlsx.writeBuffer();
+      saveAs(new Blob([buffer]), "DanhSachSanPham.xlsx");
+    });
+
+    async function getBase64FromUrl(url) {
+      const response = await fetch(url);
+      const blob = await response.blob();
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onloadend = () => resolve(reader.result);
+        reader.onerror = reject;
+        reader.readAsDataURL(blob);
+      });
+    }
+
+
   });
-
-
 </script>
 <!-- Thêm Popper.js và Bootstrap JS Bundle cho các tính năng JavaScript của Bootstrap -->
 <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.6/dist/umd/popper.min.js"></script>

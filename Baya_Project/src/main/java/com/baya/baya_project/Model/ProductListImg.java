@@ -84,6 +84,7 @@ public class ProductListImg {
         return description;
     }
 
+
     public String getcategoryID() {
         return categoryID;
     }
@@ -123,6 +124,7 @@ public class ProductListImg {
     public void setDescription(String description) {
         this.description = description;
     }
+
 
     public void setcategoryID(String categoryID) {
         this.categoryID = categoryID;
@@ -179,7 +181,9 @@ public class ProductListImg {
                 ", price=" + price +
                 ", discountDefault=" + discountDefault +
                 ", description='" + description + '\'' +
+
                 ", categoryID='" + categoryID + '\'' +
+
                 ", quanlityStock=" + quanlityStock +
                 ", quanlitySell=" + quanlitySell +
                 ", thumbnail='" + thumbnail + '\'' +

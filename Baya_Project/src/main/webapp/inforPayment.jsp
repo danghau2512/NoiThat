@@ -26,6 +26,9 @@
     <link rel="stylesheet" href="./assets/css/layout/footer.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
     <link rel="stylesheet" href="./assets/css/layout/modal.css">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
 
 </head>
 
@@ -74,11 +77,11 @@
                             </div>
                         </div>
                         <div class="input-group">
-                            <label for="address">Địa chỉ</label>
-                            <input type="text" name="address" class="form-input-item" id="address" placeholder="Địa chỉ"
-                                   required>
-
-                            <span id="error_address"></span>
+                            <label for="address-display">Địa chỉ</label>
+                            <input type="text" id="address-display" class="form-input-item" placeholder="Chọn vị trí trên bản đồ"  required>
+                            <button type="button" class="btn btn-primary mt-2" data-bs-toggle="modal" data-bs-target="#mapModal">
+                                Chọn vị trí trên bản đồ
+                            </button>
 
                         </div>
 
@@ -92,19 +95,19 @@
                             <div class="row">
                                 <div class="col-md-4 mb-3">
                                     <label for="province" class="form-label">Tỉnh/Thành phố:</label>
-                                    <select id="province" class="form-select">
+                                    <select id="province" name="province" class="form-select">
                                         <option value="">Chọn Tỉnh/Thành phố</option>
                                     </select>
                                 </div>
                                 <div class="col-md-4 mb-3">
-                                    <label for="district" class="form-label">Quận/Huyện:</label>
+                                    <label for="district" name="district" class="form-label">Quận/Huyện:</label>
                                     <select id="district" class="form-select" disabled>
                                         <option value="">Chọn Quận/Huyện</option>
                                     </select>
                                 </div>
                                 <div class="col-md-4 mb-3">
                                     <label for="ward" class="form-label">Phường/Xã:</label>
-                                    <select id="ward" class="form-select" disabled>
+                                    <select id="ward" class="form-select" name="ward" disabled>
                                         <option value="">Chọn Phường/Xã</option>
                                     </select>
                                 </div>
@@ -138,29 +141,15 @@
 
 
                     <div class="discount">
-                        <label for="discount-code">Mã giảm giá</label>
-                        <div class="input-group">
-                            <input type="text" class="form-input-item" id="discount-code" placeholder="Mã giảm giá">
-
-                            <span id="status-code" style="color: red;margin-top: 0.7rem;padding-left: 0.2rem">
+                       <span id="status-code" style="color: red;margin-top: 0.7rem;padding-left: 0.2rem">
                                 <c:if test="${requestScope.status!=null}">
                                     ${requestScope.status}
                                 </c:if></span>
-                            <button class="btn-default" type="button" onclick="checkValidCode()">Sử dụng</button>
-                        </div>
-                        <c:forEach var="v" items="${requestScope.vouchers}">
 
-                            <div class="voucher-card">
-                                <img src="./assets/images/favicons/discount.webp" alt="">
-                                <div class="content-voucher">
-                                    <p> Mã : <span class="bold">${v.getCode()}</span></p>
-                                    <p>${v.getDescription()}</p>
-                                    <p>Tối đa : ${v.getMaximumValue()} đ </p>
+                        <button class="btn-default" type="button" data-bs-toggle="modal" data-bs-target="#voucherModal">
+                            Chọn voucher
+                        </button>
 
-                                    <p>HSD : ${v.getEndDate()}</p>
-                                </div>
-                            </div>
-                        </c:forEach>
                     </div>
 
 
@@ -177,6 +166,15 @@
 
                             <span id="feeValue">
                               <f:formatNumber value="${sessionScope.cart.getFee()}" type="number" groupingUsed="true"
+                                              maxFractionDigits="0"/> đ
+                            </span>
+                        </div>
+
+                        <div class="summary-ship">
+                            <span>Giảm giá vận chuyển</span>
+
+                            <span id="discount_shipping">
+                              <f:formatNumber value="${sessionScope.cart.discountShipping}" type="number" groupingUsed="true"
                                               maxFractionDigits="0"/> đ
                             </span>
                         </div>
@@ -381,6 +379,103 @@
 </div>
 
 
+
+<!-- Modal -->
+<div class="modal fade" id="voucherModal" tabindex="-1" aria-labelledby="voucherModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="voucherModalLabel">Chọn Voucher</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Đóng"></button>
+            </div>
+            <div class="modal-body">
+                <form action="applyVoucher" method="post">
+                    <div class="mb-3">
+                        <strong>Voucher Giảm Giá:</strong>
+                        <c:forEach var="v" items="${requestScope.vouchers}">
+                            <c:if test="${v.category_voucher eq 'discount'}">
+                                <div class="form-check2" >
+
+                                    <label class="form-check-label" for="discountVoucher_${v.code}" style="min-width: 500px">
+                                        <div class="voucher-card">
+                                            <img style="border-radius: 10px" src="./assets/images/favicons/shopee_voucher.jpg" alt="">
+                                            <div class="content-voucher">
+                                                <p> Mã : <span class="bold">${v.code}</span></p>
+                                                <p>${v.description}</p>
+                                                <p>Tối đa : ${v.maximumValue} đ</p>
+                                                <p>HSD : ${v.endDate}</p>
+                                                <div class="progress-container">
+                                                    <div class="progress-bar" style="width:${v.voucher_percentUsed()}%"></div>
+                                                </div>
+                                                <div class="progress-text">${v.voucher_percentUsed()} % đã được sử dụng</div>
+                                            </div>
+                                        </div>
+                                    </label>
+
+                                    <input  class="radio_class" type="radio" name="discountVoucher"
+                                           id="discountVoucher_${v.code}" value="${v.code}" >
+                                </div>
+                            </c:if>
+                        </c:forEach>
+                    </div>
+
+                    <div class="mb-3 mt-4" id="deliveryVoucherSection" style="display: none;">
+                        <strong>Voucher Vận Chuyển:</strong>
+                        <c:forEach var="v" items="${requestScope.vouchers}">
+                            <c:if test="${v.category_voucher eq 'delivery'}">
+                                <div class="form-check2">
+
+                                    <label class="form-check-label" for="deliveryVoucher_${v.code}" style="min-width: 500px">
+                                        <div class="voucher-card">
+                                            <img style="border-radius: 10px" src="./assets/images/favicons/shoppe_voucher_shipping.jpg" alt="">
+                                            <div class="content-voucher">
+                                                <p> Mã : <span class="bold">${v.code}</span></p>
+                                                <p>${v.description}</p>
+                                                <p>Tối đa : ${v.maximumValue} đ</p>
+                                                <p>HSD : ${v.endDate}</p>
+                                                <div class="progress-container">
+                                                    <div class="progress-bar" style="width:${v.voucher_percentUsed()}%"></div>
+                                                </div>
+                                                <div class="progress-text">${v.voucher_percentUsed()} % đã được sử dụng</div>
+                                            </div>
+                                        </div>
+                                    </label>
+
+                                    <input class="radio_class" type="radio" name="deliveryVoucher"
+                                           id="deliveryVoucher_${v.code}" value="${v.code}">
+                                </div>
+                            </c:if>
+                        </c:forEach>
+                    </div>
+
+                    <div class="modal-footer">
+                        <button type="button" id="btn_apply" class="btn btn-success">Áp dụng</button>
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Đóng</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="mapModal" tabindex="-1" aria-labelledby="mapModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="mapModalLabel">Chọn vị trí trên bản đồ</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Đóng"></button>
+            </div>
+            <div class="modal-body">
+                <div id="leaflet-map" style="height: 400px;"></div>
+                <p id="map-address-info" class="mt-3">📍 </p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" id="confirmLocationBtn" class="btn btn-success" disabled>Xác nhận vị trí</button>
+            </div>
+        </div>
+    </div>
+</div>
+
 </body>
 
 
@@ -478,9 +573,9 @@
 
 
     function goToMethodPayment() {
-        if (checkErrorEmail() && checkErrorPhone() && checkErrorAddress()) {
+        // if (checkErrorEmail() && checkErrorPhone() && checkErrorAddress()) {
             document.getElementById("form-infor").submit();
-        }
+        // }
     }
 
 </script>
@@ -490,6 +585,7 @@
     const apiToken = 'db44e853-cc14-11ef-b1ed-769685acafa5';
     const baseURL = 'https://dev-online-gateway.ghn.vn';
     checkFirst =true;
+    checkChooseLocation = false;
 
     function loadProvinces() {
 
@@ -508,6 +604,7 @@
                 data.data.forEach(province => {
                     const option = document.createElement('option');
                     option.value = province.ProvinceID;
+                    option.name = province.ProvinceID;
                     option.textContent = province.ProvinceName;
                     provinceSelect.appendChild(option);
                 });
@@ -535,10 +632,13 @@
                     const option = document.createElement('option');
                     option.value = district.DistrictID;
                     option.textContent = district.DistrictName;
+                    option.name = province.DistrictID;
+
                     districtSelect.appendChild(option);
                     console.log(district.DistrictID+' ' + district.DistrictName)
                 });
                 districtSelect.disabled = false;
+                checkChooseLocation = false;
             })
             .catch(error => console.error('Error loading districts:', error));
     }
@@ -563,10 +663,14 @@
                     const option = document.createElement('option');
                     option.value = ward.WardCode;
                     option.textContent = ward.WardName;
+                    option.name = province.WardName;
+
                     wardSelect.appendChild(option);
                     console.log(ward.WardCode+' '+ward.WardName)
                 });
                 wardSelect.disabled = false;
+                checkChooseLocation = false;
+
 
             })
             .catch(error => console.error('Error loading wards:', error));
@@ -657,6 +761,7 @@
                 if(data.success){
                     $('#feeValue').text(fee.toLocaleString()+" đ")  ;
                     $('.price-detail').text(data.totalPrice.toLocaleString()+ "đ")
+                    checkChooseLocation = true
                 }
 
             })
@@ -664,7 +769,166 @@
                 console.error('Error updating session fee:', error);
             });
     }
+    $('#btn_apply').on('click',function(){
+
+        let discountCode = $("input[name='discountVoucher']:checked").val();
+        let deliveryCode = $("input[name='deliveryVoucher']:checked").val();
+
+        fetch('/voucher', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/x-www-form-urlencoded'},
+            body: 'discountCode=' + discountCode + '&deliveryCode=' + deliveryCode
+        })
+            .then(response => {
+                return response.json();
+            })
+            .then(data => {
+                console.log(data)
+
+
+
+                $('#discount_shipping').text(new Intl.NumberFormat('vi-VN').format(data.discountShipping) + " đ");
+                $('#discount-value').text(new Intl.NumberFormat('vi-VN').format(data.discount) + " đ");
+                $('.price-detail').text(new Intl.NumberFormat('vi-VN').format(data.totalPrice) + " đ")
+
+
+            })
+            .catch(error => console.error('Error:', error));
+    })
+
+
+
+    $('#voucherModal').on('shown.bs.modal', function () {
+        if (checkChooseLocation === true) {
+            $('#deliveryVoucherSection').show();
+        } else {
+            $('#deliveryVoucherSection').hide();
+        }
+    });
+
 </script>
+</script>
+
+
+<script>
+    let map, marker;
+
+    $(document).ready(function () {
+        const modal = $('#mapModal');
+
+        modal.on('shown.bs.modal', function () {
+
+            const province = $('#province option:selected').text();
+            const district = $('#district option:selected').text();
+            const ward = $('#ward option:selected').text();
+
+            const fullAddress = ward+ ' ' + district+ ' '+ province;
+
+            if (!ward || !district || !province) {
+                notyf.error('Vui lòng chọn khu vực trước');
+                return;
+            }
+
+            if (!map) {
+                map = L.map('leaflet-map').setView([10.8700, 106.8032], 16);
+
+                L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                    attribution: '&copy; OpenStreetMap contributors'
+                }).addTo(map);
+
+                geocodeAndInitMap(fullAddress);
+
+                map.on('click', async function (e) {
+                    const lat = e.latlng.lat.toFixed(6);
+                    const lng = e.latlng.lng.toFixed(6);
+
+                    if (marker) map.removeLayer(marker);
+                    marker = L.marker([lat, lng]).addTo(map);
+                    try {
+                        const url = 'https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat='+lat+'&lon='+lng;
+
+                        const res = await fetch(url);
+                        const data = await res.json();
+                        const address = data.display_name || "Không tìm thấy địa chỉ";
+
+                        alert(address)
+
+
+                        $('#map-address-info').html( '<b>📍 Tọa độ:</b> ' + lat + ', ' + lng + '<br>' +
+                            '<b>Địa chỉ gần nhất:</b> ' + address );
+
+                    } catch (error) {
+                    }
+
+                });
+            } else {
+                setTimeout(() => {
+                    map.invalidateSize();
+                    geocodeAndInitMap(fullAddress);
+                }, 100);
+            }
+        });
+    });
+
+
+    async function geocodeAndInitMap(address) {
+        const url = 'https://nominatim.openstreetmap.org/search?q=' + encodeURIComponent(address) + '&format=json';
+        try {
+            const res = await fetch(url);
+            const data = await res.json();
+            if (data.length === 0) {
+                alert("Không tìm thấy địa chỉ: " + address);
+            } else {
+                const lat = parseFloat(data[0].lat);
+                const lon = parseFloat(data[0].lon);
+
+                map.setView([lat, lon], 16);
+
+                if (marker) map.removeLayer(marker);
+                marker = L.marker([lat, lon]).addTo(map).bindPopup(address).openPopup();
+                $('#map-address-info').text('📍 '+ address );
+            }
+        } catch (error) {
+            alert("Lỗi khi tìm địa chỉ: " + address);
+        }
+    }
+
+    async function reverseGeocode(lat, lng) {
+        const url = 'https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat='+lat+'&lon='+lng;
+
+        try {
+            fetch(url, {
+                headers: {
+                    method: 'GET',
+                    headers: {'Content-Type': 'application/x-www-form-urlencoded'},
+                }})
+                .then(data => {
+                    const address = data.display_name || "Không xác định địa chỉ";
+                    $('#address-display').val(address);
+                    $('#address').val(address);
+                    $('#map-address-info').text('📍 ' + address);
+
+                    console.log("Địa chỉ lấy được:", address);
+                } );
+
+
+
+            const data = await response.json();
+            const address = data.display_name || "Không xác định địa chỉ";
+
+            $('#address-display').val(address);
+            $('#address').val(address);
+            $('#map-address-info').text('📍 ' + address);
+
+            console.log("Địa chỉ lấy được:", address);
+        } catch (error) {
+
+        }
+    }
+
+</script>
+
+
 
 
 

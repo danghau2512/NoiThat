@@ -22,7 +22,7 @@ dependencies {
     api libs.org.jdbi.jdbi3.core
     api libs.mysql.mysql.connector.java
     api libs.org.glassfish.web.jakarta.servlet.jsp.jstl
-    api libs.javax.servlet.jstl
+//    api libs.javax.servlet.jstl
     api libs.org.json.json
     api libs.com.sun.mail.javax.mail
     api libs.com.google.code.gson.gson
@@ -50,10 +50,16 @@ publishing {
     }
 }
 
+
+
 tasks.withType(JavaCompile) {
     options.encoding = 'UTF-8'
 }
 
 tasks.withType(Javadoc) {
     options.encoding = 'UTF-8'
+}
+java {
+    sourceCompatibility = JavaVersion.VERSION_17
+    targetCompatibility = JavaVersion.VERSION_17
 }

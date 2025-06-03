@@ -298,10 +298,15 @@ public class ProductDao implements DaoInterface<Product> {
     @Override
     public Product selectById(String id) {
         return jdbi.withHandle(ha -> {
-            return ha.createQuery("SELECT  p.productID,  name,  price,  discountDefault,  description, categoryID, quanlityStock,  quanlitySell,  thumbnail,  createAt,i.quantity \n" +
-                    "FROM products p JOIN inventory i ON p.productID = i.productID" +
-                    "WHERE productID = ?"
-            ).bind(0, id).mapToBean(Product.class).findOne().orElse(null);
+            return ha.createQuery(
+                            "SELECT p.productID, name, price, discountDefault, description, categoryID, quanlityStock, quanlitySell, thumbnail, createAt, i.quantity " +
+                                    "FROM products p JOIN inventory i ON p.productID = i.productID " +
+                                    "WHERE p.productID = ?"
+                    )
+                    .bind(0, id)
+                    .mapToBean(Product.class)
+                    .findOne()
+                    .orElse(null);
         });
     }
 
@@ -498,7 +503,7 @@ public class ProductDao implements DaoInterface<Product> {
                     .list();
 
             // 2. Chuẩn bị câu lệnh update
-            var update = handle.createUpdate("UPDATE products SET NAME = :newName WHERE productID = :id");
+            org.jdbi.v3.core.statement.Update update = handle.createUpdate("UPDATE products SET NAME = :newName WHERE productID = :id");
 
             // 3. Cập nhật từng sản phẩm với mã riêng
             for (String id : productIds) {

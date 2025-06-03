@@ -23,6 +23,11 @@
     <script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap5.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <link rel="stylesheet" href="assets/css/layout/styleAdmin.css">
+    <script src="https://cdn.sheetjs.com/xlsx-latest/package/dist/xlsx.full.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/exceljs/dist/exceljs.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
+
+
     <style>
 
         <jsp:include page="SharedViews/block_error.jsp" />
@@ -42,7 +47,7 @@
                                                                             style="margin:2px ;"></i>Tổng Quan</a></li>
 
                     <li class="breadcrumb-item active" aria-current="page"> <i class="fa-solid fa-newspaper"
-                                                                               style="margin:2px ;"></i> Danh Sách Tin Tức</li>
+                                                                               style="margin:2px ;"></i> Danh Sách danh mục</li>
                 </ul>
             </nav>
         </div>
@@ -104,31 +109,62 @@
         <div class="modal fade" id="addCategoryModal" tabindex="-1" aria-labelledby="addCategoryModalLabel" aria-hidden="true">
             <div class="modal-dialog">
                 <div class="modal-content">
+
                     <div class="modal-header">
                         <h5 class="modal-title" id="addCategoryModalLabel">Thêm Danh Mục</h5>
                         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                     </div>
+
                     <div class="modal-body">
-                        <form id="categoryForm">
+                        <form id="categoryForm" enctype="multipart/form-data">
                             <div class="mb-3">
                                 <label for="categoryID" class="form-label">Mã Danh Mục</label>
-                                <input type="text" class="form-control" id="categoryID" required>
+                                <input type="text" class="form-control" id="categoryID" name="categoryID" required>
                             </div>
+
                             <div class="mb-3">
                                 <label for="categoryName" class="form-label">Tên Danh Mục</label>
-                                <input type="text" class="form-control" id="categoryName" required>
+                                <input type="text" class="form-control" id="categoryName" name="categoryName" required>
                             </div>
+                            <div class="mb-3">
+                                <label for="categoryThumbnail" class="form-label">Chọn Ảnh</label>
+                                <input type="file" class="form-control" id="categoryThumbnail" name="categoryThumbnail" accept="image/*" />
+                                <img id="thumbnailPreview" alt="Xem trước ảnh" style="display:none; max-width: 100%; margin-top: 10px; border: 1px solid #ccc; padding: 5px; border-radius: 5px;" />
+                            </div>
+
                             <button type="submit" class="btn btn-primary">Thêm</button>
                         </form>
                     </div>
+
                 </div>
             </div>
         </div>
+    <script>
+        const inputFile = document.getElementById('categoryThumbnail');
+        const previewImg = document.getElementById('thumbnailPreview');
+
+        inputFile.addEventListener('change', function() {
+        const file = this.files[0];
+        if (file) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+        previewImg.setAttribute('src', e.target.result);
+        previewImg.style.display = 'block';
+    }
+        reader.readAsDataURL(file);
+    } else {
+        previewImg.setAttribute('src', '');
+        previewImg.style.display = 'none';
+    }
+    });
+
+        </script>
         <style>
             .modal {
                 align-items: center;
                 justify-content: center;
             }
+
             .modal-dialog {
                 max-width: 500px;
             }
@@ -225,41 +261,43 @@
                 <thead class="table-dark">
                 <tr>
                     <th>STT</th>
-                    <th>Mã </th>
+                    <th>Mã</th>
                     <th>Tên Danh mục</th>
-
+                    <th>Ảnh danh mục</th>
                     <th>Tùy Chọn</th>
                 </tr>
                 </thead>
                 <tbody>
-                <!-- Dữ liệu giả -->
-                <c:set  var="count" value="0"></c:set>
+                <c:set var="count" value="0"></c:set>
                 <c:forEach items="${list}" var="items">
-                    <c:set  var="count" value="${count+1}"></c:set>
-
+                    <c:set var="count" value="${count + 1}"></c:set>
                     <tr>
                         <td>${count}</td>
-                        <td >${items.categoryID}</td>
+                        <td>${items.categoryID}</td>
                         <td>${items.name}</td>
-
-
                         <td>
-
-                            <button class="btn btn-warning btn-sm" onclick="openEditModal('${items.categoryID}', '${items.name}')">
+                            <img src="${items.thumbnail}" alt="Ảnh danh mục" style="width: 80px; height: 60px; object-fit: cover; border-radius: 8px;">
+                        </td>
+                        <td>
+                            <button class="btn btn-warning btn-sm" onclick="openEditModal('${items.categoryID}', '${items.name}', '${items.thumbnail}')">
                                 <i class="fa-solid fa-pen-to-square"></i>
                             </button>
-                            <a href="/removeCategory?id=${items.categoryID}"> <button class="btn btn-danger btn-sm btn-delete"><i
-                                    class="fa-solid fa-trash"></i></button> </a>
+                            <button class="btn btn-danger btn-sm btn-delete" data-bs-toggle="modal" data-bs-target="#logModal" data-userid="${items.categoryID}">
+                                <i class="fa-solid fa-trash"></i>
+                            </button>
                         </td>
                     </tr>
                 </c:forEach>
-
                 </tbody>
             </table>
+
         </div>
-        <div class="d-flex justify-content-start mt-3">
-            <button class="btn btn-primary btn-print">
-                <i class="fa-solid fa-print"></i> In
+        <div class="d-flex justify-content-start mt-3 gap-2">
+            <button class="btn btn-danger btn-print-pdf">
+                <i class="fa-solid fa-file-pdf"></i> PDF
+            </button>
+            <button class="btn btn-success btn-export-excel">
+                <i class="fa-solid fa-file-excel"></i> Excel
             </button>
         </div>
     </div>
@@ -292,18 +330,26 @@
         <div class="modal-content">
             <div class="modal-header">
                 <h5 class="modal-title" id="editCategoryModalLabel">Chỉnh Sửa Danh Mục</h5>
-                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Đóng"></button>
             </div>
             <div class="modal-body">
-                <form id="editCategoryForm">
+                <form id="editCategoryForm" enctype="multipart/form-data">
                     <div class="mb-3">
                         <label for="editCategoryID" class="form-label">Mã Danh Mục</label>
-                        <input type="text" class="form-control" id="editCategoryID" readonly>
+                        <input type="text" class="form-control" id="editCategoryID" name="categoryID" readonly>
                     </div>
+
                     <div class="mb-3">
                         <label for="editCategoryName" class="form-label">Tên Danh Mục</label>
-                        <input type="text" class="form-control" id="editCategoryName" required>
+                        <input type="text" class="form-control" id="editCategoryName" name="categoryName" required>
                     </div>
+
+                    <div class="mb-3">
+                        <label for="editCategoryImage" class="form-label">Ảnh danh mục</label>
+                        <input type="file" class="form-control" id="editCategoryImage" name="thumail" accept="image/*">
+                        <img id="thumbnailPreviewEd" alt="Xem trước ảnh" style="display:block; max-width: 100%; margin-top: 10px; border: 1px solid #ccc; padding: 5px; border-radius: 5px;" />
+                    </div>
+
                     <button type="submit" class="btn btn-primary">Cập Nhật</button>
                 </form>
             </div>
@@ -311,31 +357,81 @@
     </div>
 </div>
 
+<div class="modal fade" id="logModal" tabindex="-1" aria-labelledby="deleteModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content custom-modal">
+            <div class="modal-header bg-danger text-white">
+                <h5 class="modal-title" id="deleteModalLabel"><i class="fa-solid fa-triangle-exclamation"></i> Xác Nhận Xóa</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body text-center">
+                <p class="fs-5">Bạn có chắc chắn muốn <span class="fw-bold text-danger">xóa danh mục</span> này không?</p>
+                <i class="fa-solid fa-trash fa-3x text-danger mb-3"></i>
+            </div>
+            <div class="modal-footer d-flex justify-content-center">
+                <button type="button" class="btn btn-outline-secondary me-2" data-bs-dismiss="modal">
+                    <i class="fa-solid fa-xmark"></i> Không
+                </button>
+                <form action="${pageContext.request.contextPath}/categoryAdmin" method="post" style="display:inline;">
+                    <input type="hidden" name="action" value="delete"/>
+                    <input type="hidden" name="id" id="logIdToDelete"/>
+                    <button type="submit" class="btn btn-danger">
+                        <i class="fa-solid fa-check"></i> Đồng ý
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        const deleteButtons = document.querySelectorAll(".btn-delete");
+        const logIdToDelete = document.getElementById("logIdToDelete");
+
+        deleteButtons.forEach(button => {
+            button.addEventListener("click", function() {
+                const id = this.getAttribute("data-userid");
+                logIdToDelete.value = id;
+            });
+        });
+    });
+</script>
 <script>
     $(document).ready(function () {
         $("#btn-add").click(function () {
             $("#addCategoryModal").modal("show");
         });
+
+        $("#categoryThumbnail").change(function () {
+            const file = this.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function (e) {
+                    $("#previewImg").attr("src", e.target.result).show();
+                };
+                reader.readAsDataURL(file);
+            } else {
+                $("#previewImg").hide();
+            }
+        });
+
         $("#categoryForm").submit(function (event) {
             event.preventDefault();
-            var categoryID = $("#categoryID").val();
-            var categoryName = $("#categoryName").val();
+
+            var formData = new FormData(this);
+
             $("#addCategoryModal").modal("hide");
 
             $.ajax({
                 type: "POST",
                 url: "addCategory",
-                data: { categoryID: categoryID, categoryName: categoryName },
+                data: formData,
+                processData: false,
+                contentType: false,
                 beforeSend: function () {
-                    Swal.fire({
-                        title: "Đang xử lý...",
-                        text: "Vui lòng đợi trong giây lát",
-                        allowOutsideClick: false,
-                        didOpen: () => {
-                            Swal.showLoading();
-                        }
-                    });
-                },
+                        openLoading();
+                    },
                 success: function (response) {
                     Swal.close();
                     if (response === "success") {
@@ -355,6 +451,7 @@
                                     }
                                 });
                                 $("#categoryForm")[0].reset();
+                                $("#previewImg").hide();
                             }
                         });
                     } else {
@@ -378,31 +475,57 @@
             });
         });
     });
+
     $(document).ready(function () {
-        window.openEditModal = function (categoryID, categoryName) {
+        window.openEditModal = function (categoryID, categoryName, thumbnail) {
+            console.log("Open edit modal:", categoryID, categoryName, thumbnail);
             $("#editCategoryID").val(categoryID);
             $("#editCategoryName").val(categoryName);
+            $("#thumbnailPreviewEd").attr("src", thumbnail).show();
+            $("#editCategoryImage").val("");
             $("#editCategoryModal").modal("show");
         };
+
+        $("#editCategoryImage").on("change", function () {
+            const file = this.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function (e) {
+                    console.log("Preview image changed");
+                    $("#thumbnailPreviewEd").attr("src", e.target.result).show();
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+
         $("#editCategoryForm").submit(function (event) {
             event.preventDefault();
-            var categoryID = $("#editCategoryID").val();
-            var categoryName = $("#editCategoryName").val();
+
+            const form = $("#editCategoryForm")[0];
+            const formData = new FormData(form);
+
+            console.log("Submitting form with data:");
+            for (const pair of formData.entries()) {
+                console.log(pair[0] + ": ", pair[1]);
+            }
+
+            Swal.fire({
+                title: "Đang cập nhật...",
+                text: "Vui lòng đợi trong giây lát",
+                allowOutsideClick: false,
+                didOpen: () => {
+                    Swal.showLoading();
+                }
+            });
+
             $.ajax({
                 type: "POST",
                 url: "/editCategory",
-                data: { categoryID: categoryID, categoryName: categoryName },
-                beforeSend: function () {
-                    Swal.fire({
-                        title: "Đang cập nhật...",
-                        text: "Vui lòng đợi trong giây lát",
-                        allowOutsideClick: false,
-                        didOpen: () => {
-                            Swal.showLoading();
-                        }
-                    });
-                },
+                data: formData,
+                contentType: false,
+                processData: false,
                 success: function (response) {
+                    console.log("Server response:", response);
                     Swal.close();
                     if (response.trim() === "success") {
                         $("#editCategoryModal").modal("hide");
@@ -415,7 +538,7 @@
                                 allowOutsideClick: false,
                                 allowEscapeKey: false
                             }).then(() => {
-                                location.reload()
+                                location.reload();
                             });
                         }, 300);
                     } else {
@@ -427,7 +550,9 @@
                         });
                     }
                 },
-                error: function () {
+                error: function (jqXHR, textStatus, errorThrown) {
+                    console.error("AJAX error:", textStatus, errorThrown);
+                    console.error("Response Text:", jqXHR.responseText);
                     Swal.close();
                     Swal.fire({
                         icon: "error",
@@ -439,28 +564,222 @@
             });
         });
     });
+
+
     $(document).ready(function () {
         let dataTable = $('#list').DataTable();
-        $(".btn-print").click(function () {
-            dataTable.page.len(-1).draw();
-            $("#list th:nth-child(4), #list td:nth-child(4)").hide();
-            html2canvas(document.querySelector("#list")).then(canvas => {
-                const imgData = canvas.toDataURL("image/png");
-                const { jsPDF } = window.jspdf;
-                let pdf = new jsPDF('l', 'mm', 'a4');
-                let imgWidth = 290;
-                let imgHeight = (canvas.height * imgWidth) / canvas.width;
-                pdf.addImage(imgData, 'PNG', 10, 10, imgWidth, imgHeight);
-                pdf.save("DanhSachDanhMuc.pdf");
-                $("#list th:nth-child(4), #list td:nth-child(4)").show();
-                dataTable.page.len(10).draw();
+
+        function waitForImagesToLoad(container, callback) {
+            const images = container.querySelectorAll('img');
+            let loadedCount = 0;
+            const total = images.length;
+
+            if (total === 0) {
+                callback();
+                return;
+            }
+
+            images.forEach(img => {
+                if (img.complete) {
+                    loadedCount++;
+                    if (loadedCount === total) callback();
+                } else {
+                    img.onload = img.onerror = () => {
+                        loadedCount++;
+                        if (loadedCount === total) callback();
+                    };
+                }
             });
+        }
+
+        function centerTableContent() {
+            $('#list th, #list td').css({
+                'text-align': 'center',
+                'vertical-align': 'middle',
+                'font-family': 'Arial, sans-serif'
+            });
+        }
+
+        centerTableContent();
+
+        $(".btn-export-pdf").click(function () {
+            const table = document.querySelector("#list");
+            const rows = table.querySelectorAll("tr");
+            rows.forEach(row => {
+                const lastCell = row.lastElementChild;
+                if (lastCell) {
+                    lastCell.style.display = "none";
+                }
+            });
+
+            const tableWrapper = document.querySelector(".dataTables_scrollBody") || document.querySelector(".dataTables_wrapper");
+            tableWrapper.style.overflow = "visible";
+            tableWrapper.style.height = "auto";
+
+            setTimeout(() => {
+                html2canvas(table).then((canvas) => {
+                    const imgData = canvas.toDataURL("image/png");
+                    const pdf = new jsPDF("l", "mm", "a4");
+
+                    const pageWidth = pdf.internal.pageSize.getWidth();
+                    const pageHeight = pdf.internal.pageSize.getHeight();
+                    const imgProps = pdf.getImageProperties(imgData);
+                    const pdfWidth = pageWidth - 20;
+                    const pdfHeight = (imgProps.height * pdfWidth) / imgProps.width;
+
+                    let position = 10;
+
+                    if (pdfHeight < pageHeight) {
+                        pdf.addImage(imgData, "PNG", 10, position, pdfWidth, pdfHeight);
+                    } else {
+                        let heightLeft = pdfHeight;
+                        let pageCount = 0;
+
+                        while (heightLeft > 0) {
+                            const startY = position - (pageCount * pageHeight);
+                            pdf.addImage(imgData, "PNG", 10, startY, pdfWidth, pdfHeight);
+                            heightLeft -= pageHeight;
+                            pageCount++;
+                            if (heightLeft > 0) {
+                                pdf.addPage();
+                            }
+                        }
+                    }
+
+                    pdf.save("DanhSachDanhMuc.pdf");
+
+                    rows.forEach(row => {
+                        const lastCell = row.lastElementChild;
+                        if (lastCell) {
+                            lastCell.style.display = "";
+                        }
+                    });
+                    tableWrapper.style.overflow = "";
+                    tableWrapper.style.height = "";
+                });
+            }, 300);
         });
+
+
+        $(".btn-export-excel").click(async function () {
+            const table = document.querySelector("#list");
+            const workbook = new ExcelJS.Workbook();
+            const sheet = workbook.addWorksheet("Danh Mục");
+
+            sheet.mergeCells("A1:D1");
+            sheet.getCell("A1").value = "Danh Sách Danh Mục";
+            sheet.getCell("A1").font = { size: 16, bold: true };
+            sheet.getCell("A1").alignment = { vertical: "middle", horizontal: "center" };
+
+            const headerCells = table.querySelectorAll("thead th");
+            const headerValues = [];
+            for (let i = 0; i < headerCells.length - 1; i++) {
+                headerValues.push(headerCells[i].innerText.trim());
+            }
+
+            const headerRow = sheet.addRow(headerValues);
+            headerRow.font = { bold: true };
+            headerRow.alignment = { vertical: 'middle', horizontal: 'center' };
+            headerRow.eachCell((cell) => {
+                cell.border = {
+                    top: { style: 'thin' },
+                    left: { style: 'thin' },
+                    bottom: { style: 'thin' },
+                    right: { style: 'thin' }
+                };
+            });
+
+            const rows = table.querySelectorAll("tbody tr");
+
+            for (let i = 0; i < rows.length; i++) {
+                const row = rows[i];
+                const cells = row.querySelectorAll("td");
+                const excelRow = [];
+
+                for (let j = 0; j < cells.length - 1; j++) {
+                    const cell = cells[j];
+                    const img = cell.querySelector("img");
+
+                    if (img) {
+                        excelRow.push("");
+                    } else {
+                        excelRow.push(cell.innerText.trim());
+                    }
+                }
+
+                const addedRow = sheet.addRow(excelRow);
+                const currentRowNumber = addedRow.number;
+
+                addedRow.eachCell({ includeEmpty: true }, (cell) => {
+                    cell.alignment = { vertical: 'middle', horizontal: 'center', wrapText: true };
+                    cell.border = {
+                        top: { style: 'thin' },
+                        left: { style: 'thin' },
+                        bottom: { style: 'thin' },
+                        right: { style: 'thin' }
+                    };
+                });
+
+                for (let j = 0; j < cells.length - 1; j++) {
+                    const cell = cells[j];
+                    const img = cell.querySelector("img");
+                    if (img) {
+                        try {
+                            const base64 = await getBase64FromUrl(img.src);
+                            const imageId = workbook.addImage({
+                                base64: base64,
+                                extension: 'png',
+                            });
+
+                            const colIdx = j + 1;
+
+                            sheet.addImage(imageId, {
+                                tl: { col: colIdx - 1, row: currentRowNumber - 1 },
+                                br: { col: colIdx, row: currentRowNumber }
+                            });
+
+                            sheet.getRow(currentRowNumber).height = 80;
+                            sheet.getColumn(colIdx).width = 20;
+                        } catch (err) {
+                            console.warn("Lỗi tải ảnh:", err);
+                        }
+                    }
+                }
+            }
+
+            const buffer = await workbook.xlsx.writeBuffer();
+            saveAs(new Blob([buffer]), "DanhSachDanhMuc.xlsx");
+        });
+
+
+        async function getBase64FromUrl(url) {
+            const response = await fetch(url);
+            const blob = await response.blob();
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onloadend = () => resolve(reader.result);
+                reader.onerror = reject;
+                reader.readAsDataURL(blob);
+            });
+        }
     });
+
+
+
+    function openLoading() {
+        Swal.fire({
+            title: "Đang xử lý...",
+            text: "Vui lòng đợi trong giây lát",
+            allowEscapeKey: false,
+            allowOutsideClick: false,
+            didOpen: () => {
+                Swal.showLoading();
+            }
+        });
+    }
+
 </script>
-<!-- Phần modal popup thông báo xác nhận xóa -->
-<!-- Modal xác nhận xóa -->
-<!-- Thêm Popper.js và Bootstrap JS Bundle cho các tính năng JavaScript của Bootstrap -->
+
 <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.6/dist/umd/popper.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 <script src="assets/js/scriptAdmin.js"></script>

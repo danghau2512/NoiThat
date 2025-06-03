@@ -96,7 +96,7 @@
             </a>
         </li>
         <li class="sidebar-item">
-            <a href="/newsPage" class="sidebar-link d-flex gap-3" >
+            <a href="newsPage.jsp" class="sidebar-link d-flex gap-3" >
                 <i class="fa-solid fa-newspaper"></i>
                 <div>Danh Sách Tin Tức</div>
             </a>

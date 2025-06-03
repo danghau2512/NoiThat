@@ -33,12 +33,14 @@ public class Home extends HttpServlet {
         request.setAttribute("newsList", newsList);
 
         List<Product> listProductSale = productDao.selectTopLastDate();
-//        List<SubCategory> subCategoryList = subCategoryDao.selectTop15();
+        List<Category> categoryList = categoryDao.selectAll();
         HttpSession session = request.getSession();
         request.setAttribute("listProductSale", listProductSale);
 //        session.setAttribute("subCategoryList", subCategoryList);
         List<Product> productSell = productDao.topProductSell();
         request.setAttribute("topProductSell", productSell);
+        session.setAttribute("categoryList", categoryList);
+
 
         RequestDispatcher rd = request.getRequestDispatcher("index.jsp");
         rd.forward(request, response);

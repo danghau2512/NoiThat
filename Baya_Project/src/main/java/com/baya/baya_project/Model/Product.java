@@ -23,10 +23,13 @@ public class Product {
     private String note;
     private int totalQuantity;
     private int returnCount;
+    private Integer returnOrderID;
 
 
     private int quantity;
+
 public Product() {}
+
     public Product(String productID, String name, int price, int discountDefault, String description, String categoryID,
                    int quanlityStock, int quanlitySell, String thumbnail, double rating, LocalDateTime createAt) {
         this.productID = productID;
@@ -73,8 +76,10 @@ public Product() {}
     public void setDiscountDefault(int discountDefault) { this.discountDefault = discountDefault; }
     public String getDescription() { return description; }
     public void setDescription(String description) { this.description = description; }
+
     public String getcategoryID() { return categoryID; }
     public void setcategoryID(String categoryID) { this.categoryID = categoryID; }
+
     public int getQuanlityStock() { return quanlityStock; }
     public void setQuanlityStock(int quanlityStock) { this.quanlityStock = quanlityStock; }
     public int getQuanlitySell() { return quanlitySell; }
@@ -120,6 +125,13 @@ public Product() {}
     public void setQuantity(int quantity) {
         this.quantity = quantity;
     }
+    public Integer getReturnOrderID() {
+        return returnOrderID;
+    }
+
+    public void setReturnOrderID(Integer returnOrderID) {
+        this.returnOrderID = returnOrderID;
+    }
 
     @Override
     public String toString() {
@@ -129,7 +141,9 @@ public Product() {}
                 ", price=" + price +
                 ", discountDefault=" + discountDefault +
                 ", description='" + description + '\'' +
+
                 ", categoryID='" + categoryID + '\'' +
+
                 ", quanlityStock=" + quanlityStock +
                 ", quanlitySell=" + quanlitySell +
                 ", thumbnail='" + thumbnail + '\'' +
@@ -137,7 +151,8 @@ public Product() {}
                 ", createAt=" + createAt +
                 ", quantityToImport=" + quantityToImport +
                 ", quantityToExport=" + quantityToExport +
-                ", returnCount=" + returnCount +  // In ra returnCount
+                ", returnCount=" + returnCount +
+                ", returnOrderID=" + returnOrderID +// In ra returnCount
                 ", totalQuantity=" + totalQuantity +
                 ", note='" + note + '\'' +
                 '}';
