@@ -1,6 +1,7 @@
 package com.baya.baya_project.Controller;
 
 import com.baya.baya_project.Dao.UserDAO;
+import com.baya.baya_project.Dao.UserRoleDao;
 import com.baya.baya_project.Model.HashTokens;
 import com.baya.baya_project.Model.JavaMail;
 import com.baya.baya_project.Model.User;
@@ -70,7 +71,11 @@ public class NewManagerNotExits extends HttpServlet {
                 return;
             }
             if(us !=null && us.getStatusID()==4){
-               userDAO.deleteUser(us.getUserID());
+
+                UserRoleDao userRoleDao = new UserRoleDao();
+                userDAO.deleteRolebyUserID(us.getUserID());
+                System.out.println("us id"+us.getFullName());
+               userDAO.deleteUserID(us.getUserID());
             }
             int insert = userDAO.insertManager(user);
             if(insert==0){
@@ -94,7 +99,6 @@ public class NewManagerNotExits extends HttpServlet {
                     String hashTokens =  HashTokens.hashTokens(res);
                     userDAO.updateActiveMail(email, hashTokens);
                     System.out.println("Tokens gửi đi: "+ res+"Độ dài: "+ res.length());
-
                     new JavaMail().sendEmail(email, "KÍCH HOẠT TÀI KHOẢN NGƯỜI QUẢN TRỊ BAYA-STORE",new ActiveAccount().sendEmailAdminActive(email,user.getFullName(),   resultURL(   paramURL(email,res)) ,  listRoleName));
                     jsonObject.put("success", true);
                     jsonObject.put("message", "Vui lòng kiểm tra email để kích hoạt tài khoản");

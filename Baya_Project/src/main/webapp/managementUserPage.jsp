@@ -835,7 +835,6 @@
         var userID = {
             userID: id,
         }
-
         $.ajax({
             url: "/loadUserRole",
             type: "POST",
@@ -852,8 +851,10 @@
                     const arr = lists[key];
                     console.log("arr", arr)
                     const checkbox = document.querySelector(`input[type="checkbox"][name="` + arr + `"][value="` + arr + `"]`);
+                   console.log('checkbox ne: ', checkbox)
                     console.log(`input[type="checkbox"][name="` + arr + `"][value="` + arr + `"]`)
                     if (checkbox) {
+                        console.log(' truong hop checked')
                         checkbox.checked = true;
                     } else {
                         console.log(`Checkbox not found for name="${arr}" and value="${arr}"`);
@@ -953,10 +954,10 @@
     function loadCheckbox() {
         const grouped = []
         $('input[type="checkbox"]:checked').each(function () {
-
             const name = $(this).attr('name');
-            grouped.push(name)
-
+             if (name) {
+                 grouped.push(name);
+             }
         });
         return grouped
     }
@@ -980,6 +981,7 @@
             var userID = {
                 userID: $("#hidden_remove").val(),
             }
+            openLoading()
             $.ajax({
                 url: "/deleteAccount",
                 type: "POST",
@@ -987,6 +989,7 @@
                 data: JSON.stringify(userID),
                 dataType: "json",
                 success: function (response) {
+                    closeLoading()
                     if (response.success) {
                         $("#openModal").modal("hide");
                         swal_success("Đã xóa thành công");
@@ -997,12 +1000,20 @@
                                 table.rows.add(data.list);
                                 table.draw();
                             });
-
                     } else {
                         swal_error();
                     }
                 },
+                error: function (xhr) {
+                    var res = JSON.parse(xhr.responseText);
 
+                    Swal.fire({
+                        title: "Lỗi!",
+                        text: res.message || "Có lỗi xảy ra!",
+                        icon: "error",
+                        confirmButtonText: "Quay lại"
+                    });
+                }
             });
 
         })
@@ -1339,15 +1350,13 @@
 
     function edit_btn(id, fullname, email) {
         document.getElementById("admin_block").style.display = 'block'
-
+        removeCheckedCheckbox()
         $("#id").text(id)
         $("#userID").val(id)
         $("#name_edit-user").text(fullname)
         $("#email_edit-user").text(email)
-
         loadAllRole("loadAllCheckbox")
             .then(function () {
-                removeCheckedCheckbox()
                 loadRoleByUser(id)
             });
         $("#edit_btn").modal("show")
@@ -1515,6 +1524,7 @@
             const emailToUse = selectedEmail || value;
             if (emailToUse) {
                 console.log("Email được dùng để xử lý:", emailToUse);
+                removeCheckedCheckbox()
                 getInfoUser(emailToUse)
                 if ($("#block_content").is(":hidden")) {
                     $("#block_content").show(); // Chỉ hiển thị nếu đang ẩn

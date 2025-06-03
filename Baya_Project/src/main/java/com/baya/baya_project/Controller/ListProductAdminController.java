@@ -2,6 +2,7 @@ package com.baya.baya_project.Controller;
 
 import com.baya.baya_project.Model.ProductAdminCateDTO;
 import com.baya.baya_project.Model.User;
+import com.baya.baya_project.Model.UserPrincipal;
 import com.baya.baya_project.service.ProductAdminService;
 import com.baya.baya_project.service.LogService;
 import jakarta.servlet.ServletException;
@@ -22,11 +23,11 @@ public class ListProductAdminController extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
         HttpSession session = request.getSession(false);
-//        User admin = (session != null) ? (User) session.getAttribute("user") : null;
-//        if (admin == null) {
-//            response.sendRedirect("login.jsp");
-//            return;
-//        }
+        UserPrincipal admin = (session != null) ? (UserPrincipal) session.getAttribute("user") : null;
+        if (admin == null) {
+            response.sendRedirect("login.jsp");
+            return;
+        }
         ProductAdminService service = new ProductAdminService();
         System.out.println("Du lieu nehehehehe");
 
