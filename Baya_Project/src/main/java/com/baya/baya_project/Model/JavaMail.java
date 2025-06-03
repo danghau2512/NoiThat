@@ -60,8 +60,9 @@ public class JavaMail {
 
         resultURL(   paramURL("22130242@gmail.com","abcxyzhahah"),serverName);
         System.out.println(  resultURL(   paramURL("22130242@gmail.com","abcxyzhahah"),serverName));
-        new JavaMail().sendEmail("22130321@st.hcmuaf.edu.vn", "KÍCH HOẠT TÀI KHOẢN NGƯỜI QUẢN TRỊ BAYA-STORE",new ActiveAccount().sendEmailAdminActive("22130242@st.hcmuaf.edu.vn","Ghệ IUUU CUA E A VÀNG ĐẸP TRAI",    resultURL(   paramURL("22130242@gmail.com","abcxyzhahah"),serverName) ,  "lÀM GHỆ CỦA E"));
+//        new JavaMail().sendEmail("22130321@st.hcmuaf.edu.vn", "KÍCH HOẠT TÀI KHOẢN NGƯỜI QUẢN TRỊ BAYA-STORE",new ActiveAccount().sendEmailAdminActive("22130242@st.hcmuaf.edu.vn","Ghệ IUUU CUA E A VÀNG ĐẸP TRAI",    resultURL(   paramURL("22130242@gmail.com","abcxyzhahah"),serverName) ,  "lÀM GHỆ CỦA E"));
 
+        new JavaMail().sendEmail("thanhtaip0308200@gmail.com", "KÍCH HOẠT TÀI KHOẢN VỚI BAYA-STORE", new ActiveAccount().sendEmailUserActive("22130242@st.hcmuaf.edu.vn", "Tài pham", "123"));
 
     }
 

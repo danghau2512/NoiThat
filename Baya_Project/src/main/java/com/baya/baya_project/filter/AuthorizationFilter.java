@@ -47,6 +47,10 @@ public class AuthorizationFilter implements Filter {
                 ResponseStatus.sendErrorResponse(response, HttpServletResponse.SC_FORBIDDEN, "Truy cập bị từ chối");
                 return;
             }
+
+
+
+
         } catch (Exception e) {
             response.sendRedirect("/error-404.jsp");
         }

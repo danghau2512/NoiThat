@@ -35,6 +35,9 @@
     <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
 
     <style>
+        body{
+            font-family: "Arial", Helvetica, sans-serif !important;
+        }
         .block_container {
 
             display: flex;
@@ -108,12 +111,12 @@
                      style="border-radius:200px; height:200px; width:200px; background: #F8FAF5; margin:0 auto;">
 
                 </img>
-                <h1 style="color: rgb(64 192 87);">Chào mừng</h1>
+
                 <p style="color: var(  --color-default);">Chúc mừng bạn đăng kí tài khoản thành công<br/></p>
 
 
                 <div class="error_omega-contact" style="margin-top: 20px; ">
-                    <a href="" style="background-color: rgb(64 192 87) !important;">Đi đến trang đăng nhập</a>
+                    <a href="/login.jsp" style="background-color: rgb(64 192 87) !important;">Đi đến trang đăng nhập</a>
 
                 </div>
             </div>
@@ -125,12 +128,12 @@
                      style="border-radius:200px; height:200px; width:200px; background: #F8FAF5; margin:0 auto;">
 
                 </img>
-                <h1 style="color: rgb(64 192 87);">Chào mừng</h1>
+
                 <p style="color: var(  --color-default);">Bạn đã thay đổi mật khẩu thành công<br/></p>
 
 
                 <div class="error_omega-contact" style="margin-top: 20px; ">
-                    <a href="" style="background-color: rgb(64 192 87) !important;">Về lại trang chủ</a>
+                    <a href="/home" style="background-color: rgb(64 192 87) !important;">Về lại trang chủ</a>
 
                 </div>
             </div>
@@ -140,12 +143,12 @@
               <img src="https://cdn-icons-png.flaticon.com/512/4201/4201973.png"
                    style="border-radius:200px; height:200px; width:200px; background: #F8FAF5; margin:0 auto;">
               </img>
-              <h1 style="color: rgb(238 64 76);">Tài khoản bị khóa</h1>
+
               <p style="color: var(  --color-default);">Vui lòng đăng nhập bằng tài khoản khác<br/>
               </p>
 
               <div class="error_omega-contact" style="margin-top: 20px; ">
-                  <a href="index.html" style="background-color:rgb(238 64 76) !important; ;">Trở về trang chủ</a>
+                  <a href="/home" style="background-color:rgb(238 64 76) !important; ;">Trở về trang chủ</a>
 
               </div>
           </div>
@@ -156,7 +159,7 @@
                      style="border-radius:200px; height:200px; width:200px; background: #F8FAF5; margin:0 auto;">
 
                 </img>
-                <h1 style="color: rgb(238 64 76);">Thất bại</h1>
+
                 <p style="color: var(  --color-default);">Đã hết thời gian kích hoạt tài khoản<br/>
                 </p>
                 <!-- <div class="block_link">
@@ -171,7 +174,7 @@
                     </div>
                 </form>
                     <div class="error_omega-contact" style="margin-top: 20px; ">
-                        <a href="index.html" style="background-color:rgb(238 64 76) !important; ;">Trở về trang chủ</a>
+                        <a href="/home" style="background-color:rgb(238 64 76) !important; ;">Trở về trang chủ</a>
 
                     </div>
 
@@ -184,7 +187,7 @@
                      style="border-radius:200px; height:200px; width:200px; background: #F8FAF5; margin:0 auto;">
 
                 </img>
-                <h1 style="color: rgb(251 189 4)">Kiểm tra Mail</h1>
+
                 <p style="color: var(  --color-default);">Vui lòng kiểm tra Email để thay đổi lại mật khẩu<br/>
                 </p>
                 <!-- <div class="block_link">
@@ -199,7 +202,7 @@
                     </button>
                 </form>
                 <div class="error_omega-contact" style="margin-top: 20px; ">
-                    <a href="index.html" style="background-color:rgb(251 189 4) !important; ;">Trở về trang chủ</a>
+                    <a href="/home" style="background-color:rgb(251 189 4) !important; ;">Trở về trang chủ</a>
 
                 </div>
 
@@ -213,12 +216,12 @@
                      style="border-radius:200px; height:200px; width:200px; background: #F8FAF5; margin:0 auto;">
 
                 </img>
-                <h1 style="color: rgb(64 192 87);">Đã kích hoạt</h1>
+
                 <p style="color: var(  --color-default);">Tài khoản của bạn đang ở trạng thái được kích hoạt<br/></p>
 
 
                 <div class="error_omega-contact" style="margin-top: 20px; ">
-                    <a href="" style="background-color: rgb(64 192 87) !important;">Đi đến trang đăng nhập</a>
+                    <a href="/login.jsp" style="background-color: rgb(64 192 87) !important;">Đi đến trang đăng nhập</a>
 
                 </div>
             </div>
@@ -229,7 +232,7 @@
                      style="border-radius:200px; height:200px; width:200px; background: #F8FAF5; margin:0 auto;">
 
                 </img>
-                <h1 style="color: rgb(238 64 76);">Không hợp lệ</h1>
+
                 <p style="color: var(  --color-default);">Vui lòng đăng nhập tài khoản<br/>
                 </p>
                 <!-- <div class="block_link">
@@ -239,7 +242,7 @@
                 </div> -->
 
                 <div class="error_omega-contact" style="margin-top: 20px; ">
-                    <a href="index.html" style="background-color:rgb(238 64 76) !important; ;">Trở về trang chủ</a>
+                    <a href="/home" style="background-color:rgb(238 64 76) !important; ;">Trở về trang chủ</a>
 
                 </div>
             </div>
@@ -248,7 +251,7 @@
             <div class="card">
                 <img src="https://media.istockphoto.com/id/1407160246/vi/vec-to/bi%E1%BB%83u-t%C6%B0%E1%BB%A3ng-tam-gi%C3%A1c-nguy-hi%E1%BB%83m.jpg?s=612x612&w=0&k=20&c=tbTVS87KiLRU6rjklVK5zwoEx6406QrKQZTPN4sFRSk="
                      style="border-radius:200px; height:200px; width:200px; background: #F8FAF5; margin:0 auto;">
-                <h1 style="color: rgb(251 189 4)">Không hợp lệ</h1>
+
                 <p style="color: var(  --color-default);">Vui lòng giữ lại TAB đã đăng nhập tài khoản<br/>
                 </p>
                 <!-- <div class="block_link">
@@ -258,7 +261,7 @@
                 </div> -->
 
                 <div class="error_omega-contact" style="margin-top: 20px; ">
-                    <a href="index.html" style="background-color:rgb(251 189 4) !important; ;">Trở về trang chủ</a>
+                    <a href="/home" style="background-color:rgb(251 189 4) !important; ;">Trở về trang chủ</a>
 
                 </div>
             </div>
@@ -267,7 +270,7 @@
             <div class="card">
                 <img src="https://media.istockphoto.com/id/1407160246/vi/vec-to/bi%E1%BB%83u-t%C6%B0%E1%BB%A3ng-tam-gi%C3%A1c-nguy-hi%E1%BB%83m.jpg?s=612x612&w=0&k=20&c=tbTVS87KiLRU6rjklVK5zwoEx6406QrKQZTPN4sFRSk="
                      style="border-radius:200px; height:200px; width:200px; background: #F8FAF5; margin:0 auto;">
-                <h1 style="color: rgb(251 189 4)">Không hợp lệ</h1>
+
                 <p style="color: var(  --color-default);">Không tìm thấy người quản trị trong hệ thống<br/>
                 </p>
                 <!-- <div class="block_link">
@@ -277,7 +280,7 @@
                 </div> -->
 
                 <div class="error_omega-contact" style="margin-top: 20px; ">
-                    <a href="index.html" style="background-color:rgb(251 189 4) !important; ;">Trở về trang chủ</a>
+                    <a href="/home" style="background-color:rgb(251 189 4) !important; ;">Trở về trang chủ</a>
 
                 </div>
             </div>
@@ -288,7 +291,7 @@
                      style="border-radius:200px; height:200px; width:200px; background: #F8FAF5; margin:0 auto;">
 
                 </img>
-                <h1 style="color: rgb(238 64 76);">Thất bại</h1>
+
                 <p style="color: var(  --color-default);">Vui lòng kiểm tra lại email hoặc đăng kí lại tài khoản<br/>
                 </p>
                 <!-- <div class="block_link">
@@ -298,8 +301,7 @@
                 </div> -->
 
                 <div class="error_omega-contact" style="margin-top: 20px; ">
-                    <a href="index.html" style="background-color:rgb(238 64 76) !important; ;">Trở về trang chủ</a>
-
+                    <a href="/home" style="background-color:rgb(238 64 76) !important; ;">Trở về trang chủ</a>
                 </div>
             </div>
         </c:otherwise>

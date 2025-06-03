@@ -40,19 +40,7 @@
       <img src="./assets/images/logo/logo-baya.png" alt="img">
       <h1>Đăng kí</h1>
     </div>
-    <!-- <div class="block_login">
-        <div class="login-gg">
-            <img class="" src="./assets/images/logo/google-logo.png" alt="logo-google">
-            <p>Google</p>
-        </div>
-        <div class="login-fb">
-            <img class="" src="./assets/images/logo/facebook-logo.webp" alt="logo-google">
-            <p>Facebook</p>
-        </div>
-    </div> -->
     <div class="block_line-through">
-
-      <!-- <p>hoặc</p> -->
       <hr>
     </div>
     <c:choose>

@@ -82,7 +82,7 @@ public class AddProductAdmin extends HttpServlet {
 
         ProductAdminService.addProduct(productListImg);
 
-        response.sendRedirect("ListProductAdmin");
+        response.sendRedirect("ListProductAdmin?success=true");
     }
 
 }

@@ -44,6 +44,30 @@ public class UserDAO implements DaoInterface<User> {
                         .mapToBean(User.class)
                         .list()
         );
+    }public List<String> userByRole(int userID) {
+        return idbi.withHandle(handle ->
+                handle.createQuery(
+                                "SELECT r.roleName " +
+                                        "FROM user_role ur " +
+                                        "JOIN roles r ON ur.roleID = r.roleID " +
+                                        "WHERE ur.userID = ?"
+                        )
+                        .bind(0, userID)
+                        .mapTo(String.class)
+                        .list()
+        );
+    }
+
+    public int countAdmin(){
+        return idbi.withHandle(handle ->
+                handle.createQuery(" SELECT COUNT(*)\n" +
+                                "FROM user_role ur\n" +
+                                "JOIN roles r ON ur.roleID = r.roleID\n" +
+                                "JOIN users u ON u.userID = ur.userID\n" +
+                                "WHERE roleName LIKE 'Quản trị viên' AND u.statusID =1")
+                        .mapTo(Integer.class).one()
+
+        );
     }
     @Override
     public User selectById(String id) {
@@ -126,11 +150,23 @@ public class UserDAO implements DaoInterface<User> {
         );
 
     }
+    public int updateAccountTypeAdmin(int userID) {
+        return idbi.withHandle(handle ->
+                handle.createUpdate("UPDATE users\n" +
+                                "SET accountType = 1 \n" +
+                                "WHERE userID = ?")
+                        .bind(0, userID)
+
+
+                        .execute()
+        );
+
+    }
 
     public List<UserDTO> getListUserDTO(String email) {
         return JDBIConnector.jdbi.withHandle(ha -> {
             return ha.createQuery("SELECT userID, fullName, email, phoneNumber " +
-                    "FROM users where email like ? ").bind(0, "%" + email + "%").mapToBean(UserDTO.class).list();
+                    "FROM users where email like ? and statusID = 1 and accountType = 0 ").bind(0, "%" + email + "%").mapToBean(UserDTO.class).list();
         });
     }
 
@@ -148,7 +184,7 @@ public class UserDAO implements DaoInterface<User> {
     }
     public int deleteUser(int userID) {
         return idbi.withHandle(handle ->
-                        handle.createUpdate("UPDATE USERs\n" +
+                        handle.createUpdate("UPDATE users\n" +
                                         "SET statusID = 4 \n" +
                                         "WHERE userID = ?")
                                 .bind(0,userID)
@@ -157,10 +193,19 @@ public class UserDAO implements DaoInterface<User> {
         );
     }
 
+
     public boolean checkEmail(String email) {
         User user = JDBIConnector.jdbi.withHandle(ha -> {
             return ha.createQuery("SELECT userID, fullName, email, password, phoneNumber, accountType, createAt " +
                             "FROM users where email=?").bind(0, email).mapToBean(User.class).findFirst()   // Trả về Optional
+                    .orElse(null);
+        });
+        return user != null;
+    }
+    public boolean checkEmailRegister(String email) {
+        User user = JDBIConnector.jdbi.withHandle(ha -> {
+            return ha.createQuery("SELECT userID, fullName, email, password, phoneNumber, accountType, createAt " +
+                            "FROM users where email=? and statusID =1").bind(0, email).mapToBean(User.class).findFirst()   // Trả về Optional
                     .orElse(null);
         });
         return user != null;
@@ -208,8 +253,16 @@ public class UserDAO implements DaoInterface<User> {
                 // Thực thi câu lệnh update
         );
     }
+    public int setAccountTypeToUser(int userID) {
+        return idbi.withHandle(handle ->
+                        handle.createUpdate("UPDATE users\n" +
+                                        "SET accountType = 0 \n" +
+                                        "WHERE userID = ?")
+                                .bind(0, userID)
 
-
+                                .execute()
+        );
+    }
     @Override
     public int update(User user) {
 
@@ -225,8 +278,6 @@ public class UserDAO implements DaoInterface<User> {
                             "FROM users where email=? ").bind(0, email).mapToBean(User.class).findFirst()   // Trả về Optional
                     .orElse(null);
         });
-
-
     }
 
     public int updateFailPassword(String email, int failPassword) {
@@ -239,6 +290,16 @@ public class UserDAO implements DaoInterface<User> {
 
                                 .execute()
                 // Thực thi câu lệnh update
+        );
+    }
+    public int updateLock(String email) {
+        return idbi.withHandle(handle ->
+                        handle.createUpdate("UPDATE users\n" +
+                                        "SET lockUntil = ? \n" +
+                                        "WHERE email = ?")
+                                .bindNull(0,  java.sql.Types.TIMESTAMP)
+                                .bind(1, email)
+                                .execute()
         );
     }
 
@@ -280,6 +341,7 @@ public class UserDAO implements DaoInterface<User> {
         );
     }
 
+
     public int updateCreateAt(LocalDateTime time, String email) {
         return idbi.withHandle(handle ->
                         handle.createUpdate("UPDATE users\n" +
@@ -319,6 +381,13 @@ public class UserDAO implements DaoInterface<User> {
                         .execute()
         );
     }
+    public int deleteUserID(int userID) {
+        return idbi.withHandle(handle ->
+                handle.createUpdate("DELETE FROM users WHERE userID = ?")
+                        .bind(0, userID)
+                        .execute()
+        );
+    }
 
     public int updateActiveMail(String email, String code) {
         return idbi.withHandle(handle ->
@@ -333,7 +402,6 @@ public class UserDAO implements DaoInterface<User> {
         );
 
     }
-
     public String getActiveCode(String email) {
         return JDBIConnector.jdbi.withHandle(ha -> {
             return ha.createQuery("SELECT activateCode\n" +
@@ -376,8 +444,6 @@ public class UserDAO implements DaoInterface<User> {
                         .one()
         );
     }
-
-
     public int getTotalUsers() {
 
         return idbi.withHandle(hanlder -> {
@@ -387,7 +453,8 @@ public class UserDAO implements DaoInterface<User> {
 
     public static void main(String[] args) {
         UserDAO userDAO = new UserDAO();
-        System.out.println(userDAO.deleteByID(30));
+//        System.out.println(userDAO.updateLockUntil(LocalDateTime.now().plusMinutes(15),"tailam164@gmail.com"));
+        System.out.println(userDAO.countAdmin());
     }
 
 

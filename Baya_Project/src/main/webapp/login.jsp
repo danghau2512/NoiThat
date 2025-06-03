@@ -153,11 +153,12 @@ client_id=1107088940891688
             document.getElementById('error_text').innerHTML = 'Email không hợp lệ';
             return false
         }
-        if (isCaptchaVerified == false) {
-            document.getElementById('block_error').style.display = 'flex';
-            document.getElementById('error_text').innerHTML = 'Captcha chưa thành công';
-            return false
-        } else {
+        // if (isCaptchaVerified == false) {
+        //     document.getElementById('block_error').style.display = 'flex';
+        //     document.getElementById('error_text').innerHTML = 'Captcha chưa thành công';
+        //     return false
+        // }
+        else {
 
             return true;
         }
