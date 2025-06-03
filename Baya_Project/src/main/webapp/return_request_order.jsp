@@ -24,6 +24,68 @@
         cursor: not-allowed;
         pointer-events: none;
     }
+
+    body {
+        font-family:  sans-serif;
+        background: #f7f7f7;
+    }
+
+    .container {
+        max-width: 800px;
+        margin: 40px auto;
+        padding: 30px;
+        background: #fff;
+        border-radius: 12px;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+        color: #333;
+        margin-bottom: 20px;
+    }
+
+    label {
+        display: block;
+        margin: 20px 0 5px;
+        font-weight: bold;
+    }
+
+    textarea, input[type="file"] {
+        width: 100%;
+        padding: 20px;
+
+        border-radius: 8px;
+        border: 1px solid #ccc;
+        margin-bottom: 20px;
+    }
+
+    .submit-btn {
+        background: #28a745;
+        color: white;
+        padding: 12px 20px;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        font-weight: bold;
+    }
+
+    .submit-btn:hover {
+        background: #218838;
+    }
+
+    .admin-feedback {
+        background: #f1f1f1;
+        padding: 15px;
+        border-radius: 8px;
+        margin-top: 20px;
+        border-left: 5px solid #17a2b8;
+    }
+
+    .image-preview {
+        max-width: 300px;
+        margin-top: 10px;
+    }
+
 </style>
 </head>
 <body>
@@ -82,11 +144,8 @@
        })
            .then(res => res.text())
            .then(data =>{
-               if(data.success){
-                   notyf.success('Yêu cầu hoàn trả đã được gửi')
-               }else{
-                   notyf.success('Yêu cầu hoàn trả xảy ra lỗi')
-               }
+                   notyf.success(message)
+                    $('#btn_send').addClass('disabled-btn');
            });
    })
 </script>

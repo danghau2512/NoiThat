@@ -2,72 +2,74 @@ package com.baya.baya_project.Controller;
 
 import com.baya.baya_project.Dao.NewsDao;
 import com.baya.baya_project.Model.News;
-import com.baya.baya_project.Model.User;
-import com.baya.baya_project.service.LogService;
 import com.baya.baya_project.service.ResponseStatus;
-import com.google.gson.JsonObject;
 import jakarta.servlet.*;
 import jakarta.servlet.http.*;
 import jakarta.servlet.annotation.*;
-import org.json.JSONObject;
 
-import java.io.BufferedReader;
 import java.io.IOException;
+import java.io.InputStream;
+import java.util.Base64;
 
 @WebServlet(name = "AddArticle", value = "/addArticle")
+@MultipartConfig
 public class AddArticleAdmin extends HttpServlet {
+
     @Override
-    protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-        BufferedReader reader = request.getReader();
-        StringBuilder sb = new StringBuilder();
-        String line;
-        while ((line = reader.readLine()) != null) {
-            sb.append(line);
-        }
+    protected void doPost(HttpServletRequest request, HttpServletResponse response)
+            throws ServletException, IOException {
+
+        request.setCharacterEncoding("UTF-8");
+        response.setContentType("text/plain;charset=UTF-8");
+
         try {
-            System.out.println(sb.toString());
-            String jsonString = sb.toString();
-            JSONObject json = new JSONObject(jsonString);
+            String title = request.getParameter("title");
+            String content = request.getParameter("content");
+            String typeIDStr = request.getParameter("newsTypeID");
+            int newsTypeID = Integer.parseInt(typeIDStr);
 
-            int typeID = Integer.parseInt(json.getString("newsTypeID"));
-            String thumbnail = json.getString("thumbnail");
-            String title = json.getString("tiltle");
-            String content = json.getString("content");
+            Part thumbnailPart = request.getPart("thumbnail");
 
-//            User user = (User) request.getSession().getAttribute("user");
-            LogService log = new LogService();
+            System.out.println("title: " + title);
+            System.out.println("newsTypeID: " + newsTypeID);
+            System.out.println("content length: " + (content != null ? content.length() : "null"));
+            System.out.println("thumbnailPart size: " + (thumbnailPart != null ? thumbnailPart.getSize() : "null"));
+
+            String thumbnailBase64 = "";
+
+            if (thumbnailPart != null && thumbnailPart.getSize() > 0) {
+                thumbnailBase64 = convertToBase64(thumbnailPart);
+            }
 
             News news = new News();
             news.setTitle(title);
             news.setContent(content);
-            news.setThumbnail(thumbnail);
-            news.setNewsTypeID(typeID);
+            news.setThumbnail(thumbnailBase64);
+            news.setNewsTypeID(newsTypeID);
+
             NewsDao newsDao = new NewsDao();
-            int insert =  newsDao.insert(news);
-            String message;
-            String url;
-            if(insert>=1){
-//                log.infor(user.getUserID(), "Thêm bài viết", "Bài viết chưa được thêm", "Thêm bài viết thành công");
-                ResponseStatus.successResponse(response);
+            int insert = newsDao.insert(news);
 
-            }else {
-//                log.warning(user.getUserID(), "Thêm bài viết", "Bài viết chưa được thêm", "Đã xảy ra lỗi trong quá trình thêm");
-                message = "Đã xảy ra lỗi trong quá trình thêm, vui lòng thử lại";
-                ResponseStatus.sendErrorResponse(response, HttpServletResponse.SC_INTERNAL_SERVER_ERROR, message);
-
+            if (insert >= 1) {
+                response.setContentType("application/json");
+                response.getWriter().write("{\"success\": true}");
+            } else {
+                ResponseStatus.sendErrorResponse(response, HttpServletResponse.SC_INTERNAL_SERVER_ERROR,
+                        "Đã xảy ra lỗi trong quá trình thêm, vui lòng thử lại.");
             }
 
-        }catch (Exception e) {
+        } catch (Exception e) {
 
-            ResponseStatus.sendErrorResponse(response, HttpServletResponse.SC_INTERNAL_SERVER_ERROR, "Lỗi hệ thống: ");
+            ResponseStatus.sendErrorResponse(response, HttpServletResponse.SC_INTERNAL_SERVER_ERROR,
+                    "Lỗi hệ thống: " + e.getMessage());
         }
-
-
-
     }
 
-    @Override
-    protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-       doGet(request, response);
+
+    private String convertToBase64(Part part) throws IOException {
+        try (InputStream inputStream = part.getInputStream()) {
+            byte[] bytes = inputStream.readAllBytes();
+            return "data:" + part.getContentType() + ";base64," + Base64.getEncoder().encodeToString(bytes);
+        }
     }
 }

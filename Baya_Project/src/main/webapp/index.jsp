@@ -1,5 +1,5 @@
+<%@ page import="com.baya.baya_project.Model.User" %>
 <%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
-<%@taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <%@ taglib prefix = "c" uri = "http://java.sun.com/jsp/jstl/core" %>
 <%@ taglib prefix = "f" uri = "http://java.sun.com/jsp/jstl/fmt" %>
 <fmt:setLocale value="vi_VN"/>
@@ -13,6 +13,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Siêu thị nội thất Baya</title>
+
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
   <link rel="stylesheet" href="assets/css/reset/reset.css">
 
@@ -21,16 +22,25 @@
   <link rel="stylesheet" href="assets/css/pages/home.css">
   <link rel="stylesheet" href="assets/css/layout/header.css">
   <link rel="stylesheet" href="assets/css/layout/footer.css">
+  <link rel="stylesheet" href="./assets/css/pages/ui_chat.css">
   <link rel="shortcut icon" href="assets/images/favicons/favicon_logo.png" type="image/x-icon">
   <link rel="stylesheet" href="assets/css/layout/modal.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.1/css/all.min.css"
         integrity="sha512-5Hs3dF2AEPkpNAR7UiOHba+lRSJNeM2ECkwxUIxC1Q/FLycGTbNapWXB4tP889k5T5Ju8fs4b1P5z/iB4nMfSQ=="
         crossorigin="anonymous" referrerpolicy="no-referrer" />
   <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
   <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
 
-<style>
+
+  <style>
   <jsp:include page="SharedViews/Recom_Header.jsp" />
+  <%
+   User user = (User) session.getAttribute("user");
+   int userID =  user==null ? 0 :user.getUserID();
+  %>
+  %>
+  <c:set var="userID" value="${userID}" />
 
 
 
@@ -348,7 +358,6 @@
         </div>
       </div>
 
-
     </div>
   </div>
   <!-- footer  -->
@@ -422,6 +431,12 @@
   <div class="back_to-top " onclick="back_to_top()">
     <i class="fa-solid fa-angle-right"></i>
   </div>
+
+    <button id="chatbotButton" class="chatbot-btn">
+      <i class="fas fa-robot"></i>
+    </button>
+
+
   <div class="modal" id="modal">
     <div class="modal_overlay" onclick="closeCategory()">
 
@@ -518,7 +533,133 @@
     </div>
   </div>
 
-  <!-- end footer  -->
+
+  <div class="modal-overlay" id="chatModal">
+    <div class="modal-container light-mode body_chat">
+      <div class="modal-header">
+        <div class="modal-title">
+          <img width="32" height="32" src="./assets/images/favicons/chatbot.png" alt="Chatbot">
+          <span>Chatbot nè</span>
+        </div>
+        <button id="btn_toggle">
+          <i class="fa-solid fa-moon" style="color: darkseagreen" ></i>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="chat-messages" id="chatMessages"></div>
+      </div>
+      <div class="modal-footer">
+        <div class="chat-input">
+          <input type="text" id="userMessage" placeholder="Nhập tin nhắn...">
+          <button id="sendBtn">➤</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+  <script>
+
+    const userID = <%= userID %>
+        console.log(userID)
+    $(document).ready(function() {
+      let isModalOpen = false;
+
+      $('#chatbotButton').click(function() {
+        $('#chatModal').css('display', 'flex');
+        $('#chatModal').fadeIn(200);
+        isModalOpen = true;
+      });
+
+
+      $('#chatModal').click(function(e) {
+        if (e.target === this) {
+          closeModal();
+        }
+      });
+
+      function closeModal() {
+        $('#chatModal').fadeOut(200);
+        isModalOpen = false;
+      }
+
+      $('#sendBtn').click(sendMessage);
+      $('#userMessage').keypress(function(e) {
+        if (e.key === "Enter") sendMessage();
+      });
+
+      function sendMessage() {
+
+        const msg = $('#userMessage').val().trim();
+        if (msg !== "") {
+          $('#chatMessages').append('<div class="message user">' + msg + '</div>');
+          $('#userMessage').val("");
+         setTimeout(() => {
+           $('#chatMessages').scrollTop = $('#chatMessages').scrollHeight;
+          }, 100);
+          fetch('https://chatbot.bayastore.id.vn/chat', {
+            method: 'POST',
+            headers: {
+              "Content-Type": "application/json"
+            },
+            body: JSON.stringify({question: msg,
+              userID: userID
+            })          })
+                  .then(response => {
+                    return response.json();
+                  })
+                  .then(data => {
+                    $('#chatMessages').append(showBotMessage(data.answer));
+                    $('#chatMessages').scrollTop($('#chatMessages')[0].scrollHeight);
+                  });
+
+        }
+
+
+
+
+
+
+      $('#btn_toggle').click(function() {
+        $('.body_chat').toggleClass('dark-mode light-mode');
+        const icon = $(this).find('i');
+
+        if ($('.body_chat').hasClass('dark-mode')) {
+          icon.removeClass('fa-moon').addClass('fa-sun');
+        } else {
+          icon.removeClass('fa-sun').addClass('fa-moon');
+        }
+      });
+    }
+    });
+
+    function showBotMessage(response) {
+      const messageDiv = document.createElement('div');
+      messageDiv.className = 'message bot';
+      let formattedAnswer = response.replace(/\n/g, "<br>");
+      const imgMatch = formattedAnswer.match(/Ảnh:\s*(https?:\/\/\S+)/);
+      if (imgMatch) {
+        const imgUrl = imgMatch[1].trim().replace(/<br>$/, '');
+        console.log(imgUrl)
+
+        formattedAnswer = formattedAnswer.replace(/<br>Ảnh:\s*https?:\/\/\S+/, "");
+        console.log(formattedAnswer)
+
+        formattedAnswer += '<br><img src="' + imgUrl + '" alt="Ảnh sản phẩm" class="product-img" >';
+
+        console.log(formattedAnswer)
+      }
+
+      messageDiv.innerHTML = formattedAnswer;
+      console.log(messageDiv)
+      return messageDiv
+
+    }
+
+    function formatPrice(price) {
+      return parseInt(price).toLocaleString('vi-VN') + 'đ';
+    }
+  </script>
 
 </div>
 </script>
@@ -552,6 +693,10 @@
     close.style.display = "none";
   }
 </script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha3/dist/js/bootstrap.bundle.min.js"></script>
+
+
 </body>
 
 

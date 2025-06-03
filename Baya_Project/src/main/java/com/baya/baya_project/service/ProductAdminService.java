@@ -67,8 +67,8 @@ public ProductAdminService(){
         return jdbi.withHandle(handle ->
 
                 handle.createQuery("""
-            SELECT p.productID, p.name AS productName, p.price, p.discountDefault, 
-                   p.description, p.quanlityStock, p.quanlitySell, p.thumbnail, 
+            SELECT p.productID, p.name AS productName, p.price, p.discountDefault,
+                   p.description, p.quanlityStock, p.quanlitySell, p.thumbnail,
                    p.createAt, c.name AS categoryName
             FROM products p
             JOIN category c ON p.categoryID = c.categoryID
@@ -194,7 +194,7 @@ public ProductAdminService(){
                                     "FROM products p " +
                                     "JOIN order_detail od ON od.productID = p.productID " +
                                     "JOIN orders o ON o.orderID = od.orderID " +
-                                    "WHERE o.orderStatusID = 1 " +  // trạng thái đơn hàng cần xuất kho
+                                    "WHERE o.orderStatusID = 1 " +
                                     "GROUP BY p.productID, p.name, o.orderID " +
                                     "HAVING quantityToExport > 0"
                     )
@@ -280,8 +280,7 @@ public ProductAdminService(){
                         "c.name AS categoryName " +
                         "FROM products p " +
 
-                        "JOIN subcategory sc ON p.categoryID = sc.categoryID " +
-                        "JOIN category c ON sc.categoryID = c.categoryID "
+                        "JOIN category c ON c.categoryID = p.categoryID "
 
                 ).map((rs, ctx) -> {
                     // Tạo đối tượng Category
@@ -599,17 +598,18 @@ public static List<Category> getListCategory() {
                     thumbnail = "default_image.jpg";
                 }
 
-                String sqlProduct = "INSERT INTO products (productID, name, price, description, thumbnail, createAt, quanlityStock, quanlitySell) " +
-                        "VALUES (?, ?, ?, ?, ?, NOW(), ?, ?)";
+                String sqlProduct = "INSERT INTO products (productID, name, price, description, categoryID, thumbnail, createAt, quanlityStock, quanlitySell) " +
+                        "VALUES (?, ?, ?, ?, ?, ?, NOW(), ?, ?)";
 
                 int affectedProduct = handle.createUpdate(sqlProduct)
                         .bind(0, product.getCode())
                         .bind(1, product.getName())
                         .bind(2, product.getPrice())
                         .bind(3, product.getDescription())
-                        .bind(4, thumbnail)
-                        .bind(5, product.getStock())
-                        .bind(6, 0)
+                        .bind(4, product.getMainCategory())
+                        .bind(5, product.getImage())
+                        .bind(6, product.getStock())
+                        .bind(7, 0)
                         .execute();
 
                 if (affectedProduct == 0) {

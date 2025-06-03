@@ -69,6 +69,8 @@ java {
     targetCompatibility = JavaVersion.VERSION_17
 }
 
+
+
 tasks.withType(JavaCompile) {
     options.encoding = 'UTF-8'
 }
@@ -76,6 +78,7 @@ tasks.withType(JavaCompile) {
 tasks.withType(Javadoc) {
     options.encoding = 'UTF-8'
 }
+
 
 war {
     archiveFileName = 'noithat.war' // Tên file .war
@@ -174,3 +177,4 @@ task docker_deploy {
 //    tasks.getByName('docker_upload_file_to_server').mustRunAfter build
 //    tasks.getByName('deploy').mustRunAfter docker_upload_file_to_server
 }
+

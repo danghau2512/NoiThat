@@ -180,6 +180,8 @@
           <button type="button" class="btn btn-success">
             <i class="fa-solid fa-file-excel me-2"></i>Import Excel
           </button>
+          <button class="btn btn-light btn-primary" id="btn-add"><a href="addProductPage.jsp" style="color: #fff;">Thêm
+            Sản Phẩm</a></button>
         </form>
       </div>
     </div>
@@ -224,8 +226,24 @@
           <tr>
             <td name="pcode"><%=pro.getProduct().getProductID()%></td>
             <td>
-              <img src="<%=pro.getProduct().getThumbnail()%>" crossorigin="anonymous" alt="Image" style="width: 50px; height: 50px;">
+              <%
+                String thumbnail = pro.getProduct().getThumbnail();
+                String imgSrc = "";
+
+                if (thumbnail != null && !thumbnail.isEmpty()) {
+                  if (thumbnail.startsWith("data:image")) {
+                    imgSrc = thumbnail;
+                  } else if (thumbnail.startsWith("http://") || thumbnail.startsWith("https://")) {
+                    imgSrc = thumbnail;
+                  } else {
+                    imgSrc = request.getContextPath() + "/" + thumbnail;
+                  }
+                }
+              %>
+              <img src="<%= imgSrc %>" alt="Image" style="width: 50px; height: 50px;">
+
             </td>
+
             <td><%=pro.getProduct().getName()%></td>
             <td><%=pro.getCategory().getName()%></td>
             <td><%=pro.getProduct().formatPrice(pro.getProduct().getPrice())%>đ</td>
@@ -461,14 +479,14 @@
     });
 
 
-    $(".btn-export-excel").click(function () {
+    $(".btn-export-excel").click(async function () {
       const table = document.querySelector("#listProducts");
       const rows = table.querySelectorAll("tbody tr");
 
       const workbook = new ExcelJS.Workbook();
       const worksheet = workbook.addWorksheet("Danh Sách Sản Phẩm");
 
-      worksheet.mergeCells('A1', 'G1');
+      worksheet.mergeCells('A1:G1');
       const titleCell = worksheet.getCell('A1');
       titleCell.value = 'Danh Sách Sản Phẩm';
       titleCell.alignment = { vertical: 'middle', horizontal: 'center' };
@@ -478,7 +496,6 @@
       const headerRow = worksheet.addRow(headers);
       headerRow.font = { bold: true };
       headerRow.alignment = { vertical: 'middle', horizontal: 'center' };
-
       headerRow.eachCell(cell => {
         cell.border = {
           top: { style: 'thin' },
@@ -488,23 +505,21 @@
         };
       });
 
-      rows.forEach((tr, rowIndex) => {
-        const tds = tr.querySelectorAll("td");
-
+      for (let i = 0; i < rows.length; i++) {
+        const tds = rows[i].querySelectorAll("td");
         const rowData = [
-          tds[0].innerText,
-          "",
-          tds[2].innerText,
-          tds[3].innerText,
-          tds[4].innerText,
-          tds[5].innerText,
-          tds[6].innerText
+          tds[0].innerText.trim(),
+          "", // ảnh
+          tds[2].innerText.trim(),
+          tds[3].innerText.trim(),
+          tds[4].innerText.trim(),
+          tds[5].innerText.trim(),
+          tds[6].innerText.trim()
         ];
 
-        const row = worksheet.addRow(rowData);
-        row.alignment = { vertical: 'middle', horizontal: 'center' };
-
-        row.eachCell(cell => {
+        const excelRow = worksheet.addRow(rowData);
+        excelRow.alignment = { vertical: 'middle', horizontal: 'center' };
+        excelRow.eachCell(cell => {
           cell.border = {
             top: { style: 'thin' },
             left: { style: 'thin' },
@@ -514,32 +529,29 @@
         });
 
         const img = tds[1].querySelector("img");
-        if (img) {
-          const canvas = document.createElement("canvas");
-          canvas.width = img.naturalWidth;
-          canvas.height = img.naturalHeight;
-
-          const ctx = canvas.getContext("2d");
-          ctx.drawImage(img, 0, 0);
+        if (img && img.src) {
           try {
-            const base64 = canvas.toDataURL("image/png");
+            const base64 = await getBase64FromUrl(img.src);
             const imageId = workbook.addImage({
               base64: base64,
-              extension: "png"
+              extension: 'png'
             });
 
             worksheet.addImage(imageId, {
-              tl: { col: 1, row: rowIndex + 2 },
+              tl: { col: 1, row: i + 2 },
               ext: { width: 50, height: 50 }
             });
+
+            worksheet.getRow(i + 2).height = 80;
+            worksheet.getColumn(2).width = 15;
           } catch (e) {
             console.warn("Không thể chèn ảnh (có thể do CORS):", e.message);
           }
         }
-      });
+      }
       worksheet.columns = [
         { width: 15 },
-        { width: 12 },
+        { width: 15 },
         { width: 25 },
         { width: 20 },
         { width: 15 },
@@ -549,17 +561,24 @@
 
       worksheet.eachRow((row, rowNumber) => {
         if (rowNumber > 2) {
-          row.height = 40;
+          row.height = 80;
         }
       });
 
-      workbook.xlsx.writeBuffer().then(function (data) {
-        const blob = new Blob([data], {
-          type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
-        });
-        saveAs(blob, "DanhSachSanPham.xlsx");
-      });
+      const buffer = await workbook.xlsx.writeBuffer();
+      saveAs(new Blob([buffer]), "DanhSachSanPham.xlsx");
     });
+
+    async function getBase64FromUrl(url) {
+      const response = await fetch(url);
+      const blob = await response.blob();
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onloadend = () => resolve(reader.result);
+        reader.onerror = reject;
+        reader.readAsDataURL(blob);
+      });
+    }
 
 
   });

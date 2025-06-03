@@ -46,7 +46,7 @@ public class NewsDao implements DaoInterface<News>{
     @Override
     public int insert(News news) {
         return jdbi.withHandle(handle ->
-                handle.createUpdate("INSERT INTO news (title, content, thumbnail, newsTypeID) VALUE(?, ?, ?, ?)")  // Câu truy vấn với dấu ?
+                handle.createUpdate("INSERT INTO news (title, content, thumbnail, newsTypeID) VALUES (?, ?, ?, ?)")
                         .bind(0, news.getTitle())
                         .bind(1, news.getContent())
                         .bind(2, news.getThumbnail())
@@ -82,14 +82,5 @@ public class NewsDao implements DaoInterface<News>{
         News news = new News(7, "dâybsđá", "content", null,"thumbnail", 1 );
         News newssss = dao.selectById(34);
         System.out.println(newssss);
-
-
-//      News news = new News();
-//      news.setTitle("day la bai viet thu 2");
-//      news.setContent("jahfshedg");
-//      news.setThumbnail("agdfusdf");
-//      news.setNewsTypeID(1);
-
-
     }
 }

@@ -78,7 +78,9 @@
                         </div>
                         <div class="input-group">
                             <label for="address-display">Địa chỉ</label>
-                            <input type="text" id="address-display" class="form-input-item" placeholder="Chọn vị trí trên bản đồ" value="asdf">
+
+                            <input type="text" id="address-display" class="form-input-item" placeholder="Chọn vị trí trên bản đồ"  required>
+
                             <button type="button" class="btn btn-primary mt-2" data-bs-toggle="modal" data-bs-target="#mapModal">
                                 Chọn vị trí trên bản đồ
                             </button>
@@ -573,9 +575,10 @@
 
 
     function goToMethodPayment() {
-        // if (checkErrorEmail() && checkErrorPhone() && checkErrorAddress()) {
-        // }
-        document.getElementById("form-infor").submit();
+         if (checkErrorEmail() && checkErrorPhone() && checkErrorAddress()) {
+
+            document.getElementById("form-infor").submit();
+         }
 
     }
 
@@ -825,8 +828,8 @@
 
             const fullAddress = ward+ ' ' + district+ ' '+ province;
 
-            if(ward.isEmpty() ||     district.isEmpty() || province.isEmpty()){
-                notyf.error('Vui long chon khu vuc truoc')
+            if (!ward || !district || !province) {
+                notyf.error('Vui lòng chọn khu vực trước');
                 return;
             }
 

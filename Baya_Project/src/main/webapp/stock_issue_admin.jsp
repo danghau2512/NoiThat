@@ -238,22 +238,26 @@
 </script>
 <script>
     $(document).ready(function () {
-        let dataTable = $('#issue_table').DataTable({
-            pageLength: 5
-        });
+        let dataTable = $('#issue_table').DataTable();
 
         function waitForImagesToLoad(container, callback) {
             const images = container.querySelectorAll('img');
-            let loaded = 0;
+            let loadedCount = 0;
             const total = images.length;
-            if (total === 0) return callback();
+
+            if (total === 0) {
+                callback();
+                return;
+            }
 
             images.forEach(img => {
                 if (img.complete) {
-                    if (++loaded === total) callback();
+                    loadedCount++;
+                    if (loadedCount === total) callback();
                 } else {
                     img.onload = img.onerror = () => {
-                        if (++loaded === total) callback();
+                        loadedCount++;
+                        if (loadedCount === total) callback();
                     };
                 }
             });
@@ -266,11 +270,15 @@
                 'font-family': 'Arial, sans-serif'
             });
         }
+
         centerTableContent();
 
         $(".btn-print-pdf").click(function () {
             let originalLength = dataTable.page.len();
             let originalPage = dataTable.page();
+
+
+            dataTable.column(4).visible(false);
 
             dataTable.page.len(-1).draw();
 
@@ -279,34 +287,41 @@
 
                 waitForImagesToLoad(tableElement, () => {
                     html2canvas(tableElement, { scale: 2 }).then(canvas => {
+                        const imgData = canvas.toDataURL("image/png");
                         const { jsPDF } = window.jspdf;
                         let pdf = new jsPDF('l', 'mm', 'a4');
                         let pageWidth = pdf.internal.pageSize.getWidth();
                         let pageHeight = pdf.internal.pageSize.getHeight();
-                        let margin = 10;
+                        let margin = 4;
 
-                        const title = "Danh Sách Xuất Kho";
+                        const title = "Danh Sách Phiếu Xuất Nhập Kho";
                         pdf.setFontSize(18);
                         pdf.setTextColor(40);
-                        pdf.text(title, pageWidth / 2, margin, { align: 'center' });
+                        pdf.text(title, pageWidth / 2, margin + 5, { align: 'center' });
 
-                        let imgWidth = pageWidth - margin * 2;
+                        let imgWidth = pageWidth - 2 * margin;
                         let imgHeight = (canvas.height * imgWidth) / canvas.width;
-                        const maxContentHeight = pageHeight - 25;
-                        let y = 15;
+
+                        const maxContentHeight = pageHeight - 30;
+                        let y = 25;
 
                         if (imgHeight > maxContentHeight) {
                             const totalPages = Math.ceil(imgHeight / maxContentHeight);
+
                             for (let i = 0; i < totalPages; i++) {
                                 let srcY = (canvas.height / totalPages) * i;
-                                let srcHeight = canvas.height / totalPages;
+                                let srcHeight = (canvas.height / totalPages);
 
                                 let pageCanvas = document.createElement("canvas");
                                 pageCanvas.width = canvas.width;
                                 pageCanvas.height = srcHeight;
 
                                 let ctx = pageCanvas.getContext("2d");
-                                ctx.drawImage(canvas, 0, srcY, canvas.width, srcHeight, 0, 0, canvas.width, srcHeight);
+                                ctx.drawImage(
+                                    canvas,
+                                    0, srcY, canvas.width, srcHeight,
+                                    0, 0, canvas.width, srcHeight
+                                );
 
                                 let pageImgData = pageCanvas.toDataURL("image/png");
                                 let h = (srcHeight * imgWidth) / canvas.width;
@@ -315,11 +330,12 @@
                                 pdf.addImage(pageImgData, 'PNG', margin, y, imgWidth, h);
                             }
                         } else {
-                            pdf.addImage(canvas.toDataURL("image/png"), 'PNG', margin, y, imgWidth, imgHeight);
+                            pdf.addImage(imgData, 'PNG', margin, y, imgWidth, imgHeight);
                         }
 
-                        pdf.save("DanhSachXuatKho.pdf");
+                        pdf.save("DanhSachPhieuXuatKho.pdf");
 
+                        dataTable.column(4).visible(true);
                         dataTable.page.len(originalLength).draw();
                         dataTable.page(originalPage).draw('page');
                     });
@@ -341,16 +357,23 @@
 
                 const colCount = table.rows[0].cells.length;
 
-                sheet.mergeCells(1, 1, 1, colCount);
+                const exportColIndexes = [];
+                for (let i = 0; i < colCount; i++) {
+                    if (i !== 4) { // Bỏ cột "Chức năng"
+                        exportColIndexes.push(i);
+                    }
+                }
+
+                sheet.mergeCells(1, 1, 1, exportColIndexes.length);
                 const titleCell = sheet.getCell('A1');
                 titleCell.value = "Danh Sách Xuất Kho";
                 titleCell.alignment = { vertical: 'middle', horizontal: 'center' };
                 titleCell.font = { bold: true, size: 16 };
 
                 let headerRow = [];
-                for (let i = 0; i < colCount; i++) {
+                exportColIndexes.forEach(i => {
                     headerRow.push(table.tHead.rows[0].cells[i].innerText.trim());
-                }
+                });
                 const header = sheet.addRow(headerRow);
 
                 const borderStyle = {
@@ -374,9 +397,9 @@
                 for (let i = 0; i < table.tBodies[0].rows.length; i++) {
                     const row = table.tBodies[0].rows[i];
                     let rowData = [];
-                    for (let j = 0; j < colCount; j++) {
+                    exportColIndexes.forEach(j => {
                         rowData.push(row.cells[j].innerText.trim());
-                    }
+                    });
                     let excelRow = sheet.addRow(rowData);
                     excelRow.alignment = { vertical: 'middle', horizontal: 'center', wrapText: true };
                     excelRow.eachCell(cell => {
@@ -384,9 +407,9 @@
                     });
                 }
 
-                for (let i = 1; i <= colCount; i++) {
-                    sheet.getColumn(i).width = 20;
-                }
+                exportColIndexes.forEach((_, index) => {
+                    sheet.getColumn(index + 1).width = 20;
+                });
 
                 const buffer = await workbook.xlsx.writeBuffer();
                 saveAs(new Blob([buffer]), "DanhSachXuatKho.xlsx");
