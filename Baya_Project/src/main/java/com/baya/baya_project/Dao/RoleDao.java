@@ -24,7 +24,6 @@ public class RoleDao {
     }
     public String getRoleNameById(int roleId) {
         return jdbi.withHandle(ha -> {
-
             return ha.createQuery("SELECT roleName\n" +
                     "FROM roles\n" +
                     "WHERE roleID = ?"
