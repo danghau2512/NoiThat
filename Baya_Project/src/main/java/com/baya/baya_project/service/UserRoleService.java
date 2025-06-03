@@ -39,7 +39,6 @@ public class UserRoleService {
         }
         return result;
     }
-
     public int insert(int userID, List<Integer> roles) {
         int result = 0;
         for (Integer role : roles) {
@@ -50,9 +49,7 @@ public class UserRoleService {
             result += insert;
         }
         return result;
-
     }
-
     public List<UserRoleDTO> findAll() {
         UserRoleDao userRoleDao = new UserRoleDao();
         List<UserRoleDTO> result = new ArrayList<>();

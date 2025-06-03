@@ -21,7 +21,6 @@ public class newUserRole extends HttpServlet {
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 
     }
-
     @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
         BufferedReader reader = request.getReader();
@@ -37,34 +36,28 @@ public class newUserRole extends HttpServlet {
             String roleTickString = json.getString("roleTick");
 
             JSONArray roleArray = new JSONArray(roleTickString);
-
             List<Integer> roleTickList = new ArrayList<>();
             for (int i = 0; i < roleArray.length(); i++) {
                 roleTickList.add(Integer.parseInt(roleArray.getString(i)));
             }
+            System.out.println(roleTickList);
             System.out.println("Email: " + email);
             System.out.println("Roles: " + roleTickList);
             UserDAO userDAO = new UserDAO();
             int userID = userDAO.findUserByEmail(email).getUserID();
+            System.out.println("UserID: " + userID);
             JSONObject jsonObject = new JSONObject();
-            UserRoleService   service = new UserRoleService();
-            List<Integer> exists = service.checkExist(userID, roleTickList);
-            if(exists.size() > 0) {
-                List<String> roleNames =service.getRoleName(exists);
+            UserRoleService service = new UserRoleService();
+            int count = service.insert(userID, roleTickList);
+            System.out.println(count + " rows inserted");
+           int countUpdate = userDAO.updateAccountTypeAdmin(userID);
+            System.out.println(countUpdate + " rows updated");
+            if (count == -1 && countUpdate==0) {
+                ResponseStatus.sendErrorResponse(response, HttpServletResponse.SC_INTERNAL_SERVER_ERROR, "Đã xảy ra lỗi trong quá trình thêm vào hệ thống ");
+                return;
+            } else {
                 jsonObject.put("success", true);
-                jsonObject.put("exists",roleNames);
-
-            }
-            else {
-                int count = service.insert(userID, roleTickList);
-                if(count ==-1) {
-                    ResponseStatus.sendErrorResponse(response, HttpServletResponse.SC_INTERNAL_SERVER_ERROR, "Đã xảy ra lỗi trong quá trình thêm vào hệ thống ");
-                    return;
-                }
-                else {
-                    jsonObject.put("success", true);
-                    jsonObject.put("message", "Đã thêm thành công");
-                }
+                jsonObject.put("message", "Đã thêm thành công");
             }
 
             response.setContentType("application/json");
@@ -75,7 +68,7 @@ public class newUserRole extends HttpServlet {
 
 
         } catch (Exception e) {
-            ResponseStatus.sendErrorResponse(response, HttpServletResponse.SC_INTERNAL_SERVER_ERROR, "Lỗi hệ thống: ");
+            ResponseStatus.sendErrorResponse(response, HttpServletResponse.SC_INTERNAL_SERVER_ERROR, "Lỗi hệ thống ");
 
         }
 

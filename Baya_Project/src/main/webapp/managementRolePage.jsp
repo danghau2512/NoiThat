@@ -52,7 +52,7 @@
     }
 
     .modal-dialog {
-        max-width: 800px;
+        max-width: 1200px;
     }
 
     .modal-content {
@@ -340,7 +340,7 @@
                         <div class="col-12 col-lg-12 col-xxl-12 d-flex">
                             <div class="card flex-fill">
 
-                                <table class="table table-hover pt-2 mt-3 table-bordered table-striped"
+                                <table class="table table-bordered table-striped dataTable no-footer"
                                        style="font-size: 14px" id="myTable">
                                     <thead class="table-dark">
                                     <tr>
@@ -396,22 +396,19 @@
         </div>
     </div>
 </div>
-<div class="modal fade" id="newModal" tabindex="-1" aria-labelledby="openModalLabel" aria-hidden="true">
+<div class="modal fade " id="newModal" tabindex="-1" aria-labelledby="openModalLabel" aria-hidden="true">
     <div class="modal-dialog">
 
         <div class="modal-content">
-            <h5 class="modal-title">Chỉnh sửa thông tin quyền quản trị</h5>
+            <h5 class="modal-title">Thêm mới quyền</h5>
             <div class="form-group row pt-2 pb-2 ">
                 <label class="col-sm-2 col-form-label fw-semibold">Tên quyền: </label>
                 <div class="col-sm-5">
                     <input type="text" class="form-control" id="newNameRole">
                 </div>
-
-                    <label for="exampleFormControlTextarea1" class="fw-semibold mt-2">Mô tả ngắn: </label>
-                <div class="col-sm-12">
-                    <textarea class="form-control" id="exampleFormControlTextarea1" rows="3"></textarea>
-                </div>
+                
                 <div class="block_resource" id="block_resource">
+                    <div class="row align-items-center pt-2 pb-2"><div class="col-4 fw-semibold">Quản lí bình luận:</div><div class="col form-check ms-4"><input class="form-check-input" type="checkbox" name="6" value="1"><label class="form-check-label">Xem</label></div><div class="col form-check ms-4"><input class="form-check-input" type="checkbox" name="6" value="2"><label class="form-check-label">Thêm</label></div><div class="col form-check ms-4"><input class="form-check-input" type="checkbox" name="6" value="3"><label class="form-check-label">Sửa</label></div><div class="col form-check ms-4"><input class="form-check-input" type="checkbox" name="6" value="4"><label class="form-check-label">Xóa</label></div><div class="col form-check ms-4"><input class="form-check-input" type="checkbox" name="6" value="6"><label class="form-check-label">Xuất Excel</label></div><div class="col form-check ms-4"><input class="form-check-input" type="checkbox" name="6" value="7"><label class="form-check-label">Xuất PDF</label></div></div>
 
                 </div>
 
@@ -466,6 +463,17 @@
 <script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
 <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
 <script>
+    const actionLabels = {
+        1: "Xem",
+        2: "Thêm",
+        8: "Ẩn",
+        3: "Sửa",
+        4: "Xóa",
+        5: "Phản hồi",
+        6: "Xuất Excel",
+        7: "Xuất PDF",
+
+    }
     $(document).ready(function () {
         $("#btn-edit").click(function () {
 
@@ -493,25 +501,54 @@
                 console.log('Dữ liệu nhận được:', data);
                 block_resource.innerHTML = ''
                 data.list.forEach(function (resource) {
-                    var productHTML = ' <div class="row align-items-center pt-2 pb-2">' +
-                        ' <div class="col-4 fw-semibold">' + resource.featureName + ': </div>' +
-                        '  <div class="col form-check ms-4">' +
-                        '  <input class="form-check-input" type="checkbox"  name ="' + resource.featureID + '" value="1">' +
-                        '   <label class="form-check-label">Xem</label>' +
-                        '  </div>' +
-                        '  <div class="col form-check ms-4">' +
-                        ' <input class="form-check-input" type="checkbox"  name ="' + resource.featureID + '" value="2">' +
-                        '  <label class="form-check-label">Thêm</label>' +
-                        '   </div>' +
-                        ' <div class="col form-check ms-4">' +
-                        '   <input class="form-check-input" type="checkbox" name ="' + resource.featureID + '" value="3">' +
-                        '      <label class="form-check-label">Sửa</label>' +
-                        '     </div>' +
-                        '  <div class="col form-check ms-4">' +
-                        '  <input class="form-check-input" type="checkbox" name ="' + resource.featureID + '" value="4">' +
-                        '     <label class="form-check-label" >Xóa</label>' +
-                        '  </div>' +
-                        '   </div>'
+                    // var productHTML = ' <div class="row align-items-center pt-2 pb-2">' +
+                    //     ' <div class="col-4 fw-semibold">' + resource.featureName + ': </div>' +
+                    //     '  <div class="col form-check ms-4">' +
+                    //     '  <input class="form-check-input" type="checkbox"  name ="' + resource.featureID + '" value="1">' +
+                    //     '   <label class="form-check-label">Xem</label>' +
+                    //     '  </div>' +
+                    //     '  <div class="col form-check ms-4">' +
+                    //     ' <input class="form-check-input" type="checkbox"  name ="' + resource.featureID + '" value="2">' +
+                    //     '  <label class="form-check-label">Thêm</label>' +
+                    //     '   </div>' +
+                    //     ' <div class="col form-check ms-4">' +
+                    //     '   <input class="form-check-input" type="checkbox" name ="' + resource.featureID + '" value="3">' +
+                    //     '      <label class="form-check-label">Sửa</label>' +
+                    //     '     </div>' +
+                    //     '  <div class="col form-check ms-4">' +
+                    //     '  <input class="form-check-input" type="checkbox" name ="' + resource.featureID + '" value="4">' +
+                    //     '     <label class="form-check-label" >Xóa</label>' +
+                    //     '  </div>' +
+                    //     '   </div>'
+
+
+                    var productHTML = '<div class="row align-items-center pt-2 pb-2">';
+
+                    // Add the feature name column
+                    productHTML = productHTML + '<div class="col-2 fw-semibold">' + resource.featureName + ':</div>';
+
+                    // Generate checkboxes for each actionID in the resource
+                    resource.actionIDs.forEach(function(actionID) {
+                        var actionLabel = actionLabels[actionID] || 'Unknown Action';
+                        if (actionLabel==="Xuất Excel" || actionLabel==="Nhập Excel" || actionLabel==="Xuất PDF" ){
+                            productHTML = productHTML +
+                                '<div class="col-2 form-check ms-2">' +
+                                '<input class="form-check-input" type="checkbox" name="' + resource.featureID + '" value="' + actionID + '">' +
+                                '<label class="form-check-label">' + actionLabel + '</label>' +
+                                '</div>';
+                        }
+                        else{
+                            productHTML = productHTML +
+                                '<div class="col form-check ms-2">' +
+                                '<input class="form-check-input" type="checkbox" name="' + resource.featureID + '" value="' + actionID + '">' +
+                                '<label class="form-check-label">' + actionLabel + '</label>' +
+                                '</div>';
+                        }
+
+                    });
+
+                    // Close the row div
+                    productHTML = productHTML + '</div>';
 
 
 
