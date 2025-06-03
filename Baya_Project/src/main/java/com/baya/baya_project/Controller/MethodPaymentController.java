@@ -37,6 +37,7 @@ public class MethodPaymentController extends HttpServlet {
         String phone = session.getAttribute("phone").toString();
         String address = session.getAttribute("address")==null ? "abc" :session.getAttribute("address").toString();
 
+
         String note = session.getAttribute("note").toString();
 
         User user = (User) session.getAttribute("user");
