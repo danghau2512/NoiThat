@@ -412,7 +412,7 @@ public ProductAdminService(){
 
 
     private static void addImages(Handle handle, ProductListImg product) {
-        String sqlImages = "INSERT INTO subImages (subImagesID, image, createDate, productID) " +
+        String sqlImages = "INSERT INTO subimages (subImagesID, image, createDate, productID) " +
                 "VALUES (:subImagesID, :image, :createDate, :productID)";
         for (SubImage subImage : product.getSubImageList()) {
             handle.createUpdate(sqlImages)
@@ -498,13 +498,13 @@ public static void updateProduct(ProductListImg product) {
 }
     private static void updateImages(Handle handle, ProductListImg product) {
         // Trước tiên xóa tất cả các hình ảnh cũ
-        String deleteImages = "DELETE FROM subImages WHERE productID = :productID";
+        String deleteImages = "DELETE FROM subimages WHERE productID = :productID";
         handle.createUpdate(deleteImages)
                 .bind("productID", product.getProductID())
                 .execute();
 
         // Sau đó thêm các hình ảnh mới vào bảng subImages
-        String sqlImages = "INSERT INTO subImages (subImagesID, image, createDate, productID) " +
+        String sqlImages = "INSERT INTO subimages (subImagesID, image, createDate, productID) " +
                 "VALUES (:subImagesID, :image, :createDate, :productID)";
         for (SubImage subImage : product.getSubImageList()) {
             handle.createUpdate(sqlImages)
@@ -545,7 +545,7 @@ public static List<Category> getListCategory() {
                 System.out.println("Bắt đầu xóa sản phẩm với ID: " + productID);
 
                 // Xóa các hình ảnh liên quan đến sản phẩm trong bảng subImages
-                String sqlImages = "DELETE FROM subImages WHERE productID = :productID";
+                String sqlImages = "DELETE FROM subimages WHERE productID = :productID";
                 int deletedImages = handle.createUpdate(sqlImages)
                         .bind("productID", productID)
                         .execute();

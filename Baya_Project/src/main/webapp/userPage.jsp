@@ -26,6 +26,8 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/exceljs/dist/exceljs.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
 <body>
 <div class="wrapper">
   <aside id="sidebar">
@@ -264,9 +266,12 @@
         </table>
       </div>
     </div>
-    <div class="d-flex justify-content-start mt-3">
-      <button class="btn btn-primary btn-print">
-        <i class="fa-solid fa-print"></i> In
+    <div class="d-flex justify-content-start mt-3 gap-2">
+      <button class="btn btn-danger btn-print-pdf">
+        <i class="fa-solid fa-file-pdf"></i> PDF
+      </button>
+      <button class="btn btn-success btn-export-excel">
+        <i class="fa-solid fa-file-excel"></i> Excel
       </button>
     </div>
     <!-- Modal chỉnh sửa user -->
@@ -564,22 +569,181 @@
 
   $(document).ready(function () {
     let dataTable = $('#listUser').DataTable();
-    $(".btn-print").click(function () {
-      dataTable.page.len(-1).draw();
-      $("#listUser th:nth-child(7), #listUser td:nth-child(7)").hide();
-      html2canvas(document.querySelector("#listUser")).then(canvas => {
-        const imgData = canvas.toDataURL("image/png");
-        const {jsPDF} = window.jspdf;
-        let pdf = new jsPDF('l', 'mm', 'a4');
-        let imgWidth = 290;
-        let imgHeight = (canvas.height * imgWidth) / canvas.width;
-        pdf.addImage(imgData, 'PNG', 10, 10, imgWidth, imgHeight);
-        pdf.save("DanhSachNguoiDung.pdf");
-        $("#listUser th:nth-child(7), #listUser td:nth-child(7)").show();
-        dataTable.page.len(10).draw();
+
+    function waitForImagesToLoad(container, callback) {
+      const images = container.querySelectorAll('img');
+      let loadedCount = 0;
+      const total = images.length;
+
+      if (total === 0) {
+        callback();
+        return;
+      }
+
+      images.forEach(img => {
+        if (img.complete) {
+          loadedCount++;
+          if (loadedCount === total) callback();
+        } else {
+          img.onload = img.onerror = () => {
+            loadedCount++;
+            if (loadedCount === total) callback();
+          };
+        }
       });
+    }
+
+    function centerTableContent() {
+      $('#listUser th, #listUser td').css({
+        'text-align': 'center',
+        'vertical-align': 'middle',
+        'font-family': 'Arial, sans-serif'
+      });
+    }
+
+    centerTableContent();
+
+    // In PDF
+    $(".btn-print-pdf").click(function () {
+      let originalLength = dataTable.page.len();
+      let originalPage = dataTable.page();
+
+      dataTable.column(-1).visible(false); // Ẩn cột cuối
+
+      dataTable.page.len(-1).draw();
+
+      setTimeout(() => {
+        let listElement = document.querySelector("#listUser");
+        waitForImagesToLoad(listElement, () => {
+          html2canvas(listElement, { scale: 2 }).then(canvas => {
+            const imgData = canvas.toDataURL("image/png");
+            const { jsPDF } = window.jspdf;
+            let pdf = new jsPDF('l', 'mm', 'a4');
+            let pageWidth = pdf.internal.pageSize.getWidth();
+            let pageHeight = pdf.internal.pageSize.getHeight();
+            let margin = 4;
+
+            const title = "Danh Sách Người Dùng";
+            pdf.setFontSize(18);
+            pdf.setTextColor(40);
+            pdf.text(title, pageWidth / 2, margin + 5, { align: 'center' });
+
+            let imgWidth = pageWidth - 2 * margin;
+            let imgHeight = (canvas.height * imgWidth) / canvas.width;
+
+            const maxContentHeight = pageHeight - 30;
+            let y = 25;
+
+            if (imgHeight > maxContentHeight) {
+              const totalPages = Math.ceil(imgHeight / maxContentHeight);
+              for (let i = 0; i < totalPages; i++) {
+                let srcY = (canvas.height / totalPages) * i;
+                let srcHeight = (canvas.height / totalPages);
+
+                let pageCanvas = document.createElement("canvas");
+                pageCanvas.width = canvas.width;
+                pageCanvas.height = srcHeight;
+
+                let ctx = pageCanvas.getContext("2d");
+                ctx.drawImage(canvas, 0, srcY, canvas.width, srcHeight, 0, 0, canvas.width, srcHeight);
+
+                let pageImgData = pageCanvas.toDataURL("image/png");
+                let h = (srcHeight * imgWidth) / canvas.width;
+
+                if (i !== 0) pdf.addPage();
+                pdf.addImage(pageImgData, 'PNG', margin, y, imgWidth, h);
+              }
+            } else {
+              pdf.addImage(imgData, 'PNG', margin, y, imgWidth, imgHeight);
+            }
+
+            pdf.save("DanhSachNguoiDung.pdf");
+
+            // Trả lại như cũ
+            dataTable.column(-1).visible(true);
+            dataTable.page.len(originalLength).draw();
+            dataTable.page(originalPage).draw('page');
+          });
+        });
+      }, 500);
+    });
+
+    // Xuất Excel
+    $(".btn-export-excel").click(async function () {
+      let originalLength = dataTable.page.len();
+      let originalPage = dataTable.page();
+
+      dataTable.page.len(-1).draw();
+
+      setTimeout(async () => {
+        const table = document.getElementById('listUser');
+        if (!table) {
+          alert("Không tìm thấy bảng listUser!");
+          return;
+        }
+
+        const workbook = new ExcelJS.Workbook();
+        const sheet = workbook.addWorksheet("NguoiDung");
+
+        let colCount = table.rows[0].cells.length - 1;
+
+        sheet.mergeCells(1, 1, 1, colCount);
+        const titleCell = sheet.getCell('A1');
+        titleCell.value = "Danh Sách Người Dùng";
+        titleCell.alignment = { vertical: 'middle', horizontal: 'center' };
+        titleCell.font = { bold: true, size: 16 };
+
+        let headerRow = [];
+        for (let i = 0; i < colCount; i++) {
+          headerRow.push(table.tHead.rows[0].cells[i].innerText.trim());
+        }
+        const header = sheet.addRow(headerRow);
+
+        const borderStyle = {
+          top: { style: 'thin', color: { argb: 'FF000000' } },
+          left: { style: 'thin', color: { argb: 'FF000000' } },
+          bottom: { style: 'thin', color: { argb: 'FF000000' } },
+          right: { style: 'thin', color: { argb: 'FF000000' } }
+        };
+
+        header.alignment = { vertical: 'middle', horizontal: 'center' };
+        header.font = { bold: true };
+        header.eachCell(cell => {
+          cell.border = borderStyle;
+          cell.fill = {
+            type: 'pattern',
+            pattern: 'solid',
+            fgColor: { argb: 'FFD9E1F2' }
+          };
+        });
+
+        for (let i = 0; i < table.tBodies[0].rows.length; i++) {
+          const row = table.tBodies[0].rows[i];
+          let rowData = [];
+          for (let j = 0; j < colCount; j++) {
+            rowData.push(row.cells[j].innerText.trim());
+          }
+          let excelRow = sheet.addRow(rowData);
+          excelRow.alignment = { vertical: 'middle', horizontal: 'center', wrapText: true };
+          excelRow.eachCell(cell => {
+            cell.border = borderStyle;
+          });
+        }
+
+        for (let i = 1; i <= colCount; i++) {
+          sheet.getColumn(i).width = 20;
+        }
+
+        const buffer = await workbook.xlsx.writeBuffer();
+        saveAs(new Blob([buffer]), "DanhSachNguoiDung.xlsx");
+
+        dataTable.page.len(originalLength).draw();
+        dataTable.page(originalPage).draw('page');
+      }, 500);
     });
   });
+
+
   $(document).ready(function () {
     $(".btn-edit").each(function () {
       var status = $(this).data("status");

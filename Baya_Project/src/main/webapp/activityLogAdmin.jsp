@@ -98,9 +98,9 @@
             <td id="logBeforeData_${log.logID}">${log.beforeData}</td>
             <td id="logAfterData_${log.logID}">${log.afterData}</td>
             <td>
-              <button class="btn btn-warning btn-sm btn-edit" data-id="${log.logID}">
-                <i class="fa-solid fa-pen-to-square"></i>
-              </button>
+<%--              <button class="btn btn-warning btn-sm btn-edit" data-id="${log.logID}">--%>
+<%--                <i class="fa-solid fa-pen-to-square"></i>--%>
+<%--              </button>--%>
 
               <button class="btn btn-danger btn-sm btn-delete" data-bs-toggle="modal" data-bs-target="#logModal" data-userid="${log.logID}">
                 <i class="fa-solid fa-trash"></i>
