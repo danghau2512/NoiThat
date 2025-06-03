@@ -49,7 +49,7 @@ public class ReturnRequestOrderController extends HttpServlet {
                 Integer.parseInt(orderID),
                 reason,
 
-                savedImagePath,
+                base64Image,
                 "Đang duyệt",
                 null
         );
