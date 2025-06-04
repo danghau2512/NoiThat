@@ -15,7 +15,7 @@ import jakarta.servlet.http.HttpSession;
 import java.io.IOException;
 import java.util.List;
 
-@WebServlet(name = "CommentController", urlPatterns = {"/comments"})
+@WebServlet(name = "CommentController", value="/admin/comments/view/comments")
 public class CommentController extends HttpServlet {
     private ReviewProductDao reviewProductDao;
     private LogService logService = new LogService();
@@ -27,15 +27,10 @@ public class CommentController extends HttpServlet {
 
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-        HttpSession session = request.getSession(false);
-        User admin = (session != null) ? (User) session.getAttribute("user") : null;
-        if (admin == null) {
-            response.sendRedirect("login.jsp");
-            return;
-        }
+
         List<ReviewProduct> comlist = reviewProductDao.selectAll();
         request.setAttribute("comlist", comlist);
-        request.getRequestDispatcher("commentAdmin.jsp").forward(request, response);
+        request.getRequestDispatcher("/commentAdmin.jsp").forward(request, response);
     }
 
     @Override

@@ -110,7 +110,7 @@ public class Login extends HttpServlet {
             userPrincipal.setPermissions(permissions);
             session.setAttribute("user", userPrincipal);
             log.infor(user.getUserID(), "Đăng nhập", "Chưa đăng nhập", "Đăng nhập thành công với tài khoản Người Quản Trị");
-            response.sendRedirect("/admin/dashboard/view");
+            response.sendRedirect("/admin/dashboards/view/dashboards_view");
         }
     }
 

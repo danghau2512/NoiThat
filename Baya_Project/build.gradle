@@ -116,6 +116,7 @@ task deploy {
                         '--name tomcat ' +
                         '-v /home/phuc/deploy:/usr/local/tomcat/webapps ' +
                         '-p 8080:8080 ' +
+                        '--network web-network ' +
                         'tomcat:10.1.17-jre21'
             }
         }

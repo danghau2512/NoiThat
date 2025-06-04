@@ -64,7 +64,7 @@ public class CreateVoucherController extends HttpServlet {
 
 
         request.setAttribute("success", success > 0);
-        request.getRequestDispatcher("promotionPage.jsp").forward(request, response);
+        request.getRequestDispatcher("promotionPageAdmin.jsp").forward(request, response);
 
     }
 

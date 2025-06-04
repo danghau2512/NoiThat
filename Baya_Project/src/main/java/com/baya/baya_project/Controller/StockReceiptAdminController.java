@@ -15,22 +15,17 @@ import java.io.PrintWriter;
 import java.util.ArrayList;
 import java.util.List;
 
-@WebServlet(name = "StockReceiptAdmin", value = "/stock-receipt-admin")
+@WebServlet(name = "StockReceiptAdmin", value = "/admin/inventories/view/stock-receipt-admin")
 public class StockReceiptAdminController extends HttpServlet {
 
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-        User user = (User) request.getSession(true).getAttribute("user");
 
-//        if(user == null || user.getRoleID() != 0) {
-//            response.sendRedirect("login");
-//            return;
-//        }
         ProductDao productDao = new ProductDao();
         List<Product> products = productDao.selectAllProducts();
         request.setAttribute("products", products);
         System.out.println(products.size());
-        request.getRequestDispatcher("stockReceiptAdmin.jsp").forward(request, response);
+        request.getRequestDispatcher("/stockReceiptAdmin.jsp").forward(request, response);
     }
 
     @Override
@@ -59,7 +54,7 @@ public class StockReceiptAdminController extends HttpServlet {
            String note = json.getString("note");
            JSONArray items = json.getJSONArray("items");
 
-//        User user = (User) request.getSession(true).getAttribute("user");
+        UserPrincipal user = (UserPrincipal) request.getSession(true).getAttribute("user");
 
 //        if(user == null || user.getRoleID() != 0) {
 //            response.sendRedirect("login");
@@ -67,7 +62,7 @@ public class StockReceiptAdminController extends HttpServlet {
 //
 //        }
 
-           StockReceipt receipt = new StockReceipt(11, note, receiptType);
+           StockReceipt receipt = new StockReceipt(user.getUser().getUserID(), note, receiptType);
            List<StockReceiptDetail> details = new ArrayList<>();
 
            for (int i = 0; i < items.length(); i++) {

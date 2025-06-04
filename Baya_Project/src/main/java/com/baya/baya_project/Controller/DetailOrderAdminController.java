@@ -5,17 +5,15 @@ import com.baya.baya_project.Model.Cart;
 import com.baya.baya_project.Model.Order;
 import com.baya.baya_project.Model.Product;
 import com.baya.baya_project.service.OrderService;
-import com.google.gson.Gson;
-import com.google.gson.JsonObject;
+
 import jakarta.servlet.*;
 import jakarta.servlet.http.*;
 import jakarta.servlet.annotation.*;
 
 import java.io.IOException;
-import java.util.ArrayList;
-import java.util.List;
 
-@WebServlet(name = "DetailOrderAdmin", value = "/order-detail-admin")
+
+@WebServlet(name = "DetailOrderAdmin", value = "/admin/orders/view/order-detail-admin")
 
 public class  DetailOrderAdminController extends HttpServlet {
 
@@ -30,7 +28,7 @@ public class  DetailOrderAdminController extends HttpServlet {
         Order order = orderService.getOrderByID(Integer.parseInt(id));
         request.setAttribute("order", order);
 
-        request.getRequestDispatcher("detailOrderPageSuccess.jsp").forward(request, response);
+        request.getRequestDispatcher("/detailOrderPageSuccess.jsp").forward(request, response);
     }
     @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {

@@ -1,3 +1,4 @@
+<%@ page import="com.baya.baya_project.Model.UserPrincipal" %>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <!DOCTYPE html>
 <html>
@@ -8,11 +9,11 @@
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-    <meta name="description" content="Trang quản trị sử dụng Bootstrap 5.3.2">
-    <meta name="author" content="Admin Team">
+
 
     <title>Quản Trị Admin</title>
-    <link rel="shortcut icon" href="img/icons/icon-48x48.png"/>
+
+    <link rel="shortcut icon" href="/img/icons/icon-48x48.png"/>
 
     <!-- Bootstrap 5.3.2 -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"
@@ -29,10 +30,10 @@
     <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
     <script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap5.min.js"></script>
 
-    <!-- SweetAlert2 -->
+<%--    <!-- SweetAlert2 -->--%>
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
-    <!-- Export: Excel & PDF -->
+<%--    <!-- Export: Excel & PDF -->--%>
     <script src="https://cdn.sheetjs.com/xlsx-latest/package/dist/xlsx.full.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/exceljs/dist/exceljs.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
@@ -40,11 +41,13 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 
     <!-- Giao diện tùy chỉnh -->
-    <link rel="stylesheet" href="assets/css/layout/styleAdmin.css">
 
     <style>
-        <jsp:include page="SharedViews/block_error.jsp" />
+        <jsp:include page="/SharedViews/block_error.jsp" />
     </style>
+
+    <link rel="stylesheet" href="/assets/css/layout/styleAdmin.css">
+
 </head>
 <style>
     body {
@@ -58,7 +61,7 @@
 <body>
 
 <div class="wrapper">
-    <jsp:include page="SharedViews/SideBarAdmin.jsp"/>
+    <jsp:include page="/SharedViews/SideBarAdmin.jsp"/>
     <div class="container" style="margin: 0 !important; width: 100%">
         <div class="main">
             <nav class="navbar navbar-expand navbar-light navbar-bg">
@@ -119,6 +122,9 @@
 
 
                             <div  class="col-xl-4 col-xxl-4 d-flex align-items-start gap-2">
+                                <% UserPrincipal user = (UserPrincipal) request.getSession().getAttribute("user");
+                                if(user.hasPermission("dashboards","exportExcel")){
+                                %>
                                 <button id="exportExcelBtn"
                                         class="btn btn-success export-btn d-flex align-items-center gap-2"
                                         data-bs-toggle="tooltip"
@@ -126,6 +132,8 @@
                                         title="Xuất dữ liệu ra Excel">
                                     <i class="bi bi-file-earmark-excel-fill fs-5"></i>
                                 </button>
+
+                                <% } %>
                                 <select id="orderFilter" class="form-select filter-select">
                                     <option value="today">Hôm nay</option>
                                     <option value="week">Tuần này</option>
@@ -448,6 +456,9 @@
                             </div>
 
                             <div class="col-xl-4 col-xxl-4 d-flex gap-2" >
+                                <%
+                                    if(user.hasPermission("dashboards","exportExel")){
+                                %>
                                 <button id="exportExcelBtnn"
                                         class="btn btn-success export-btn d-flex align-items-center gap-2"
                                         data-bs-toggle="tooltip"
@@ -455,6 +466,7 @@
                                         title="Xuất dữ liệu ra Excel">
                                     <i class="bi bi-file-earmark-excel-fill fs-5"></i>
                                 </button>
+                                <% } %>
                                 <select class="form-select mb-3" id="filterSelect">
                                     <option value="week">Tuần này</option>
                                     <option value="month">Tháng này</option>
@@ -655,7 +667,7 @@
         </div>
     </div>
 </div>
-<script src="./assets/js/app.js"></script>
+<script src="/assets/js/app.js"></script>
 <style>
     .custom-tooltip {
         position: absolute;
@@ -875,6 +887,9 @@
         });
     });
 </script>
+
+<script src="/assets/js/scriptAdmin.js"></script>
+
 <script>
     document.addEventListener('DOMContentLoaded', function () {
         const selectFilter = document.querySelector('#orderFilter');
