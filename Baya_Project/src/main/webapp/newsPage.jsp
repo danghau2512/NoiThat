@@ -219,6 +219,7 @@
             boolean exportExcel = us.hasPermission("news", "exportExcel");
 
             boolean exportPDF = us.hasPermission("news", "exportPDF");
+            request.setAttribute("canCreate", canCreate);
             request.setAttribute("canView", canView);
             request.setAttribute("canUpdate", canUpdate);
             request.setAttribute("canDelete", canDelete);
@@ -231,6 +232,8 @@
             var canDelete = <%= canDelete %>;
             var exportExcel = <%= exportExcel %>;
             var exportPDF = <%= exportPDF %>;
+            var canCreate = <%= canCreate %>;
+
             console.log("canView:", canView)
             console.log("canUpdate:", canUpdate);
             console.log("canCreate:", canCreate);
@@ -356,7 +359,7 @@
 <!-- Thêm Popper.js và Bootstrap JS Bundle cho các tính năng JavaScript của Bootstrap -->
 <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.6/dist/umd/popper.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
-<script src="assets/js/scriptAdmin.js"></script>
+<%--<script src="assets/js/scriptAdmin.js"></script>--%>
 <script>
     $(document).ready(function () {
         $("#newModal").click(function () {

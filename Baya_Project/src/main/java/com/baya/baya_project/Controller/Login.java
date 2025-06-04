@@ -105,6 +105,7 @@ public class Login extends HttpServlet {
             Set<String> permissions = permissionDao.getPermissionsByUserId(user.getUserID());
             UserPrincipal userPrincipal = new UserPrincipal();
             PermissionCacheManager.setPermissionsForUser(user.getUserID(), permissions);
+            System.out.println("PermissionCacheManager tu trang login : " + PermissionCacheManager.getPermissionsForUser(user.getUserID()));
             PermissionCacheManager.validateUser(user.getUserID());
             userPrincipal.setUser(user);
             userPrincipal.setPermissions(permissions);

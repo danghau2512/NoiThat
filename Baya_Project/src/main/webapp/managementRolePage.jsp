@@ -1,3 +1,5 @@
+
+
 <%@ page import="com.baya.baya_project.Model.UserPrincipal" %>
 
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
@@ -28,7 +30,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Ladda/1.0.6/ladda-themeless.min.css"/>
     <title>AdminKit Demo - Bootstrap 5 Admin Template</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
-    <link href="./assets/css/boostrap/app.css" rel="stylesheet">
+    <link href="/assets/css/boostrap/app.css" rel="stylesheet">
 <%--    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">--%>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
 
@@ -190,7 +192,6 @@
                                 </c:when>
                                 <c:otherwise></c:otherwise></c:choose>
 
-
                     </div>
                     <div class="row">
                         <div class="col-12 col-lg-12 col-xxl-12 d-flex">
@@ -218,22 +219,22 @@
                         </div>
                     </div>
                     <div class="d-flex justify-content-start mt-3 gap-2">
-                        <c:choose>
-                            <c:when test="${exportPDF}">
-                                <button class="btn btn-danger btn-print-pdf">
-                                    <i class="fa-solid fa-file-pdf" aria-hidden="true"></i> PDF
-                                </button>
-                            </c:when>
-                            <c:otherwise></c:otherwise>
-                        </c:choose>
-                        <c:choose>
-                            <c:when test="${exportExcel}">
-                                <button class="btn btn-success btn-export-excel">
-                                    <i class="fa-solid fa-file-excel" aria-hidden="true"></i> Excel
-                                </button>
-                            </c:when>
-                            <c:otherwise></c:otherwise>
-                        </c:choose>
+<%--                        <c:choose>--%>
+<%--                            <c:when test="${exportPDF}">--%>
+<%--                                <button class="btn btn-danger btn-print-pdf">--%>
+<%--                                    <i class="fa-solid fa-file-pdf" aria-hidden="true"></i> PDF--%>
+<%--                                </button>--%>
+<%--                            </c:when>--%>
+<%--                            <c:otherwise></c:otherwise>--%>
+<%--                        </c:choose>--%>
+<%--                        <c:choose>--%>
+<%--                            <c:when test="${exportExcel}">--%>
+<%--                                <button class="btn btn-success btn-export-excel">--%>
+<%--                                    <i class="fa-solid fa-file-excel" aria-hidden="true"></i> Excel--%>
+<%--                                </button>--%>
+<%--                            </c:when>--%>
+<%--                            <c:otherwise></c:otherwise>--%>
+<%--                        </c:choose>--%>
 
 
                     </div>
@@ -281,7 +282,7 @@
                 <div class="col-sm-5">
                     <input type="text" class="form-control" id="newNameRole">
                 </div>
-                
+
                 <div class="block_resource" id="block_resource">
                     <div class="row align-items-center pt-2 pb-2"><div class="col-4 fw-semibold">Quản lí bình luận:</div><div class="col form-check ms-4"><input class="form-check-input" type="checkbox" name="6" value="1"><label class="form-check-label">Xem</label></div><div class="col form-check ms-4"><input class="form-check-input" type="checkbox" name="6" value="2"><label class="form-check-label">Thêm</label></div><div class="col form-check ms-4"><input class="form-check-input" type="checkbox" name="6" value="3"><label class="form-check-label">Sửa</label></div><div class="col form-check ms-4"><input class="form-check-input" type="checkbox" name="6" value="4"><label class="form-check-label">Xóa</label></div><div class="col form-check ms-4"><input class="form-check-input" type="checkbox" name="6" value="6"><label class="form-check-label">Xuất Excel</label></div><div class="col form-check ms-4"><input class="form-check-input" type="checkbox" name="6" value="7"><label class="form-check-label">Xuất PDF</label></div></div>
 
@@ -489,6 +490,10 @@
                                 }
                             },
                             error: function (xhr) {
+                                if (xhr.status === 401) {
+                                    window.location.href = "/login.jsp";
+                                    return
+                                }
                                 var res = JSON.parse(xhr.responseText);
                                 console.log(res)
                                 console.log(res.success)
@@ -583,6 +588,10 @@
                     }
                 },
                 error: function (xhr) {
+                    if (xhr.status === 401) {
+                        window.location.href = "/login.jsp";
+                        return;
+                    }
                     var res = JSON.parse(xhr.responseText);
                     console.log(res)
                     console.log(res.success)
@@ -720,6 +729,10 @@
                     }
                 },
                 error: function (xhr) {
+                    if (xhr.status === 401) {
+                        window.location.href = "/login.jsp";
+                        return
+                    }
                     var res = JSON.parse(xhr.responseText);
                     console.log(res)
                     console.log(res.success)
@@ -915,13 +928,11 @@
                 table.page(originalPage).draw('page');
             }, 500);
         });
-
-
     });
 </script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/spin.js/2.3.2/spin.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Ladda/1.0.6/ladda.min.js"></script>
-<script src="./assets/js/app.js"></script>
+<script src="/assets/js/app.js"></script>
 <div class="loader"></div>
 <script src="/assets/js/scriptAdmin.js"></script>
 </body>
