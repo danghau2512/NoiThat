@@ -18,6 +18,7 @@
     <link rel="shortcut icon" href="img/icons/icon-48x48.png"/>
     <link href="https://cdn.lineicons.com/4.0/lineicons.css" rel="stylesheet"/>
     <link rel="canonical" href="https://demo-basic.adminkit.io/"/>
+    <link rel="stylesheet" href="/assets/css/layout/styleAdmin.css">
     <%--    <link rel="stylesheet" href="assets/css/layout/styleAdmin.css">--%>
     <title>AdminKit Demo - Bootstrap 5 Admin Template</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
@@ -704,7 +705,7 @@
 
 <script src="./assets/js/app.js"></script>
 
-<script src="assets/js/scriptAdmin.js"></script>
+<script src="/assets/js/scriptAdmin.js"></script>
 </body>
 
 </html>

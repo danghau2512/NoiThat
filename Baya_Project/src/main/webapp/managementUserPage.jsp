@@ -1,10 +1,12 @@
-<%--
+<%@ page import="com.baya.baya_project.Model.UserPrincipal" %><%--
   Created by IntelliJ IDEA.
   User: PHAMTAI
   Date: 4/12/2025
   Time: 5:27 PM
   To change this template use File | Settings | File Templates.
 --%>
+
+<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
 <html>
 <head>
@@ -32,7 +34,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Ladda/1.0.6/ladda-themeless.min.css"/>
     <title>AdminKit Demo - Bootstrap 5 Admin Template</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
-    <link href="./assets/css/boostrap/app.css" rel="stylesheet">
+    <link href="/assets/css/boostrap/app.css" rel="stylesheet">
     <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
     <!-- DataTables CSS -->
     <link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/jquery.dataTables.min.css">
@@ -260,10 +262,39 @@
 </style>
 <body>
 
+<% UserPrincipal us = (UserPrincipal) session.getAttribute("user");
+    boolean canCreate = us.hasPermission("authorizations", "create");
+    boolean canView = us.hasPermission("authorizations", "view");
+    boolean canUpdate = us.hasPermission("authorizations", "update");
+    boolean canDelete = us.hasPermission("authorizations", "delete");
+    boolean exportExcel = us.hasPermission("authorizations", "exportExcel");
+    boolean exportPDF = us.hasPermission("authorizations", "exportPDF");
+    request.setAttribute("canCreate", canCreate);
+    request.setAttribute("canView", canView);
+    request.setAttribute("canUpdate", canUpdate);
+    request.setAttribute("canDelete", canDelete);
+    request.setAttribute("exportExcel", exportExcel);
+    request.setAttribute("exportPDF", exportPDF);
+%>
+<script>
+    var canview =  <%= canView %>;
+    var canCreate =  <%= canCreate %>;
+    var canUpdate = <%= canUpdate %>;
+    var canDelete = <%= canDelete %>;
+    var exportExcel = <%= exportExcel %>;
+    var exportPDF = <%= exportPDF %>;
+    console.log("canview:", canview);
+    console.log("canCreate:", canCreate);
+    console.log("canUpdate:", canUpdate);
+    console.log("canDelete:", canDelete);
+    console.log("exportExcel:", exportExcel);
+    console.log("exportPDF:", exportPDF);
+</script>
+
 <div class="wrapper">
 
     <jsp:include page="/SharedViews/SideBarAdmin.jsp"/>
-    <div class="container  users-container" style="margin: 0 !important; width: 100%">
+    <div class="container-fluid" style="margin: 0 !important; width: 100%">
         <div class="main">
 
             <nav class="navbar navbar-expand navbar-light navbar-bg">
@@ -463,18 +494,28 @@
                         <div class="col-lg-2 mb-2">
 
 
-                            <button class="btn mb-1 btn-outline-info new-UserExist"><i class="fa-solid fa-plus"></i>
-                                Chưa tồn tại
-                            </button>
+
+
+                            <c:choose>
+                                <c:when test="${canCreate}">
+                                    <button class="btn mb-1 btn-outline-info new-UserExist"><i class="fa-solid fa-plus"></i>
+                                        Chưa tồn tại
+                                    </button>
+                                </c:when>
+                                <c:otherwise></c:otherwise></c:choose>
                         </div>
                         <div class="col-lg-8 mb-2"></div>
 
                         <div class="col-lg-2 mb-2" style="padding-left:40px;   right: 0">
 
+                            <c:choose>
+                                <c:when test="${canCreate}">
+                                    <button class="btn mb-1 btn-outline-info btn_newNotExist" style="justify-content: right"><i
+                                            class="fa-solid fa-plus"></i> Đã tồn tại
+                                    </button>
+                                </c:when>
+                                <c:otherwise></c:otherwise></c:choose>
 
-                            <button class="btn mb-1 btn-outline-info btn_newNotExist" style="justify-content: right"><i
-                                    class="fa-solid fa-plus"></i> Đã tồn tại
-                            </button>
                         </div>
 
                     </div>
@@ -500,6 +541,26 @@
                             </div>
                         </div>
                     </div>
+                    <div class="d-flex justify-content-start mt-3 gap-2">
+                        <c:choose>
+                            <c:when test="${exportPDF}">
+                                <button class="btn btn-danger btn-print-pdf">
+                                    <i class="fa-solid fa-file-pdf" aria-hidden="true"></i> PDF
+                                </button>
+                            </c:when>
+                            <c:otherwise></c:otherwise>
+                        </c:choose>
+                        <c:choose>
+                            <c:when test="${exportExcel}">
+                                <button class="btn btn-success btn-export-excel">
+                                    <i class="fa-solid fa-file-excel" aria-hidden="true"></i> Excel
+                                </button>
+                            </c:when>
+                            <c:otherwise></c:otherwise>
+                        </c:choose>
+
+
+                    </div>
 
 
                 </div>
@@ -510,9 +571,7 @@
     </div>
 </div>
 
-<script src="./assets/js/app.js"></script>
 
-<script src="assets/js/scriptAdmin.js"></script>
 
 <div class="modal fade" id="newUserExist" tabindex="-1" aria-labelledby="openModalLabel" aria-hidden="true">
     <div class="modal-dialog">
@@ -716,7 +775,7 @@
 <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/spin.js/2.3.2/spin.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Ladda/1.0.6/ladda.min.js"></script>
-<script src="./assets/js/app.js"></script>
+<script src="/assets/js/app.js"></script>
 <script>
     let valueUser = 0;
 
@@ -880,7 +939,6 @@
 </script>
 
 <div class="loader"></div>
-<script src="assets/js/scriptAdmin.js"></script>
 <div class="modal fade" id="openModal" tabindex="-1" aria-labelledby="openModalLabel" aria-hidden="true">
     <div class="modal-dialog">
         <div class="modal-content">
@@ -983,7 +1041,7 @@
             }
             openLoading()
             $.ajax({
-                url: "/deleteAccount",
+                url: "/admin/authorizations/delete/deleteAccount",
                 type: "POST",
                 contentType: "application/json",
                 data: JSON.stringify(userID),
@@ -1005,6 +1063,10 @@
                     }
                 },
                 error: function (xhr) {
+                    if (xhr.status === 401) {
+                        window.location.href = "/login.jsp";
+                        return
+                    }
                     var res = JSON.parse(xhr.responseText);
 
                     Swal.fire({
@@ -1085,7 +1147,7 @@
             console.log(roles)
             openLoading()
             $.ajax({
-                url: "/newUserRole",
+                url: "/admin/authorizations/create/newUserRole",
                 type: "POST",
                 contentType: "application/json",
                 data: JSON.stringify(roles),
@@ -1113,6 +1175,10 @@
 
                 },
                 error: function (xhr) {
+                    if (xhr.status === 401) {
+                        window.location.href = "/login.jsp";
+                        return
+                    }
                     var res = JSON.parse(xhr.responseText);
 
                     Swal.fire({
@@ -1152,7 +1218,7 @@
 
                     openLoading()
                     $.ajax({
-                        url: "/newManagerNotExits",
+                        url: "/admin/authorizations/create/newManagerNotExits",
                         type: "POST",
                         contentType: "application/json",
                         data: JSON.stringify(user),
@@ -1184,6 +1250,10 @@
                             console.log(response)
                         },
                         error: function (xhr) {
+                            if (xhr.status === 401) {
+                                window.location.href = "/login.jsp";
+                                return;
+                            }
                             var res = JSON.parse(xhr.responseText);
                             console.log(res)
                             console.log(res.success)
@@ -1225,7 +1295,7 @@
                     "userID": $("#userID").val()
                 }
                 $.ajax({
-                    url: "/editManagerToUser",
+                    url: "/admin/authorizations/update/editManagerToUser",
                     type: "POST",
                     contentType: "application/json",
                     data: JSON.stringify(val),
@@ -1252,6 +1322,10 @@
                         console.log(response)
                     },
                     error: function (xhr) {
+                        if (xhr.status === 401) {
+                            window.location.href = "/login.jsp";
+                            return
+                        }
                         var res = JSON.parse(xhr.responseText);
                         console.log(res)
                         console.log(res.success)
@@ -1270,7 +1344,6 @@
             } else {
                 const groupLength = Object.keys(grouped).length;
                 if (groupLength == 0) {
-
                     error_swal("Chưa có CHECKBOX nào được chọn!")
                 } else {
                     console.log(groupLength)
@@ -1278,11 +1351,10 @@
                     const val = {
                         "userID": $("#userID").val(),
                         "roleTick": JSON.stringify(grouped)
-
                     }
                     openLoading()
                     $.ajax({
-                        url: "/editRoleManager",
+                        url: "/admin/authorizations/update/editRoleManager",
                         type: "POST",
                         contentType: "application/json",
                         data: JSON.stringify(val),
@@ -1310,6 +1382,10 @@
                             console.log(response)
                         },
                         error: function (xhr) {
+                            if (xhr.status === 401) {
+                                window.location.href = "/login.jsp";
+                                return;
+                            }
                             var res = JSON.parse(xhr.responseText);
                             console.log(res)
                             console.log(res.success)
@@ -1405,6 +1481,7 @@
                             }
                         },
                         {
+                            ///â
                             data: 'userID',
 
                             render: function (data, type, row) {
@@ -1536,7 +1613,7 @@
 
 </script>
 
-
+<script src="/assets/js/scriptAdmin.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 </body>
 

@@ -71,7 +71,7 @@ public class NewsDao implements DaoInterface<News>{
     @Override
     public int delete(String id) {
         return jdbi.withHandle(handle ->
-                handle.createUpdate("DELETE FROM News WHERE newsID = ? ")
+                handle.createUpdate("DELETE FROM news WHERE newsID = ? ")
                         .bind(0, id)
                         .execute() // Thực thi câu lệnh DELETE
         );
@@ -79,8 +79,8 @@ public class NewsDao implements DaoInterface<News>{
 
     public static void main(String[] args) {
         NewsDao dao = new NewsDao();
-        News news = new News(7, "dâybsđá", "content", null,"thumbnail", 1 );
-        News newssss = dao.selectById(34);
-        System.out.println(newssss);
+//        News news = new News(7, "dâybsđá", "content", null,"thumbnail", 1 );
+//        News newssss = dao.selectById(34);
+        System.out.println(dao.delete("49"));
     }
 }

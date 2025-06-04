@@ -10,7 +10,7 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.util.Base64;
 
-@WebServlet(name = "AddCategory", value = "/addCategory")
+@WebServlet(name = "AddCategory", value = "/admin/categories/create/addCategory")
 @MultipartConfig
 public class AddCategory extends HttpServlet {
 

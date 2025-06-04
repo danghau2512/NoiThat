@@ -1,3 +1,4 @@
+<%@ page import="com.baya.baya_project.Model.UserPrincipal" %>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <!DOCTYPE html>
 <html>
@@ -19,7 +20,7 @@
   <!-- css data table -->
   <link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap5.min.css">
   <script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap5.min.js"></script>
-  <link rel="stylesheet" href="assets/css/layout/styleAdmin.css">
+  <link rel="stylesheet" href="/assets/css/layout/styleAdmin.css">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
   <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.6/dist/umd/popper.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
@@ -30,16 +31,40 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/exceljs/dist/exceljs.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
-
-
   <style>
-    <jsp:include page="SharedViews/block_error.jsp" />
+    <jsp:include page="/SharedViews/block_error.jsp" />
   </style>
 </head>
 
 <body>
+
+<%
+  UserPrincipal us = (UserPrincipal) session.getAttribute("user");
+  boolean canResponse = us.hasPermission("contacts", "response");
+  boolean canView = us.hasPermission("contacts", "view");
+  boolean canDelete = us.hasPermission("contacts", "delete");
+  boolean exportExcel = us.hasPermission("contacts", "exportExcel");
+  boolean exportPDF = us.hasPermission("contacts", "exportPDF");
+  request.setAttribute("canView", canView);
+  request.setAttribute("canDelete", canDelete);
+  request.setAttribute("exportExcel", exportExcel);
+  request.setAttribute("exportPDF", exportPDF);
+%>
+<script>
+  var canview =  <%= canView %>;
+  var canResponse = <%= canResponse %>;
+  var canDelete = <%= canDelete %>;
+  var exportExcel = <%= exportExcel %>;
+  var exportPDF = <%= exportPDF %>;
+  console.log("canview:", canview);
+  console.log("canCreate:", canResponse);
+  console.log("canDelete:", canDelete);
+  console.log("exportExcel:", exportExcel);
+  console.log("exportPDF:", exportPDF);
+
+</script>
 <div class="wrapper">
-  <jsp:include page="SharedViews/SideBarAdmin.jsp" />
+  <jsp:include page="/SharedViews/SideBarAdmin.jsp" />
   <!-- phần main -->
   <div class="container orders-container">
     <div class="row">
@@ -111,7 +136,6 @@
                       onclick="replyContact('${contact.contactID}', '${contact.email}', '${contact.status}', '${contact.replyMessage}')">
                 <i class="fa-solid ${contact.status == 'pending' ? 'fa-reply' : 'fa-circle-info'}"></i>
               </button>
-
               <button class="btn btn-danger btn-sm btn-delete" data-bs-toggle="modal" data-bs-target="#contactModal" data-userid="${contact.contactID}">
                 <i class="fa-solid fa-trash"></i>
               </button>
@@ -121,6 +145,9 @@
         </c:forEach>
         </tbody>
       </table>
+
+
+
       <div class="d-flex justify-content-start mt-3 gap-2">
         <button class="btn btn-danger btn-print-pdf">
           <i class="fa-solid fa-file-pdf"></i> PDF
@@ -136,23 +163,6 @@
     <div class="col-md-6 pagination-left">
 
     </div>
-    <%--                <div class="col-md-6 pagination-right d-flex justify-content-end">--%>
-    <%--                    <table>--%>
-    <%--                        <tr>--%>
-    <%--                            <td colspan="10">--%>
-    <%--                                <nav aria-label="Page navigation">--%>
-    <%--                                    <ul class="pagination justify-content-end pagination-menu">--%>
-    <%--                                        <li class="page-item"><a class="page-link" href="#">Trước</a></li>--%>
-    <%--                                        <li class="page-item"><a class="page-link" href="#">1</a></li>--%>
-    <%--                                        <li class="page-item"><a class="page-link" href="#">2</a></li>--%>
-    <%--                                        <li class="page-item"><a class="page-link" href="#">3</a></li>--%>
-    <%--                                        <li class="page-item"><a class="page-link" href="#">Sau</a></li>--%>
-    <%--                                    </ul>--%>
-    <%--                                </nav>--%>
-    <%--                            </td>--%>
-    <%--                        </tr>--%>
-    <%--                    </table>--%>
-    <%--                </div>--%>
   </div>
 </div>
 </div>
@@ -221,7 +231,7 @@
 <!-- Thêm Popper.js và Bootstrap JS Bundle cho các tính năng JavaScript của Bootstrap -->
 <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.6/dist/umd/popper.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
-<script src="assets/js/scriptAdmin.js"></script>
+<script src="/assets/js/scriptAdmin.js"></script>
 <script>
   function replyContact(contactID, email, status, replyMessage) {
     const emailInput = document.getElementById("customerEmail");

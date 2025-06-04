@@ -2,6 +2,7 @@ package com.baya.baya_project.Controller;
 
 import com.baya.baya_project.Dao.NewsDao;
 import com.baya.baya_project.Model.News;
+import com.baya.baya_project.service.LogService;
 import com.baya.baya_project.service.ResponseStatus;
 import jakarta.servlet.*;
 import jakarta.servlet.http.*;
@@ -11,7 +12,7 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.util.Base64;
 
-@WebServlet(name = "EditArticlePage", value = "/editArticle")
+@WebServlet(name = "EditArticlePage", value = "/admin/news/update/editArticle")
 @MultipartConfig
 public class EditArticlePage extends HttpServlet {
 
@@ -27,6 +28,7 @@ public class EditArticlePage extends HttpServlet {
             String title = request.getParameter("title");
             String content = request.getParameter("content");
             String typeIDStr = request.getParameter("newsTypeID");
+
 
             if (newsIDStr == null || title == null || content == null || typeIDStr == null) {
                 ResponseStatus.sendErrorResponse(response, HttpServletResponse.SC_BAD_REQUEST, "Thiếu dữ liệu.");
@@ -61,6 +63,11 @@ public class EditArticlePage extends HttpServlet {
             int result = newsDao.update(updatedNews);
 
             if (result > 0) {
+                String location = "Admin - Chỉnh sửa Tin Tức";
+                String afterData = "Tiêu đề: " + title + ", Loại tin: " + newsTypeID;
+                LogService logService = new LogService();
+                logService.infor(30, location, "Đang thực hiện chỉnh sửa tin tức", afterData);
+
                 response.setContentType("application/json");
                 response.getWriter().write("{\"success\": true}");
             } else {

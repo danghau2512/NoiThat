@@ -12,7 +12,7 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.util.Base64;
 
-@WebServlet(name = "EditCategory", value = "/editCategory")
+@WebServlet(name = "EditCategory", value = "/admin/categories/update/editCategory")
 @MultipartConfig
 public class EditCategory extends HttpServlet {
 

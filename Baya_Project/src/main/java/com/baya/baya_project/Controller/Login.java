@@ -3,6 +3,7 @@ package com.baya.baya_project.Controller;
 import com.baya.baya_project.Dao.PermissionDao;
 import com.baya.baya_project.Dao.UserDAO;
 import com.baya.baya_project.Model.HashPasswords;
+import com.baya.baya_project.Model.PermissionCacheManager;
 import com.baya.baya_project.Model.User;
 import com.baya.baya_project.Model.UserPrincipal;
 import com.baya.baya_project.service.LogService;
@@ -106,11 +107,14 @@ public class Login extends HttpServlet {
             PermissionDao permissionDao = new PermissionDao();
             Set<String> permissions = permissionDao.getPermissionsByUserId(user.getUserID());
             UserPrincipal userPrincipal = new UserPrincipal();
+            PermissionCacheManager.setPermissionsForUser(user.getUserID(), permissions);
+            System.out.println("PermissionCacheManager tu trang login : " + PermissionCacheManager.getPermissionsForUser(user.getUserID()));
+            PermissionCacheManager.validateUser(user.getUserID());
             userPrincipal.setUser(user);
             userPrincipal.setPermissions(permissions);
             session.setAttribute("user", userPrincipal);
             log.infor(user.getUserID(), "Đăng nhập", "Chưa đăng nhập", "Đăng nhập thành công với tài khoản Người Quản Trị");
-            response.sendRedirect("/admin/dashboards/view/dashboards_view");
+            response.sendRedirect("/admin/dashboards/view");
         }
     }
 

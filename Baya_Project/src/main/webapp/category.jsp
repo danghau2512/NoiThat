@@ -1,3 +1,4 @@
+<%@ page import="com.baya.baya_project.Model.UserPrincipal" %>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <!DOCTYPE html>
 <html>
@@ -22,7 +23,7 @@
     <link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap5.min.css">
     <script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap5.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-    <link rel="stylesheet" href="assets/css/layout/styleAdmin.css">
+    <link rel="stylesheet" href="/assets/css/layout/styleAdmin.css">
     <script src="https://cdn.sheetjs.com/xlsx-latest/package/dist/xlsx.full.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/exceljs/dist/exceljs.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
@@ -37,6 +38,34 @@
 
 <body>
 <div class="wrapper">
+    <% UserPrincipal us = (UserPrincipal) session.getAttribute("user");
+        boolean canCreate = us.hasPermission("categories", "create");
+        boolean canView = us.hasPermission("categories", "view");
+        boolean canUpdate = us.hasPermission("categories", "update");
+        boolean canDelete = us.hasPermission("categories", "delete");
+        boolean exportExcel = us.hasPermission("categories", "exportExcel");
+        boolean exportPDF = us.hasPermission("categories", "exportPDF");
+        request.setAttribute("canCreate", canCreate);
+        request.setAttribute("canView", canView);
+        request.setAttribute("canUpdate", canUpdate);
+        request.setAttribute("canDelete", canDelete);
+        request.setAttribute("exportExcel", exportExcel);
+        request.setAttribute("exportPDF", exportPDF);
+    %>
+    <script>
+        var canview =  <%= canView %>;
+        var canCreate =  <%= canCreate %>;
+        var canUpdate = <%= canUpdate %>;
+        var canDelete = <%= canDelete %>;
+        var exportExcel = <%= exportExcel %>;
+        var exportPDF = <%= exportPDF %>;
+        console.log("canview:", canview);
+        console.log("canCreate:", canCreate);
+        console.log("canUpdate:", canUpdate);
+        console.log("canDelete:", canDelete);
+        console.log("exportExcel:", exportExcel);
+        console.log("exportPDF:", exportPDF);
+    </script>
     <jsp:include page="SharedViews/SideBarAdmin.jsp" />
     <!-- phần main -->
     <div class="container orders-container">
@@ -51,51 +80,15 @@
                 </ul>
             </nav>
         </div>
-        <!-- phần header -->
-        <%--            <div class="row header-list">--%>
-        <%--                <div class="col-md-4 left-header">--%>
-        <%--                    <div class="col-12">--%>
-        <%--                        <div class="name-table">Danh Sách Tin Tức</div>--%>
-        <%--                        <div class="d-flex quantity-container">--%>
-        <%--                            <div class="" style="font-size: 1.2rem; font-weight: bold;">Số Lượng:</div>--%>
-        <%--                            <div class="quantity-item badge bg-success">100</div>--%>
-        <%--                            <div>Tin Tức</div>--%>
-        <%--                        </div>--%>
-        <%--                    </div>--%>
-        <%--                </div>--%>
-        <%--                <div class="col-md-8 right-header">--%>
-        <%--                    <div class="d-flex">--%>
-        <%--                        <div class="dropdown sort-container justify-content-between align-items-center">--%>
-        <%--                            <div class="d-flex">--%>
-        <%--                                <div class="pt-1">Sắp Xếp Theo:</div>--%>
-        <%--                                <button class="btn btn-sortlist" type="button" style="" id="dropdownMenuButton"--%>
-        <%--                                    data-bs-toggle="dropdown" aria-expanded="false">--%>
-        <%--                                    <i class="fa-solid fa-sort"></i>--%>
-        <%--                                </button>--%>
-        <%--                                <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton">--%>
-        <%--                                    <li><a class="dropdown-item" href="#" data-sort="asc">Mặc định</a></li>--%>
-        <%--                                    <li><a class="dropdown-item" href="#" data-sort="desc">Ngày đặt</a></li>--%>
-        <%--                                    <li><a class="dropdown-item" href="#" data-sort="asc">Tên</a></li>--%>
-        <%--                                </ul>--%>
-        <%--                            </div>--%>
-
-        <%--                        </div>--%>
-
-        <%--                        <form class="d-flex search-container">--%>
-        <%--                            <input class="form-control custom-search me-2" type="search" placeholder="Tìm kiếm..."--%>
-        <%--                                aria-label="Search">--%>
-        <%--                            <button class="btn btn-search" type="submit"><i--%>
-        <%--                                    class="fa-solid fa-magnifying-glass"></i></button>--%>
-        <%--                        </form>--%>
-        <%--                    </div>--%>
-
-        <%--                </div>--%>
-        <%--            </div>--%>
-        <!-- Hai nút thêm và xem sản phẩm đã xóa -->
         <div class="row button-center-container">
-            <div class="col-md-6 button-left">
-                <button class="btn btn-light btn-primary" id="btn-add" style="color: #fff">Thêm Danh mục</button>
-            </div>
+            <c:choose>
+                <c:when test="${canCreate}">
+                    <div class="col-md-6 button-left">
+                        <button class="btn btn-light btn-primary" id="btn-add" style="color: #fff">Thêm Danh mục</button>
+                    </div>
+                </c:when>
+                <c:otherwise></c:otherwise></c:choose>
+
 
             <!-- <div class="col-md-6 button-right d-flex justify-content-end align-items-end">
             <button class="btn btn-light btn-primary align-items-end" id="btn-view-deleted">
@@ -236,6 +229,7 @@
                 margin-left: 10px;
             }
         </style>
+
         <!-- phần danh sách sản phẩm -->
         <div class="row table-container">
             <div class="col-12">
@@ -279,12 +273,26 @@
                             <img src="${items.thumbnail}" alt="Ảnh danh mục" style="width: 80px; height: 60px; object-fit: cover; border-radius: 8px;">
                         </td>
                         <td>
-                            <button class="btn btn-warning btn-sm" onclick="openEditModal('${items.categoryID}', '${items.name}', '${items.thumbnail}')">
-                                <i class="fa-solid fa-pen-to-square"></i>
-                            </button>
-                            <button class="btn btn-danger btn-sm btn-delete" data-bs-toggle="modal" data-bs-target="#logModal" data-userid="${items.categoryID}">
-                                <i class="fa-solid fa-trash"></i>
-                            </button>
+
+
+
+                            <c:choose>
+                                <c:when test="${canUpdate}">
+                                    <button class="btn btn-warning btn-sm" onclick="openEditModal('${items.categoryID}', '${items.name}', '${items.thumbnail}')">
+                                        <i class="fa-solid fa-pen-to-square"></i>
+                                    </button>
+                                </c:when>
+                                <c:otherwise></c:otherwise></c:choose>
+
+
+
+                            <c:choose>
+                                <c:when test="${canDelete}">
+                                    <button class="btn btn-danger btn-sm btn-delete" data-bs-toggle="modal" data-bs-target="#logModal" data-userid="${items.categoryID}">
+                                        <i class="fa-solid fa-trash"></i>
+                                    </button>
+                                </c:when>
+                                <c:otherwise></c:otherwise></c:choose>
                         </td>
                     </tr>
                 </c:forEach>
@@ -292,36 +300,32 @@
             </table>
 
         </div>
+
         <div class="d-flex justify-content-start mt-3 gap-2">
-            <button class="btn btn-danger btn-print-pdf">
-                <i class="fa-solid fa-file-pdf"></i> PDF
-            </button>
-            <button class="btn btn-success btn-export-excel">
-                <i class="fa-solid fa-file-excel"></i> Excel
-            </button>
+
+            <c:choose>
+                <c:when test="${exportPDF}">
+                    <button class="btn btn-danger btn-print-pdf">
+                        <i class="fa-solid fa-file-pdf"></i> PDF
+                    </button>
+                </c:when>
+                <c:otherwise></c:otherwise>
+            </c:choose>
+            <c:choose>
+                <c:when test="${exportExcel}">
+                    <button class="btn btn-success btn-export-excel">
+                        <i class="fa-solid fa-file-excel"></i> Excel
+                    </button>
+                </c:when>
+                <c:otherwise></c:otherwise>
+            </c:choose>
+
         </div>
     </div>
     <div class="row pagination-container">
         <div class="col-md-6 pagination-left">
 
         </div>
-        <%--                <div class="col-md-6 pagination-right d-flex justify-content-end">--%>
-        <%--                    <table>--%>
-        <%--                        <tr>--%>
-        <%--                            <td colspan="10">--%>
-        <%--                                <nav aria-label="Page navigation">--%>
-        <%--                                    <ul class="pagination justify-content-end pagination-menu">--%>
-        <%--                                        <li class="page-item"><a class="page-link" href="#">Trước</a></li>--%>
-        <%--                                        <li class="page-item"><a class="page-link" href="#">1</a></li>--%>
-        <%--                                        <li class="page-item"><a class="page-link" href="#">2</a></li>--%>
-        <%--                                        <li class="page-item"><a class="page-link" href="#">3</a></li>--%>
-        <%--                                        <li class="page-item"><a class="page-link" href="#">Sau</a></li>--%>
-        <%--                                    </ul>--%>
-        <%--                                </nav>--%>
-        <%--                            </td>--%>
-        <%--                        </tr>--%>
-        <%--                    </table>--%>
-        <%--                </div>--%>
     </div>
 </div>
 <!-- Modal chỉnh sửa danh mục -->
@@ -372,7 +376,7 @@
                 <button type="button" class="btn btn-outline-secondary me-2" data-bs-dismiss="modal">
                     <i class="fa-solid fa-xmark"></i> Không
                 </button>
-                <form action="${pageContext.request.contextPath}/categoryAdmin" method="post" style="display:inline;">
+                <form action="${pageContext.request.contextPath}/admin/categories/delete/removeCate" method="post" style="display:inline;">
                     <input type="hidden" name="action" value="delete"/>
                     <input type="hidden" name="id" id="logIdToDelete"/>
                     <button type="submit" class="btn btn-danger">
@@ -418,14 +422,12 @@
 
         $("#categoryForm").submit(function (event) {
             event.preventDefault();
-
             var formData = new FormData(this);
-
             $("#addCategoryModal").modal("hide");
 
             $.ajax({
                 type: "POST",
-                url: "addCategory",
+                url: "/admin/categories/create/addCategory",
                 data: formData,
                 processData: false,
                 contentType: false,
@@ -520,7 +522,7 @@
 
             $.ajax({
                 type: "POST",
-                url: "/editCategory",
+                url: "/admin/categories/update/editCategory",
                 data: formData,
                 contentType: false,
                 processData: false,
@@ -782,7 +784,7 @@
 
 <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.6/dist/umd/popper.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
-<script src="assets/js/scriptAdmin.js"></script>
+<script src="/assets/js/scriptAdmin.js"></script>
 <script>
 
 </script>

@@ -15,7 +15,7 @@ import jakarta.servlet.http.HttpSession;
 import java.io.IOException;
 import java.util.List;
 
-@WebServlet(name = "ContactAdmin", urlPatterns = {"/contactAd"})
+@WebServlet(name = "ContactAdmin", urlPatterns = {"/admin/contacts/view"})
 public class ContactAdmin extends HttpServlet {
     private ContactDao contactDao = new ContactDao();
     private LogService logService = new LogService();
@@ -24,14 +24,14 @@ public class ContactAdmin extends HttpServlet {
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
         HttpSession session = request.getSession(false);
-        User admin = (session != null) ? (User) session.getAttribute("user") : null;
-        if (admin == null) {
-            response.sendRedirect("login.jsp");
-            return;
-        }
+//        User admin = (session != null) ? (User) session.getAttribute("user") : null;
+//        if (admin == null) {
+//            response.sendRedirect("login.jsp");
+//            return;
+//        }
         List<Contact> contactList = contactDao.selectAll();
         request.setAttribute("contactList", contactList);
-        request.getRequestDispatcher("contactAdmin.jsp").forward(request, response);
+        request.getRequestDispatcher("/contactAdmin.jsp").forward(request, response);
     }
 
     @Override

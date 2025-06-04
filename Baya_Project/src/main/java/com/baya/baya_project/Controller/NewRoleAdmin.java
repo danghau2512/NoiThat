@@ -15,7 +15,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 
-@WebServlet(name = "NewRoleAdmin", value = "/newRole")
+@WebServlet(name = "NewRoleAdmin", value = "/admin/permissions/create/newRole")
 public class NewRoleAdmin extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {

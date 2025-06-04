@@ -1,3 +1,8 @@
+
+
+<%@ page import="com.baya.baya_project.Model.UserPrincipal" %>
+
+<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
 <html>
 <head>
@@ -25,12 +30,15 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Ladda/1.0.6/ladda-themeless.min.css"/>
     <title>AdminKit Demo - Bootstrap 5 Admin Template</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
-    <link href="./assets/css/boostrap/app.css" rel="stylesheet">
-    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/assets/css/boostrap/app.css" rel="stylesheet">
+<%--    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">--%>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
     <!-- DataTables CSS -->
     <link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/jquery.dataTables.min.css">
     <!-- Thêm SweetAlert2 CSS -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11.7.6/dist/sweetalert2.min.css">
+    <link rel="stylesheet" href="/assets/css/layout/styleAdmin.css">
     <!-- Thêm SweetAlert2 JS -->
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.7.6/dist/sweetalert2.min.js"></script>
 
@@ -129,211 +137,60 @@
 </style>
 <body>
 
+<script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+<% UserPrincipal us = (UserPrincipal) session.getAttribute("user");
+    boolean canCreate = us.hasPermission("permissions", "create");
+    boolean canView = us.hasPermission("permissions", "view");
+    boolean canUpdate = us.hasPermission("permissions", "update");
+
+    boolean canDelete = us.hasPermission("permissions", "delete");
+
+    boolean exportExcel = us.hasPermission("permissions", "exportExcel");
+
+    boolean exportPDF = us.hasPermission("permissions", "exportPDF");
+    request.setAttribute("canCreate", canCreate);
+    request.setAttribute("canView", canView);
+    request.setAttribute("canUpdate", canUpdate);
+    request.setAttribute("canDelete", canDelete);
+    request.setAttribute("exportExcel", exportExcel);
+    request.setAttribute("exportPDF", exportPDF);
+%>
+<script>
+    var canview =  <%= canView %>;
+    var canCreate =  <%= canCreate %>;
+    var canUpdate = <%= canUpdate %>;
+    var canDelete = <%= canDelete %>;
+    var exportExcel = <%= exportExcel %>;
+    var exportPDF = <%= exportPDF %>;
+    console.log("canview:", canview);
+    console.log("canCreate:", canCreate);
+    console.log("canUpdate:", canUpdate);
+    console.log("canDelete:", canDelete);
+    console.log("exportExcel:", exportExcel);
+    console.log("exportPDF:", exportPDF);
+</script>
 <div class="wrapper">
 
     <jsp:include page="/SharedViews/SideBarAdmin.jsp"/>
-    <div class="container  users-container" style="margin: 0 !important; width: 100%">
+    <div class="container-fluid " style="margin: 0 !important; width: 100%">
         <div class="main">
-
-            <nav class="navbar navbar-expand navbar-light navbar-bg">
-                <a class="sidebar-toggle js-sidebar-toggle">
-                    <i class="hamburger align-self-center"></i>
-                </a>
-
-                <div class="navbar-collapse collapse">
-                    <ul class="navbar-nav navbar-align">
-                        <li class="nav-item dropdown">
-                            <a class="nav-icon dropdown-toggle" href="#" id="alertsDropdown" data-bs-toggle="dropdown">
-                                <div class="position-relative">
-                                    <i class="align-middle" data-feather="bell"></i>
-                                    <span class="indicator">4</span>
-                                </div>
-                            </a>
-                            <div class="dropdown-menu dropdown-menu-lg dropdown-menu-end py-0"
-                                 aria-labelledby="alertsDropdown">
-                                <div class="dropdown-menu-header">
-                                    4 New Notifications
-                                </div>
-                                <div class="list-group">
-                                    <a href="#" class="list-group-item">
-                                        <div class="row g-0 align-items-center">
-                                            <div class="col-2">
-                                                <i class="text-danger" data-feather="alert-circle"></i>
-                                            </div>
-                                            <div class="col-10">
-                                                <div class="text-dark">Update completed</div>
-                                                <div class="text-muted small mt-1">Restart server 12 to complete the
-                                                    update.
-                                                </div>
-                                                <div class="text-muted small mt-1">30m ago</div>
-                                            </div>
-                                        </div>
-                                    </a>
-                                    <a href="#" class="list-group-item">
-                                        <div class="row g-0 align-items-center">
-                                            <div class="col-2">
-                                                <i class="text-warning" data-feather="bell"></i>
-                                            </div>
-                                            <div class="col-10">
-                                                <div class="text-dark">Lorem ipsum</div>
-                                                <div class="text-muted small mt-1">Aliquam ex eros, imperdiet vulputate
-                                                    hendrerit et.
-                                                </div>
-                                                <div class="text-muted small mt-1">2h ago</div>
-                                            </div>
-                                        </div>
-                                    </a>
-                                    <a href="#" class="list-group-item">
-                                        <div class="row g-0 align-items-center">
-                                            <div class="col-2">
-                                                <i class="text-primary" data-feather="home"></i>
-                                            </div>
-                                            <div class="col-10">
-                                                <div class="text-dark">Login from 192.186.1.8</div>
-                                                <div class="text-muted small mt-1">5h ago</div>
-                                            </div>
-                                        </div>
-                                    </a>
-                                    <a href="#" class="list-group-item">
-                                        <div class="row g-0 align-items-center">
-                                            <div class="col-2">
-                                                <i class="text-success" data-feather="user-plus"></i>
-                                            </div>
-                                            <div class="col-10">
-                                                <div class="text-dark">New connection</div>
-                                                <div class="text-muted small mt-1">Christina accepted your request.
-                                                </div>
-                                                <div class="text-muted small mt-1">14h ago</div>
-                                            </div>
-                                        </div>
-                                    </a>
-                                </div>
-                                <div class="dropdown-menu-footer">
-                                    <a href="#" class="text-muted">Show all notifications</a>
-                                </div>
-                            </div>
-                        </li>
-                        <li class="nav-item dropdown">
-                            <a class="nav-icon dropdown-toggle" href="#" id="messagesDropdown"
-                               data-bs-toggle="dropdown">
-                                <div class="position-relative">
-                                    <i class="align-middle" data-feather="message-square"></i>
-                                </div>
-                            </a>
-                            <div class="dropdown-menu dropdown-menu-lg dropdown-menu-end py-0"
-                                 aria-labelledby="messagesDropdown">
-                                <div class="dropdown-menu-header">
-                                    <div class="position-relative">
-                                        4 New Messages
-                                    </div>
-                                </div>
-                                <div class="list-group">
-                                    <a href="#" class="list-group-item">
-                                        <div class="row g-0 align-items-center">
-                                            <div class="col-2">
-                                                <img src="img/avatars/avatar-5.jpg"
-                                                     class="avatar img-fluid rounded-circle" alt="Vanessa Tucker">
-                                            </div>
-                                            <div class="col-10 ps-2">
-                                                <div class="text-dark">Vanessa Tucker</div>
-                                                <div class="text-muted small mt-1">Nam pretium turpis et arcu. Duis arcu
-                                                    tortor.
-                                                </div>
-                                                <div class="text-muted small mt-1">15m ago</div>
-                                            </div>
-                                        </div>
-                                    </a>
-                                    <a href="#" class="list-group-item">
-                                        <div class="row g-0 align-items-center">
-                                            <div class="col-2">
-                                                <img src="img/avatars/avatar-2.jpg"
-                                                     class="avatar img-fluid rounded-circle" alt="William Harris">
-                                            </div>
-                                            <div class="col-10 ps-2">
-                                                <div class="text-dark">William Harris</div>
-                                                <div class="text-muted small mt-1">Curabitur ligula sapien euismod
-                                                    vitae.
-                                                </div>
-                                                <div class="text-muted small mt-1">2h ago</div>
-                                            </div>
-                                        </div>
-                                    </a>
-                                    <a href="#" class="list-group-item">
-                                        <div class="row g-0 align-items-center">
-                                            <div class="col-2">
-                                                <img src="img/avatars/avatar-4.jpg"
-                                                     class="avatar img-fluid rounded-circle" alt="Christina Mason">
-                                            </div>
-                                            <div class="col-10 ps-2">
-                                                <div class="text-dark">Christina Mason</div>
-                                                <div class="text-muted small mt-1">Pellentesque auctor neque nec urna.
-                                                </div>
-                                                <div class="text-muted small mt-1">4h ago</div>
-                                            </div>
-                                        </div>
-                                    </a>
-                                    <a href="#" class="list-group-item">
-                                        <div class="row g-0 align-items-center">
-                                            <div class="col-2">
-                                                <img src="img/avatars/avatar-3.jpg"
-                                                     class="avatar img-fluid rounded-circle" alt="Sharon Lessman">
-                                            </div>
-                                            <div class="col-10 ps-2">
-                                                <div class="text-dark">Sharon Lessman</div>
-                                                <div class="text-muted small mt-1">Aenean tellus metus, bibendum sed,
-                                                    posuere ac, mattis non.
-                                                </div>
-                                                <div class="text-muted small mt-1">5h ago</div>
-                                            </div>
-                                        </div>
-                                    </a>
-                                </div>
-                                <div class="dropdown-menu-footer">
-                                    <a href="#" class="text-muted">Show all messages</a>
-                                </div>
-                            </div>
-                        </li>
-                        <li class="nav-item dropdown">
-                            <a class="nav-icon dropdown-toggle d-inline-block d-sm-none" href="#"
-                               data-bs-toggle="dropdown">
-                                <i class="align-middle" data-feather="settings"></i>
-                            </a>
-
-                            <a class="nav-link dropdown-toggle d-none d-sm-inline-block" href="#"
-                               data-bs-toggle="dropdown">
-                                <img src="img/avatars/avatar.jpg" class="avatar img-fluid rounded me-1"
-                                     alt="Charles Hall"/> <span class="text-dark">Charles Hall</span>
-                            </a>
-                            <div class="dropdown-menu dropdown-menu-end">
-                                <a class="dropdown-item" href="pages-profile.html"><i class="align-middle me-1"
-                                                                                      data-feather="user"></i>
-                                    Profile</a>
-                                <a class="dropdown-item" href="#"><i class="align-middle me-1"
-                                                                     data-feather="pie-chart"></i> Analytics</a>
-                                <div class="dropdown-divider"></div>
-                                <a class="dropdown-item" href="index.html"><i class="align-middle me-1"
-                                                                              data-feather="settings"></i> Settings &
-                                    Privacy</a>
-                                <a class="dropdown-item" href="#"><i class="align-middle me-1"
-                                                                     data-feather="help-circle"></i> Help Center</a>
-                                <div class="dropdown-divider"></div>
-                                <a class="dropdown-item" href="#">Log out</a>
-                            </div>
-                        </li>
-                    </ul>
-                </div>
-            </nav>
-
             <main class="content">
+
                 <div class="container-fluid p-0">
 
                     <h1 class="h3 mb-3"><strong>QUẢN LÍ NHÓM TÀI NGUYÊN</strong></h1>
                     <div class="row">
-                        <div class="col-lg-2 mb-2">
 
-                            <button class="btn mb-1 btn-outline-info btn_new"><i class="fa-solid fa-plus"></i> Thêm mới
-                            </button>
-                        </div>
+                            <c:choose>
+                                <c:when test="${canCreate}">
+                                <div class="col-lg-2 mb-2">
+                                    <button class="btn mb-1 btn-outline-info btn_new"><i class="fa-solid fa-plus"></i> Thêm mới
+                                    </button>
+                                </div>
+                                </c:when>
+                                <c:otherwise></c:otherwise></c:choose>
 
                     </div>
                     <div class="row">
@@ -361,6 +218,26 @@
                             </div>
                         </div>
                     </div>
+                    <div class="d-flex justify-content-start mt-3 gap-2">
+<%--                        <c:choose>--%>
+<%--                            <c:when test="${exportPDF}">--%>
+<%--                                <button class="btn btn-danger btn-print-pdf">--%>
+<%--                                    <i class="fa-solid fa-file-pdf" aria-hidden="true"></i> PDF--%>
+<%--                                </button>--%>
+<%--                            </c:when>--%>
+<%--                            <c:otherwise></c:otherwise>--%>
+<%--                        </c:choose>--%>
+<%--                        <c:choose>--%>
+<%--                            <c:when test="${exportExcel}">--%>
+<%--                                <button class="btn btn-success btn-export-excel">--%>
+<%--                                    <i class="fa-solid fa-file-excel" aria-hidden="true"></i> Excel--%>
+<%--                                </button>--%>
+<%--                            </c:when>--%>
+<%--                            <c:otherwise></c:otherwise>--%>
+<%--                        </c:choose>--%>
+
+
+                    </div>
 
 
                 </div>
@@ -368,7 +245,6 @@
         </div>
     </div>
 </div>
-
 
 <div class="modal fade" id="editModal" tabindex="-1" aria-labelledby="openModalLabel" aria-hidden="true">
     <div class="modal-dialog">
@@ -406,7 +282,7 @@
                 <div class="col-sm-5">
                     <input type="text" class="form-control" id="newNameRole">
                 </div>
-                
+
                 <div class="block_resource" id="block_resource">
                     <div class="row align-items-center pt-2 pb-2"><div class="col-4 fw-semibold">Quản lí bình luận:</div><div class="col form-check ms-4"><input class="form-check-input" type="checkbox" name="6" value="1"><label class="form-check-label">Xem</label></div><div class="col form-check ms-4"><input class="form-check-input" type="checkbox" name="6" value="2"><label class="form-check-label">Thêm</label></div><div class="col form-check ms-4"><input class="form-check-input" type="checkbox" name="6" value="3"><label class="form-check-label">Sửa</label></div><div class="col form-check ms-4"><input class="form-check-input" type="checkbox" name="6" value="4"><label class="form-check-label">Xóa</label></div><div class="col form-check ms-4"><input class="form-check-input" type="checkbox" name="6" value="6"><label class="form-check-label">Xuất Excel</label></div><div class="col form-check ms-4"><input class="form-check-input" type="checkbox" name="6" value="7"><label class="form-check-label">Xuất PDF</label></div></div>
 
@@ -460,8 +336,6 @@
             name="didOpen"
             value="popup => console.log(popup)" />
 </template>
-<script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
-<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
 <script>
     const actionLabels = {
         1: "Xem",
@@ -501,47 +375,25 @@
                 console.log('Dữ liệu nhận được:', data);
                 block_resource.innerHTML = ''
                 data.list.forEach(function (resource) {
-                    // var productHTML = ' <div class="row align-items-center pt-2 pb-2">' +
-                    //     ' <div class="col-4 fw-semibold">' + resource.featureName + ': </div>' +
-                    //     '  <div class="col form-check ms-4">' +
-                    //     '  <input class="form-check-input" type="checkbox"  name ="' + resource.featureID + '" value="1">' +
-                    //     '   <label class="form-check-label">Xem</label>' +
-                    //     '  </div>' +
-                    //     '  <div class="col form-check ms-4">' +
-                    //     ' <input class="form-check-input" type="checkbox"  name ="' + resource.featureID + '" value="2">' +
-                    //     '  <label class="form-check-label">Thêm</label>' +
-                    //     '   </div>' +
-                    //     ' <div class="col form-check ms-4">' +
-                    //     '   <input class="form-check-input" type="checkbox" name ="' + resource.featureID + '" value="3">' +
-                    //     '      <label class="form-check-label">Sửa</label>' +
-                    //     '     </div>' +
-                    //     '  <div class="col form-check ms-4">' +
-                    //     '  <input class="form-check-input" type="checkbox" name ="' + resource.featureID + '" value="4">' +
-                    //     '     <label class="form-check-label" >Xóa</label>' +
-                    //     '  </div>' +
-                    //     '   </div>'
-
 
                     var productHTML = '<div class="row align-items-center pt-2 pb-2">';
 
-                    // Add the feature name column
                     productHTML = productHTML + '<div class="col-2 fw-semibold">' + resource.featureName + ':</div>';
 
-                    // Generate checkboxes for each actionID in the resource
                     resource.actionIDs.forEach(function(actionID) {
                         var actionLabel = actionLabels[actionID] || 'Unknown Action';
                         if (actionLabel==="Xuất Excel" || actionLabel==="Nhập Excel" || actionLabel==="Xuất PDF" ){
                             productHTML = productHTML +
                                 '<div class="col-2 form-check ms-2">' +
                                 '<input class="form-check-input" type="checkbox" name="' + resource.featureID + '" value="' + actionID + '">' +
-                                '<label class="form-check-label">' + actionLabel + '</label>' +
+                                '<label class="form-check-label fw-normal ">' + actionLabel + '</label>' +
                                 '</div>';
                         }
                         else{
                             productHTML = productHTML +
                                 '<div class="col form-check ms-2">' +
                                 '<input class="form-check-input" type="checkbox" name="' + resource.featureID + '" value="' + actionID + '">' +
-                                '<label class="form-check-label">' + actionLabel + '</label>' +
+                                '<label class="form-check-label fw-normal ">' + actionLabel + '</label>' +
                                 '</div>';
                         }
 
@@ -615,7 +467,7 @@
                         console.log(roles)
                         openLoading()
                         $.ajax({
-                            url: "/confirmEditRole",
+                            url: "/admin/permissions/update/confirmEditRole",
                             type: "POST",
                             contentType: "application/json",
                             data: JSON.stringify(roles),
@@ -638,6 +490,10 @@
                                 }
                             },
                             error: function (xhr) {
+                                if (xhr.status === 401) {
+                                    window.location.href = "/login.jsp";
+                                    return
+                                }
                                 var res = JSON.parse(xhr.responseText);
                                 console.log(res)
                                 console.log(res.success)
@@ -709,7 +565,7 @@
             }
             openLoading()
             $.ajax({
-                url: "/newRole",
+                url: "/admin/permissions/create/newRole",
                 type: "POST",
                 contentType: "application/json",
                 data: JSON.stringify(roles),
@@ -732,6 +588,10 @@
                     }
                 },
                 error: function (xhr) {
+                    if (xhr.status === 401) {
+                        window.location.href = "/login.jsp";
+                        return;
+                    }
                     var res = JSON.parse(xhr.responseText);
                     console.log(res)
                     console.log(res.success)
@@ -762,7 +622,7 @@
     }
 </script>
 <!-- jQuery -->
-<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
 
 <!-- DataTables JS -->
 <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
@@ -781,12 +641,19 @@
                     data: data.list,
 
                     columns: [
-                        {data: 'roleID'},
+                        {
+                            title: "STT",
+                            data: null,
+                            render: function (data, type, row, meta) {
+                                return meta.row + 1;
+                            },
+                        },
                         {data: 'roleName'},
                         {
                             data: 'roleID',
 
                             render: function (data, type, row) {
+                                if (!canUpdate) return '';
                                 console.log('data:', data);
                                 console.log('type:', type);
                                 console.log('row:', row);
@@ -802,6 +669,7 @@
                             title: 'Xóa',
                             className: 'd-none d-md-table-cell text-center',
                             render: function (data, type, row) {
+                                if (!canDelete) return '';
                                 return `
                 <button class="btn btn-outline-danger btn-delete" onclick="remove_btn(` + data + `)" >
                   <i class="fa-solid fa-trash" aria-hidden="true"></i>
@@ -839,7 +707,7 @@
             }
             console.log(role)
             $.ajax({
-                url: "/removeRole",
+                url: "/admin/permissions/delete/removeRole",
                 type: "POST",
                 contentType: "application/json",
                 data: JSON.stringify(role),
@@ -861,6 +729,10 @@
                     }
                 },
                 error: function (xhr) {
+                    if (xhr.status === 401) {
+                        window.location.href = "/login.jsp";
+                        return
+                    }
                     var res = JSON.parse(xhr.responseText);
                     console.log(res)
                     console.log(res.success)
@@ -952,11 +824,117 @@
 
 
 </script>
+<!-- Thêm html2canvas từ CDN -->
+<script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/exceljs@4.3.0/dist/exceljs.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
+
+<script>
+    $(document).ready(function () {
+
+        $(".btn-print-pdf").click(function () {
+            table.page.len(-1).draw();
+            $("#list th:nth-child(6), #list td:nth-child(6)").hide();
+            setTimeout(function () {
+                html2canvas(document.querySelector("#myTable"), {
+                    scale: 2,
+                    useCORS: true
+                }).then(canvas => {
+                    const imgData = canvas.toDataURL("image/png");
+                    const {jsPDF} = window.jspdf;
+                    let pdf = new jsPDF('l', 'mm', 'a4');
+                    let imgWidth = 290;
+                    let imgHeight = (canvas.height * imgWidth) / canvas.width;
+                    pdf.addImage(imgData, 'PNG', 10, 10, imgWidth, imgHeight);
+                    pdf.save("DanhSachTinTuc.pdf");
+                    $("#list th:nth-child(6), #list td:nth-child(6)").show();
+                    table.page.len(10).draw();
+                });
+            }, 500);
+        });
+        $(".btn-export-excel").click(async function () {
+            let originalLength = table.page.len();
+            let originalPage = table.page();
+
+            table.page.len(-1).draw();
+
+            setTimeout(async () => {
+                const table = document.getElementById('myTable');
+
+                const workbook = new ExcelJS.Workbook();
+                const sheet = workbook.addWorksheet("Danh sách");
+
+                const colCount = table.rows[0].cells.length;
+
+                const exportColIndexes = [];
+                for (let i = 0; i < colCount; i++) {
+                    if (i !== 4) { // Bỏ cột "Chức năng"
+                        exportColIndexes.push(i);
+                    }
+                }
+
+                sheet.mergeCells(1, 1, 1, exportColIndexes.length);
+                const titleCell = sheet.getCell('A1');
+                titleCell.value = "Danh Sách";
+                titleCell.alignment = {vertical: 'middle', horizontal: 'center'};
+                titleCell.font = {bold: true, size: 16};
+
+                let headerRow = [];
+                exportColIndexes.forEach(i => {
+                    headerRow.push(table.tHead.rows[0].cells[i].innerText.trim());
+                });
+                const header = sheet.addRow(headerRow);
+
+                const borderStyle = {
+                    top: {style: 'thin', color: {argb: 'FF000000'}},
+                    left: {style: 'thin', color: {argb: 'FF000000'}},
+                    bottom: {style: 'thin', color: {argb: 'FF000000'}},
+                    right: {style: 'thin', color: {argb: 'FF000000'}}
+                };
+
+                header.alignment = {vertical: 'middle', horizontal: 'center'};
+                header.font = {bold: true};
+                header.eachCell(cell => {
+                    cell.border = borderStyle;
+                    cell.fill = {
+                        type: 'pattern',
+                        pattern: 'solid',
+                        fgColor: {argb: 'FFD9E1F2'}
+                    };
+                });
+
+                for (let i = 0; i < table.tBodies[0].rows.length; i++) {
+                    const row = table.tBodies[0].rows[i];
+                    let rowData = [];
+                    exportColIndexes.forEach(j => {
+                        rowData.push(row.cells[j].innerText.trim());
+                    });
+                    let excelRow = sheet.addRow(rowData);
+                    excelRow.alignment = {vertical: 'middle', horizontal: 'center', wrapText: true};
+                    excelRow.eachCell(cell => {
+                        cell.border = borderStyle;
+                    });
+                }
+
+                exportColIndexes.forEach((_, index) => {
+                    sheet.getColumn(index + 1).width = 20;
+                });
+
+                const buffer = await workbook.xlsx.writeBuffer();
+                saveAs(new Blob([buffer]), "DanhSach.xlsx");
+
+                table.page.len(originalLength).draw();
+                table.page(originalPage).draw('page');
+            }, 500);
+        });
+    });
+</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/spin.js/2.3.2/spin.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Ladda/1.0.6/ladda.min.js"></script>
-<script src="./assets/js/app.js"></script>
+<script src="/assets/js/app.js"></script>
 <div class="loader"></div>
-<script src="assets/js/scriptAdmin.js"></script>
+<script src="/assets/js/scriptAdmin.js"></script>
 </body>
 
 </html>

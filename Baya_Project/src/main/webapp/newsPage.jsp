@@ -1,3 +1,4 @@
+<%@ page import="com.baya.baya_project.Model.UserPrincipal" %>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <!DOCTYPE html>
 <html>
@@ -21,12 +22,12 @@
     <!-- css data table -->
     <link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap5.min.css">
     <script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap5.min.js"></script>
-    <link rel="stylesheet" href="assets/css/layout/styleAdmin.css">
+    <link rel="stylesheet" href="/assets/css/layout/styleAdmin.css">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 
     <style>
-        <jsp:include page="SharedViews/block_error.jsp" />
+        <jsp:include page="/SharedViews/block_error.jsp" />
         .cke_notification {
             display: none !important;
         }
@@ -207,6 +208,40 @@
     <jsp:include page="SharedViews/SideBarAdmin.jsp"/>
     <!-- phần main -->
     <div class="container orders-container">
+
+        <% UserPrincipal us = (UserPrincipal) session.getAttribute("user");
+            boolean canView = us.hasPermission("news", "view");
+            boolean canCreate = us.hasPermission("news", "create");
+            boolean canUpdate = us.hasPermission("news", "update");
+
+            boolean canDelete = us.hasPermission("news", "delete");
+
+            boolean exportExcel = us.hasPermission("news", "exportExcel");
+
+            boolean exportPDF = us.hasPermission("news", "exportPDF");
+            request.setAttribute("canCreate", canCreate);
+            request.setAttribute("canView", canView);
+            request.setAttribute("canUpdate", canUpdate);
+            request.setAttribute("canDelete", canDelete);
+            request.setAttribute("exportExcel", exportExcel);
+            request.setAttribute("exportPDF", exportPDF);
+        %>
+        <script>
+            var canView = <%= canView %>;
+            var canUpdate = <%= canUpdate %>;
+            var canDelete = <%= canDelete %>;
+            var exportExcel = <%= exportExcel %>;
+            var exportPDF = <%= exportPDF %>;
+            var canCreate = <%= canCreate %>;
+
+            console.log("canView:", canView)
+            console.log("canUpdate:", canUpdate);
+            console.log("canCreate:", canCreate);
+            console.log("canDelete:", canDelete);
+            console.log("exportExcel:", exportExcel);
+            console.log("exportPDF:", exportPDF);
+        </script>
+
         <div class="row">
             <nav aria-label="breadcrumb" class="orders-breadcrumb">
                 <ul class="breadcrumb">
@@ -220,18 +255,20 @@
                 </ul>
             </nav>
         </div>
-        <div class="row button-center-container">
-            <div class="col-md-6 button-left">
-                <button class="btn btn-light btn-primary" id="newModal">Thêm Tin Tức</button>
+
+        <c:choose>
+        <c:when test="${canCreate}">
+            <div class="row button-center-container">
+                <div class="col-md-6 button-left">
+                    <button class="btn btn-light btn-primary" id="newModal">Thêm Tin Tức</button>
+                </div>
             </div>
+        </c:when>
+            <c:otherwise></c:otherwise></c:choose>
 
-
-        </div>
 
         <div class="row table-container">
             <div class="col-12">
-
-
                 <table class="table table-bordered table-striped" id="list">
                     <thead class="table-dark">
                     <tr>
@@ -239,8 +276,9 @@
                         <th>Tiêu Đề</th>
                         <th>Ảnh</th>
                         <th>Thể loại</th>
-                        <th>Ngày tạo</th>
-                        <th>Tùy Chọn</th>
+
+                        <th>Chỉnh sửa</th>
+                        <th>Xóa</th>
                     </tr>
                     </thead>
                     <tbody>
@@ -248,10 +286,25 @@
 
                     </tbody>
                 </table>
-                <div class="d-flex justify-content-start mt-3">
-                    <button class="btn btn-primary btn-print">
-                        <i class="fa-solid fa-print"></i> In
-                    </button>
+                <div class="d-flex justify-content-start mt-3 gap-2">
+                    <c:choose>
+                        <c:when test="${exportPDF}">
+                            <button class="btn btn-danger btn-print-pdf">
+                                <i class="fa-solid fa-file-pdf" aria-hidden="true"></i> PDF
+                            </button>
+                        </c:when>
+                        <c:otherwise></c:otherwise>
+                    </c:choose>
+                    <c:choose>
+                        <c:when test="${exportExcel}">
+                            <button class="btn btn-success btn-export-excel">
+                                <i class="fa-solid fa-file-excel" aria-hidden="true"></i> Excel
+                            </button>
+                        </c:when>
+                        <c:otherwise></c:otherwise>
+                    </c:choose>
+
+
                 </div>
             </div>
         </div>
@@ -306,7 +359,7 @@
 <!-- Thêm Popper.js và Bootstrap JS Bundle cho các tính năng JavaScript của Bootstrap -->
 <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.6/dist/umd/popper.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
-<script src="assets/js/scriptAdmin.js"></script>
+<%--<script src="assets/js/scriptAdmin.js"></script>--%>
 <script>
     $(document).ready(function () {
         $("#newModal").click(function () {
@@ -345,8 +398,10 @@
                 <div class="row">
                     <div class="mb-3">
                         <label for="categoryThumbnail" class="form-label">Chọn Ảnh</label>
-                        <input type="file" class="form-control" id="categoryThumbnail" name="categoryThumbnail" accept="image/*" />
-                        <img id="thumbnailPreview" alt="Xem trước ảnh" style="display:none; max-width: 100%; margin-top: 10px; border: 1px solid #ccc; padding: 5px; border-radius: 5px;" />
+                        <input type="file" class="form-control" id="categoryThumbnail" name="categoryThumbnail"
+                               accept="image/*"/>
+                        <img id="thumbnailPreview" alt="Xem trước ảnh"
+                             style="display:none; max-width: 100%; margin-top: 10px; border: 1px solid #ccc; padding: 5px; border-radius: 5px;"/>
                     </div>
                 </div>
                 <p style="margin-bottom: 10px;margin-top: 10px; padding: 0">Lựa chọn bài viết</p>
@@ -412,7 +467,8 @@
                     <div class="mb-3">
                         <label for="editCategoryImage" class="form-label">Ảnh tin tức</label>
                         <input type="file" class="form-control" id="editCategoryImage" name="thumail" accept="image/*">
-                        <img id="thumbnailPreviewEd" alt="Xem trước ảnh" style="display:block; max-width: 100%; margin-top: 10px; border: 1px solid #ccc; padding: 5px; border-radius: 5px;" />
+                        <img id="thumbnailPreviewEd" alt="Xem trước ảnh"
+                             style="display:block; max-width: 100%; margin-top: 10px; border: 1px solid #ccc; padding: 5px; border-radius: 5px;"/>
                     </div>
                 </div>
                 <p style="margin-bottom: 10px;margin-top: 10px; padding: 0">Lựa chọn bài viết</p>
@@ -455,7 +511,7 @@
     <input type="hidden" id="content_value-edit">
 </div>
 
-<script src="assets/ckeditor/ckeditor.js"></script>
+<script src="/assets/ckeditor/ckeditor.js"></script>
 <script>
 
     var editor = CKEDITOR.replace('ckeditor');
@@ -530,6 +586,9 @@
     }
 </script>
 <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script src="https://cdn.jsdelivr.net/npm/exceljs@4.3.0/dist/exceljs.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
+
 <script>
     let dataTable
     $(document).ready(function () {
@@ -545,7 +604,13 @@
                     data: data.list,
 
                     columns: [
-                        {data: 'newsID'},
+                        {
+                            title: "STT",
+                            data: null,
+                            render: function (data, type, row, meta) {
+                                return meta.row + 1;
+                            },
+                        },
                         {data: 'title'},
                         {
                             data: 'thumbnail',
@@ -574,9 +639,7 @@
                             data: 'newsID',
 
                             render: function (data, type, row) {
-                                console.log('data:', data);
-                                console.log('type:', type);
-                                console.log('row:', row);
+                                if (!canUpdate) return '';
                                 return `
                 <button class="btn btn-outline-warning btn-edit" onclick="edit_btnNews(` + data + `)" data-toggle="modal" data-id="` + data + `">
                   <i class="fa-solid fa-pen-to-square"></i>
@@ -589,6 +652,7 @@
                             title: 'Xóa',
                             className: 'd-none d-md-table-cell text-center',
                             render: function (data, type, row) {
+                                if (!canDelete) return '';
                                 return `
                 <button class="btn btn-outline-danger btn-delete" onclick="remove_btn(` + data + `)" data-userid="${data}">
                   <i class="fa-solid fa-trash" aria-hidden="true"></i>
@@ -618,7 +682,7 @@
         console.log(newsID)
         openLoading()
         $.ajax({
-            url: "/removeArticle",
+            url: "/admin/news/delete/removeArticle",
             type: "POST",
             contentType: "application/json",
             data: JSON.stringify(newsID),
@@ -655,6 +719,7 @@
 
 
     })
+
     function swal_error() {
         Swal.fire({
             title: "Lỗi!",
@@ -665,7 +730,7 @@
     }
 
     function loadArticleById(id) {
-       const  articleID = {
+        const articleID = {
             "id": id
         }
         console.log(articleID)
@@ -678,7 +743,7 @@
             dataType: "json",
             success: function (response) {
                 if (response.success) {
-                    console.log("data gui ve",response)
+                    console.log("data gui ve", response)
 
                     $("#editArticle").modal("show");
                     $("#thumbnailPreviewEd").attr("src", response.img);
@@ -710,7 +775,7 @@
         if ($("#tiltle_newModal").val().length == 0) {
             error_swal("Không được bỏ trống tên bài viết")
             return false
-        } else if ($("#categoryThumbnail")[0].files.length === 0)  {
+        } else if ($("#categoryThumbnail")[0].files.length === 0) {
             error_swal("Trường hình ảnh không được bỏ trống.")
             return false
         } else if ($("#newsTypeID").val() == 0) {
@@ -726,7 +791,7 @@
 
     $(document).ready(function () {
 
-        $(".btn-print").click(function () {
+        $(".btn-print-pdf").click(function () {
             dataTable.page.len(-1).draw();
             $("#list th:nth-child(6), #list td:nth-child(6)").hide();
             setTimeout(function () {
@@ -746,9 +811,85 @@
                 });
             }, 500);
         });
+        $(".btn-export-excel").click(async function () {
+            let originalLength = dataTable.page.len();
+            let originalPage = dataTable.page();
+
+            dataTable.page.len(-1).draw();
+
+            setTimeout(async () => {
+                const table = document.getElementById('list');
+
+                const workbook = new ExcelJS.Workbook();
+                const sheet = workbook.addWorksheet("Danh sách");
+
+                const colCount = table.rows[0].cells.length;
+
+                const exportColIndexes = [];
+                for (let i = 0; i < colCount; i++) {
+                    if (i !== 4) { // Bỏ cột "Chức năng"
+                        exportColIndexes.push(i);
+                    }
+                }
+
+                sheet.mergeCells(1, 1, 1, exportColIndexes.length);
+                const titleCell = sheet.getCell('A1');
+                titleCell.value = "Danh Sách";
+                titleCell.alignment = {vertical: 'middle', horizontal: 'center'};
+                titleCell.font = {bold: true, size: 16};
+
+                let headerRow = [];
+                exportColIndexes.forEach(i => {
+                    headerRow.push(table.tHead.rows[0].cells[i].innerText.trim());
+                });
+                const header = sheet.addRow(headerRow);
+
+                const borderStyle = {
+                    top: {style: 'thin', color: {argb: 'FF000000'}},
+                    left: {style: 'thin', color: {argb: 'FF000000'}},
+                    bottom: {style: 'thin', color: {argb: 'FF000000'}},
+                    right: {style: 'thin', color: {argb: 'FF000000'}}
+                };
+
+                header.alignment = {vertical: 'middle', horizontal: 'center'};
+                header.font = {bold: true};
+                header.eachCell(cell => {
+                    cell.border = borderStyle;
+                    cell.fill = {
+                        type: 'pattern',
+                        pattern: 'solid',
+                        fgColor: {argb: 'FFD9E1F2'}
+                    };
+                });
+
+                for (let i = 0; i < table.tBodies[0].rows.length; i++) {
+                    const row = table.tBodies[0].rows[i];
+                    let rowData = [];
+                    exportColIndexes.forEach(j => {
+                        rowData.push(row.cells[j].innerText.trim());
+                    });
+                    let excelRow = sheet.addRow(rowData);
+                    excelRow.alignment = {vertical: 'middle', horizontal: 'center', wrapText: true};
+                    excelRow.eachCell(cell => {
+                        cell.border = borderStyle;
+                    });
+                }
+
+                exportColIndexes.forEach((_, index) => {
+                    sheet.getColumn(index + 1).width = 20;
+                });
+
+                const buffer = await workbook.xlsx.writeBuffer();
+                saveAs(new Blob([buffer]), "DanhSach.xlsx");
+
+                dataTable.page.len(originalLength).draw();
+                dataTable.page(originalPage).draw('page');
+            }, 500);
+        });
 
 
     });
+
     function validateEditForm() {
         if ($("#title_editModal").val().length == 0) {
             error_swal("Không được bỏ trống tên bài viết")
@@ -764,10 +905,21 @@
             return false
         }
         return true
-
     }
 
     $(document).ready(function () {
+        $("#editCategoryImage").change(function () {
+            const file = this.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function (e) {
+                    // $("#thumbnailPreview")
+                    //     .attr("src", e.target.result)
+                    //     .css("display", "block");
+                };
+                reader.readAsDataURL(file);
+            }
+        });
         $("#categoryThumbnail").change(function () {
             const file = this.files[0];
             if (file) {
@@ -797,10 +949,11 @@
             if (thumbnailFile) {
                 formData.append("thumbnail", thumbnailFile);
             }
+            console.log('formData', formData)
 
             openLoading();
             $.ajax({
-                url: "/addArticle",
+                url: "/admin/news/create/addArticle",
                 type: "POST",
                 data: formData,
                 processData: false,
@@ -835,28 +988,40 @@
 
     $(document).ready(function () {
         $("#confirm_editModal").click(function () {
+            const thumbnailFile = $("#editCategoryImage")[0].files[0];
             const validate = validateEditForm()
             console.log('validate', validate)
             if (validate) {
-                article = {
-                    "newsID": $("#newsID").val(),
-                    "tiltle": $("#title_editModal").val(),
-                    "thumbnail": $("#img_editModal").val(),
-                    "newsTypeID": $("#edit_newsTypeID").val(),
-                    "content": $("#content_editValue").val(),
-                }
-                console.log(article)
+                // article = {
+                //     "newsID": $("#newsID").val(),
+                //     "tiltle": $("#title_editModal").val(),
+                //     "thumbnail": thumbnailFile,
+                //     "newsTypeID": $("#edit_newsTypeID").val(),
+                //     "content": $("#content_editValue").val(),
+                // }
+                const formData = new FormData();
 
+                formData.append("newsID", $("#newsID").val());
+                formData.append("title", $("#title_editModal").val());
+                formData.append("newsTypeID", $("#edit_newsTypeID").val());
+                formData.append("content", $("#content_editValue").val());
+                if (thumbnailFile) {
+                    formData.append("thumbnail", thumbnailFile);
+                }
+                console.log('formData', formData)
+                // console.log('article', article)
+                openLoading()
                 $.ajax({
-                    url: "/editArticle",
+                    url: "/admin/news/update/editArticle",
                     type: "POST",
-                    contentType: "application/json",
-                    data: JSON.stringify(article),
-                    dataType: "json",
+                    data: formData,
+                    processData: false,
+                    contentType: false,
                     success: function (response) {
+                        closeLoading()
                         if (response.success) {
                             $("#editArticle").modal("hide");
-                            closeLoading()
+
                             swal_success("Chỉnh sửa thành công");
 
                             fetch('/newsPage')
@@ -891,6 +1056,7 @@
 
 
 </script>
+<script src="/assets/js/scriptAdmin.js"></script>
 <script>
     function edit_btnNews(id) {
         $("#newsID").val(id)

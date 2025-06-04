@@ -20,7 +20,7 @@ import java.util.ArrayList;
 import java.util.Base64;
 import java.util.List;
 
-@WebServlet(name = "NewManagerNotExits", value = "/newManagerNotExits")
+@WebServlet(name = "NewManagerNotExits", value = "/admin/authorizations/create/newManagerNotExits")
 public class NewManagerNotExits extends HttpServlet {
     Server server = new Server();
     public static String paramURL(String email, String tokens){

@@ -60,6 +60,13 @@
 </style>
 <body>
 
+
+
+
+
+
+
+
 <div class="wrapper">
     <jsp:include page="/SharedViews/SideBarAdmin.jsp"/>
     <div class="container" style="margin: 0 !important; width: 100%">
@@ -557,7 +564,6 @@
                                         document.getElementById('filterSelect').addEventListener('change', function () {
                                             loadProducts();
                                         });
-
                                         document.getElementById('exportExcelBtnn').addEventListener('click', function () {
                                             const productType = document.getElementById('filterProductSelect').value;
                                             const timeFilter = document.getElementById('filterSelect').value;

@@ -19,7 +19,7 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
-@WebServlet(name = "EditRoleManager", value = "/editRoleManager")
+@WebServlet(name = "EditRoleManager", value = "/admin/authorizations/update/editRoleManager")
 public class EditRoleManager extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
