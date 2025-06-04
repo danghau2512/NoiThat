@@ -30,10 +30,10 @@
     <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
     <script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap5.min.js"></script>
 
-<%--    <!-- SweetAlert2 -->--%>
+    <%--    <!-- SweetAlert2 -->--%>
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
-<%--    <!-- Export: Excel & PDF -->--%>
+    <%--    <!-- Export: Excel & PDF -->--%>
     <script src="https://cdn.sheetjs.com/xlsx-latest/package/dist/xlsx.full.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/exceljs/dist/exceljs.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
@@ -59,13 +59,6 @@
     }
 </style>
 <body>
-
-
-
-
-
-
-
 
 <div class="wrapper">
     <jsp:include page="/SharedViews/SideBarAdmin.jsp"/>
@@ -130,7 +123,7 @@
 
                             <div  class="col-xl-4 col-xxl-4 d-flex align-items-start gap-2">
                                 <% UserPrincipal user = (UserPrincipal) request.getSession().getAttribute("user");
-                                if(user.hasPermission("dashboards","exportExcel")){
+                                    if(user.hasPermission("dashboards","exportExcel")){
                                 %>
                                 <button id="exportExcelBtn"
                                         class="btn btn-success export-btn d-flex align-items-center gap-2"
@@ -297,7 +290,19 @@
                                     var filter = document.getElementById('stockProductSelect').value;
                                     let url = '/manageStock?filter=' + filter;
                                     fetch(url)
-                                        .then(response => response.json())
+                                        .then(response => {
+                                            if (!response.ok) {
+                                                // Tự ném lỗi để chuyển xuống .catch
+                                                if (response.status === 401) {
+                                                    // Redirect nếu 401
+                                                    window.location.href = "/login.jsp";
+                                                    throw new Error("Unauthorized"); // Dừng luôn flow
+                                                } else {
+                                                    throw new Error("HTTP error " + response.status);
+                                                }
+                                            }
+                                            return response.json();
+                                        })
                                         .then(data => {
                                             console.log('Fetched stock data:', data);
                                             var tableBody = document.getElementById('stockSellingProducts');
@@ -361,6 +366,7 @@
                                             }
                                         })
                                         .catch(error => {
+
                                             var tableBody = document.getElementById('stockSellingProducts');
                                             tableBody.innerHTML = '<tr><td colspan="4" class="text-center text-danger">Không thể tải dữ liệu</td></tr>';
                                         });
@@ -506,154 +512,175 @@
                                     </div>
                                     <div style="max-height: 350px; overflow-y: auto;">
                                         <table class="table table-hover my-0" style="font-size: 14px">
-                                        <thead>
-                                        <tr>
-                                            <th style="width: 70%">Tên sản phẩm</th>
-                                            <th class="d-none d-md-table-cell text-md-center">Đã bán</th>
-                                        </tr>
-                                        </thead>
-                                        <tbody id="bestSellingProducts">
-                                        </tbody>
-                                    </table>
-                                    <script>
-                                        function loadProducts() {
-                                            var filter = document.getElementById('filterSelect').value;
-                                            var productType = document.getElementById('filterProductSelect').value;
+                                            <thead>
+                                            <tr>
+                                                <th style="width: 70%">Tên sản phẩm</th>
+                                                <th class="d-none d-md-table-cell text-md-center">Đã bán</th>
+                                            </tr>
+                                            </thead>
+                                            <tbody id="bestSellingProducts">
+                                            </tbody>
+                                        </table>
+                                        <script>
+                                            function loadProducts() {
+                                                var filter = document.getElementById('filterSelect').value;
+                                                var productType = document.getElementById('filterProductSelect').value;
 
-                                            let url = '/top-products?productType=' + productType;
+                                                let url = '/top-products?productType=' + productType;
 
-                                            if (productType === 'top-seller') {
-                                                url += '&filter=' + filter;
+                                                if (productType === 'top-seller') {
+                                                    url += '&filter=' + filter;
+                                                }
+
+                                                fetch(url)
+                                                    .then(response => {
+                                                        if (!response.ok) {
+                                                            // Tự ném lỗi để chuyển xuống .catch
+                                                            if (response.status === 401) {
+                                                                // Redirect nếu 401
+                                                                window.location.href = "/login.jsp";
+                                                                throw new Error("Unauthorized"); // Dừng luôn flow
+                                                            } else {
+                                                                throw new Error("HTTP error " + response.status);
+                                                            }
+                                                        }
+                                                        return response.json();
+                                                    })
+                                                    .then(data => {
+                                                        console.log('Fetched data:', data);
+
+                                                        var tableBody = document.getElementById('bestSellingProducts');
+                                                        tableBody.innerHTML = '';
+
+                                                        if (data && Array.isArray(data) && data.length > 0) {
+                                                            data.forEach(item => {
+                                                                var row = document.createElement('tr');
+
+                                                                var cell1 = document.createElement('td');
+                                                                cell1.textContent = item.name;
+
+                                                                var cell2 = document.createElement('td');
+                                                                cell2.textContent = item.totalSold;
+                                                                cell2.classList.add('text-center');
+
+                                                                row.appendChild(cell1);
+                                                                row.appendChild(cell2);
+
+                                                                tableBody.appendChild(row);
+                                                            });
+                                                        } else {
+                                                            tableBody.innerHTML = '<tr><td colspan="2" class="text-center">Không có sản phẩm nào</td></tr>';
+                                                        }
+                                                    })
+                                                    .catch(error => {
+                                                        if (!response.ok) {
+                                                            if (response.status === 401) {
+                                                                window.location.href = "/login.jsp";
+                                                                throw new Error("Unauthorized");
+                                                            } else {
+                                                                throw new Error("HTTP error " + response.status);
+                                                            }
+                                                        }
+                                                        console.error('Error fetching data:', error);
+                                                        var tableBody = document.getElementById('bestSellingProducts');
+                                                        tableBody.innerHTML = '<tr><td colspan="2" class="text-center text-danger">Không thể tải dữ liệu</td></tr>';
+                                                    });
                                             }
 
-                                            fetch(url)
-                                                .then(response => response.json())
-                                                .then(data => {
-                                                    console.log('Fetched data:', data);
-
-                                                    var tableBody = document.getElementById('bestSellingProducts');
-                                                    tableBody.innerHTML = '';
-
-                                                    if (data && Array.isArray(data) && data.length > 0) {
-                                                        data.forEach(item => {
-                                                            var row = document.createElement('tr');
-
-                                                            var cell1 = document.createElement('td');
-                                                            cell1.textContent = item.name;
-
-                                                            var cell2 = document.createElement('td');
-                                                            cell2.textContent = item.totalSold;
-                                                            cell2.classList.add('text-center');
-
-                                                            row.appendChild(cell1);
-                                                            row.appendChild(cell2);
-
-                                                            tableBody.appendChild(row);
-                                                        });
-                                                    } else {
-                                                        tableBody.innerHTML = '<tr><td colspan="2" class="text-center">Không có sản phẩm nào</td></tr>';
-                                                    }
-                                                })
-                                                .catch(error => {
-                                                    console.error('Error fetching data:', error);
-                                                    var tableBody = document.getElementById('bestSellingProducts');
-                                                    tableBody.innerHTML = '<tr><td colspan="2" class="text-center text-danger">Không thể tải dữ liệu</td></tr>';
-                                                });
-                                        }
-
-                                        document.getElementById('filterSelect').addEventListener('change', function () {
-                                            loadProducts();
-                                        });
-                                        document.getElementById('exportExcelBtnn').addEventListener('click', function () {
-                                            const productType = document.getElementById('filterProductSelect').value;
-                                            const timeFilter = document.getElementById('filterSelect').value;
-
-                                            let title = '';
-                                            if (productType === 'non-seller') {
-                                                title = 'Danh sách sản phẩm không bán chạy trong một tháng';
-                                            } else {
-                                                switch (timeFilter) {
-                                                    case 'week':
-                                                        title = 'Danh sách sản phẩm bán chạy trong tuần';
-                                                        break;
-                                                    case 'month':
-                                                        title = 'Danh sách sản phẩm bán chạy trong tháng';
-                                                        break;
-                                                    case 'year':
-                                                        title = 'Danh sách sản phẩm bán chạy trong năm';
-                                                        break;
-                                                    default:
-                                                        title = 'Danh sách sản phẩm bán chạy';
-                                                }
-                                            }
-
-                                            const tableBody = document.getElementById('bestSellingProducts');
-                                            const rows = tableBody.querySelectorAll('tr');
-
-                                            const data = [
-                                                [title],
-                                                ["Tên sản phẩm", "Đã bán"]
-                                            ];
-
-                                            let hasData = false;
-
-                                            rows.forEach(row => {
-                                                const cells = row.querySelectorAll('td');
-                                                if (cells.length === 2 && cells[0].textContent !== 'Không có sản phẩm nào') {
-                                                    hasData = true;
-                                                    data.push([
-                                                        cells[0].textContent.trim(),
-                                                        cells[1].textContent.trim()
-                                                    ]);
-                                                }
+                                            document.getElementById('filterSelect').addEventListener('change', function () {
+                                                loadProducts();
                                             });
 
-                                            if (!hasData) {
-                                                alert("Không có dữ liệu để xuất Excel.");
-                                                return;
-                                            }
+                                            document.getElementById('exportExcelBtnn').addEventListener('click', function () {
+                                                const productType = document.getElementById('filterProductSelect').value;
+                                                const timeFilter = document.getElementById('filterSelect').value;
 
-                                            const ws = XLSX.utils.aoa_to_sheet(data);
-
-                                            ws['!merges'] = [{ s: { r: 0, c: 0 }, e: { r: 0, c: 1 } }];
-
-                                            ws['A1'].s = {
-                                                font: { bold: true, sz: 14 },
-                                                alignment: { horizontal: "center", vertical: "center" }
-                                            };
-
-                                            // Kẻ viền cho toàn bộ dữ liệu
-                                            const range = XLSX.utils.decode_range(ws['!ref']);
-                                            for (let R = range.s.r; R <= range.e.r; ++R) {
-                                                for (let C = range.s.c; C <= range.e.c; ++C) {
-                                                    const cell_address = { c: C, r: R };
-                                                    const cell_ref = XLSX.utils.encode_cell(cell_address);
-                                                    if (!ws[cell_ref]) continue;
-
-                                                    ws[cell_ref].s = ws[cell_ref].s || {};
-                                                    ws[cell_ref].s.border = {
-                                                        top: { style: "thin", color: { auto: 1 } },
-                                                        bottom: { style: "thin", color: { auto: 1 } },
-                                                        left: { style: "thin", color: { auto: 1 } },
-                                                        right: { style: "thin", color: { auto: 1 } }
-                                                    };
+                                                let title = '';
+                                                if (productType === 'non-seller') {
+                                                    title = 'Danh sách sản phẩm không bán chạy trong một tháng';
+                                                } else {
+                                                    switch (timeFilter) {
+                                                        case 'week':
+                                                            title = 'Danh sách sản phẩm bán chạy trong tuần';
+                                                            break;
+                                                        case 'month':
+                                                            title = 'Danh sách sản phẩm bán chạy trong tháng';
+                                                            break;
+                                                        case 'year':
+                                                            title = 'Danh sách sản phẩm bán chạy trong năm';
+                                                            break;
+                                                        default:
+                                                            title = 'Danh sách sản phẩm bán chạy';
+                                                    }
                                                 }
+
+                                                const tableBody = document.getElementById('bestSellingProducts');
+                                                const rows = tableBody.querySelectorAll('tr');
+
+                                                const data = [
+                                                    [title],
+                                                    ["Tên sản phẩm", "Đã bán"]
+                                                ];
+
+                                                let hasData = false;
+
+                                                rows.forEach(row => {
+                                                    const cells = row.querySelectorAll('td');
+                                                    if (cells.length === 2 && cells[0].textContent !== 'Không có sản phẩm nào') {
+                                                        hasData = true;
+                                                        data.push([
+                                                            cells[0].textContent.trim(),
+                                                            cells[1].textContent.trim()
+                                                        ]);
+                                                    }
+                                                });
+
+                                                if (!hasData) {
+                                                    alert("Không có dữ liệu để xuất Excel.");
+                                                    return;
+                                                }
+
+                                                const ws = XLSX.utils.aoa_to_sheet(data);
+
+                                                ws['!merges'] = [{ s: { r: 0, c: 0 }, e: { r: 0, c: 1 } }];
+
+                                                ws['A1'].s = {
+                                                    font: { bold: true, sz: 14 },
+                                                    alignment: { horizontal: "center", vertical: "center" }
+                                                };
+
+                                                // Kẻ viền cho toàn bộ dữ liệu
+                                                const range = XLSX.utils.decode_range(ws['!ref']);
+                                                for (let R = range.s.r; R <= range.e.r; ++R) {
+                                                    for (let C = range.s.c; C <= range.e.c; ++C) {
+                                                        const cell_address = { c: C, r: R };
+                                                        const cell_ref = XLSX.utils.encode_cell(cell_address);
+                                                        if (!ws[cell_ref]) continue;
+
+                                                        ws[cell_ref].s = ws[cell_ref].s || {};
+                                                        ws[cell_ref].s.border = {
+                                                            top: { style: "thin", color: { auto: 1 } },
+                                                            bottom: { style: "thin", color: { auto: 1 } },
+                                                            left: { style: "thin", color: { auto: 1 } },
+                                                            right: { style: "thin", color: { auto: 1 } }
+                                                        };
+                                                    }
+                                                }
+
+                                                const wb = XLSX.utils.book_new();
+                                                XLSX.utils.book_append_sheet(wb, ws, "Top Sản Phẩm");
+
+                                                const safeFileName = toSafeFileName(title);
+                                                XLSX.writeFile(wb, safeFileName + ".xlsx");
+                                            });
+
+                                            function toSafeFileName(str) {
+                                                return str
+                                                    .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+                                                    .replace(/[^a-zA-Z0-9]/g, "_")
+                                                    .replace(/_+/g, "_")
+                                                    .replace(/^_|_$/g, "");
                                             }
-
-                                            const wb = XLSX.utils.book_new();
-                                            XLSX.utils.book_append_sheet(wb, ws, "Top Sản Phẩm");
-
-                                            const safeFileName = toSafeFileName(title);
-                                            XLSX.writeFile(wb, safeFileName + ".xlsx");
-                                        });
-
-                                        function toSafeFileName(str) {
-                                            return str
-                                                .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
-                                                .replace(/[^a-zA-Z0-9]/g, "_")
-                                                .replace(/_+/g, "_")
-                                                .replace(/^_|_$/g, "");
-                                        }
 
                                         </script>
                                     </div>
@@ -702,7 +729,17 @@
         gradient.addColorStop(1, "rgba(215, 227, 244, 0)");
 
         fetch('/revenue')
-            .then(response => response.json())
+            .then(response => {
+                if (!response.ok) {
+                    if (response.status === 401) {
+                        window.location.href = "/login.jsp";
+                        throw new Error("Unauthorized"); // Dừng luôn flow
+                    } else {
+                        throw new Error("HTTP error " + response.status);
+                    }
+                }
+                return response.json();
+            })
             .then(data => {
                 new Chart(ctx, {
                     type: "line",

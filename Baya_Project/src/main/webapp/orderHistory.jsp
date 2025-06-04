@@ -138,7 +138,7 @@
                 <div class="btn-another">
                   <button class="btn-cancel btn-detail" onclick="goToInforOrderDetail('${o.orderId}')">Xem chi tiết</button>
 
-                  <c:if test="${o.orderStatusID==1 || o.orderStatusID==2}">
+                  <c:if test="${o.orderStatusID==1}">
                     <button class="btn-cancel" onclick="cancelOrder(this,'${o.orderId}')">Hủy đơn</button>
                   </c:if>
                 </div>
@@ -320,8 +320,7 @@
                 let actionButton = '';
                 if (order.orderStatusID === 1) {
                   actionButton = '<button class="btn-cancel" onclick="cancelOrder(this,\'' + order.orderId + '\')">Hủy đơn</button>';
-                } else if (order.orderStatusID === 2) {
-                  actionButton = '<button class="btn-cancel" onclick="cancelOrder(this,\'' + order.orderId + '\')">Hủy đơn</button>';
+
                 } else if (order.orderStatusID === 3) {
 
                 }

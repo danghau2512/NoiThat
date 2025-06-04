@@ -207,7 +207,19 @@
                 "Content-Type": "application/json"
             }
         })
-            .then(res => res.json())
+            .then(res => {
+                if (!response.ok) {
+                    // Tự ném lỗi để chuyển xuống .catch
+                    if (response.status === 401) {
+                        // Redirect nếu 401
+                        window.location.href = "/login.jsp";
+                        throw new Error("Unauthorized"); // Dừng luôn flow
+                    } else {
+                        throw new Error("HTTP error " + response.status);
+                    }
+                }
+                return response.json();
+            })
             .then(data => {
 
                 let issue = data.data;

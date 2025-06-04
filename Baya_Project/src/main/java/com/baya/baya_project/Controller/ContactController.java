@@ -4,6 +4,7 @@ import com.baya.baya_project.Dao.NewsDao;
 import com.baya.baya_project.Model.Contact;
 import com.baya.baya_project.Model.News;
 import com.baya.baya_project.Model.User;
+import com.baya.baya_project.Model.UserPrincipal;
 import com.baya.baya_project.service.ContactService;
 import com.baya.baya_project.service.LogService;
 import jakarta.servlet.*;
@@ -46,6 +47,9 @@ public class ContactController extends HttpServlet {
         String phone = request.getParameter("phone_contact");
         String fullname = request.getParameter("fullname_contact");
         String content = request.getParameter("content_contact");
+
+        UserPrincipal user= (UserPrincipal) request.getSession().getAttribute("user");
+        int userID = user.getUser().getUserID();
 
         ContactService  service = new ContactService();
         boolean isSuccess = service.insertContact(new Contact(fullname,Long.valueOf(phone),
