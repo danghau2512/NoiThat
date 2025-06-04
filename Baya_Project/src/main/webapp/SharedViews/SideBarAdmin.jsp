@@ -122,7 +122,7 @@
             </a>
         </li>
         <li class="sidebar-item">
-            <a href="/admin/comments/view" class="sidebar-link d-flex gap-3">
+            <a href="/admin/comments/view/comments" class="sidebar-link d-flex gap-3">
                 <i class="fa-solid fa-comments"></i>
                 <div>Quản lí bình luận</div>
             </a>
