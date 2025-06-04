@@ -36,12 +36,12 @@
         <i class="fa-solid fa-border-all fa-lg"></i>
       </button>
       <div class="sidebar-logo">
-        <a href="adminPage.jsp">Admin</a>
+        <a href="Dashboardadmin.jsp">Admin</a>
       </div>
     </div>
     <ul class="sidebar-nav">
       <li class="sidebar-item">
-        <a href="adminPage.jsp" class="sidebar-link d-flex gap-3">
+        <a href="Dashboardadmin.jsp" class="sidebar-link d-flex gap-3">
           <i class="fa-solid fa-house"></i>
           <div>Tổng Quan</div>
         </a>
@@ -59,13 +59,13 @@
         </a>
       </li>
       <li class="sidebar-item">
-        <a href="orderPage.jsp" class="sidebar-link d-flex gap-3">
+        <a href="orderPageAdmin.jsp" class="sidebar-link d-flex gap-3">
           <i class="fa-solid fa-file-invoice-dollar"></i>
           <div>Danh Sách Đơn Hàng</div>
         </a>
       </li>
       <li class="sidebar-item">
-        <a href="promotionPage.jsp" class="sidebar-link d-flex gap-3">
+        <a href="promotionPageAdmin.jsp" class="sidebar-link d-flex gap-3">
           <i class="fa-solid fa-gift"></i>
           <div>Danh Sách Khuyến Mãi</div>
         </a>
@@ -89,7 +89,7 @@
     <div class="row">
       <nav aria-label="breadcrumb" class="productspage-breadcrumb">
         <ul class="breadcrumb">
-          <li class="breadcrumb-item"><a href="adminPage.jsp"><i class="fa-solid fa-house " style="margin:2px ;"></i>Tổng Quan</a></li>
+          <li class="breadcrumb-item"><a href="Dashboardadmin.jsp"><i class="fa-solid fa-house " style="margin:2px ;"></i>Tổng Quan</a></li>
 
           <li class="breadcrumb-item active" aria-current="page"><i class="fa-solid fa-user"  style="margin:2px ;"></i>Danh Sách Người Dùng</li>
         </ul>

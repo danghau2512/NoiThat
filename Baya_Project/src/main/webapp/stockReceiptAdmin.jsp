@@ -1,4 +1,4 @@
-<%--
+<%@ page import="com.baya.baya_project.Model.UserPrincipal" %><%--
   Created by IntelliJ IDEA.
   User: ASUS
   Date: 04/10/25
@@ -17,14 +17,14 @@
     <script rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/js/fontawesome.min.js"></script>
     <script src="https://kit.fontawesome.com/68512d5542.js" crossorigin="anonymous"></script>
 
-    <link rel="stylesheet" href="assets/css/layout/styleAdmin.css">
-    <link rel="stylesheet" href="assets/css/pages/stockReceiptAdmin.css">
+    <link rel="stylesheet" href="/assets/css/pages/stockReceiptAdmin.css">
     <link href="https://cdn.datatables.net/2.2.1/css/dataTables.bootstrap5.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/exceljs/dist/exceljs.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
+    <link rel="stylesheet" href="/assets/css/layout/styleAdmin.css">
 
     <title>Báo cáo kho</title>
 
@@ -38,10 +38,16 @@
     <div class="container">
         <h2> Báo cáo</h2>
 
+        <% UserPrincipal user = (UserPrincipal) request.getSession().getAttribute("user");
+            if(user.hasPermission("inventories","create")){
+        %>
         <div class="toolbar">
             <button type="button"
                     data-bs-toggle="modal" data-bs-target="#nhapKhoModal">📥 Nhập kho</button>
         </div>
+        <%
+            }
+        %>
 
         <div class="filters" action="report" method="get">
 
@@ -69,13 +75,28 @@
 
             </tbody>
         </table>
-        <div class="d-flex justify-content-start mt-3 gap-2">
+        <div class="d-flex justify-content-start mt-5 gap-2">
+
+            <%
+                if(user.hasPermission("inventories","exportPDF")){
+            %>
             <button class="btn btn-danger btn-print-pdf">
                 <i class="fa-solid fa-file-pdf"></i> PDF
             </button>
+
+            <%}%>
+
+            <%
+                if(user.hasPermission("inventories","exportExel")){
+            %>
             <button class="btn btn-success btn-export-excel">
                 <i class="fa-solid fa-file-excel"></i> Excel
             </button>
+
+            <%}%>
+
+
+
         </div>
     </div>
 
@@ -83,7 +104,7 @@
 
     <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.6/dist/umd/popper.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="../assets/js/scriptAdmin.js"></script>
+    <script src="/assets/js/scriptAdmin.js"></script>
 
 </div>
 
@@ -137,7 +158,7 @@
 
     $(document).ready(function () {
         table = $('#receipt_table').DataTable({
-            "ajax": "load-receipt-stock?action=all",
+            "ajax": "/load-receipt-stock?action=all",
             "columns": [
                 { "data": "id" },
                 { "data": "receipt_type" },
@@ -165,7 +186,7 @@
     });
 
     function loadReceipt(id) {
-        fetch("load-receipt-stock?action=detail&id=" + id, {
+        fetch("/load-receipt-stock?action=detail&id=" + id, {
             method: "GET",
             headers: {
                 "Content-Type": "application/json"

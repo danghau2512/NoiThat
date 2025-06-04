@@ -395,7 +395,6 @@ a.sidebar-link:hover {
 .img-avatar:hover {
     filter: brightness(1.2);
     cursor: pointer;
-    border-radius: 3px solid black;
 }
 
 .profile {

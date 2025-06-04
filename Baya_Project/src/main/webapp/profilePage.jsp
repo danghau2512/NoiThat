@@ -24,12 +24,12 @@
                     <i class="fa-solid fa-border-all fa-lg"></i>
                 </button>
                 <div class="sidebar-logo">
-                    <a href="adminPage.jsp">Admin </a>
+                    <a href="Dashboardadmin.jsp">Admin </a>
                 </div>
             </div>
             <ul class="sidebar-nav">
                 <li class="sidebar-item ">
-                    <a href="adminPage.jsp" class="sidebar-link d-flex gap-3">
+                    <a href="Dashboardadmin.jsp" class="sidebar-link d-flex gap-3">
                         <i class="fa-solid fa-house"></i>
                         <div>Tổng Quan</div>
                     </a>
@@ -47,13 +47,13 @@
                     </a>
                 </li>
                 <li class="sidebar-item">
-                    <a href="orderPage.jsp" class="sidebar-link d-flex gap-3">
+                    <a href="orderPageAdmin.jsp" class="sidebar-link d-flex gap-3">
                         <i class="fa-solid fa-file-invoice-dollar"></i>
                         <div>Danh Sách Đơn Hàng</div>
                     </a>
                 </li>
                 <li class="sidebar-item">
-                    <a href="promotionPage.jsp" class="sidebar-link d-flex gap-3">
+                    <a href="promotionPageAdmin.jsp" class="sidebar-link d-flex gap-3">
                         <i class="fa-solid fa-gift"></i>
                         <div>Danh Sách Khuyến Mãi</div>
                     </a>

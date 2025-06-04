@@ -12,12 +12,12 @@
             <i class="fa-solid fa-border-all fa-lg"></i>
         </button>
         <div class="sidebar-logo">
-            <a href="adminPage.jsp">Admin </a>
+            <a href="/admin/dashboards/view/dashboards_view">Admin </a>
         </div>
     </div>
     <ul class="sidebar-nav">
         <li class="sidebar-item ">
-            <a href="adminPage.jsp" class="sidebar-link d-flex gap-3">
+            <a href="/admin/dashboards/view/dashboards_view" class="sidebar-link d-flex gap-3">
                 <i class="fa-solid fa-house"></i>
                 <div>Tổng Quan</div>
             </a>
@@ -35,7 +35,7 @@
             </a>
         </li>
         <li class="sidebar-item">
-            <a href="orderPage.jsp" class="sidebar-link d-flex gap-3">
+            <a href="/admin/orders/view/order_view" class="sidebar-link d-flex gap-3">
                 <i class="fa-solid fa-file-invoice-dollar"></i>
                 <div>Danh Sách Đơn Hàng</div>
             </a>
@@ -67,20 +67,20 @@
 
 
         <li class="sidebar-item">
-            <a href="/stock-receipt-admin" class="sidebar-link d-flex gap-3">
+            <a href="/admin/inventories/view/stock-receipt-admin" class="sidebar-link d-flex gap-3">
                 <i class="fa-solid fa-file-import"></i>
                 <div>Quản lí Nhập Kho</div>
             </a>
         </li>
 
         <li class="sidebar-item">
-            <a href="/stock-issue-admin" class="sidebar-link d-flex gap-3">
+            <a href="/admin/dispatches/view/stock-issue-admin" class="sidebar-link d-flex gap-3">
                 <i class="fa-solid fa-file-export"></i>
                 <div>Quản lí Xuất kho</div>
             </a>
         </li>
         <li class="sidebar-item">
-            <a href="/inventoryHistory" class="sidebar-link d-flex gap-3">
+            <a href="/admin/warehouseHistories/view/inventoryHistory" class="sidebar-link d-flex gap-3">
                 <i class="fa-solid fa-clock-rotate-left"></i>
                 <div>Lịch sử kho hàng</div>
             </a>
@@ -90,7 +90,7 @@
 
         </li>
         <li class="sidebar-item">
-            <a href="promotionPage.jsp" class="sidebar-link d-flex gap-3">
+            <a href="/admin/promotions/view/promotion_view" class="sidebar-link d-flex gap-3">
                 <i class="fa-solid fa-gift"></i>
                 <div>Danh Sách Khuyến Mãi</div>
             </a>
@@ -108,7 +108,7 @@
             </a>
         </li>
         <li class="sidebar-item">
-            <a href="/comments" class="sidebar-link d-flex gap-3">
+            <a href="/admin/comments/view/comments" class="sidebar-link d-flex gap-3">
                 <i class="fa-solid fa-comments"></i>
                 <div>Quản lí bình luận</div>
             </a>

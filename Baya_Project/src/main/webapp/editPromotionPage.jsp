@@ -26,8 +26,8 @@
                     <ul class="breadcrumb">
                         <li class="breadcrumb-item"><a href="adminPage.html"><i class="fa-solid fa-house "
                                     style="margin:2px ;"></i>Tổng Quan</a></li>
-                        <li class="breadcrumb-item"><a href="promotionPage.jsp"> <i class="fa-solid fa-gift"
-                                                                                    style="margin:2px;"></i> Danh Sách Khuyến Mãi</a></li>
+                        <li class="breadcrumb-item"><a href="promotionPageAdmin.jsp"> <i class="fa-solid fa-gift"
+                                                                                         style="margin:2px;"></i> Danh Sách Khuyến Mãi</a></li>
                         <li class="breadcrumb-item active" aria-current="page">Chỉnh Sửa Khuyến Mãi</li>
                     </ul>
                 </nav>

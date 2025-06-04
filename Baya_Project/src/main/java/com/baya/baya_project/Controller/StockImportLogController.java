@@ -25,13 +25,13 @@ public class StockImportLogController extends HttpServlet {
             }
 
             // Forward sang JSP để hiển thị
-            request.getRequestDispatcher("adminPage.jsp").forward(request, response);
+            request.getRequestDispatcher("Dashboardadmin.jsp").forward(request, response);
 
         } catch (Exception e) {
             e.printStackTrace();
             // Nếu lỗi server, gửi thông báo lỗi sang JSP
             request.setAttribute("errorMessage", "Lỗi server.");
-            request.getRequestDispatcher("adminPage.jsp").forward(request, response);
+            request.getRequestDispatcher("Dashboardadmin.jsp").forward(request, response);
         }
     }
 }

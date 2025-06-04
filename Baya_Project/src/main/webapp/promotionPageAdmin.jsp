@@ -1,3 +1,4 @@
+<%@ page import="com.baya.baya_project.Model.UserPrincipal" %>
 <!DOCTYPE html>
 <html lang="vi">
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
@@ -11,7 +12,7 @@
             integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
        
         <script src="https://kit.fontawesome.com/68512d5542.js" crossorigin="anonymous"></script>
-        <link rel="stylesheet" href="assets/css/layout/styleAdmin.css">
+        <link rel="stylesheet" href="/assets/css/layout/styleAdmin.css">
 
 
         <!-- Thêm Datatable-->
@@ -33,17 +34,13 @@
         <script src="https://cdn.datatables.net/select/2.1.0/js/dataTables.select.js"></script>
         <script src="https://cdn.datatables.net/select/2.1.0/js/select.dataTables.js"></script>
 
-        <!-- Jquery UI-->
         <script src="https://cdnjs.cloudflare.com/ajax/libs/jqueryui/1.14.1/jquery-ui.min.js" integrity="sha512-MSOo1aY+3pXCOCdGAYoBZ6YGI0aragoQsg1mKKBHXCYPIWxamwOE7Drh+N5CPgGI5SA9IEKJiPjdfqWFWmZtRA==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/jqueryui/1.14.1/themes/base/jquery-ui.min.css" integrity="sha512-TFee0335YRJoyiqz8hA8KV3P0tXa5CpRBSoM0Wnkn7JoJx1kaq1yXL/rb8YFpWXkMOjRcv5txv+C6UluttluCQ==" crossorigin="anonymous" referrerpolicy="no-referrer" />
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/jqueryui/1.14.1/themes/base/theme.min.css" integrity="sha512-lfR3NT1DltR5o7HyoeYWngQbo6Ec4ITaZuIw6oAxIiCNYu22U5kpwHy9wAaN0vvBj3U6Uy2NNtAfiaKcDxfhTg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
 
-
-        <!--Micromodal.js-->
         <script src="https://cdn.jsdelivr.net/npm/micromodal/dist/micromodal.min.js"></script>
         <link rel="stylesheet" href="/assets/css/micromodal.css">
 
-        <!--Notyf-->
         <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/notyf@3/notyf.min.css">
 
     </head>
@@ -69,9 +66,14 @@
 
             <!-- Nút thêm và xem khuyến mãi đã xóa -->
             <div class="row button-center-container">
+                <% UserPrincipal user = (UserPrincipal) request.getSession().getAttribute("user");
+                    if(user.hasPermission("promotions","create")){
+                %>
                 <div class="col-md-6 button-left">
                     <button class="btn btn-light btn-primary" id="btn-add"><a href="createPromotionPage.jsp" style="color: #fff;">Tạo Khuyến Mãi</a></button>
                 </div>
+
+                <% }%>
             </div>
 
             <!-- Bảng danh sách khuyến mãi -->
@@ -122,7 +124,7 @@
 
 <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.6/dist/umd/popper.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
-<script src="assets/js/scriptAdmin.js"></script>
+<script src="/assets/js/scriptAdmin.js"></script>
 <script>
     var table = new DataTable('#voucher', {
         ajax: {
