@@ -1,4 +1,5 @@
 <%@ page import="com.baya.baya_project.Model.User" %>
+<%@ page import="jakarta.servlet.http.HttpSession" %>
 <!DOCTYPE html>
 <html>
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>

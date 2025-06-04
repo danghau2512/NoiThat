@@ -51,11 +51,10 @@ public class UpdateFeeController extends HttpServlet {
         JSONObject jsonObject = new JSONObject();
         if (cart != null) {
             cart.setFee(fee);
+            cart.setDiscountShipping(0);
             session.setAttribute("cart", cart);
             jsonObject.put("success", true);
             jsonObject.put("totalPrice", cart.totalPriceCart());
-
-
         }
 
         // Gửi phản hồi

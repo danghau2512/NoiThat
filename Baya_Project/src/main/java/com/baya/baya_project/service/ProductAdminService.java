@@ -107,72 +107,50 @@ public ProductAdminService(){
     public List<Product> getProductsToImport() {
         List<Product> products = jdbi.withHandle(handle -> {
             return handle.createQuery(
-                            "SELECT " +
-                                    "p.productID, " +
-                                    "p.name, " +
-                                    "returns.returnOrderID, " +
-                                    "COALESCE(sales.totalPro, 0) AS monthlySales, " +
-                                    "COALESCE(proc.processingQuantity, 0) AS processingQuantity, " +
-                                    "COALESCE(returns.returnCount, 0) AS returnCount, " +
-                                    "GREATEST(0, (COALESCE(sales.totalPro, 0) + COALESCE(proc.processingQuantity, 0)) - p.quanlityStock) AS quantityToImport, " +
-                                    "CASE " +
-                                    "    WHEN (COALESCE(sales.totalPro, 0) + COALESCE(proc.processingQuantity, 0)) - p.quanlityStock > 0 " +
-                                    "    THEN GREATEST(0, (COALESCE(sales.totalPro, 0) + COALESCE(proc.processingQuantity, 0)) - p.quanlityStock) + COALESCE(returns.returnCount, 0) " +
-                                    "    ELSE COALESCE(returns.returnCount, 0) " +
-                                    "END AS totalQuantity " +
-                                    "FROM products p " +
-                                    "LEFT JOIN ( " +
-                                    "    SELECT od.productID, SUM(od.quantity) AS processingQuantity " +
-                                    "    FROM order_detail od " +
-                                    "    JOIN orders o ON o.orderID = od.orderID " +
-                                    "    WHERE o.orderStatusID = 1 " +
-                                    "    GROUP BY od.productID " +
-                                    ") proc ON p.productID = proc.productID " +
-                                    "LEFT JOIN ( " +
-                                    "    SELECT od.productID, SUM(od.quantity) AS totalPro " +
-                                    "    FROM order_detail od " +
-                                    "    JOIN orders o ON o.orderID = od.orderID " +
-                                    "    WHERE o.orderStatusID = 3 " +
-                                    "    AND o.deliveredDate >= DATE_SUB(CURDATE(), INTERVAL 3 MONTH) " +
-                                    "    GROUP BY od.productID " +
-                                    ") sales ON p.productID = sales.productID " +
-                                    "LEFT JOIN ( " +
-                                    "    SELECT od.productID, SUM(od.quantity) AS returnCount, MAX(o.orderID) AS returnOrderID " +
-                                    "    FROM order_detail od " +
-                                    "    JOIN return_request_order  o ON o.orderID = od.orderID " +
-                                    "    WHERE o.status = 'Đang xử lý' " +
-                                    "    GROUP BY od.productID " +
-                                    ") returns ON p.productID = returns.productID " +
-                                    "HAVING totalQuantity > 0"
-                    ).mapToBean(Product.class)
-                    .list();
+                    "SELECT " +
+                            "p.productID, " +
+                            "p.name, " +
+                            "returns.returnOrderID, " +
+                            "COALESCE(sales.totalPro, 0) AS monthlySales, " +
+                            "COALESCE(proc.processingQuantity, 0) AS processingQuantity, " +
+                            "COALESCE(returns.returnCount, 0) AS returnCount, " +
+                            "COALESCE(i.quantity, 0) AS quanlityStock, " +
+                            "GREATEST(0, (COALESCE(sales.totalPro, 0) + COALESCE(proc.processingQuantity, 0)) - COALESCE(i.quantity, 0)) AS quantityToImport, " +
+                            "CASE " +
+                            "    WHEN (COALESCE(sales.totalPro, 0) + COALESCE(proc.processingQuantity, 0)) - COALESCE(i.quantity, 0) > 0 " +
+                            "    THEN GREATEST(0, (COALESCE(sales.totalPro, 0) + COALESCE(proc.processingQuantity, 0)) - COALESCE(i.quantity, 0)) + COALESCE(returns.returnCount, 0) " +
+                            "    ELSE COALESCE(returns.returnCount, 0) " +
+                            "END AS totalQuantity " +
+                            "FROM products p " +
+                            "LEFT JOIN inventory i ON p.productID = i.productID " +
+                            "LEFT JOIN ( " +
+                            "    SELECT od.productID, SUM(od.quantity) AS processingQuantity " +
+                            "    FROM order_detail od " +
+                            "    JOIN orders o ON o.orderID = od.orderID " +
+                            "    WHERE o.orderStatusID = 1 " +
+                            "    GROUP BY od.productID " +
+                            ") proc ON p.productID = proc.productID " +
+                            "LEFT JOIN ( " +
+                            "    SELECT od.productID, SUM(od.quantity) AS totalPro " +
+                            "    FROM order_detail od " +
+                            "    JOIN orders o ON o.orderID = od.orderID " +
+                            "    WHERE o.orderStatusID = 3 " +
+                            "    AND o.deliveredDate >= DATE_SUB(CURDATE(), INTERVAL 3 MONTH) " +
+                            "    GROUP BY od.productID " +
+                            ") sales ON p.productID = sales.productID " +
+                            "LEFT JOIN ( " +
+                            "    SELECT od.productID, SUM(od.quantity) AS returnCount, MAX(o.orderID) AS returnOrderID " +
+                            "    FROM order_detail od " +
+                            "    JOIN return_request_order o ON o.orderID = od.orderID " +
+                            "    WHERE o.status = 'Hoàn trả' AND imported = 0 " +
+                            "    GROUP BY od.productID " +
+                            ") returns ON p.productID = returns.productID " +
+                            "HAVING totalQuantity > 0"
+            ).mapToBean(Product.class).list();
         });
-        // Ghi vào bảng thống kê
-//        for (Product product : products) {
-//            String note;
-//            if (product.getQuantityToImport() > 0 && product.getReturnCount() > 0) {
-//                note = "Trả hàng, Hết hàng";
-//            } else if (product.getReturnCount() > 0) {
-//                note = "Trả hàng";
-//            } else if (product.getQuantityToImport() > 0) {
-//                note = "Hết hàng";
-//            } else {
-//                note = "-";
-//            }
-//
-//            jdbi.useHandle(handle -> {
-//                handle.createUpdate("INSERT INTO stock_import_log (productID, name, totalQuantity, note, isVisible) " +
-//                                "VALUES (:productID, :name, :totalQuantity, :note, TRUE)")
-//                        .bind("productID", product.getProductID())
-//                        .bind("name", product.getName())
-//                        .bind("totalQuantity", product.getTotalQuantity())
-//                        .bind("note", note)
-//                        .execute();
-//            });
-//        }
+
         return products;
     }
-
     public List<Product> getVisibleStockImportLogs() {
         return jdbi.withHandle(handle ->
                 handle.createQuery("SELECT productID, name, totalQuantity, note FROM stock_import_log WHERE isVisible = TRUE")

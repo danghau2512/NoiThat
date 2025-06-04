@@ -35,16 +35,13 @@ public class PaymentVNPayController extends HttpServlet {
 
     @Override
     protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
-        Calendar cld = Calendar.getInstance(TimeZone.getTimeZone("Asia/Ho_Chi_Minh"));
-        SimpleDateFormat formatter = new SimpleDateFormat("yyyyMMddHHmmss");
-        formatter.setTimeZone(TimeZone.getTimeZone("Asia/Ho_Chi_Minh")); // Đặt timezone cho formatter luôn!
-
 
         String vnp_Version = "2.1.0";
         String vnp_Command = "pay";
         String orderType = "other";
         Cart cart = (Cart) req.getSession(true).getAttribute("cart");
         String bankCode = req.getParameter("bankCode");
+
 
         String vnp_TxnRef = ConfigVNPay.getRandomNumber(8);
         String vnp_IpAddr = ConfigVNPay.getIpAddress(req);
@@ -80,6 +77,9 @@ public class PaymentVNPayController extends HttpServlet {
         vnp_Params.put("vnp_ReturnUrl", ConfigVNPay.vnp_ReturnUrl);
         vnp_Params.put("vnp_IpAddr", vnp_IpAddr);
 
+        Calendar cld = Calendar.getInstance(TimeZone.getTimeZone("Asia/Ho_Chi_Minh"));
+        SimpleDateFormat formatter = new SimpleDateFormat("yyyyMMddHHmmss");
+        formatter.setTimeZone(TimeZone.getTimeZone("Asia/Ho_Chi_Minh")); // Đặt timezone cho formatter luôn!
         String vnp_CreateDate = formatter.format(cld.getTime());
         vnp_Params.put("vnp_CreateDate", vnp_CreateDate);
 
@@ -116,6 +116,4 @@ public class PaymentVNPayController extends HttpServlet {
         String paymentUrl = ConfigVNPay.vnp_PayUrl + "?" + queryUrl;
         resp.sendRedirect(paymentUrl);
     }
-
-
 }

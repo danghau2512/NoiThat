@@ -46,7 +46,7 @@ public class StockReceiptDao implements  DaoInterface<StockReceipt>{
                         .bind("id", id)
                         .mapToBean(StockReceiptDetail.class)
                         .list();
-                receipt.setItems(details);
+                receipt.setItems(details,receipt.getReceipt_type());
             }
 
             return receipt;

@@ -109,4 +109,11 @@ public class StockIssue {
     public void setOrderID(Integer orderID) {
         this.orderID = orderID;
     }
+
+    public void setItems(List<StockIssueDetail> details, String issueType) {
+        this.items = details;
+        for (StockIssueDetail detail : details) {
+            detail.setIssue_type(issueType);
+        }
+    }
 }

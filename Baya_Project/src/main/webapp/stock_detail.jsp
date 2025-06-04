@@ -29,6 +29,8 @@
         <th>Mã</th>
         <th>Số lượng</th>
         <th>Số tiền</th>
+        <th>Loại phiếu</th>
+
     </tr>
     </thead>
     <tbody id="receipt-detail-body">

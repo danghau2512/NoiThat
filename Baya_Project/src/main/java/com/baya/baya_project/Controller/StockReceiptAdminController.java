@@ -13,7 +13,9 @@ import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.PrintWriter;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 @WebServlet(name = "StockReceiptAdmin", value = "/admin/inventories/view/stock-receipt-admin")
 public class StockReceiptAdminController extends HttpServlet {
@@ -31,68 +33,60 @@ public class StockReceiptAdminController extends HttpServlet {
     @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
         request.setCharacterEncoding("UTF-8");
-        response.setContentType("text/plain; charset=UTF-8");
+        response.setContentType("application/json; charset=UTF-8");
 
-        response.setContentType("application/json");
         PrintWriter out = response.getWriter();
 
-        // Đọc JSON
-       try{
-           StringBuilder sb = new StringBuilder();
-           String line;
-           BufferedReader reader = request.getReader();
-           while ((line = reader.readLine()) != null) {
-               sb.append(line);
-           }
+        try {
+            StringBuilder sb = new StringBuilder();
+            String line;
+            BufferedReader reader = request.getReader();
+            while ((line = reader.readLine()) != null) {
+                sb.append(line);
+            }
 
+            JSONObject json = new JSONObject(sb.toString());
+            String receiptType = json.getString("receiptType");
+            String note = json.getString("note");
+            JSONArray items = json.getJSONArray("items");
 
+            StockReceipt receipt = new StockReceipt(11, note, receiptType);
 
+            Map<String, StockReceiptDetail> detailMap = new HashMap<>();
 
-           // Parse JSON
-           JSONObject json = new JSONObject(sb.toString());
-           String receiptType = json.getString("receiptType");
-           String note = json.getString("note");
-           JSONArray items = json.getJSONArray("items");
+            for (int i = 0; i < items.length(); i++) {
+                JSONObject item = items.getJSONObject(i);
+                String productId = item.getString("productId");
+                int quantity = item.getInt("quantity");
+                double price = item.getDouble("price");
+                double total = price * quantity;
 
-        UserPrincipal user = (UserPrincipal) request.getSession(true).getAttribute("user");
+                if (detailMap.containsKey(productId)) {
+                    StockReceiptDetail existing = detailMap.get(productId);
+                    existing.setQuantity(existing.getQuantity() + quantity);
+                    existing.setUnit_price(existing.getUnit_price() + total);
+                } else {
+                    StockReceiptDetail detail = new StockReceiptDetail(productId, quantity, total);
+                    detailMap.put(productId, detail);
+                }
+            }
 
-//        if(user == null || user.getRoleID() != 0) {
-//            response.sendRedirect("login");
-//            return;
-//
-//        }
+            List<StockReceiptDetail> details = new ArrayList<>(detailMap.values());
+            receipt.setItems(details);
 
-           StockReceipt receipt = new StockReceipt(user.getUser().getUserID(), note, receiptType);
-           List<StockReceiptDetail> details = new ArrayList<>();
+            StockService service = new StockService();
+            boolean check = service.addStockReceipt(receipt);
 
-           for (int i = 0; i < items.length(); i++) {
-               JSONObject item = items.getJSONObject(i);
-               System.out.println(item);
-               String productId = item.getString("productId");
-               int quantity = item.getInt("quantity");
-               double price = item.getDouble("price");
-               StockReceiptDetail detail = new StockReceiptDetail(
-                       productId, quantity, price*quantity);
-               details.add(detail);
-           }
+            if (check) {
+                out.write("{\"success\": true, \"message\": \"Nhập kho thành công!\"}");
+            } else {
+                out.write("{\"success\": false, \"message\": \"Lỗi khi nhập kho!\"}");
+            }
 
-           receipt.setItems(details);
-           StockService service = new StockService();
-           boolean check = service.addStockReceipt(receipt);
-           System.out.println(receiptType);
-           System.out.println(note);
-           System.out.println(items.toString());
-if(check){
-    out.write("{\"success\": true, \"message\": \"Nhập kho thành công!\"}");
-
-}else{
-    out.write("{\"success\": false, \"message\": \"Lỗi khi nhập kho!\"}");
-
-}
-
-       } catch (Exception e) {
-           out.write("{\"success\": false, \"message\": \"Lỗi khi nhập kho!\"}");
-
-       }
+        } catch (Exception e) {
+            out.write("{\"success\": false, \"message\": \"Lỗi khi nhập kho!\"}");
+            e.printStackTrace();
+        }
     }
+
 }

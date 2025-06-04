@@ -15,6 +15,7 @@ public class ReturnRequestOrder {
     private String imagePath;
     private String status;
     private String adminNote;
+    private int imported;
 
     public ReturnRequestOrder() {
     }
@@ -27,6 +28,7 @@ public class ReturnRequestOrder {
         this.status = status;
         this.adminNote = adminNote;
         this.responseDate =null;
+        this.imported = 0;
     }
 
 
@@ -111,5 +113,14 @@ public class ReturnRequestOrder {
         DateTimeFormatter formatter = DateTimeFormatter.ofPattern("'Ngày' dd 'tháng' MM 'năm' yyyy");
         return requestDate.format(formatter);
     }
+
+    public int getImported() {
+        return imported;
+    }
+
+    public void setImported(int imported) {
+        this.imported = imported;
+    }
+
 
 }
