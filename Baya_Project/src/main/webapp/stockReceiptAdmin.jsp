@@ -63,7 +63,7 @@
             <thead>
             <tr>
                 <th style="width: 10%;">Mã phiếu</th>
-                <th style="width: 10%;">Loại phiếu</th>
+<%--                <th style="width: 10%;">Loại phiếu</th>--%>
                 <th style="width: 10%">Ngày tạo</th>
                 <th style="width: 60%;">Mô tả</th>
                 <th style="width: 10%;">Chức năng</th>
@@ -161,7 +161,7 @@
             "ajax": "/load-receipt-stock?action=all",
             "columns": [
                 { "data": "id" },
-                { "data": "receipt_type" },
+                // { "data": "receipt_type" },
                 { "data": "receipt_date" },
                 { "data": "note" },
                 {
@@ -198,7 +198,7 @@
 
                 $('#title').text('Chi tiết phiếu kho ' + receipt.id);
                 $('#receipt-id').text(receipt.id);
-                $('#receipt-type').text(receipt.receipt_type);
+                // $('#receipt-type').text(receipt.receipt_type);
                 $('#receipt-date').text(receipt.receipt_date || 'N/A');
                 $('#receipt-note').text(receipt.note);
 
@@ -207,9 +207,10 @@
 
                 receipt.items.forEach(item => {
                     let row = '<tr>' +
-                        '<td>' + item.productID + '</td>' +
+                        '<td>' + item.name + '</td>' +
                         '<td>' + item.quantity + '</td>' +
                         '<td>' + item.unit_price.toLocaleString() + 'đ</td>' +
+                        '<td>' + (item.receipt_type || 'Không rõ') + '</td>' +
                         '</tr>';
                     tbody.append(row);
                 });

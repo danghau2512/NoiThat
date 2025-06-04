@@ -33,7 +33,9 @@
         <li class="sidebar-item ">
             <a href="/admin/users/view" class="sidebar-link d-flex gap-3">
                 <i class="fa-solid fa-person"></i>
+
                 <div>Quản lí nguời dùng</div>
+
             </a>
         </li>
         <li class="sidebar-item">

@@ -94,6 +94,7 @@
                 <th>Số lượng</th>
                 <th>Giá</th>
                 <th>Tổng giá</th>
+                <th>Loại nhập</th>
                 <th>Hành động</th>
             </tr>
             </thead>
@@ -204,6 +205,7 @@
                     "<td><input type='hidden' name='quantities' value='" + quantity + "'>" + quantity + "</td>" +
                     "<td><input type='hidden' name='prices' value='" + price + "'>" + price.toLocaleString() + " đ</td>" +
                     "<td>" + total.toLocaleString() + " đ</td>" +
+                    "<td><input type='hidden' name='receiptTypes' value='" + receiptType + "'>" + receiptType + "</td>" +
                     "<td><button type='button' class='btn btn-danger btn-delete'>Xóa</button></td>" +
                     "</tr>";
 
@@ -224,6 +226,7 @@
             const name = selectOption.text();
             const price = parseFloat(selectOption.data("price"));
             const quantity = parseInt($("#quantity").val());
+            const receiptType = $('#receiptType').val();
 
             if (!id || isNaN(quantity) || isNaN(price) || quantity <= 0 || price <= 0) {
                 notyf.error(`Vui lòng chọn sản phẩm và nhập số lượng hợp lệ`);
@@ -237,6 +240,7 @@
                 "<td><input type='hidden' name='quantities' value='" + quantity + "'>" + quantity + "</td>" +
                 "<td><input type='hidden' name='prices' value='" + price + "'>" + price.toLocaleString() + " đ</td>" +
                 "<td>" + total.toLocaleString() + " đ</td>" +
+                "<td><input type='hidden' name='receiptTypes' value='" + receiptType + "'>" + receiptType + "</td>" +
                 "<td><button type='button' class='btn btn-danger btn-delete'>Xóa</button></td>" +
                 "</tr>";
 
@@ -259,11 +263,13 @@
                 const productId = $(this).find("input[name='productIds']").val();
                 const quantity = parseInt($(this).find("input[name='quantities']").val());
                 const price = parseFloat($(this).find("input[name='prices']").val());
+                const rowReceiptType = $(this).find("input[name='receiptTypes']").val();
 
                 items.push({
                     productId: productId,
                     quantity: quantity,
-                    price: price
+                    price: price,
+                    receiptType: rowReceiptType
                 });
             });
 

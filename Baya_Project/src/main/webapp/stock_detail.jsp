@@ -18,7 +18,6 @@
 
 <div id="receipt-info">
     <span class="detail-label">Mã phiếu:</span> <span id="receipt-id"></span><br>
-    <span class="detail-label">Loại Phiếu:</span> <span id="receipt-type"></span><br>
     <span class="detail-label">Ngày tạo:</span> <span id="receipt-date"></span><br>
     <span class="detail-label">Ghi chú:</span> <span id="receipt-note"></span>
 </div>
@@ -26,11 +25,10 @@
 <table>
     <thead>
     <tr>
-        <th>Mã</th>
+        <th>Tên sản phẩm</th>
         <th>Số lượng</th>
         <th>Số tiền</th>
-        <th>Loại phiếu</th>
-
+        <th>Loại nhập</th>
     </tr>
     </thead>
     <tbody id="receipt-detail-body">

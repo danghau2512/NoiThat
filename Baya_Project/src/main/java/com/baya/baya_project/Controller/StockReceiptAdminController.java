@@ -59,6 +59,7 @@ public class StockReceiptAdminController extends HttpServlet {
                 String productId = item.getString("productId");
                 int quantity = item.getInt("quantity");
                 double price = item.getDouble("price");
+                String itemReceiptType = item.getString("receiptType");
                 double total = price * quantity;
 
                 if (detailMap.containsKey(productId)) {
@@ -67,6 +68,7 @@ public class StockReceiptAdminController extends HttpServlet {
                     existing.setUnit_price(existing.getUnit_price() + total);
                 } else {
                     StockReceiptDetail detail = new StockReceiptDetail(productId, quantity, total);
+                    detail.setReceipt_type(itemReceiptType);
                     detailMap.put(productId, detail);
                 }
             }
