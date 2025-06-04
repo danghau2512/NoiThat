@@ -465,7 +465,11 @@
                         });
                     }
                 },
-                error: function () {
+                error: function (xhr) {
+                    if (xhr.status === 401) {
+                        window.location.href = "/login.jsp";
+                        return;
+                    }
                     Swal.close();
                     Swal.fire({
                         icon: "error",
@@ -552,9 +556,11 @@
                         });
                     }
                 },
-                error: function (jqXHR, textStatus, errorThrown) {
-                    console.error("AJAX error:", textStatus, errorThrown);
-                    console.error("Response Text:", jqXHR.responseText);
+                error: function (xhr) {
+                    if (xhr.status === 401) {
+                        window.location.href = "/login.jsp";
+                        return;
+                    }
                     Swal.close();
                     Swal.fire({
                         icon: "error",

@@ -16,7 +16,6 @@ import java.util.List;
 
 @WebServlet(name = "DoardAdminController", value = "/admin/dashboards/view/dashboards_view")
 public class DoardAdminController extends HttpServlet {
-
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
    request.getRequestDispatcher("/Dashboardadmin.jsp").forward(request, response);
@@ -26,6 +25,5 @@ public class DoardAdminController extends HttpServlet {
     protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 
     }
-
 
 }

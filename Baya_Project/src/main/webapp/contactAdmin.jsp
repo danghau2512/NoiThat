@@ -41,23 +41,30 @@
 <%
   UserPrincipal us = (UserPrincipal) session.getAttribute("user");
   boolean canResponse = us.hasPermission("contacts", "response");
+  boolean canCreate = us.hasPermission("contacts", "create");
   boolean canView = us.hasPermission("contacts", "view");
   boolean canDelete = us.hasPermission("contacts", "delete");
   boolean exportExcel = us.hasPermission("contacts", "exportExcel");
   boolean exportPDF = us.hasPermission("contacts", "exportPDF");
   request.setAttribute("canView", canView);
+  request.setAttribute("canCreate", canCreate);
+  request.setAttribute("canResponse", canResponse);
+
   request.setAttribute("canDelete", canDelete);
   request.setAttribute("exportExcel", exportExcel);
   request.setAttribute("exportPDF", exportPDF);
 %>
 <script>
   var canview =  <%= canView %>;
+  var canview =  <%= canCreate %>;
   var canResponse = <%= canResponse %>;
   var canDelete = <%= canDelete %>;
   var exportExcel = <%= exportExcel %>;
   var exportPDF = <%= exportPDF %>;
   console.log("canview:", canview);
-  console.log("canCreate:", canResponse);
+  console.log("canResponse:", canResponse);
+
+  console.log("canCreate:", canCreate);
   console.log("canDelete:", canDelete);
   console.log("exportExcel:", exportExcel);
   console.log("exportPDF:", exportPDF);
@@ -132,13 +139,34 @@
               </c:if>
             </td>
             <td>
-              <button class="btn btn-sm ${contact.status == 'pending' ? 'btn-primary' : 'btn-info'}"
-                      onclick="replyContact('${contact.contactID}', '${contact.email}', '${contact.status}', '${contact.replyMessage}')">
-                <i class="fa-solid ${contact.status == 'pending' ? 'fa-reply' : 'fa-circle-info'}"></i>
-              </button>
-              <button class="btn btn-danger btn-sm btn-delete" data-bs-toggle="modal" data-bs-target="#contactModal" data-userid="${contact.contactID}">
-                <i class="fa-solid fa-trash"></i>
-              </button>
+
+              <c:choose>
+                <c:when test="${canResponse}">
+                  <button class="btn btn-sm ${contact.status == 'pending' ? 'btn-primary' : 'btn-info'}"
+                          onclick="replyContact('${contact.contactID}', '${contact.email}', '${contact.status}', '${contact.replyMessage}')">
+                    <i class="fa-solid ${contact.status == 'pending' ? 'fa-reply' : 'fa-circle-info'}"></i>
+                  </button>
+                </c:when>
+                <c:otherwise></c:otherwise>
+              </c:choose>
+
+              <c:choose>
+                <c:when test="${canDelete}">
+
+                  <button class="btn btn-danger btn-sm btn-delete" data-bs-toggle="modal" data-bs-target="#contactModal" data-userid="${contact.contactID}">
+                    <i class="fa-solid fa-trash"></i>
+                  </button>
+                </c:when>
+                <c:otherwise></c:otherwise>
+              </c:choose>
+
+
+
+
+
+
+
+
             </td>
 
           </tr>
@@ -147,14 +175,24 @@
       </table>
 
 
-
       <div class="d-flex justify-content-start mt-3 gap-2">
-        <button class="btn btn-danger btn-print-pdf">
-          <i class="fa-solid fa-file-pdf"></i> PDF
-        </button>
-        <button class="btn btn-success btn-export-excel">
-          <i class="fa-solid fa-file-excel"></i> Excel
-        </button>
+        <c:choose>
+          <c:when test="${exportPDF}">
+            <button class="btn btn-danger btn-print-pdf">
+              <i class="fa-solid fa-file-pdf"></i> PDF
+            </button>
+          </c:when>
+          <c:otherwise></c:otherwise>
+        </c:choose>
+        <c:choose>
+          <c:when test="${exportExcel}">
+            <button class="btn btn-success btn-export-excel">
+              <i class="fa-solid fa-file-excel"></i> Excel
+            </button>
+          </c:when>
+          <c:otherwise></c:otherwise>
+        </c:choose>
+
       </div>
 
     </div>
@@ -265,6 +303,8 @@
       return;
     }
     $.ajax({
+
+
       url: "/replyContact",
       type: "POST",
       data: {

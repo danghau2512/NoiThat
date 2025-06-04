@@ -1,8 +1,7 @@
-package com.baya.baya_project.Controller;
+package com.baya.baya_project.ViewAdmin;
 
 import com.baya.baya_project.Dao.ContactDao;
 import com.baya.baya_project.Model.Contact;
-import com.baya.baya_project.Model.User;
 import com.baya.baya_project.service.ContactService;
 import com.baya.baya_project.service.LogService;
 import jakarta.servlet.ServletException;

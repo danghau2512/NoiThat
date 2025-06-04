@@ -3,6 +3,7 @@ package com.baya.baya_project.Controller;
 import com.baya.baya_project.Dao.RoleDao;
 import com.baya.baya_project.Dao.UserDAO;
 import com.baya.baya_project.Dao.UserRoleDao;
+import com.baya.baya_project.Model.PermissionCacheManager;
 import com.baya.baya_project.Model.Roles;
 import com.baya.baya_project.service.LogService;
 import com.baya.baya_project.service.ResponseStatus;
@@ -61,6 +62,8 @@ public class EditRoleManager extends HttpServlet {
                 ResponseStatus.sendErrorResponse(response, HttpServletResponse.SC_INTERNAL_SERVER_ERROR, "Đã xảy ra lỗi trong quá trình thêm vào hệ thống ");
                 return;
             } else {
+
+                PermissionCacheManager.invalidateUser(userID);
                 jsonObject.put("success", true);
                 jsonObject.put("message", "Đã thêm thành công");
             }

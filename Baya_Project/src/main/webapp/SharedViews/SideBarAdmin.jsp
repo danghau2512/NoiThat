@@ -5,6 +5,13 @@
   Time: 9:18 PM
   To change this template use File | Settings | File Templates.
 --%>
+<%@ page contentType="text/html;charset=UTF-8" language="java" %><%--
+  Created by IntelliJ IDEA.
+  User: PHAMTAI
+  Date: 1/5/2025
+  Time: 9:18 PM
+  To change this template use File | Settings | File Templates.
+--%>
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
 <aside id="sidebar">
     <div class="d-flex">
@@ -12,10 +19,11 @@
             <i class="fa-solid fa-border-all fa-lg"></i>
         </button>
         <div class="sidebar-logo">
-            <a href="/admin/dashboards/view/dashboards_view">Admin </a>
+            <a href="/admin/welcome/view">Admin </a>
         </div>
     </div>
     <ul class="sidebar-nav">
+
         <li class="sidebar-item ">
             <a href="/admin/dashboards/view/dashboards_view" class="sidebar-link d-flex gap-3">
                 <i class="fa-solid fa-house"></i>
@@ -23,15 +31,27 @@
             </a>
         </li>
         <li class="sidebar-item ">
-            <a href="userPage" class="sidebar-link d-flex gap-3">
+            <a href="/admin/users/view" class="sidebar-link d-flex gap-3">
                 <i class="fa-solid fa-person"></i>
-                <div>Danh Sách Người Dùng</div>
+                <div>Quản lí nguời dùng</div>
             </a>
         </li>
         <li class="sidebar-item">
-            <a href="ListProductAdmin" class="sidebar-link d-flex gap-3 ">
+            <a href="/admin/authorizations/view" class="sidebar-link d-flex gap-3">
+                <i class="fa-solid fa-user-shield"></i>
+                <div>Phân quyền người quản trị</div>
+            </a>
+        </li>
+        <li class="sidebar-item">
+            <a href="/admin/permissions/view" class="sidebar-link d-flex gap-3">
+                <i class="fa-solid fa-lock"></i>
+                <div>Quản lí các quyền</div>
+            </a>
+        </li>
+        <li class="sidebar-item">
+            <a href="/admin/products/view" class="sidebar-link d-flex gap-3 ">
                 <i class="fa-solid fa-chair"></i>
-                <div>Danh Sách Sản Phẩm </div>
+                <div>Quản lí sản phẩm</div>
             </a>
         </li>
         <li class="sidebar-item">
@@ -41,7 +61,7 @@
             </a>
         </li>
         <li class="sidebar-item">
-            <a href="categoryAdmin" class="sidebar-link d-flex gap-3">
+            <a href="/admin/categories/view" class="sidebar-link d-flex gap-3">
                 <i class="fa-solid fa-newspaper"></i>
                 <div>Quản lí danh mục</div>
             </a>
@@ -53,15 +73,7 @@
                 <span class="menu-title">Quản lí người dùng</span>
                 <i class="menu-arrow"></i>
             </a>
-            <div class="collapse" id="form-elements">
-                <ul class="nav flex-column sub-menu">
-                    <li class="nav-item"><a class="nav-link" href="./pages/forms/basic_elements.html">Basic Elements</a></li>
-                    <li class="nav-item"><a class="nav-link" href="./pages/forms/advanced_elements.html">Advanced Elements</a>
-                    </li>
-                    <li class="nav-item"><a class="nav-link" href="./pages/forms/validation.html">Validation</a></li>
-                    <li class="nav-item"><a class="nav-link" href="./pages/forms/wizard.html">Wizard</a></li>
-                </ul>
-            </div>
+
         </li>
 
 
@@ -96,31 +108,31 @@
             </a>
         </li>
         <li class="sidebar-item">
-            <a href="newsPage.jsp" class="sidebar-link d-flex gap-3" >
+            <a href="/admin/news/view" class="sidebar-link d-flex gap-3" >
                 <i class="fa-solid fa-newspaper"></i>
                 <div>Danh Sách Tin Tức</div>
             </a>
         </li>
         <li class="sidebar-item">
-            <a href="/contactAd" class="sidebar-link d-flex gap-3">
+            <a href="/admin/contacts/view" class="sidebar-link d-flex gap-3">
                 <i class="fa-solid fa-envelope"></i>
                 <div>Quản lí liên hệ</div>
             </a>
         </li>
         <li class="sidebar-item">
-            <a href="/admin/comments/view/comments" class="sidebar-link d-flex gap-3">
+            <a href="/admin/comments/view" class="sidebar-link d-flex gap-3">
                 <i class="fa-solid fa-comments"></i>
                 <div>Quản lí bình luận</div>
             </a>
         </li>
         <li class="sidebar-item">
-            <a href="/logs" class="sidebar-link d-flex gap-3">
+            <a href="/admin/logs/view" class="sidebar-link d-flex gap-3">
                 <i class="fa-solid fa-clock-rotate-left"></i>
                 <div>Nhật Ký Hoạt Động</div>
             </a>
         </li>
         <li class="sidebar-item">
-            <a href="logoutAD" class="sidebar-link d-flex gap-3" id="btn-logout">
+            <a href="/logoutAD" class="sidebar-link d-flex gap-3" id="btn-logout">
                 <i class="fa-solid fa-right-from-bracket"></i>
                 <div>Đăng Xuất</div>
             </a>

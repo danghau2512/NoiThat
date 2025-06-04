@@ -1,6 +1,7 @@
 package com.baya.baya_project.Controller;
 
 import com.baya.baya_project.Model.User;
+import com.baya.baya_project.Model.UserPrincipal;
 import com.baya.baya_project.service.LogService;
 import com.baya.baya_project.service.UserAdminService;
 import com.google.gson.*;
@@ -29,7 +30,7 @@ public class EditUserAdmin extends HttpServlet {
         response.setContentType("application/json");
         response.setCharacterEncoding("UTF-8");
         HttpSession session = request.getSession();
-        User admin = (User) session.getAttribute("user");
+        UserPrincipal admin = (UserPrincipal) session.getAttribute("user");
 
         try (BufferedReader reader = request.getReader()) {
             StringBuilder sb = new StringBuilder();
@@ -56,7 +57,7 @@ public class EditUserAdmin extends HttpServlet {
             String changes = getChanges(oldUser, updatedUser);
 
             logService.infor(
-                    admin.getUserID(),
+                    admin.getUser().getUserID(),
                     "Trang quản lí người dùng",
                     "Đang thực hiện cập nhật người dùng ID: " + updatedUser.getUserID(),
                     changes

@@ -1,4 +1,4 @@
-package com.baya.baya_project.Controller;
+package com.baya.baya_project.ViewAdmin;
 
 import com.baya.baya_project.Dao.UserDAO;
 import com.baya.baya_project.service.UserAdminService;
@@ -9,23 +9,16 @@ import jakarta.servlet.http.*;
 import jakarta.servlet.annotation.*;
 import java.io.IOException;
 import java.util.List;
-@WebServlet(name = "UserPageAdmin", value = "/userPage")
+@WebServlet(name = "UserPageAdmin", value = "/admin/users/view")
 public class UserPageAdmin extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-//        HttpSession session = request.getSession(false);
-//        User admin = (session != null) ? (User) session.getAttribute("user") : null;
-//        if (admin == null) {
-//            response.sendRedirect("login.jsp");
-//            return;
-//        }
         UserDAO userDAO = new UserDAO();
         List<User> listUser = userDAO.selectAll1();
         request.setAttribute("listUser", listUser);
-        RequestDispatcher rd = request.getRequestDispatcher("userPage.jsp");
+        RequestDispatcher rd = request.getRequestDispatcher("/userPage.jsp");
         rd.forward(request, response);
     }
-
     @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
         UserAdminService userAdminService = new UserAdminService();

@@ -61,6 +61,12 @@ public class AuthorizationFilter implements Filter {
         }
         try {
             String uri = request.getRequestURI();
+
+            if(uri.equalsIgnoreCase("/admin/welcome/view")){
+                chain.doFilter(req, res);
+                return;
+            }
+
             System.out.println("URI: " + uri);
             String[] parts = uri.split("/");
             String feature = parts[2];

@@ -1,4 +1,4 @@
-package com.baya.baya_project.Controller;
+package com.baya.baya_project.ViewAdmin;
 
 import com.baya.baya_project.Dao.LogDao;
 import com.baya.baya_project.Model.Log;
@@ -11,10 +11,9 @@ import jakarta.servlet.http.HttpServletResponse;
 import java.io.IOException;
 import java.util.List;
 
-@WebServlet(name = "LogController", urlPatterns = {"/logs"})
+@WebServlet(name = "LogController", urlPatterns = {"/admin/logs/view"})
 public class LogController extends HttpServlet {
     private LogDao logDao;
-
     @Override
     public void init() throws ServletException {
         logDao = new LogDao();
@@ -36,7 +35,7 @@ public class LogController extends HttpServlet {
 
         request.setAttribute("logList", logList);
         request.setAttribute("selectedRole", roleParam);
-        request.getRequestDispatcher("activityLogAdmin.jsp").forward(request, response);
+        request.getRequestDispatcher("/activityLogAdmin.jsp").forward(request, response);
     }
 
     @Override

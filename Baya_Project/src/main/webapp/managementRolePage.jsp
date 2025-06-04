@@ -173,7 +173,7 @@
 </script>
 <div class="wrapper">
 
-    <jsp:include page="/SharedViews/SideBarAdmin.jsp"/>
+    <jsp:include page="SharedViews/SideBarAdmin.jsp"/>
     <div class="container-fluid " style="margin: 0 !important; width: 100%">
         <div class="main">
             <main class="content">
@@ -346,6 +346,7 @@
         5: "Phản hồi",
         6: "Xuất Excel",
         7: "Xuất PDF",
+        9: "Cấm bình luận",
 
     }
     $(document).ready(function () {
@@ -801,6 +802,10 @@
 
             },
             error: function (xhr) {
+                if (xhr.status === 401) {
+                    window.location.href = "/login.jsp";
+                    return;
+                }
                 var res = JSON.parse(xhr.responseText);
                 console.log(res)
                 console.log(res.success)

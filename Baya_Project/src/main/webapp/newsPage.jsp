@@ -705,6 +705,10 @@
                 }
             },
             error: function (xhr) {
+                if (xhr.status === 401) {
+                    window.location.href = "/login.jsp";
+                    return;
+                }
                 var res = JSON.parse(xhr.responseText);
                 console.log(res)
                 console.log(res.success)
@@ -757,6 +761,10 @@
                 }
             },
             error: function (xhr) {
+                if (xhr.status === 401) {
+                    window.location.href = "/login.jsp";
+                    return;
+                }
                 var res = JSON.parse(xhr.responseText);
                 console.log(res)
                 console.log(res.success)
@@ -974,6 +982,10 @@
                     }
                 },
                 error: function (xhr) {
+                    if (xhr.status === 401) {
+                        window.location.href = "/login.jsp";
+                        return;
+                    }
                     const res = JSON.parse(xhr.responseText);
                     Swal.fire({
                         title: "Lỗi!",
@@ -1037,6 +1049,10 @@
                         }
                     },
                     error: function (xhr) {
+                        if (xhr.status === 401) {
+                            window.location.href = "/login.jsp";
+                            return;
+                        }
                         var res = JSON.parse(xhr.responseText);
                         console.log(res)
                         console.log(res.success)
