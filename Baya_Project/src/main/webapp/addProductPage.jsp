@@ -55,7 +55,7 @@
                 <ul class="breadcrumb">
                     <li class="breadcrumb-item"><a href="adminPage.html"><i class="fa-solid fa-house "
                                                                             style="margin:2px ;"></i>Tổng Quan</a></li>
-                    <li class="breadcrumb-item"><a href="productsPage.jsp"> <i class="fa-solid fa-chair"
+                    <li class="breadcrumb-item"><a href="ListProductAdmin"> <i class="fa-solid fa-chair"
                                                                                style="margin:2px ;"></i>Danh Sách Sản Phẩm</a></li>
                     <li class="breadcrumb-item active" aria-current="page">Thêm Sản Phẩm</li>
                 </ul>

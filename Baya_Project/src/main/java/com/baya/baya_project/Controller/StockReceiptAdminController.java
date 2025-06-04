@@ -17,22 +17,17 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-@WebServlet(name = "StockReceiptAdmin", value = "/stock-receipt-admin")
+@WebServlet(name = "StockReceiptAdmin", value = "/admin/inventories/view/stock-receipt-admin")
 public class StockReceiptAdminController extends HttpServlet {
 
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-//        User user = (User) request.getSession(true).getAttribute("user");
 
-//        if(user == null || user.getRoleID() != 0) {
-//            response.sendRedirect("login");
-//            return;
-//        }
         ProductDao productDao = new ProductDao();
         List<Product> products = productDao.selectAllProducts();
         request.setAttribute("products", products);
         System.out.println(products.size());
-        request.getRequestDispatcher("stockReceiptAdmin.jsp").forward(request, response);
+        request.getRequestDispatcher("/stockReceiptAdmin.jsp").forward(request, response);
     }
 
     @Override

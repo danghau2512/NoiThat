@@ -16,7 +16,7 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
-@WebServlet(name = "EditOrderAdmin", value = "/edit-order-admin")
+@WebServlet(name = "EditOrderAdmin", value = "/admin/orders/update/edit-order-admin")
 
 public class  EditOrderAdminController extends HttpServlet {
 

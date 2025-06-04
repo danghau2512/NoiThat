@@ -39,7 +39,8 @@
     <div class="row">
       <nav aria-label="breadcrumb" class="orders-breadcrumb">
         <ul class="breadcrumb">
-          <li class="breadcrumb-item"><a href="adminPage.jsp"><i class="fa-solid fa-house " style="margin:2px ;"></i>Tổng Quan</a></li>
+          <li class="breadcrumb-item"><a href="Dashboardadmin
+         .jsp"><i class="fa-solid fa-house " style="margin:2px ;"></i>Tổng Quan</a></li>
           <li class="breadcrumb-item active" aria-current="page"> <i class="fa-solid fa-newspaper" style="margin:2px ;"></i>Nhật ký hoạt động</li>
         </ul>
       </nav>
@@ -98,9 +99,9 @@
             <td id="logBeforeData_${log.logID}">${log.beforeData}</td>
             <td id="logAfterData_${log.logID}">${log.afterData}</td>
             <td>
-              <button class="btn btn-warning btn-sm btn-edit" data-id="${log.logID}">
-                <i class="fa-solid fa-pen-to-square"></i>
-              </button>
+<%--              <button class="btn btn-warning btn-sm btn-edit" data-id="${log.logID}">--%>
+<%--                <i class="fa-solid fa-pen-to-square"></i>--%>
+<%--              </button>--%>
 
               <button class="btn btn-danger btn-sm btn-delete" data-bs-toggle="modal" data-bs-target="#logModal" data-userid="${log.logID}">
                 <i class="fa-solid fa-trash"></i>

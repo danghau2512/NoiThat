@@ -1,32 +1,53 @@
+<%@ page import="com.baya.baya_project.Model.UserPrincipal" %>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <!DOCTYPE html>
 <html>
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
 
 <head>
+    <!-- Cấu hình trang -->
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-    <meta name="description" content="Responsive Admin &amp; Dashboard Template based on Bootstrap 5">
-    <meta name="author" content="AdminKit">
-    <meta name="keywords"
-          content="adminkit, bootstrap, bootstrap 5, admin, dashboard, template, responsive, css, sass, html, theme, front-end, ui kit, web">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+
+    <title>Quản Trị Admin</title>
+
+    <link rel="shortcut icon" href="/img/icons/icon-48x48.png"/>
+
+    <!-- Bootstrap 5.3.2 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"
+          integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
+
+    <!-- Bootstrap Icons + LineIcons + FontAwesome -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <link href="https://cdn.lineicons.com/4.0/lineicons.css" rel="stylesheet">
+    <script src="https://kit.fontawesome.com/68512d5542.js" crossorigin="anonymous"></script>
 
-    <%--    <link rel="preconnect" href="https://fonts.gstatic.com">--%>
-    <link rel="shortcut icon" href="img/icons/icon-48x48.png"/>
+    <!-- DataTables -->
+    <link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap5.min.css">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.1.0/jquery.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap5.min.js"></script>
 
-    <link rel="canonical" href="https://demo-basic.adminkit.io/"/>
-    <%--    <link rel="stylesheet" href="assets/css/layout/styleAdmin.css">--%>
-    <title>AdminKit Demo - Bootstrap 5 Admin Template</title>
+<%--    <!-- SweetAlert2 -->--%>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
-    <link href="./assets/css/boostrap/app.css" rel="stylesheet">
-    <%--    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">--%>
+<%--    <!-- Export: Excel & PDF -->--%>
+    <script src="https://cdn.sheetjs.com/xlsx-latest/package/dist/xlsx.full.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/exceljs/dist/exceljs.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+    <!-- Giao diện tùy chỉnh -->
+
     <style>
-        <jsp:include page="SharedViews/block_error.jsp" />
+        <jsp:include page="/SharedViews/block_error.jsp" />
     </style>
+
+    <link rel="stylesheet" href="/assets/css/layout/styleAdmin.css">
+
 </head>
 <style>
     body {
@@ -40,7 +61,7 @@
 <body>
 
 <div class="wrapper">
-    <jsp:include page="SharedViews/SideBarAdmin.jsp"/>
+    <jsp:include page="/SharedViews/SideBarAdmin.jsp"/>
     <div class="container" style="margin: 0 !important; width: 100%">
         <div class="main">
             <nav class="navbar navbar-expand navbar-light navbar-bg">
@@ -101,6 +122,9 @@
 
 
                             <div  class="col-xl-4 col-xxl-4 d-flex align-items-start gap-2">
+                                <% UserPrincipal user = (UserPrincipal) request.getSession().getAttribute("user");
+                                if(user.hasPermission("dashboards","exportExcel")){
+                                %>
                                 <button id="exportExcelBtn"
                                         class="btn btn-success export-btn d-flex align-items-center gap-2"
                                         data-bs-toggle="tooltip"
@@ -108,6 +132,8 @@
                                         title="Xuất dữ liệu ra Excel">
                                     <i class="bi bi-file-earmark-excel-fill fs-5"></i>
                                 </button>
+
+                                <% } %>
                                 <select id="orderFilter" class="form-select filter-select">
                                     <option value="today">Hôm nay</option>
                                     <option value="week">Tuần này</option>
@@ -234,19 +260,21 @@
                             <div class="col-45 col-lg-6 col-xxl-6 d-flex ms-auto">
                                 <div class="card flex-fill">
                                     <div class="card-header">
-                                        <select id="stockProductSelect" class="form-select mb-3" style="font-weight: bold; color: black;" onchange="loadStockProducts()">
+                                        <select id="stockProductSelect"
+                                                class="form-select mb-3 fw-bold text-dark"
+                                                onchange="loadStockProducts()">
                                             <option value="low-stock">Sản phẩm cần nhập kho</option>
                                             <option value="overstock">Sản phẩm cần xuất kho</option>
                                         </select>
                                     </div>
-                                    <div style="max-height: 250px; overflow-y: auto; position: relative;">
-                                        <table class="table table-hover my-0" style="font-size: 14px">
-                                            <thead>
+                                    <div class="table-responsive" style="max-height: 250px; overflow-y: auto;">
+                                        <table class="table table-hover align-middle mb-0" style="font-size: 14px;">
+                                            <thead class="table-light sticky-top" style="top: 0; z-index: 1;">
                                             <tr>
-                                                <th style="width: 20%">Mã SP</th>
-                                                <th style="width: 45%">Tên sản phẩm</th>
-                                                <th class="d-none d-md-table-cell text-md-center" style="width: 20%;">Số lượng</th>
-                                                <th style="width: 15%">Ghi chú</th>
+                                                <th style="width: 20%;">Mã SP</th>
+                                                <th style="width: 45%;">Tên sản phẩm</th>
+                                                <th class="d-none d-md-table-cell text-center" style="width: 20%;">Số lượng</th>
+                                                <th style="width: 15%;">Ghi chú</th>
                                             </tr>
                                             </thead>
                                             <tbody id="stockSellingProducts">
@@ -255,6 +283,7 @@
                                     </div>
                                 </div>
                             </div>
+
 
                             <script>
                                 function loadStockProducts() {
@@ -427,6 +456,9 @@
                             </div>
 
                             <div class="col-xl-4 col-xxl-4 d-flex gap-2" >
+                                <%
+                                    if(user.hasPermission("dashboards","exportExel")){
+                                %>
                                 <button id="exportExcelBtnn"
                                         class="btn btn-success export-btn d-flex align-items-center gap-2"
                                         data-bs-toggle="tooltip"
@@ -434,6 +466,7 @@
                                         title="Xuất dữ liệu ra Excel">
                                     <i class="bi bi-file-earmark-excel-fill fs-5"></i>
                                 </button>
+                                <% } %>
                                 <select class="form-select mb-3" id="filterSelect">
                                     <option value="week">Tuần này</option>
                                     <option value="month">Tháng này</option>
@@ -634,7 +667,26 @@
         </div>
     </div>
 </div>
-<script src="./assets/js/app.js"></script>
+<script src="/assets/js/app.js"></script>
+<style>
+    .custom-tooltip {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        z-index: 10;
+        background: white;
+        border: 1px solid #dee2e6;
+        padding: 10px;
+        border-radius: 6px;
+        box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+        display: none;
+        min-width: 250px;
+    }
+
+    .info-icon:hover .custom-tooltip {
+        display: block;
+    }
+</style>
 
 <script>
     document.addEventListener("DOMContentLoaded", function () {
@@ -835,6 +887,9 @@
         });
     });
 </script>
+
+<script src="/assets/js/scriptAdmin.js"></script>
+
 <script>
     document.addEventListener('DOMContentLoaded', function () {
         const selectFilter = document.querySelector('#orderFilter');

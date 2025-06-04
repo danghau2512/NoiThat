@@ -1,3 +1,5 @@
+<%@ page import="com.baya.baya_project.Model.UserPrincipal" %>
+<%@ page import="com.baya.baya_project.Model.User" %>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <!DOCTYPE html>
 <html>
@@ -19,7 +21,7 @@
     <!-- css data table -->
     <link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap5.min.css">
     <script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap5.min.js"></script>
-    <link rel="stylesheet" href="assets/css/layout/styleAdmin.css">
+    <link rel="stylesheet" href="/assets/css/layout/styleAdmin.css">
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
@@ -40,7 +42,7 @@
         <div class="row">
             <nav aria-label="breadcrumb" class="orders-breadcrumb">
                 <ul class="breadcrumb">
-                    <li class="breadcrumb-item"><a href="adminPage.jsp"><i class="fa-solid fa-house " style="margin:2px ;"></i>Tổng Quan</a></li>
+                    <li class="breadcrumb-item"><a href="Dashboardadmin.jsp"><i class="fa-solid fa-house " style="margin:2px ;"></i>Tổng Quan</a></li>
                     <li class="breadcrumb-item active" aria-current="page"> <i class="fa-solid fa-newspaper" style="margin:2px ;"></i>Lịch sử kho hàng</li>
                 </ul>
             </nav>
@@ -101,22 +103,29 @@
                         <td id="changeDate_${item.id}">${item.changeDate}</td>
                         <td id="changedBy_${item.id}">${item.changedBy}</td>
                         <td id="note_${item.id}">${item.note}</td>
-                        <td>
-                            <button class="btn btn-danger btn-sm btn-delete" data-bs-toggle="modal" data-bs-target="#logModal" data-userid="${item.id}">
-                                <i class="fa-solid fa-trash"></i>
-                            </button>
-                        </td>
                     </tr>
                 </c:forEach>
                 </tbody>
             </table>
 
             <div class="d-flex justify-content-start mt-3 gap-2">
+
+                <%
+                    UserPrincipal user = (UserPrincipal) request.getSession().getAttribute("user");
+                    if (user.hasPermission("warehouseHistories","exportPDF")){
+                %>
                 <button class="btn btn-danger btn-print-pdf">
                     <i class="fa-solid fa-file-pdf"></i> PDF
                 </button>
+
+                <% } %>
+                <%
+                    if (user.hasPermission("warehouseHistories","exportExel")){
+                %>
                 <button class="btn btn-success btn-export-excel">
                     <i class="fa-solid fa-file-excel"></i> Excel
+
+                    <% } %>
                 </button>
             </div>
         </div>
@@ -160,7 +169,7 @@
 
 <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.6/dist/umd/popper.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
-<script src="assets/js/scriptAdmin.js"></script>
+<script src="/assets/js/scriptAdmin.js"></script>
 
 <script>
 

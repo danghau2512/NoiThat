@@ -42,8 +42,8 @@
     <div class="row">
       <nav aria-label="breadcrumb" class="productspage-breadcrumb">
         <ul class="breadcrumb">
-          <li class="breadcrumb-item"><a href="adminPage.jsp"><i class="fa-solid fa-house "
-                                                                 style="margin:2px ;"></i>Tổng Quan</a></li>
+          <li class="breadcrumb-item"><a href="Dashboardadmin.jsp"><i class="fa-solid fa-house "
+                                                                      style="margin:2px ;"></i>Tổng Quan</a></li>
 
           <li class="breadcrumb-item active" aria-current="page"><i class="fa-solid fa-chair"
                                                                     style="margin:2px ;"></i>Danh Sách Sản Phẩm</li>
@@ -356,10 +356,43 @@
     </div>
   </div>
 </div>
+<style>
+  .btn-print-pdf, .btn-export-excel {
+    font-weight: 500;
+    font-size: 14px;
+    padding: 4px 10px;
+    height: 28px;
+    border-radius: 6px;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+    transition: transform 0.15s ease, box-shadow 0.2s ease;
+    position: relative;
+    top: 40px;
+    left: 20px;
+  }
+
+  .btn-print-pdf:hover, .btn-export-excel:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.15);
+  }
+</style>
 <script>
   function clearSearch() {
     document.querySelector('input[name="search"]').value = '';
     document.querySelector('form').submit();
+  }
+</script>
+<script>
+  const urlParams = new URLSearchParams(window.location.search);
+  if (urlParams.has('success')) {
+    Swal.fire({
+      title: "Thành công!",
+      text: "Sản phẩm đã được thêm thành công!",
+      icon: "success",
+      confirmButtonText: "OK"
+    }).then(() => {
+      const newUrl = window.location.href.split("?")[0];
+      window.history.replaceState({}, document.title, newUrl);
+    });
   }
 </script>
 <script>
@@ -376,6 +409,7 @@
     });
   }
 </script>
+
 <script>
   $(document).ready(function () {
     function centerTableContent() {

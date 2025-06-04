@@ -2,10 +2,7 @@ package com.baya.baya_project.Controller;
 
 import com.baya.baya_project.Dao.ProductDao;
 import com.baya.baya_project.Dao.ReturnRequestOrderDao;
-import com.baya.baya_project.Model.Cart;
-import com.baya.baya_project.Model.Order;
-import com.baya.baya_project.Model.Product;
-import com.baya.baya_project.Model.ReturnRequestOrder;
+import com.baya.baya_project.Model.*;
 import com.baya.baya_project.service.OrderService;
 import com.google.gson.Gson;
 import com.google.gson.JsonObject;
@@ -51,37 +48,53 @@ public class OrderListAdminController extends HttpServlet {
             String iconStatus = "";
             String disabled = "";
             String linkDisabled = "";
+            String buttonStatus="";
+            UserPrincipal user =(UserPrincipal) request.getSession().getAttribute("user");
+            if(user.hasPermission("orders","update")){
 
-            if (order.getOrderStatusID() == 1) {
-                iconStatus = "<i class='fa-solid fa-spinner' style='color: #ffffff;'></i>";
-            } else if (order.getOrderStatusID() == 2) {
-                iconStatus = "<i class='fa-solid fa-truck' style='color: #ffffff;'></i>";
-            } else if (order.getOrderStatusID() == 3) {
-                disabled = "disabled";
-                linkDisabled = "style='pointer-events: none; opacity: 0.7;'";
-                iconStatus = "<i class='fa-solid fa-check' style='color: #ffffff;'></i>";
-            } else {
-                disabled = "disabled style='opacity:0.7'";
-                linkDisabled = "style='pointer-events: none; opacity: 0.7;'";
-                iconStatus = "<i class='fa-solid fa-ban' style='color: #ffffff;'></i>";
+                if (order.getOrderStatusID() == 1) {
+                    iconStatus = "<i class='fa-solid fa-spinner' style='color: #ffffff;'></i>";
+                } else if (order.getOrderStatusID() == 2) {
+                    iconStatus = "<i class='fa-solid fa-truck' style='color: #ffffff;'></i>";
+                } else if (order.getOrderStatusID() == 3) {
+                    disabled = "disabled";
+                    linkDisabled = "style='pointer-events: none; opacity: 0.7;'";
+                    iconStatus = "<i class='fa-solid fa-check' style='color: #ffffff;'></i>";
+                } else {
+                    disabled = "disabled style='opacity:0.7'";
+                    linkDisabled = "style='pointer-events: none; opacity: 0.7;'";
+                    iconStatus = "<i class='fa-solid fa-ban' style='color: #ffffff;'></i>";
+                }
+                buttonStatus  = "<button class='btn btn-success btn-sm btn-confirm-status'  data-id='" + order.getOrderId() + "' data-id-status='" + order.getOrderStatusID() + "' data-bs-toggle='modal' data-bs-target='#confirmOrderModal' " + disabled + " >"
+                        + iconStatus + "</button>";
+
             }
 
-            String buttonStatus = "<button class='btn btn-success btn-sm btn-confirm-status'  data-id='" + order.getOrderId() + "' data-id-status='" + order.getOrderStatusID() + "' data-bs-toggle='modal' data-bs-target='#confirmOrderModal' " + disabled + " >"
-                    + iconStatus + "</button>";
+
+
 
             String returnButton = "";
-            ReturnRequestOrder returnOrder= serviceOrder.selectByOrderID(order.getOrderId());
-            if (order.getOrderStatusID() == 3 && returnOrder!=null ) {
+            if(user.hasPermission("orders","update")) {
+
+                ReturnRequestOrder returnOrder = serviceOrder.selectByOrderID(order.getOrderId());
+                if (order.getOrderStatusID() == 3 && returnOrder != null) {
                     String disabled2 = order.before3Day() && returnOrder.getStatus().equalsIgnoreCase("Đang duyệt") ? "" : "disabled style='opacity: 0.6; cursor: not-allowed;'";
-                returnButton = "<button class='btn btn-danger btn-sm btn-return-order' data-id='" + returnOrder.getReturnOrderID() + "' " + disabled2 + ">"+ returnOrder.getStatus()+" </button> ";
+                    returnButton = "<button class='btn btn-danger btn-sm btn-return-order' data-id='" + returnOrder.getReturnOrderID() + "' " + disabled2 + ">" + returnOrder.getStatus() + " </button> ";
+                }
             }
 
+            String editButton = "";
+
+            if(user.hasPermission("orders","update")) {
+                editButton = "<a href='/admin/orders/update/edit-order-admin?id=" + order.getOrderId() + "' " + linkDisabled + ">"
+                        + "<button class='btn btn-warning btn-sm'><i class='fa-solid fa-pen-to-square'></i></button></a>";
+            }
             String actions = buttonStatus
-                    + "<a href='order-detail-admin?id=" + order.getOrderId() + "'>"
-                    + "<button class='btn btn-info btn-sm'><i class='fa-solid fa-circle-info'></i></button></a> "
-                    + "<a href='edit-order-admin?id=" + order.getOrderId() + "' " + linkDisabled + ">"
-                    + "<button class='btn btn-warning btn-sm'><i class='fa-solid fa-pen-to-square'></i></button></a>"
-                    + returnButton;
+                    + "<a href='/admin/orders/view/order-detail-admin?id=" + order.getOrderId() + "'>"
+                    + "<button class='btn btn-info btn-sm'>" +
+                    "<i class='fa-solid fa-circle-info'></i></button></a> "+
+                     editButton+
+                    returnButton;
 
             json.addProperty("actions", actions);
             jsonList.add(json);

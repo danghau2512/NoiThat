@@ -24,8 +24,6 @@ public class Product {
     private int totalQuantity;
     private int returnCount;
     private Integer returnOrderID;
-
-
     private int quantity;
 
 public Product() {}

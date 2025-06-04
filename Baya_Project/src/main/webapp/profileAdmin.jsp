@@ -51,7 +51,7 @@
     <div class="container" style="margin: 0 !important; width: 100%">
         <div class="main">
             <nav class="navbar navbar-expand navbar-light navbar-bg">
-                <a class="sidebar-toggle js-sidebar-toggle" href="adminPage.jsp">
+                <a class="sidebar-toggle js-sidebar-toggle" href="Dashboardadmin.jsp">
                     <i class="hamburger align-self-center"></i>
                 </a>
                 <div class="navbar-collapse collapse ms-0">

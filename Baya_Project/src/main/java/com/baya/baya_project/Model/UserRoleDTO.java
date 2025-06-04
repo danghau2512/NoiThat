@@ -1,5 +1,8 @@
 package com.baya.baya_project.Model;
 
+import com.baya.baya_project.Dao.UserDAO;
+import com.baya.baya_project.service.UserRoleService;
+
 import javax.management.relation.Role;
 import java.util.List;
 
@@ -11,7 +14,6 @@ public class UserRoleDTO {
     public UserRoleDTO() {
 
     }
-
     public int getUserID() {
         return userID;
     }
@@ -52,5 +54,12 @@ public class UserRoleDTO {
                 ", email='" + email + '\'' +
                 ", roles=" + roles +
                 '}';
+    }
+
+    public static void main(String[] args) {
+        UserDAO userDao = new UserDAO();
+        UserRoleService userRoleService = new UserRoleService();
+        List<UserRoleDTO> list = userRoleService.findAll();
+        System.out.println(list);
     }
 }

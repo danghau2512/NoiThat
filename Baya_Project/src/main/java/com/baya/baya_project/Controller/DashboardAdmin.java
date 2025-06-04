@@ -10,7 +10,7 @@ import java.io.IOException;
 public class DashboardAdmin extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-        RequestDispatcher rd = request.getRequestDispatcher("adminPage.jsp");
+        RequestDispatcher rd = request.getRequestDispatcher("Dashboardadmin.jsp");
         rd.forward(request, response);
     }
 
