@@ -1,3 +1,4 @@
+<%@ page import="com.baya.baya_project.Model.UserPrincipal" %>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <!DOCTYPE html>
 <html>
@@ -10,16 +11,14 @@
   <link href="https://cdn.lineicons.com/4.0/lineicons.css" rel="stylesheet" />
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"
         integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
-
   <script src="https://kit.fontawesome.com/68512d5542.js" crossorigin="anonymous"></script>
-
   <link rel="stylesheet" href="//cdn.datatables.net/2.1.8/css/dataTables.dataTables.min.css">
   <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.1.0/jquery.min.js"></script>
   <script type="text/javascript" src="https://cdn.datatables.net/1.10.16/js/jquery.dataTables.min.js"></script>
   <!-- css data table -->
   <link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap5.min.css">
   <script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap5.min.js"></script>
-  <link rel="stylesheet" href="assets/css/layout/styleAdmin.css">
+  <link rel="stylesheet" href="/assets/css/layout/styleAdmin.css">
   <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
@@ -34,6 +33,38 @@
 <body>
 <div class="wrapper">
   <jsp:include page="SharedViews/SideBarAdmin.jsp" />
+
+  <% UserPrincipal us = (UserPrincipal) session.getAttribute("user");
+
+    boolean canView = us.hasPermission("logs", "view");
+    boolean canCreate = us.hasPermission("logs", "create");
+    boolean canUpdate = us.hasPermission("logs", "update");
+    boolean canDelete = us.hasPermission("logs", "delete");
+    boolean exportExcel = us.hasPermission("logs", "exportExcel");
+    boolean exportPDF = us.hasPermission("logs", "exportPDF");
+    request.setAttribute("canCreate", canCreate);
+    request.setAttribute("canView", canView);
+    request.setAttribute("canUpdate", canUpdate);
+    request.setAttribute("canDelete", canDelete);
+    request.setAttribute("exportExcel", exportExcel);
+    request.setAttribute("exportPDF", exportPDF);
+
+  %>
+  <script>
+    var canUpdate = <%= canUpdate %>;
+    var canDelete = <%= canDelete %>;
+    var exportExcel = <%= exportExcel %>;
+    var exportPDF = <%= exportPDF %>;
+    var canCreate = <%= canCreate %>;
+    console.log("canView:", canView)
+    console.log("canUpdate:", canUpdate);
+    console.log("canCreate:", canCreate);
+    console.log("canDelete:", canDelete);
+    console.log("exportExcel:", exportExcel);
+    console.log("exportPDF:", exportPDF);
+
+  </script>
+
   <!-- phần main -->
   <div class="container orders-container">
     <div class="row">
@@ -84,7 +115,7 @@
           <th>Thao tác</th>
           <th>Dữ liệu trước</th>
           <th>Dữ liệu sau</th>
-          <th>Tùy Chọn</th>
+
         </tr>
         </thead>
         <tbody>
@@ -98,27 +129,39 @@
             <td id="logLocation_${log.logID}">${log.location}</td>
             <td id="logBeforeData_${log.logID}">${log.beforeData}</td>
             <td id="logAfterData_${log.logID}">${log.afterData}</td>
-            <td>
-<%--              <button class="btn btn-warning btn-sm btn-edit" data-id="${log.logID}">--%>
-<%--                <i class="fa-solid fa-pen-to-square"></i>--%>
-<%--              </button>--%>
+<%--            <td>--%>
+<%--&lt;%&ndash;              <button class="btn btn-warning btn-sm btn-edit" data-id="${log.logID}">&ndash;%&gt;--%>
+<%--&lt;%&ndash;                <i class="fa-solid fa-pen-to-square"></i>&ndash;%&gt;--%>
+<%--&lt;%&ndash;              </button>&ndash;%&gt;--%>
 
-              <button class="btn btn-danger btn-sm btn-delete" data-bs-toggle="modal" data-bs-target="#logModal" data-userid="${log.logID}">
-                <i class="fa-solid fa-trash"></i>
-              </button>
-            </td>
+<%--              <button class="btn btn-danger btn-sm btn-delete" data-bs-toggle="modal" data-bs-target="#logModal" data-userid="${log.logID}">--%>
+<%--                <i class="fa-solid fa-trash"></i>--%>
+<%--              </button>--%>
+<%--            </td>--%>
           </tr>
         </c:forEach>
 
         </tbody>
       </table>
       <div class="d-flex justify-content-start mt-3 gap-2">
-        <button class="btn btn-danger btn-print-pdf">
-          <i class="fa-solid fa-file-pdf"></i> PDF
-        </button>
-        <button class="btn btn-success btn-export-excel">
-          <i class="fa-solid fa-file-excel"></i> Excel
-        </button>
+        <c:choose>
+          <c:when test="${exportPDF}">
+            <button class="btn btn-danger btn-print-pdf">
+              <i class="fa-solid fa-file-pdf"></i> PDF
+            </button>
+          </c:when>
+          <c:otherwise></c:otherwise>
+        </c:choose>
+        <c:choose>
+          <c:when test="${exportExcel}">
+            <button class="btn btn-success btn-export-excel">
+              <i class="fa-solid fa-file-excel"></i> Excel
+            </button>
+          </c:when>
+          <c:otherwise></c:otherwise>
+        </c:choose>
+
+
       </div>
     </div>
   </div>
@@ -276,7 +319,7 @@
 <!-- Thêm Popper.js và Bootstrap JS Bundle cho các tính năng JavaScript của Bootstrap -->
 <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.6/dist/umd/popper.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
-<script src="assets/js/scriptAdmin.js"></script>
+<script src="/assets/js/scriptAdmin.js"></script>
 
 <script>
   $(document).ready(function () {

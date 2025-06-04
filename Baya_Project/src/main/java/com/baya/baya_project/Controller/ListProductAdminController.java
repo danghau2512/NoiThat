@@ -63,7 +63,6 @@ public class ListProductAdminController extends HttpServlet {
                     break;
             }
         }
-
         // Pagination
         String numberPage = request.getParameter("page");
         int numberPageInt = (numberPage == null || numberPage.equals("0")) ? 1 : Integer.parseInt(numberPage);

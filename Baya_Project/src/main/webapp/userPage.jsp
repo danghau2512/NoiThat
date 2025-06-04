@@ -1,5 +1,6 @@
 <%@ page import="java.util.List" %>
 <%@ page import="com.baya.baya_project.Model.User" %>
+<%@ page import="com.baya.baya_project.Model.UserPrincipal" %>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <!DOCTYPE html>
 <html>
@@ -20,7 +21,7 @@
   <!-- css data table -->
   <link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap5.min.css">
   <script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap5.min.js"></script>
-  <link rel="stylesheet" href="assets/css/layout/styleAdmin.css">
+  <link rel="stylesheet" href="/assets/css/layout/styleAdmin.css">
   <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
@@ -30,60 +31,37 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
 <body>
 <div class="wrapper">
-  <aside id="sidebar">
-    <div class="d-flex">
-      <button class="toggle-btn" type="button">
-        <i class="fa-solid fa-border-all fa-lg"></i>
-      </button>
-      <div class="sidebar-logo">
-        <a href="Dashboardadmin.jsp">Admin</a>
-      </div>
-    </div>
-    <ul class="sidebar-nav">
-      <li class="sidebar-item">
-        <a href="Dashboardadmin.jsp" class="sidebar-link d-flex gap-3">
-          <i class="fa-solid fa-house"></i>
-          <div>Tổng Quan</div>
-        </a>
-      </li>
-      <li class="sidebar-item">
-        <a href="userPage" class="sidebar-link d-flex gap-3">
-          <i class="fa-solid fa-person"></i>
-          <div>Danh Sách Người Dùng</div>
-        </a>
-      </li>
-      <li class="sidebar-item">
-        <a href="ListProductAdmin" class="sidebar-link d-flex gap-3">
-          <i class="fa-solid fa-chair"></i>
-          <div>Danh Sách Sản Phẩm</div>
-        </a>
-      </li>
-      <li class="sidebar-item">
-        <a href="orderPageAdmin.jsp" class="sidebar-link d-flex gap-3">
-          <i class="fa-solid fa-file-invoice-dollar"></i>
-          <div>Danh Sách Đơn Hàng</div>
-        </a>
-      </li>
-      <li class="sidebar-item">
-        <a href="promotionPageAdmin.jsp" class="sidebar-link d-flex gap-3">
-          <i class="fa-solid fa-gift"></i>
-          <div>Danh Sách Khuyến Mãi</div>
-        </a>
-      </li>
-      <li class="sidebar-item">
-        <a href="newsPage.jsp" class="sidebar-link d-flex gap-3" id="btn-logout ">
-          <i class="fa-solid fa-newspaper"></i>
-          <div>Danh Sách Tin Tức</div>
-        </a>
-      </li>
-      <li class="sidebar-item">
-        <a href="#####" class="sidebar-link d-flex gap-3" id="btn-logout">
-          <i class="fa-solid fa-right-from-bracket"></i>
-          <div>Đăng Xuất</div>
-        </a>
-      </li>
-    </ul>
-  </aside>
+  <% UserPrincipal us = (UserPrincipal) session.getAttribute("user");
+    boolean canCreate = us.hasPermission("users", "create");
+    boolean canView = us.hasPermission("users", "view");
+    boolean canUpdate = us.hasPermission("users", "update");
+    boolean canDelete = us.hasPermission("users", "delete");
+    boolean canBanned = us.hasPermission("users", "bannedComment");
+    boolean exportExcel = us.hasPermission("users", "exportExcel");
+    boolean exportPDF = us.hasPermission("users", "exportPDF");
+    request.setAttribute("canCreate", canCreate);
+    request.setAttribute("canBanned", canBanned);
+    request.setAttribute("canView", canView);
+    request.setAttribute("canUpdate", canUpdate);
+    request.setAttribute("canDelete", canDelete);
+    request.setAttribute("exportExcel", exportExcel);
+    request.setAttribute("exportPDF", exportPDF);
+  %>
+  <script>
+    var canview =  <%= canView %>;
+    var canCreate =  <%= canCreate %>;
+    var canUpdate = <%= canUpdate %>;
+    var canDelete = <%= canDelete %>;
+    var exportExcel = <%= exportExcel %>;
+    var exportPDF = <%= exportPDF %>;
+    console.log("canview:", canview);
+    console.log("canCreate:", canCreate);
+    console.log("canUpdate:", canUpdate);
+    console.log("canDelete:", canDelete);
+    console.log("exportExcel:", exportExcel);
+    console.log("exportPDF:", exportPDF);
+  </script>
+  <jsp:include page="SharedViews/SideBarAdmin.jsp" />
   <!-- phần main -->
   <div class="container users-container">
     <div class="row">
@@ -95,46 +73,6 @@
         </ul>
       </nav>
     </div>
-    <!-- phần header -->
-    <%--      <div class="row header-list">--%>
-    <%--        <div class="col-md-4 left-header">--%>
-    <%--          <div class="col-12">--%>
-    <%--            <div class="name-table">Danh Sách Người Dùng</div>--%>
-    <%--            <div class="d-flex quantity-container">--%>
-    <%--              <div class="" style="font-size: 1.2rem; font-weight: bold;">Số Lượng:</div>--%>
-    <%--              <div class="quantity-item badge bg-success">100</div>--%>
-    <%--              <div>Người dùng</div>--%>
-    <%--            </div>--%>
-    <%--          </div>--%>
-    <%--        </div>--%>
-    <%--        <div class="col-md-8 right-header">--%>
-    <%--          <div class="d-flex">--%>
-    <%--            <div class="dropdown sort-container justify-content-between align-items-center">--%>
-    <%--              <div class="d-flex">--%>
-    <%--                <div class="pt-1">Sắp Xếp Theo:</div>--%>
-    <%--                <button class="btn btn-sortlist" type="button" style="" id="dropdownMenuButton"--%>
-    <%--                  data-bs-toggle="dropdown" aria-expanded="false">--%>
-    <%--                  <i class="fa-solid fa-sort"></i>--%>
-    <%--                </button>--%>
-    <%--                <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton">--%>
-    <%--                  <li><a class="dropdown-item" href="#" data-sort="asc">Theo tên a-z</a></li>--%>
-    <%--                  <li><a class="dropdown-item" href="#" data-sort="desc">Ngày đăng kí mới nhất</a></li>--%>
-
-    <%--                </ul>--%>
-    <%--              </div>--%>
-
-    <%--            </div>--%>
-
-    <%--            <form class="d-flex search-container">--%>
-    <%--              <input class="form-control custom-search me-2" type="search" placeholder="Tìm kiếm..."--%>
-    <%--                aria-label="Search">--%>
-    <%--              <button class="btn btn-search" type="submit"><i class="fa-solid fa-magnifying-glass"></i></button>--%>
-    <%--            </form>--%>
-    <%--          </div>--%>
-
-    <%--        </div>--%>
-    <%--      </div>--%>
-    <!-- Hai nút thêm và xem sản phẩm đã xóa -->
     <div class="row header-list">
       <div class="col-md-4 left-header">
         <div class="col-12">
@@ -199,48 +137,68 @@
                 </c:choose>
               </td>
               <td>
-                <button class="btn btn-warning btn-sm btn-edit"
-                        data-id="${user.userID}"
-                        data-status="${user.description}">
-                  <i class="fa-solid fa-pen-to-square"></i>
-                </button>
-
-                <button class="btn btn-danger btn-sm btn-delete"
-                        data-bs-toggle="modal"
-                        data-bs-target="#userModal"
-                        data-userid="${user.userID}"
-                        data-action="delete"
-                        data-message="Bạn có chắc chắn muốn xóa người dùng này không?">
-                  <i class="fa-solid fa-trash"></i>
-                </button>
-
                 <c:choose>
-                  <c:when test="${user.banned == 1}">
-                    <button class="btn btn-primary btn-sm px-2 py-1 btn-ban-comment custom-light-blue"
-                            data-bs-toggle="modal"
-                            data-bs-target="#userModal"
-                            data-userid="${user.userID}"
-                            data-action="unban_comment"
-                            data-message="Bạn có chắc chắn muốn mở lại quyền bình luận/đánh giá của người dùng này?">
-                      <i class="fa-solid fa-comment-slash"></i>
+                  <c:when test="${canUpdate}">
+                    <button class="btn btn-warning btn-sm btn-edit"
+                            data-id="${user.userID}"
+                            data-status="${user.description}">
+                      <i class="fa-solid fa-pen-to-square"></i>
                     </button>
                   </c:when>
-                  <c:otherwise>
-                    <button class="btn btn-primary btn-sm px-2 py-1 btn-ban-comment custom-light-blue"
+                  <c:otherwise></c:otherwise></c:choose>
+
+
+                <c:choose>
+                  <c:when test="${canDelete}">
+                    <button class="btn btn-danger btn-sm btn-delete"
                             data-bs-toggle="modal"
                             data-bs-target="#userModal"
                             data-userid="${user.userID}"
-                            data-action="ban_comment"
-                            data-message="Bạn có chắc chắn muốn cấm người dùng này bình luận/đánh giá?">
-                      <i class="fa-solid fa-comment"></i>
+                            data-action="delete"
+                            data-message="Bạn có chắc chắn muốn xóa người dùng này không?">
+                      <i class="fa-solid fa-trash"></i>
                     </button>
-                  </c:otherwise>
-                </c:choose>
+                  </c:when>
+                  <c:otherwise></c:otherwise></c:choose>
+
+
+                <c:choose>
+                  <c:when test="${canUpdate}">
+                    <c:choose>
+
+
+                      <c:when test="${user.banned == 1}">
+                        <button class="btn btn-primary btn-sm px-2 py-1 btn-ban-comment custom-light-blue"
+                                data-bs-toggle="modal"
+                                data-bs-target="#userModal"
+                                data-userid="${user.userID}"
+                                data-action="unban_comment"
+                                data-message="Bạn có chắc chắn muốn mở lại quyền bình luận/đánh giá của người dùng này?">
+                          <i class="fa-solid fa-comment-slash"></i>
+                        </button>
+                      </c:when>
+                      <c:otherwise>
+                        <button class="btn btn-primary btn-sm px-2 py-1 btn-ban-comment custom-light-blue"
+                                data-bs-toggle="modal"
+                                data-bs-target="#userModal"
+                                data-userid="${user.userID}"
+                                data-action="ban_comment"
+                                data-message="Bạn có chắc chắn muốn cấm người dùng này bình luận/đánh giá?">
+                          <i class="fa-solid fa-comment"></i>
+                        </button>
+                      </c:otherwise>
+
+                    </c:choose>
+                  </c:when>
+                  <c:otherwise></c:otherwise></c:choose>
+
+
+
 
 
               </td>
             </tr>
-            <!-- Modal xác nhận xóa -->
+
             <div class="modal fade" id="userModal" tabindex="-1" aria-labelledby="userModalLabel" aria-hidden="true">
               <div class="modal-dialog">
                 <div class="modal-content">
@@ -252,7 +210,7 @@
                   </div>
                   <div class="modal-footer">
                     <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Không</button>
-                    <form id="modalForm" action="${pageContext.request.contextPath}/userPage" method="post" style="display:inline;">
+                    <form id="modalForm" action="${pageContext.request.contextPath}/admin/users/view" method="post" style="display:inline;">
                       <input type="hidden" name="action" id="modalAction" value=""/>
                       <input type="hidden" name="id" id="modalUserId"/>
                       <button type="submit" class="btn btn-danger">Đồng ý</button>
@@ -267,12 +225,26 @@
       </div>
     </div>
     <div class="d-flex justify-content-start mt-3 gap-2">
-      <button class="btn btn-danger btn-print-pdf">
-        <i class="fa-solid fa-file-pdf"></i> PDF
-      </button>
-      <button class="btn btn-success btn-export-excel">
-        <i class="fa-solid fa-file-excel"></i> Excel
-      </button>
+
+
+      <c:choose>
+        <c:when test="${exportPDF}">
+          <button class="btn btn-danger btn-print-pdf">
+            <i class="fa-solid fa-file-pdf"></i> PDF
+          </button>
+        </c:when>
+        <c:otherwise></c:otherwise></c:choose>
+
+      <c:choose>
+        <c:when test="${exportExcel}">
+
+          <button class="btn btn-success btn-export-excel">
+            <i class="fa-solid fa-file-excel"></i> Excel
+          </button>
+        </c:when>
+        <c:otherwise></c:otherwise></c:choose>
+
+
     </div>
     <!-- Modal chỉnh sửa user -->
     <div class="modal fade" id="editUserModal" tabindex="-1" roles="dialog">
@@ -334,6 +306,10 @@
 
             },
             error: function (xhr) {
+              if (xhr.status === 401) {
+                window.location.href = "/login.jsp";
+                return;
+              }
               alert("Lỗi khi tải dữ liệu người dùng!");
             }
           });
@@ -382,7 +358,12 @@
                   });
                 }
               },
-              error: function () {
+              error: function (xhr) {
+                if (xhr.status === 401) {
+                  window.location.href = "/login.jsp";
+                  return;
+                }
+
                 Swal.fire({
                   title: "Lỗi!",
                   text: "Có lỗi xảy ra khi cập nhật!",
@@ -542,7 +523,7 @@
 <!-- Thêm Popper.js và Bootstrap JS Bundle cho các tính năng JavaScript của Bootstrap -->
 <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.6/dist/umd/popper.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
-<script src="assets/js/scriptAdmin.js"></script>
+<script src="/assets/js/scriptAdmin.js"></script>
 <script>
 </script>
 <script>

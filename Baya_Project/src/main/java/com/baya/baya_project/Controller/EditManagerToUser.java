@@ -50,7 +50,6 @@ public class EditManagerToUser extends HttpServlet {
                 return;
             } else {
                 PermissionCacheManager.invalidateUser(userID);
-                System.out.println("permission danh dau them vao invalidate" + userID);
                 jsonObject.put("success", true);
                 jsonObject.put("message", "Đã thêm thành công");
             }

@@ -114,7 +114,7 @@ public class Login extends HttpServlet {
             userPrincipal.setPermissions(permissions);
             session.setAttribute("user", userPrincipal);
             log.infor(user.getUserID(), "Đăng nhập", "Chưa đăng nhập", "Đăng nhập thành công với tài khoản Người Quản Trị");
-            response.sendRedirect("/admin/dashboards/view");
+            response.sendRedirect("/admin/welcome/view");
         }
     }
 
@@ -135,7 +135,6 @@ public class Login extends HttpServlet {
             userDAO.updateLock(user.getEmail());
             message = "Sai mật khẩu";
         } else {
-
             message = "Đã xảy ra lỗi";
         }
         userDAO.updateFailPassword(user.getEmail(), failPassword + 1);
