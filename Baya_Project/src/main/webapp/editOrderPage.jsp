@@ -52,8 +52,8 @@
                     <ul class="breadcrumb">
                         <li class="breadcrumb-item"><a href="adminPage.html"><i class="fa-solid fa-house "
                                     style="margin:2px ;"></i>Tổng Quan</a></li>
-                        <li class="breadcrumb-item"><a href="orderPage.jsp"> <i class="fa-solid fa-file-invoice-dollar"
-                                                                                style="margin:2px ;"></i> Danh Sách Đơn Hàng</a></li>
+                        <li class="breadcrumb-item"><a href="orderPageAdmin.jsp"> <i class="fa-solid fa-file-invoice-dollar"
+                                                                                     style="margin:2px ;"></i> Danh Sách Đơn Hàng</a></li>
                         <li class="breadcrumb-item active" aria-current="page">Chỉnh Sửa Đơn Hàng</li>
                     </ul>
                 </nav>

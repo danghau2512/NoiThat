@@ -29,6 +29,7 @@ public class Login extends HttpServlet {
     }
 
     public void doGet(HttpServletRequest request, HttpServletResponse response) throws IOException, ServletException {
+
         HttpSession session = request.getSession();
         LogService log = new LogService();
         if (session.getAttribute("user") != null) {
@@ -95,6 +96,8 @@ public class Login extends HttpServlet {
         RequestDispatcher rd = request.getRequestDispatcher(url);
         rd.forward(request, response);
     }
+
+
     private void handleSuccessfulLogin(User user, HttpSession session, LogService log, HttpServletResponse response) throws IOException {
         if (user.getAccountType() == 0) {
             session.setAttribute("user", user);

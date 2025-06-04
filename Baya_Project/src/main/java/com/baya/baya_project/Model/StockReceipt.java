@@ -96,5 +96,12 @@ public class StockReceipt {
 
                 '}';
     }
+
+    public void setItems(List<StockReceiptDetail> details, String receiptType) {
+        this.items=details;
+        for (StockReceiptDetail detail : details) {
+            detail.setReceipt_type(receiptType);
+        }
+    }
 }
 

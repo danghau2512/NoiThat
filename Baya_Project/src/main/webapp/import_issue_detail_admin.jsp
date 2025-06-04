@@ -153,8 +153,8 @@
                     continue;
                 }
 
-                let receiptType = "Bán cho khách hàng";
-                $('#receiptType').val(receiptType);
+                // let receiptType = "bán cho khách hàng";
+                // $('#receiptType').val(receiptType);
 
                 const match = note.match(/dh(\d+)/i);
                 if (match && match[1]) {
@@ -299,6 +299,7 @@
         })
             .then(res => res.json())
             .then(data => {
+                console.log('oklala')
 
                 if (data.success) {
                     notyf.success(data.message);

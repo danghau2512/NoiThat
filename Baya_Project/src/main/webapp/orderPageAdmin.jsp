@@ -1,16 +1,11 @@
 <%@ page import="com.baya.baya_project.Model.User" %>
+<%@ page import="jakarta.servlet.http.HttpSession" %>
 <!DOCTYPE html>
 <html>
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
-<%
-    HttpSession sessionv = request.getSession();
-    User admin = (User) sessionv.getAttribute("user");
 
-    if (admin == null) {
-        response.sendRedirect("login.jsp");
-        return;
-    }
-%>
+
+
 <head>
 
     <meta charset="UTF-8">
@@ -27,7 +22,7 @@
           crossorigin="anonymous" referrerpolicy="no-referrer"/>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/notyf@3/notyf.min.css">
     <script src="https://cdn.jsdelivr.net/npm/notyf@3/notyf.min.js"></script>
-    <link rel="stylesheet" href="assets/css/layout/styleAdmin.css">
+    <link rel="stylesheet" href="/assets/css/layout/styleAdmin.css">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
     <script src="https://cdn.sheetjs.com/xlsx-latest/package/dist/xlsx.full.min.js"></script>
@@ -234,7 +229,7 @@
 
 
     let table = $('#table-order').DataTable({
-        "ajax": "order-list-admin",
+        "ajax": "/order-list-admin",
         "columns": [
             { "data": "orderId" },
             { "data": "fullname" },
@@ -424,7 +419,7 @@
 
     $(document).on('click', '.btn-return-order', function () {
         const id = $(this).data('id');
-        fetch('return_request_order_admin?returnOrderID='+id, {
+        fetch('/return_request_order_admin?returnOrderID='+id, {
             method: 'GET',
             headers: { 'Content-Type': 'application/x-www-form-urlencoded'}
         })
@@ -452,7 +447,7 @@
         formData.append("adminNote",note);
         formData.append("status", status);
 
-        fetch('return_request_order_admin',{
+        fetch('/return_request_order_admin',{
             method:'POST',
             headers: {
                 'Content-Type': 'application/x-www-form-urlencoded'
@@ -485,5 +480,8 @@
     });
 
 </script>
+
+<script src="/assets/js/scriptAdmin.js"></script>
+
 </body>
 </html>

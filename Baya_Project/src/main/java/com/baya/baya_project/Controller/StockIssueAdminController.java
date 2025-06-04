@@ -15,12 +15,11 @@ import java.io.PrintWriter;
 import java.util.ArrayList;
 import java.util.List;
 
-@WebServlet(name = "StockssueAdmin", value = "/stock-issue-admin")
+@WebServlet(name = "StockssueAdmin",value = "/admin/dispatches/view/stock-issue-admin")
 public class StockIssueAdminController extends HttpServlet {
 
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-        User user = (User) request.getSession(true).getAttribute("user");
 
 //        if(user == null || user.getRoleID() != 0) {
 //            response.sendRedirect("login");
@@ -30,7 +29,7 @@ public class StockIssueAdminController extends HttpServlet {
         List<Product> products = productDao.selectAllProducts();
         request.setAttribute("products", products);
         System.out.println(products.size());
-        request.getRequestDispatcher("stock_issue_admin.jsp").forward(request, response);
+        request.getRequestDispatcher("/stock_issue_Admin.jsp").forward(request, response);
     }
 
     @Override
@@ -55,15 +54,11 @@ public class StockIssueAdminController extends HttpServlet {
             String note = json.getString("note");
             JSONArray items = json.getJSONArray("items");
 
-            User user = (User) request.getSession(true).getAttribute("user");
+            UserPrincipal user = (UserPrincipal) request.getSession(true).getAttribute("user");
 
-            if(user == null || user.getAccountType() != 0) {
-                response.sendRedirect("login");
-                return;
 
-            }
 
-            StockIssue issues = new StockIssue(user.getUserID(), note, receiptType);
+            StockIssue issues = new StockIssue(user.getUser().getUserID(), note, receiptType);
             List<StockIssueDetail> details = new ArrayList<>();
 
             for (int i = 0; i < items.length(); i++) {

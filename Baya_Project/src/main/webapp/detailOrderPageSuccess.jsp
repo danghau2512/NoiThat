@@ -33,8 +33,8 @@
                     <ul class="breadcrumb">
                         <li class="breadcrumb-item"><a href="adminPage.html"><i class="fa-solid fa-house"
                                     style="margin:2px ;"></i>Tổng Quan</a></li>
-                        <li class="breadcrumb-item"><a href="orderPage.jsp"> <i class="fa-solid fa-person"
-                                                                                style="margin:2px ;"></i>Danh Sách Hóa Đơn</a></li>
+                        <li class="breadcrumb-item"><a href="orderPageAdmin.jsp"> <i class="fa-solid fa-person"
+                                                                                     style="margin:2px ;"></i>Danh Sách Hóa Đơn</a></li>
                         <li class="breadcrumb-item active" aria-current="page">Chi Tiết Hóa Đơn</li>
                     </ul>
                 </nav>

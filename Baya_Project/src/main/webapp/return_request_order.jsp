@@ -144,7 +144,7 @@
        })
            .then(res => res.text())
            .then(data =>{
-                   notyf.success(message)
+                   notyf.success(data.message)
                     $('#btn_send').addClass('disabled-btn');
            });
    })

@@ -7,6 +7,7 @@ public class StockReceiptDetail {
     private String productID;
     private int quantity;
     private double unit_price;
+    private String receipt_type;
 
     public StockReceiptDetail() {}
 
@@ -71,5 +72,13 @@ public class StockReceiptDetail {
 
     public void setProductID(String productID) {
         this.productID = productID;
+    }
+
+    public String getReceipt_type() {
+        return receipt_type;
+    }
+
+    public void setReceipt_type(String receipt_type) {
+        this.receipt_type = receipt_type;
     }
 }

@@ -32,7 +32,7 @@ public class OverviewAdminController extends HttpServlet {
         request.setAttribute("orderList",service.getTop5rdersRecent());
         request.setAttribute("productList",service.getTop5ProductSellest());
 
-        request.getRequestDispatcher("adminPage.jsp").forward(request, response);
+        request.getRequestDispatcher("Dashboardadmin.jsp").forward(request, response);
 
     }
 

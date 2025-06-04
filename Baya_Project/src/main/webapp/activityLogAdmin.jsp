@@ -39,7 +39,8 @@
     <div class="row">
       <nav aria-label="breadcrumb" class="orders-breadcrumb">
         <ul class="breadcrumb">
-          <li class="breadcrumb-item"><a href="adminPage.jsp"><i class="fa-solid fa-house " style="margin:2px ;"></i>Tổng Quan</a></li>
+          <li class="breadcrumb-item"><a href="Dashboardadmin
+         .jsp"><i class="fa-solid fa-house " style="margin:2px ;"></i>Tổng Quan</a></li>
           <li class="breadcrumb-item active" aria-current="page"> <i class="fa-solid fa-newspaper" style="margin:2px ;"></i>Nhật ký hoạt động</li>
         </ul>
       </nav>

@@ -6,9 +6,8 @@
 
 
 plugins {
-    id 'java'
-    id 'war'
-    id 'org.hidetake.ssh' version '2.11.2'
+    id 'java-library'
+    id 'maven-publish'
 }
 
 repositories {
@@ -116,6 +115,7 @@ task deploy {
                         '--name tomcat ' +
                         '-v /home/phuc/deploy:/usr/local/tomcat/webapps ' +
                         '-p 8080:8080 ' +
+                        '--network web-network ' +
                         'tomcat:10.1.17-jre21'
             }
         }

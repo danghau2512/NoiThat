@@ -51,7 +51,7 @@ public class StockIssueDao implements DaoInterface<StockIssue>
                         .bind("id", id)
                         .mapToBean(StockIssueDetail.class)
                         .list();
-                issue.setItems(details);
+                issue.setItems(details,issue.getIssue_type());
             }
 
             return issue;
