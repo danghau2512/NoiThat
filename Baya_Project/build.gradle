@@ -6,8 +6,9 @@
 
 
 plugins {
-    id 'java-library'
-    id 'maven-publish'
+    id 'java'
+    id 'war'
+    id 'org.hidetake.ssh' version '2.11.2'
 }
 
 repositories {
@@ -114,8 +115,7 @@ task deploy {
                 execute 'docker run -it --rm -d ' +
                         '--name tomcat ' +
                         '-v /home/phuc/deploy:/usr/local/tomcat/webapps ' +
-                        '-p 8080:8080 ' +
-                        '--network web-network ' +
+                        '-p 8080:8080 ' +'--network web-network ' +
                         'tomcat:10.1.17-jre21'
             }
         }
@@ -177,4 +177,3 @@ task docker_deploy {
 //    tasks.getByName('docker_upload_file_to_server').mustRunAfter build
 //    tasks.getByName('deploy').mustRunAfter docker_upload_file_to_server
 }
-
