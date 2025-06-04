@@ -14,7 +14,6 @@ public class News extends HttpServlet {
         RequestDispatcher rd  = request.getRequestDispatcher("/newsPage.jsp");
         rd.forward(request, response);
 
-
     }
 
     @Override

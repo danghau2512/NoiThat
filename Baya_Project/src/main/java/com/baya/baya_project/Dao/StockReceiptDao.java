@@ -32,7 +32,6 @@ public class StockReceiptDao implements  DaoInterface<StockReceipt>{
       return null;
     }
 
-    @Override
     public StockReceipt selectById(int id) {
         return jdbi.withHandle(handle -> {
             StockReceipt receipt = handle.createQuery("SELECT * FROM stock_receipts WHERE id = :id")
@@ -42,62 +41,65 @@ public class StockReceiptDao implements  DaoInterface<StockReceipt>{
                     .orElse(null);
 
             if (receipt != null) {
-                List<StockReceiptDetail> details = handle.createQuery("SELECT * FROM stock_receipt_details WHERE receiptID = :id")
+                List<StockReceiptDetail> details = handle.createQuery("SELECT st.*, p.name FROM stock_receipt_details st \n" +
+                                "JOIN products p ON st.productID = p.productID  \n" +
+                                "WHERE st.receiptID = :id\n")
                         .bind("id", id)
                         .mapToBean(StockReceiptDetail.class)
                         .list();
-                receipt.setItems(details,receipt.getReceipt_type());
+                receipt.setItems(details);
             }
-
             return receipt;
         });
     }
 
 
+
     public int insert(StockReceipt stockReceipt) {
         return jdbi.inTransaction(handle -> {
-          try{
-              int receiptId = handle.createUpdate(
-                              "INSERT INTO stock_receipts (userID, note, receipt_type) VALUES (:userID, :note, :type)"
-                      )
-                      .bind("userID", stockReceipt.getAdmin_id())
-                      .bind("note", stockReceipt.getNote())
-                      .bind("type", stockReceipt.getReceipt_type())
-                      .executeAndReturnGeneratedKeys("receipt_id")
-                      .mapTo(int.class)
-                      .one();
-              stockReceipt.setId(receiptId);
+            try{
+                int receiptId = handle.createUpdate(
+                                "INSERT INTO stock_receipts (userID, note, receipt_type) VALUES (:userID, :note, :type)"
+                        )
+                        .bind("userID", stockReceipt.getAdmin_id())
+                        .bind("note", stockReceipt.getNote())
+                        .bind("type", stockReceipt.getReceipt_type())
+                        .executeAndReturnGeneratedKeys("receipt_id")
+                        .mapTo(int.class)
+                        .one();
+                stockReceipt.setId(receiptId);
 
-              for (StockReceiptDetail detail : stockReceipt.getItems()) {
-                  detail.setReceipt_id(receiptId);
+                for (StockReceiptDetail detail : stockReceipt.getItems()) {
+                    detail.setReceipt_id(receiptId);
 
-                  handle.createUpdate("INSERT INTO stock_receipt_details (receiptID, productID, quantity, unit_price)VALUES (:receiptID, :productID, :quantity, :unit_price)")
-                          .bind("receiptID", detail.getReceipt_id())
-                          .bind("productID", detail.getProduct_id())
-                          .bind("quantity", detail.getQuantity())
-                          .bind("unit_price", detail.getUnit_price())
-                          .execute();
+                    handle.createUpdate("INSERT INTO stock_receipt_details (receiptID, productID, quantity, unit_price, receipt_type)VALUES (:receiptID, :productID, :quantity, :unit_price, :receipt_type)")
+                            .bind("receiptID", detail.getReceipt_id())
+                            .bind("productID", detail.getProduct_id())
+                            .bind("quantity", detail.getQuantity())
+                            .bind("unit_price", detail.getUnit_price())
+                            .bind("receipt_type", detail.getReceipt_type())
+                            .execute();
 
 
-                int newQua = detail.getQuantity()+dao.selectById(detail.getProduct_id()).getQuantity();
-                dao.update(new Inventory(detail.getProduct_id(),newQua));
+                    int newQua = detail.getQuantity()+dao.selectById(detail.getProduct_id()).getQuantity();
+                    dao.update(new Inventory(detail.getProduct_id(),newQua));
 
-                  handle.createUpdate("INSERT INTO inventory_history (productID, change_type, related_id, quantity_change, new_quantity, changed_by, note) VALUES (:productID, 'receipt', :related_id, :quantity_change, :new_quantity, :changed_by, :note)")
-                          .bind("productID", detail.getProduct_id())
-                          .bind("related_id", receiptId)
-                          .bind("quantity_change", detail.getQuantity())
-                          .bind("new_quantity", newQua)
-                          .bind("changed_by", stockReceipt.getAdmin_id())
-                          .bind("note", stockReceipt.getNote())
-                          .execute();
-              }
+                    handle.createUpdate("INSERT INTO inventory_history (productID, change_type, related_id, quantity_change, new_quantity, changed_by, note) VALUES (:productID, 'receipt', :related_id, :quantity_change, :new_quantity, :changed_by, :note)")
+                            .bind("productID", detail.getProduct_id())
+                            .bind("related_id", receiptId)
+                            .bind("quantity_change", detail.getQuantity())
+                            .bind("new_quantity", newQua)
+                            .bind("changed_by", stockReceipt.getAdmin_id())
+                            .bind("note", stockReceipt.getNote())
+                            .execute();
+                }
 
-              System.out.println("reid : " + receiptId);
-              return receiptId;
+                System.out.println("reid : " + receiptId);
+                return receiptId;
 
-          }catch(Exception e){
-              handle.rollback();               throw e;
-          }
+            }catch(Exception e){
+                handle.rollback();               throw e;
+            }
         });
 
     }

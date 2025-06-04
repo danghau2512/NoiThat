@@ -23,9 +23,21 @@
             </a>
         </li>
         <li class="sidebar-item ">
-            <a href="userPage" class="sidebar-link d-flex gap-3">
+            <a href="/admin/users/view" class="sidebar-link d-flex gap-3">
                 <i class="fa-solid fa-person"></i>
-                <div>Danh Sách Người Dùng</div>
+                <div>Quản lí tài khoản cho khách hàng</div>
+            </a>
+        </li>
+        <li class="sidebar-item">
+            <a href="categoryAdmin" class="sidebar-link d-flex gap-3">
+                <i class="fa-solid fa-user-shield"></i>
+                <div>Phân quyền người quản trị</div>
+            </a>
+        </li>
+        <li class="sidebar-item">
+            <a href="categoryAdmin" class="sidebar-link d-flex gap-3">
+                <i class="fa-solid fa-lock"></i>
+                <div>Quản lí các quyền</div>
             </a>
         </li>
         <li class="sidebar-item">

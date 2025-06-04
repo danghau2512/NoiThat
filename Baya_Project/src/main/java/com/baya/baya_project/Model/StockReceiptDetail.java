@@ -5,6 +5,7 @@ import java.math.BigDecimal;
 public class StockReceiptDetail {
     private int receiptID;
     private String productID;
+    private String name;
     private int quantity;
     private double unit_price;
     private String receipt_type;
@@ -80,5 +81,12 @@ public class StockReceiptDetail {
 
     public void setReceipt_type(String receipt_type) {
         this.receipt_type = receipt_type;
+    }
+    public String getName() {
+        return name;
+    }
+
+    public void setName(String name) {
+        this.name = name;
     }
 }
