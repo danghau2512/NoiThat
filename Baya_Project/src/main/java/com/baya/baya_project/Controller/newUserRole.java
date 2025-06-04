@@ -15,7 +15,7 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
-@WebServlet(name = "newUserRole", value = "/newUserRole")
+@WebServlet(name = "newUserRole", value = "/admin/authorizations/create/newUserRole")
 public class newUserRole extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {

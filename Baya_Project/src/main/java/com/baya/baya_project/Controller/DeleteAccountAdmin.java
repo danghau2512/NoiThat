@@ -12,7 +12,7 @@ import java.io.BufferedReader;
 import java.io.IOException;
 import java.util.List;
 
-@WebServlet(name = "DeleteAccountAdmin", value = "/deleteAccount")
+@WebServlet(name = "DeleteAccountAdmin", value = "/admin/authorizations/delete/deleteAccount")
 public class DeleteAccountAdmin extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {

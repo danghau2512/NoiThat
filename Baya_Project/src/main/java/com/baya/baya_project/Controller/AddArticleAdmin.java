@@ -3,6 +3,7 @@ package com.baya.baya_project.Controller;
 import com.baya.baya_project.Dao.NewsDao;
 import com.baya.baya_project.Model.News;
 import com.baya.baya_project.Model.User;
+import com.baya.baya_project.Model.UserPrincipal;
 import com.baya.baya_project.service.LogService;
 import com.baya.baya_project.service.ResponseStatus;
 import jakarta.servlet.*;
@@ -13,27 +14,24 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.util.Base64;
 
-@WebServlet(name = "AddArticle", value = "/addArticle")
+@WebServlet(name = "AddArticle", value = "/admin/news/create/addArticle")
 @MultipartConfig
 public class AddArticleAdmin extends HttpServlet {
 
     @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
-
         request.setCharacterEncoding("UTF-8");
         response.setContentType("text/plain;charset=UTF-8");
         HttpSession session = request.getSession();
-        User admin = (User) session.getAttribute("user");
 
         try {
+//            UserPrincipal principal = (UserPrincipal) session.getAttribute("user");
             String title = request.getParameter("title");
             String content = request.getParameter("content");
             String typeIDStr = request.getParameter("newsTypeID");
             int newsTypeID = Integer.parseInt(typeIDStr);
             Part thumbnailPart = request.getPart("thumbnail");
-
-
             String thumbnailBase64 = "";
             if (thumbnailPart != null && thumbnailPart.getSize() > 0) {
                 thumbnailBase64 = convertToBase64(thumbnailPart);
@@ -51,11 +49,11 @@ public class AddArticleAdmin extends HttpServlet {
             if (insert >= 1) {
 
 
-                LogService logService = new LogService();
+
                 String location = "Admin - Thêm Tin Tức";
                 String afterData = "Tiêu đề: " + title + ", Loại tin: " + newsTypeID;
-                logService.infor(admin.getUserID(), location, "Đang thực hiện thêm tin tức", afterData);
-
+                LogService logService = new LogService();
+                logService.infor(30, location, "Đang thực hiện thêm tin tức", afterData);
                 response.setContentType("application/json");
                 response.getWriter().write("{\"success\": true}");
             } else {

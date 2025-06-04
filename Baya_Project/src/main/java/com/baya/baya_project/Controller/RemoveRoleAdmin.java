@@ -13,7 +13,7 @@ import org.json.JSONObject;
 import java.io.BufferedReader;
 import java.io.IOException;
 
-@WebServlet(name = "RemoveRoleAdmin", value = "/removeRole")
+@WebServlet(name = "RemoveRoleAdmin", value = "/admin/permissions/delete/removeRole")
 public class RemoveRoleAdmin extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {

@@ -15,7 +15,7 @@ import java.io.IOException;
 import java.util.HashMap;
 import java.util.List;
 
-@WebServlet(name = "ConfirmEditRoleAdmin", value = "/confirmEditRole")
+@WebServlet(name = "ConfirmEditRoleAdmin", value = "/admin/permissions/update/confirmEditRole")
 public class ConfirmEditRoleAdmin extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {

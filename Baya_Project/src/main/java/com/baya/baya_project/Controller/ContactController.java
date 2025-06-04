@@ -17,28 +17,28 @@ import java.io.IOException;
 public class ContactController extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-        User user = (User) request.getSession().getAttribute("user");
-
-        if(user == null) {
-            response.sendRedirect("login");
-            return;
-        }
+//        User user = (User) request.getSession().getAttribute("user");
+//
+//        if(user == null) {
+//            response.sendRedirect("login");
+//            return;
+//        }
         request.getRequestDispatcher("contact.jsp").forward(request, response);
     }
 
     @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-        User user = (User) request.getSession().getAttribute("user");
-
-
-        if(user == null) {
-            response.sendRedirect("login");
-            return;
-        }
+//        User user = (User) request.getSession().getAttribute("user");
+//
+//
+//        if(user == null) {
+//            response.sendRedirect("login");
+//            return;
+//        }
         JSONObject jsonResponse = new JSONObject();
 
         LogService logService = new LogService();
-        String beforeData= "UserId : "+user.getUserID()+" đang thực hiện bình luận " ;
+        String beforeData= "UserId : "+30+" đang thực hiện bình luận " ;
         String location ="Liên hệ";
         String afterData="";
 
@@ -49,7 +49,7 @@ public class ContactController extends HttpServlet {
 
         ContactService  service = new ContactService();
         boolean isSuccess = service.insertContact(new Contact(fullname,Long.valueOf(phone),
-                email,content,user.getUserID()));
+                email,content,30));
         if(isSuccess) {
             afterData ="phản hồi thành công với nội dung "+ content;
             jsonResponse.put("success",true);
@@ -57,7 +57,7 @@ public class ContactController extends HttpServlet {
             afterData ="bình luận thất bại";
             jsonResponse.put("success",false);
         }
-        logService.alert(user.getUserID() ,location,beforeData,afterData);
+        logService.alert(30 ,location,beforeData,afterData);
         response.setContentType("application/json");
         response.setCharacterEncoding("UTF-8");
         response.getWriter().write(jsonResponse.toString());

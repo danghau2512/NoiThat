@@ -1,6 +1,7 @@
 package com.baya.baya_project.Controller;
 
 import com.baya.baya_project.Dao.UserDAO;
+import com.baya.baya_project.Model.PermissionCacheManager;
 import com.baya.baya_project.service.LogService;
 import com.baya.baya_project.service.ResponseStatus;
 import com.baya.baya_project.service.UserRoleService;
@@ -15,7 +16,7 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
-@WebServlet(name = "EditManagerToUser", value = "/editManagerToUser")
+@WebServlet(name = "EditManagerToUser", value = "/admin/authorizations/update/editManagerToUser")
 public class EditManagerToUser extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
@@ -48,6 +49,7 @@ public class EditManagerToUser extends HttpServlet {
                 ResponseStatus.sendErrorResponse(response, HttpServletResponse.SC_INTERNAL_SERVER_ERROR, "Đã xảy ra lỗi trong quá trình thực hiện ");
                 return;
             } else {
+                PermissionCacheManager.invalidateUser(userID);
                 jsonObject.put("success", true);
                 jsonObject.put("message", "Đã thêm thành công");
             }

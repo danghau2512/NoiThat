@@ -3,6 +3,7 @@ package com.baya.baya_project.Controller;
 import com.baya.baya_project.Dao.PermissionDao;
 import com.baya.baya_project.Dao.UserDAO;
 import com.baya.baya_project.Model.HashPasswords;
+import com.baya.baya_project.Model.PermissionCacheManager;
 import com.baya.baya_project.Model.User;
 import com.baya.baya_project.Model.UserPrincipal;
 import com.baya.baya_project.service.LogService;
@@ -28,7 +29,6 @@ public class Login extends HttpServlet {
     }
 
     public void doGet(HttpServletRequest request, HttpServletResponse response) throws IOException, ServletException {
-
         HttpSession session = request.getSession();
         LogService log = new LogService();
         if (session.getAttribute("user") != null) {
@@ -95,8 +95,6 @@ public class Login extends HttpServlet {
         RequestDispatcher rd = request.getRequestDispatcher(url);
         rd.forward(request, response);
     }
-
-
     private void handleSuccessfulLogin(User user, HttpSession session, LogService log, HttpServletResponse response) throws IOException {
         if (user.getAccountType() == 0) {
             session.setAttribute("user", user);
@@ -106,11 +104,13 @@ public class Login extends HttpServlet {
             PermissionDao permissionDao = new PermissionDao();
             Set<String> permissions = permissionDao.getPermissionsByUserId(user.getUserID());
             UserPrincipal userPrincipal = new UserPrincipal();
+            PermissionCacheManager.setPermissionsForUser(user.getUserID(), permissions);
+            PermissionCacheManager.validateUser(user.getUserID());
             userPrincipal.setUser(user);
             userPrincipal.setPermissions(permissions);
             session.setAttribute("user", userPrincipal);
             log.infor(user.getUserID(), "Đăng nhập", "Chưa đăng nhập", "Đăng nhập thành công với tài khoản Người Quản Trị");
-            response.sendRedirect("/admin/dashboard/view");
+            response.sendRedirect("/admin/dashboards/view");
         }
     }
 

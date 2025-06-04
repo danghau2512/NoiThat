@@ -1,3 +1,4 @@
+<%@ page import="com.baya.baya_project.Model.UserPrincipal" %>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <!DOCTYPE html>
 <html>
@@ -56,6 +57,13 @@
     }
 </style>
 <body>
+
+
+
+
+
+
+
 
 <div class="wrapper">
     <jsp:include page="SharedViews/SideBarAdmin.jsp"/>
@@ -545,7 +553,6 @@
                                         document.getElementById('filterSelect').addEventListener('change', function () {
                                             loadProducts();
                                         });
-
                                         document.getElementById('exportExcelBtnn').addEventListener('click', function () {
                                             const productType = document.getElementById('filterProductSelect').value;
                                             const timeFilter = document.getElementById('filterSelect').value;
